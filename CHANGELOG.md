@@ -4,6 +4,7 @@
 
 ## 2026-12-03
 
+- 新增 [Sandbox & Execution 全景](notes/sandbox-execution-landscape.md)，整理隔离底座、执行编排与服务、环境生命周期和状态管理，提供按任务需求查阅的方案对比及验证问题。
 - 完成[安全与治理](resources/security-and-governance.md)主题复核及方案定位导读，更新 Cedar 授权诊断、NeMo Guardrails 运行引擎、OPA Agent 工具授权指南、SPIRE 身份互信和 OWASP 防护资料入口。至此，全库 76 条资源均具备内容核验记录。
 - 完成[推理与模型服务](resources/inference-and-model-serving.md)主题复核，补充 Dynamo Sidecar 后端、LiteLLM 网关与 SDK 分发变化、SGLang 会话感知 KV 缓存和 vLLM 工具调用约束，校订兼容性及许可入口。
 - 完成[部署与调度](resources/deployment-and-scheduling.md)主题全部资源复核及方案定位导读，修正 Google AX 控制面 PostgreSQL 架构，补充 Agent Sandbox v1beta1 与快照范围、KEDA Temporal Scaler、Ray Serve 及官方 Agent 部署教程。

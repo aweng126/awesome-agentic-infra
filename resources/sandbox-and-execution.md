@@ -23,4 +23,8 @@
 
 <!-- resources:end -->
 
+## 方案总览
+
+- [Sandbox & Execution 全景：隔离底座、执行服务与状态管理](../notes/sandbox-execution-landscape.md) — 分层理解容器、微虚拟机、沙箱编排、托管服务、浏览器与状态恢复。
+
 [返回首页](../README.md)
