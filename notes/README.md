@@ -8,5 +8,6 @@
 | [Agent Runtime 全景：框架、Harness、平台与产品](agent-runtime-landscape.md) | 汇总开发框架、Coding Agent 执行系统、运行平台与通用 Agent 产品，介绍定位、特点和接入入口 |
 | [Sandbox & Execution 全景：隔离底座、执行服务与状态管理](sandbox-execution-landscape.md) | 区分隔离、编排、执行服务与环境状态，按场景查阅代表方案 |
 | [Memory & Context 全景：会话、长期记忆与检索](memory-context-landscape.md) | 区分上下文、执行状态、长期记忆与外部知识，比较代表性方案及评估维度 |
+| [Managed Agent Runtime 全景：托管边界、会话与应用上线](managed-agent-runtime-landscape.md) | 比较自带代码、托管 Harness 与综合构建平台，明确会话与执行责任 |
 
 [返回首页](../README.md)

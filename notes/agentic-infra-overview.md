@@ -58,7 +58,7 @@ flowchart TB
 | Sandbox & Execution | 为生成的代码或浏览器操作提供执行环境与隔离边界 | [资源](../resources/sandbox-and-execution.md) · [方案全景](sandbox-execution-landscape.md) |
 | Memory & Context | 保存会话与长期信息，为下一次模型调用选择上下文 | [资源](../resources/memory-and-context.md) · [方案全景](memory-context-landscape.md) |
 | Tools & Protocols | 描述工具接口，传递请求和结果，与其他 Agent 互联 | [资源](../resources/tools-and-protocols.md) |
-| Deployment & Scheduling | 分配工作节点、执行环境和服务副本，处理伸缩 | [资源](../resources/deployment-and-scheduling.md) |
+| Deployment & Scheduling | 分配工作节点、执行环境和服务副本，处理伸缩 | [资源](../resources/deployment-and-scheduling.md) · [方案全景](managed-agent-runtime-landscape.md) |
 | Observability & Evaluation | 追踪执行过程，衡量任务质量、耗时与资源消耗 | [资源](../resources/observability-and-evaluation.md) |
 | Security & Governance | 确认调用主体、检查操作权限并记录审计信息 | [资源](../resources/security-and-governance.md) |
 

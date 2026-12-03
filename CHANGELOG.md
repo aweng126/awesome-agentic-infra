@@ -4,6 +4,7 @@
 
 ## 2026-12-03
 
+- 新增 [Managed Agent Runtime 全景](notes/managed-agent-runtime-landscape.md)，按自带代码、托管 Harness 与自托管方式说明职责边界，比较国内外代表平台、会话恢复和上线验收问题。
 - 新增 [Memory & Context 全景](notes/memory-context-landscape.md)，区分上下文窗口、会话与任务状态、长期记忆、知识检索及 KV cache，比较 Mem0、Graphiti、Letta Code 和 LlamaIndex OSS，补充记忆生命周期和评估问题。
 - 新增 [Sandbox & Execution 全景](notes/sandbox-execution-landscape.md)，整理隔离底座、执行编排与服务、环境生命周期和状态管理，提供按任务需求查阅的方案对比及验证问题。
 - 完成[安全与治理](resources/security-and-governance.md)主题复核及方案定位导读，更新 Cedar 授权诊断、NeMo Guardrails 运行引擎、OPA Agent 工具授权指南、SPIRE 身份互信和 OWASP 防护资料入口。至此，全库 76 条资源均具备内容核验记录。

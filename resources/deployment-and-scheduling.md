@@ -34,4 +34,8 @@
 
 <!-- resources:end -->
 
+## 方案总览
+
+- [Managed Agent Runtime 全景：托管边界、会话与应用上线](../notes/managed-agent-runtime-landscape.md) — 按自带代码、托管 Harness 和自托管执行组件理解责任边界，比较代表性平台及上线问题。
+
 [返回首页](../README.md)
