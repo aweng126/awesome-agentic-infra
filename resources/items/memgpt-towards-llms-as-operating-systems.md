@@ -9,6 +9,7 @@ url: https://arxiv.org/abs/2310.08560
 anchor: resource-memgpt-towards-llms-as-operating-systems
 order: 5
 publication: 2023，arXiv 预印本；2024 年修订
+reviewedAt: '2026-12-03'
 links:
   - label: 官方来源
     url: https://arxiv.org/abs/2310.08560

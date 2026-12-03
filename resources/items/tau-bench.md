@@ -8,10 +8,13 @@ keywords: ["Agent 评估", "benchmark", "工具调用", "用户交互", "领域�
 url: https://arxiv.org/abs/2406.12045
 anchor: resource-tau-bench
 order: 5
-publication: 2024，arXiv 预印本
+publication: 2025，ICLR；预印本首发于 2024 年
+reviewedAt: '2026-12-03'
 links:
   - label: 官方来源
     url: https://arxiv.org/abs/2406.12045
+  - label: ICLR 2025 论文
+    url: https://proceedings.iclr.cc/paper_files/paper/2025/hash/1b126cc38b8638e07bef37e7b2bb72bf-Abstract-Conference.html
   - label: 官方实现
     url: https://github.com/sierra-research/tau-bench
 ---

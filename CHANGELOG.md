@@ -4,6 +4,7 @@
 
 ## 2026-12-03
 
+- 复核五篇论文的官方来源，更新 [DeltaBox](resources/items/deltabox.md) 的正式论文题名及 ATC 2026 最佳论文奖信息，并将 [τ-bench](resources/items/tau-bench.md) 的发表信息更新为 ICLR 2025。
 - [资源详情](resources/items/codex.md)新增最近内容核验日期；未记录核验的介绍明确显示“尚未记录”，与项目状态的单独核验日期区分。
 
 ## 2026-09-30

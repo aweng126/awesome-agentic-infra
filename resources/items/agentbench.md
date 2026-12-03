@@ -9,6 +9,7 @@ url: https://arxiv.org/abs/2308.03688
 anchor: resource-agentbench
 order: 4
 publication: 2024，ICLR；预印本首发于 2023 年
+reviewedAt: '2026-12-03'
 links:
   - label: 官方来源
     url: https://arxiv.org/abs/2308.03688

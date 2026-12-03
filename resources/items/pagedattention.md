@@ -9,6 +9,7 @@ url: https://arxiv.org/abs/2309.06180
 anchor: resource-pagedattention
 order: 5
 publication: 2023，SOSP
+reviewedAt: '2026-12-03'
 links:
   - label: 官方来源
     url: https://arxiv.org/abs/2309.06180
