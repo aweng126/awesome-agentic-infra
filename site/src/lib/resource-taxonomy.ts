@@ -94,6 +94,10 @@ export const capabilityLabels = {
   'release-management': '应用版本与发布管理',
   'runtime-state-store': '应用状态存储',
   'runtime-identity': '运行时身份配置',
+  'managed-harness': '平台提供 Harness',
+  'workspace-governance': '工作空间资源治理',
+  'execution-environment-choice': '执行环境归属选择',
+  'self-hosted-service-option': '完整运行服务自托管选项',
 } as const;
 
 export type ResourceCapability = keyof typeof capabilityLabels;
@@ -105,8 +109,8 @@ export const capabilityGroups = [
   { label: '记忆与上下文', ids: ['memory-extraction', 'scoped-memory', 'context-retrieval', 'temporal-graph', 'versioned-memory', 'knowledge-indexing', 'index-persistence'] },
   { label: '工具与协议', ids: ['tool-discovery', 'account-connection', 'tool-scope-control', 'mcp-tool-interface', 'browser-state-inspection'] },
   { label: '推理与模型服务', ids: ['prefill-decode-separation', 'kv-aware-routing', 'model-api-unification', 'model-endpoint-routing', 'model-usage-tracking', 'prefix-cache', 'structured-output'] },
-  { label: '部署与调度', ids: ['declarative-workload', 'event-driven-scaling', 'job-scaling', 'service-composition', 'replica-autoscaling', 'managed-app-deployment', 'session-affinity', 'release-management'] },
-  { label: '安全与治理', ids: ['policy-decision', 'policy-verification', 'decision-audit', 'interaction-guardrails', 'tool-call-validation', 'workload-attestation', 'workload-identity-issuance', 'runtime-identity'] },
+  { label: '部署与调度', ids: ['declarative-workload', 'event-driven-scaling', 'job-scaling', 'service-composition', 'replica-autoscaling', 'managed-app-deployment', 'session-affinity', 'release-management', 'managed-harness', 'execution-environment-choice', 'self-hosted-service-option'] },
+  { label: '安全与治理', ids: ['policy-decision', 'policy-verification', 'decision-audit', 'interaction-guardrails', 'tool-call-validation', 'workload-attestation', 'workload-identity-issuance', 'runtime-identity', 'workspace-governance'] },
   { label: '可观测性与评估', ids: ['trace-analysis', 'dataset-experiments', 'evaluation-scoring', 'dependency-instrumentation', 'otel-export'] },
 ] as const satisfies readonly { label: string; ids: readonly ResourceCapability[] }[];
 

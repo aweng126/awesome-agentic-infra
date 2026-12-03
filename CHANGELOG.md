@@ -4,6 +4,7 @@
 
 ## 2026-12-03
 
+- 阿里云 AgentCore、OpenAI Agents API 与 Claude Managed Agents 新增 4 个能力维度、12 项一手证据，区分托管 Harness、工作空间治理、自有执行环境及完整服务自托管；部署与调度主题全部 13 个项目均具备能力记录。
 - [部署与调度](resources/deployment-and-scheduling.md)六个自带代码托管平台新增 5 个能力维度、18 项官方证据，区分会话亲和、文件和应用状态、运行时身份以及应用版本管理，并标注相关预览功能。
 - [部署与调度](resources/deployment-and-scheduling.md)的 Agent Sandbox、Google AX、KEDA、Ray Serve 建立 10 项能力证据，新增 5 个部署调度维度并复用环境管理标签；覆盖声明式工作负载、事件与服务容量等职责。
 - [工具与协议](resources/tools-and-protocols.md)两个项目新增 5 个能力维度并复用人工介入维度，形成 7 项官方证据，补充协议、工具集成与专用工具服务的职责边界。

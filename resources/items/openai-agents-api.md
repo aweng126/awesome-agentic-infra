@@ -26,6 +26,19 @@ status:
   source: https://help.openai.com/en/articles/20001551-agents-api-beta-faq
   checked: '2026-12-03'
 reviewedAt: '2026-12-03'
+capabilities:
+  - id: managed-harness
+    scope: OpenAI 提供并托管 Codex Harness，应用负责提交授权范围内的任务与接收结果；并非自带代码托管服务。
+    source: https://developers.openai.com/api/docs/guides/agents-api/architecture
+  - id: session-state
+    scope: 服务维持任务会话，支持后续交互及上下文延续；独立执行环境中的文件状态依所选模式管理。
+    source: https://developers.openai.com/api/docs/guides/agents-api/overview
+  - id: execution-events
+    scope: 应用可接收任务过程及状态事件，支持流式输出与状态通知；接入方仍负责结果核验。
+    source: https://developers.openai.com/api/docs/guides/agents-api/architecture
+  - id: execution-environment-choice
+    scope: 可选择托管环境、自有环境或无独立环境；自有环境模式不会转移 Harness 服务的托管责任。
+    source: https://developers.openai.com/api/docs/guides/agents-api/architecture
 ---
 
 ## 背景与目标

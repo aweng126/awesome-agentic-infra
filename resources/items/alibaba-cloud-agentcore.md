@@ -22,6 +22,16 @@ links:
 maintainer: 阿里云
 form: Agent 构建、托管与治理云平台
 reviewedAt: '2026-12-03'
+capabilities:
+  - id: managed-harness
+    scope: 平台提供可配置 Harness Agent，另有高代码与已有 Agent 纳管模式；外部注册模式仍标为待上线。
+    source: https://help.aliyun.com/zh/agentcore/agentcore-basic-concepts
+  - id: workspace-governance
+    scope: 以 Workspace 组织模型连接、Agent、Team、工具与其他资源，支持按业务范围管理资源与存储。
+    source: https://help.aliyun.com/zh/agentcore/manage-workspace
+  - id: mcp-tool-interface
+    scope: 平台管理已配置的 MCP 工具资产及 Agent 绑定关系，使用方仍需独立确认操作范围与访问权限。
+    source: https://help.aliyun.com/zh/agentcore/agentcore-basic-concepts
 ---
 
 ## 背景与目标

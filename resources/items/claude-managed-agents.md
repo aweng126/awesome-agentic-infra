@@ -27,6 +27,22 @@ status:
   source: https://platform.claude.com/docs/en/managed-agents/overview
   checked: '2026-12-03'
 reviewedAt: '2026-12-03'
+capabilities:
+  - id: managed-harness
+    scope: 提供预装配、可配置的 Agent Harness 运行服务，产品当前为 Beta，不等同于直接调用模型 API。
+    source: https://platform.claude.com/docs/en/managed-agents/overview
+  - id: session-state
+    scope: Beta 服务保存会话的交互与历史状态；不同托管模式及云平台的具体行为需要分别核对。
+    source: https://platform.claude.com/docs/en/managed-agents/overview
+  - id: execution-events
+    scope: Beta 服务提供用户输入、状态及执行结果的事件记录和查询，应用仍需独立验收业务结果。
+    source: https://platform.claude.com/docs/en/managed-agents/overview
+  - id: execution-environment-choice
+    scope: Beta 产品支持 Anthropic 管理的环境或自有执行环境；使用自有环境仍不等同于完整服务自托管。
+    source: https://platform.claude.com/docs/en/managed-agents/overview
+  - id: self-hosted-service-option
+    scope: 另有完整服务自托管选项，涵盖 API、执行循环及状态存储；需通过官方客户团队申请，运维与安全责任由使用方承担。
+    source: https://platform.claude.com/docs/en/managed-agents/self-hosted
 ---
 
 ## 背景与目标
