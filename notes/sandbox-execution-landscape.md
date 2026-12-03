@@ -92,6 +92,7 @@ flowchart TB
 - [沙箱与执行环境资源](../resources/sandbox-and-execution.md)：项目、论文及官方入口。
 - [部署与调度](../resources/deployment-and-scheduling.md)：运行服务、集群编排和弹性容量。
 - [安全与治理](../resources/security-and-governance.md)：身份、权限授权与应用检查。
+- [Memory & Context 全景](memory-context-landscape.md)：区分执行环境文件、任务进度和长期记忆。
 - [Agent Runtime 全景](agent-runtime-landscape.md)：了解执行环境与 Agent 框架、Harness、平台的关系。
 
 [返回资源导览](README.md) · [返回首页](../README.md)

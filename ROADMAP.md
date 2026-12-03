@@ -28,6 +28,7 @@
 
 - [ ] 扩展 Sandbox、Memory & Context、Managed Runtime、Observability & Evaluation 等专题全景。
   - 2026-12-03：完成 Sandbox & Execution 全景，补充分层关系、执行服务对比和状态语义，接入主题及资源导览。
+  - 2026-12-03：完成 Memory & Context 全景，补充记忆生命周期、四类方案对比与跨会话评估问题。
 - [ ] 补充技术概念、典型架构与资源之间的关系。
 - [ ] 完善具有官方依据的能力与交付元数据，逐步支持同类方案对比、筛选及详情页相关推荐。
 

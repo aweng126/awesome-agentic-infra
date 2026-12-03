@@ -17,4 +17,8 @@
 
 <!-- resources:end -->
 
+## 方案总览
+
+- [Memory & Context 全景：会话、长期记忆与检索](../notes/memory-context-landscape.md) — 了解短期会话、长期记忆、检索和缓存的边界，比较方案及上下文评估问题。
+
 [返回首页](../README.md)
