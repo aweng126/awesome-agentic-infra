@@ -24,7 +24,8 @@ form: 托管云服务
 status:
   label: Runtime 正式可用（GA）
   source: https://aws.amazon.com/about-aws/whats-new/2025/10/amazon-bedrock-agentcore-available/
-  checked: 2026-09-27
+  checked: 2026-12-03
+reviewedAt: '2026-12-03'
 ---
 
 ## 背景与目标
@@ -36,13 +37,16 @@ Amazon Bedrock AgentCore Runtime 是 AWS 提供的 Agent 与工具托管环境�
 - **运行托管**：部署 Agent 或工具服务，提供调用入口，并管理运行资源和会话生命周期。
 - **多种通信方式**：支持 HTTP、WebSocket，以及 MCP、A2A 等 Agent 和工具协议。
 - **身份与观测集成**：可结合 AgentCore Identity 管理访问身份，并接入日志、指标和执行追踪。[Runtime 能力](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agents-tools-runtime.html)
+- **启动与平台版本**：microVM 平台 V2 从预先准备的环境快照启动，降低重复初始化成本；它是运行平台版本，与每次应用配置变更新建的 Runtime Version 不同。[平台版本](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-how-it-works.html)
 - **文件持久化**：按计算类型配置会话存储、实例卷或外部文件系统；其中 microVM 的托管会话存储仍为 Preview。[存储说明](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-filesystem-configurations.html)
 
 ## 核心概念与工作方式
 
 Agent Runtime 保存已部署应用的配置，Version 标识具体部署版本，Endpoint 为调用方提供可指向版本的入口。应用请求通过会话标识关联到相应执行环境，在该会话的生命周期内保持交互上下文。[运行资源与会话](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-how-it-works.html)
 
-Runtime 提供两种计算类型。microVM 为会话提供隔离环境，由服务按需管理；Instances 在用户 AWS 账户中的托管 EC2 资源上运行，可支持更长时间的会话、GPU 工作负载和同实例的 Agent 协作。[计算类型说明](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-instances-how-it-works.html)
+Runtime 提供两种计算类型。microVM 为会话提供隔离环境，由服务按需管理；Instances 在用户 AWS 账户中的托管 EC2 资源上运行，可支持更长时间的会话、GPU 工作负载和同实例的 Agent 协作。官方当前列出的最长会话时间分别为 microVM 8 小时和 Instances 14 天。[计算类型说明](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-instances-how-it-works.html)
+
+需区分环境启动快照与会话数据持久化：前者保存启动基线，后者用于保存工作文件；长期上下文仍应按业务选择 Memory 等独立存储。V2 的 microVM 还支持直接挂载自有 S3 bucket。[文件系统选项](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-filesystem-configurations.html)
 
 ## 使用场景与接入方式
 

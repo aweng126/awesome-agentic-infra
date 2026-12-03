@@ -19,6 +19,7 @@ links:
     url: https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/agent-state-store
 maintainer: Microsoft
 form: Foundry Agent Service 的容器化 Agent 托管服务
+reviewedAt: '2026-12-03'
 ---
 
 ## 背景与目标
@@ -30,15 +31,15 @@ form: Foundry Agent Service 的容器化 Agent 托管服务
 - **容器托管**：部署自带依赖的 Agent 镜像，为在线调用提供专属端点。
 - **会话环境**：按会话提供虚拟机隔离的沙箱，在计算资源空闲释放后恢复会话文件。
 - **身份接入**：为 Agent 分配独立身份，用于访问模型、工具及其他 Azure 服务。
-- **协议与观测**：提供 Responses、Invocations 等接入方式，配套协议库处理服务和遥测接入。
+- **协议与观测**：提供 Responses、Invocations 等接入方式，配套协议库处理服务和遥测接入。官方另提供 A2A v1.0 接口，其支持的任务操作范围需见[产品文档](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/hosted-agents)。
 
 部署时需要准备 Foundry 项目、镜像与权限配置，官方 [快速开始](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent) 展示了从应用到托管端点的完整流程。
 
 ## 核心概念与工作方式
 
-Agent 的版本保存容器与运行配置，Session 表示带有持久状态的会话，Conversation 则保存对话历史。Responses 协议会管理对话历史及流式响应；Invocations 适合自定义请求格式，由应用自行管理对话数据。开发者需要按应用接口选择协议。
+Agent 的版本保存容器与运行配置，Session 表示带有持久状态的会话，Conversation 则保存对话历史。Responses 协议会管理对话历史及流式响应；Invocations 适合自定义请求格式，由应用自行管理对话数据。开发者需要按应用接口选择协议。普通卷支持的会话可跨空闲期恢复文件，而启动内存快照恢复的是该版本的初始环境，不等于保存当前会话的进程或文件状态。[会话管理](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/hosted-agents)
 
-除会话文件外，平台还提供独立的键值状态存储，用于保存业务数据或框架检查点；该 State Store 文档标为预览功能。它让应用能够显式保存自身状态，具体数据组织与访问方式见 [状态存储说明](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/agent-state-store)。
+除会话文件外，平台还提供独立的持久化键值状态存储（State Store），用于保存业务数据或框架检查点，应用或框架须显式写入；平台不会自动将会话历史复制到此存储。它让应用能够显式保存自身状态，具体数据组织与访问方式见 [状态存储说明](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/agent-state-store)。
 
 ## 使用场景与接入方式
 
