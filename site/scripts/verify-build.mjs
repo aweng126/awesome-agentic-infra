@@ -358,7 +358,8 @@ for (const node of parser.parse(await readFile('../INDUSTRY.md', 'utf8')).childr
       for (const key of [...url.searchParams.keys()]) if (/^utm_/iu.test(key)) url.searchParams.delete(key);
       url.searchParams.sort();
       const id = `industry-item-${createHash('sha256').update(url.href).digest('hex').slice(0, 16)}`;
-      industryEditions.at(-1).items.push({ id, url: url.href, title: textContent(article), date: date.value.match(/\d{4}-\d{2}-\d{2}/u)[0],
+      const resources = (item.children[1]?.children ?? []).map(child => child.children[0].children[0].url.slice('resources/items/'.length, -3));
+      industryEditions.at(-1).items.push({ resources, id, url: url.href, title: textContent(article), date: date.value.match(/\d{4}-\d{2}-\d{2}/u)[0],
         topic: subject.url.match(/^resources\/(.+)\.md$/u)[1], label: textContent(subject), summary: summary.value.replace(/^\s*—\s*/u, '').trim() });
     }
   }
@@ -393,6 +394,15 @@ for (const edition of industryEditions) {
   for (const [index, item] of edition.items.entries()) {
     const row = items[index];
     assert.equal(row.querySelector('.industry-item-meta time').getAttribute('datetime'), item.date, 'Original source date is separate from editorial date');
+    assert.deepEqual(Array.from(row.querySelectorAll('.industry-resource'), link => link.getAttribute('href')),
+      item.resources.map(slug => `${base}resources/${slug}/`));
+    for (const slug of item.resources) {
+      const profile = documents.get(path.join(root, 'resources', slug, 'index.html'));
+      const backlink = profile?.querySelector(`.resource-news-link[href="${base}industry/#${item.id}"]`);
+      assert.ok(backlink, `${slug}: editorial association needs a published profile with a return link`);
+      assert.equal(backlink.parentElement.querySelector('time').getAttribute('datetime'), item.date);
+      assert.ok(backlink.parentElement.querySelector(`a[href="${item.url}"]`));
+    }
     assert.equal(row.getAttribute('data-industry-topic'), item.topic);
     assert.equal(row.querySelector('.industry-topic').getAttribute('href'), `${base}topics/${item.topic}/`);
     assert.equal(row.querySelector('h3').textContent, item.title);

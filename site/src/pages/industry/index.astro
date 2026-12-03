@@ -44,6 +44,9 @@ const topicCounts = new Map(topics.map(topic => [topic.slug, items.filter(item =
           </div>
           <h3>{item.title}</h3>
           <p>{item.summary}</p>
+          {item.resources.length > 0 && <div class="industry-item-links"><span>相关资源</span>
+            {item.resources.map(entry => <a class="industry-resource" href={sitePath(`resources/${entry.slug}/`)}>{entry.label}</a>)}
+          </div>}
           <div class="industry-item-links">
             <a class="industry-source" href={item.source} target="_blank" rel="noopener noreferrer">官方原文 <Icon name="external" size={13}/><span class="sr-only">（新窗口）</span></a>
             <a href={sitePath(`resources/?topic=${item.topic}`)}>查看相关主题资源 <Icon name="arrow" size={13}/></a>

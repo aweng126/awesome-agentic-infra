@@ -12,6 +12,7 @@ export interface IndustryItem {
   sourceDate: string;
   topic: string;
   topicLabel: string;
+  resources: { slug: string; label: string }[];
   summary: string;
 }
 export interface IndustryEdition { date: string; id: string; items: IndustryItem[] }
@@ -56,7 +57,7 @@ export function parseIndustry(markdown: string, registeredSources: readonly { ur
     if (!current || node.type !== 'list' || node.ordered) throw new Error('Industry editions must contain bullet lists.');
     for (const item of node.children) {
       const paragraph = item.children[0];
-      if (item.children.length !== 1 || paragraph?.type !== 'paragraph' || paragraph.children.length !== 4) {
+      if (item.children.length > 2 || paragraph?.type !== 'paragraph' || paragraph.children.length !== 4) {
         throw new Error(`${current.date}: expected source link · original date · topic link — summary.`);
       }
       const [article, dateText, subject, summaryText] = paragraph.children;
@@ -72,9 +73,24 @@ export function parseIndustry(markdown: string, registeredSources: readonly { ur
           !sourceDate || !calendarDate(sourceDate) || sourceDate > current.date || !topic || !title || !summary) {
         throw new Error(`${current.date}: duplicate/unregistered source, invalid date, topic or empty text: ${title}`);
       }
+      const resources: IndustryItem['resources'] = [];
+      const related = item.children[1];
+      if (related) {
+        if (related.type !== 'list' || related.ordered) throw new Error('Related resources must be an unordered list of links.');
+        for (const row of related.children) {
+          const body = row.children[0];
+          if (row.children.length !== 1 || body.type !== 'paragraph' || body.children.length !== 1) throw new Error('Expected one resource link.');
+          const link = body.children[0];
+          const slug = link.type === 'link' && /^resources\/items\/([a-z0-9]+(?:-[a-z0-9]+)*)\.md$/u.exec(link.url)?.[1];
+          if (!slug || resources.some(entry => entry.slug === slug)) throw new Error('Invalid or duplicate related resource.');
+          const label = text(link);
+          if (!label) throw new Error('Missing related resource name.');
+          resources.push({ slug, label });
+        }
+      }
       seenSources.add(source);
       current.items.push({ id: `industry-item-${createHash('sha256').update(source).digest('hex').slice(0, 16)}`,
-        title, source, sourceDate, topic: topic.slug, topicLabel: topic.zhTitle, summary });
+        title, source, sourceDate, topic: topic.slug, topicLabel: topic.zhTitle, resources, summary });
     }
   }
   if (!editions.length || editions.some(edition => !edition.items.length)) throw new Error('Industry digest needs nonempty editions.');

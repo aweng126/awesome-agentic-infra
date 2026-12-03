@@ -1,26 +1,28 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import Icon from '../../components/Icon.astro';
-import { getResourceProfiles, getResources, resourcePath, sitePath, repoUrl } from '../../lib/content';
+import { getResourceProfiles, getResources, getIndustry, resourcePath, sitePath, repoUrl } from '../../lib/content';
 import FavoriteButton from '../../components/FavoriteButton.astro';
 import ResourceMeta from '../../components/ResourceMeta.astro';
 import { comparableGroups, crossTopicCapabilities } from '../../lib/resource-comparison';
 import { deliveryLabels, capabilityLabels } from '../../lib/resource-taxonomy';
 
 export async function getStaticPaths() {
-  const [profiles, resources] = await Promise.all([getResourceProfiles(), getResources()]);
+  const [profiles, resources, digest] = await Promise.all([getResourceProfiles(), getResources(), getIndustry()]);
+  const news = digest.editions.flatMap(edition => edition.items);
   const groups = comparableGroups(resources);
   return profiles.map((resource) => ({
     params: { slug: resource.slug },
     props: {
       resource,
+      news: news.filter(item => item.resources.some(entry => entry.slug === resource.slug)),
       group: groups.find(group => group.resources.some(item => item.slug === resource.slug)) ?? null,
       crossTopics: crossTopicCapabilities(resource, resources),
     },
   }));
 }
 
-const { resource, group, crossTopics } = Astro.props;
+const { resource, group, crossTopics, news } = Astro.props;
 const relatedResources = group?.resources.filter(item => item.slug !== resource.slug).slice(0, 3) ?? [];
 const typeLabels = { project: '项目与平台', paper: '论文', spec: '协议规范', article: '文章与文档' };
 const toc = [
@@ -28,6 +30,7 @@ const toc = [
   ...(resource.capabilities.length ? [{ depth: 2, id: 'profile-capabilities-title', text: '已核验能力' }] : []),
   ...(group ? [{ depth: 2, id: 'related-resources-title', text: '同类资源' }] : []),
   ...(crossTopics.length ? [{ depth: 2, id: 'cross-topic-title', text: '跨主题的共同能力' }] : []),
+  ...(news.length ? [{depth: 2, id: 'resource-news', text: '相关行业动态'}] : []),
 ];
 const topicPath = sitePath(`topics/${resource.topicSlug}/`);
 const editUrl = `${repoUrl}/edit/main/${resource.sourcePath}`;
@@ -123,6 +126,12 @@ const editUrl = `${repoUrl}/edit/main/${resource.sourcePath}`;
           </li>)}</ul>
           <a class="cross-topic-guide" href={sitePath('notes/agentic-infra-reference-architecture/')}>阅读跨主题参考架构 <Icon name="arrow" size={14}/></a>
         </section>}
+        {news.length > 0 && <section class="resource-news" aria-labelledby="resource-news">
+          <h2 id="resource-news">相关行业动态</h2>
+          <ul>{news.map(item => <li><time datetime={item.sourceDate}>{item.sourceDate}</time>
+            <a class="resource-news-link" href={sitePath(`industry/#${item.id}`)}>{item.title}</a>
+            <a href={item.source}>官方原文</a></li>)}</ul>
+        </section>}
         <footer class="profile-footer">
           {toc.length > 0 && <a class="mobile-toc-return" href="#page-toc">返回本页目录 ↑</a>}
           <a class="profile-topic-link" href={topicPath}>浏览{resource.topicZhTitle}资源 <Icon name="arrow" size={15}/></a>
@@ -206,6 +215,11 @@ const editUrl = `${repoUrl}/edit/main/${resource.sourcePath}`;
   .cross-topic-resources a:hover { text-decoration: underline; text-underline-offset: 3px; }
   .cross-topic-guide { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--accent); }
   .related-compare { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; }
+  .resource-news { margin-top: 28px; }
+  .resource-news ul { list-style: none; padding: 0; }
+  .resource-news li { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; align-items: baseline; }
+  .resource-news time { color: var(--muted); font-size: 12px; }
+  .resource-news a { color: var(--accent); text-decoration: underline; }
   .profile-footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 13px 20px; margin-top: 38px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 11px; color: var(--muted); }
   .profile-footer a { display: inline-flex; align-items: center; gap: 6px; }
   .profile-footer .mobile-toc-return { display: none; color: var(--accent); }
