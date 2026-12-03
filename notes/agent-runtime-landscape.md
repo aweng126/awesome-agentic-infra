@@ -10,9 +10,9 @@ Agent Runtime 生态涵盖开发框架、可以直接使用或集成的 Agent Ha
 
 | 项目 | 维护方 | 一句话定位 | 主要特点 | 官方入口 |
 | --- | --- | --- | --- | --- |
-| [LangGraph](../resources/items/langgraph.md) | LangChain 团队与社区 | 面向长期、有状态 Agent 的编排框架 | 图式流程、状态管理、人工介入；可独立使用或结合 LangChain 生态 | [文档](https://docs.langchain.com/oss/python/langgraph/overview) · [仓库](https://github.com/langchain-ai/langgraph) |
+| [LangGraph](../resources/items/langgraph.md) | LangChain 团队与社区 | 面向长期、有状态 Agent 的编排框架 | 图式流程、状态管理、人工介入；底层编排可与 LangChain、Deep Agents 组合 | [文档](https://docs.langchain.com/oss/python/langgraph/overview) · [仓库](https://github.com/langchain-ai/langgraph) |
 | [Google ADK](../resources/items/google-adk.md) | Google 团队与社区 | 覆盖 Agent 构建、评估与部署的开发工具包 | 多 Agent 与工作流、工具集成、开发调试界面；支持多种模型与部署环境 | [文档](https://adk.dev/) · [仓库](https://github.com/google/adk-python) |
-| [Microsoft Agent Framework](../resources/items/microsoft-agent-framework.md) | Microsoft 团队与社区 | 用于构建 Agent 和多 Agent 工作流的框架 | 多模型接入、顺序与并发等编排方式、开发工具和观测集成 | [文档](https://learn.microsoft.com/en-us/agent-framework/overview/) · [仓库](https://github.com/microsoft/agent-framework) |
+| [Microsoft Agent Framework](../resources/items/microsoft-agent-framework.md) | Microsoft 团队与社区 | 用于构建 Agent 和多 Agent 工作流的框架 | 多模型接入、预装配 Harness Agent、显式工作流；原 AutoGen 仓库已归档 | [文档](https://learn.microsoft.com/en-us/agent-framework/overview/) · [仓库](https://github.com/microsoft/agent-framework) |
 | [Strands Agents（Harness SDK）](../resources/items/strands-agents.md) | Strands 项目团队与社区 | 用于构建 Agent Harness 的开源 SDK | 执行循环、工具与上下文／会话管理；提供预装配 Strands harness 及 Python／TypeScript SDK | [文档](https://strandsagents.com/docs/user-guide/sdk/) · [仓库](https://github.com/strands-agents/harness-sdk) |
 | [AgentScope 2.0](../resources/items/agentscope.md) | AgentScope 项目团队与社区 | 从 Agent 编程组件延伸到应用服务的开发框架 | 模型与工具组件、多 Agent 协作、Web UI 与多会话应用服务 | [仓库与文档](https://github.com/agentscope-ai/agentscope) |
 | [VeADK](../resources/items/veadk.md) | 火山引擎团队与社区 | 集成火山引擎能力的 Agent 开发工具包 | Agent 代码开发、模型与工具集成、Web UI、AgentKit 接入 | [仓库与文档](https://github.com/volcengine/veadk-python) |

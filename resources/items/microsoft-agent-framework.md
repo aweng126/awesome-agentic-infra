@@ -1,10 +1,10 @@
 ---
 name: Microsoft Agent Framework
-summary: Agent 与多 Agent 工作流开发框架，支持顺序、并行、移交和群组协作等图编排模式，并提供检查点、流式执行、人工介入和中间件。
+summary: Agent 与多 Agent 工作流开发框架，提供 Agent、预装配 Harness Agent、显式工作流与集成组件，支持检查点、流式执行和人工介入。
 type: project
 topic: runtime-and-orchestration
 aliases: ["Microsoft Agent Framework", "微软 Agent Framework"]
-keywords: ["Agent SDK", "多 Agent", "工作流", "检查点", "人工介入", "AutoGen 迁移"]
+keywords: ["Agent SDK", "多 Agent", "工作流", "检查点", "人工介入", "AutoGen 迁移", "Harness Agent"]
 role: agent-framework
 delivery: library
 url: https://github.com/microsoft/agent-framework
@@ -22,6 +22,7 @@ links:
 maintainer: Microsoft 与社区
 form: 开源 Agent 与工作流开发框架
 license: MIT
+reviewedAt: '2026-12-03'
 ---
 
 ## 背景与目标
@@ -31,6 +32,7 @@ Microsoft Agent Framework 为单个 Agent 和多 Agent 工作流提供公共开�
 ## 核心能力
 
 - **Agent 开发组件**：组合模型客户端、工具、MCP、会话和上下文提供器，支持流式回复及状态管理。[官方概览](https://learn.microsoft.com/en-us/agent-framework/overview/)
+- **Harness Agent**：提供面向长任务的预装配组件，包括计划、上下文压缩和记忆管理等能力；适用于不希望从零组合 Agent 循环的应用。[官方概览](https://learn.microsoft.com/en-us/agent-framework/overview/)
 - **多 Agent 工作流**：表达顺序、并行、移交和群组协作，提供检查点、执行事件与人工输入接口。[工作流概念](https://learn.microsoft.com/en-us/agent-framework/concepts/workflows/)
 - **应用扩展与观测**：通过中间件介入调用过程，并使用 OpenTelemetry 记录追踪信息；开发界面和示例帮助检查 Agent 与工作流行为。[能力列表](https://github.com/microsoft/agent-framework)
 
@@ -38,7 +40,7 @@ Microsoft Agent Framework 为单个 Agent 和多 Agent 工作流提供公共开�
 
 单个 Agent 负责调用模型、使用工具和产生回复，Session 保存交互状态，Context Provider 向模型调用补充记忆或其他上下文。开发者可以更换这些组件，在同一应用接口下组合不同模型和服务。[官方概览](https://learn.microsoft.com/en-us/agent-framework/overview/)
 
-工作流由 Executor 和 Edge 组成：前者接收输入、执行 Agent 或代码并发出结果，后者负责路由；执行过程产生事件并维护工作流状态。图模式通过连线表达分支与汇合，检查点记录推进位置。各语言 SDK 的功能范围有差异，例如 Python 的函数式工作流仍被文档标为实验功能。[工作流概念](https://learn.microsoft.com/en-us/agent-framework/concepts/workflows/)
+工作流由 Executor 和 Edge 组成：前者接收输入、执行 Agent 或代码并发出结果，后者负责路由；执行过程产生事件并维护工作流状态。图模式通过连线表达分支与汇合，检查点记录推进位置。各语言 SDK 的功能范围有差异：Python 的函数式工作流仍为实验功能，Go SDK 处于公开预览阶段，支持图工作流，但尚未实现函数式工作流。[语言支持](https://learn.microsoft.com/en-us/agent-framework/overview/)[工作流概念](https://learn.microsoft.com/en-us/agent-framework/concepts/workflows/)
 
 ## 使用场景与接入方式
 

@@ -27,12 +27,15 @@ license: MIT
 status:
   label: 已发布稳定版
   source: https://docs.langchain.com/oss/python/releases/langgraph-v1
-  checked: 2026-09-27
+  checked: 2026-12-03
+reviewedAt: '2026-12-03'
 ---
 
 ## 背景与目标
 
 LangGraph 面向需要多步执行、保留状态和接受人工介入的 Agent。开发者可以把固定业务步骤与模型决策放进同一个流程，明确控制何时调用模型、执行工具或等待外部输入。项目由 LangChain 团队开发，可以独立使用，也可以结合 LangChain 的模型和工具组件。[官方概览](https://docs.langchain.com/oss/python/langgraph/overview)
+
+在 LangChain 生态内，LangGraph 更偏底层运行与编排；LangChain 提供更高层的 Agent 接口，Deep Agents 则提供构建在 LangGraph 上的预装配 Harness。三者是不同抽象层，而不是同类互斥的产品选择。[生态定位](https://docs.langchain.com/oss/python/langgraph/overview)
 
 ## 核心能力
 
@@ -50,4 +53,4 @@ Graph API 由三个基本概念组成：State 保存任务当前的数据；Node
 
 LangGraph 可用于带审批环节的业务流程、多轮工具调用，以及需要自定义执行路径的 Agent。官方快速开始以计算器 Agent 演示“模型选择工具 → 工具返回结果 → 模型继续处理”的循环，适合建立对编排方式的初步认识。[快速开始](https://docs.langchain.com/oss/python/langgraph/quickstart)
 
-接入时，在应用中安装开发库，配置模型与工具，然后调用或流式执行图。正式使用前还需要为持久化选择相应存储后端；追踪、评估和托管部署可以结合 LangSmith 等配套服务。[生态与部署入口](https://docs.langchain.com/oss/python/langgraph/overview)
+接入时，在应用中安装开发库，配置模型与工具，然后调用或流式执行图。旧版预置接口 `create_react_agent` 在 v1 中已被弃用，官方推荐迁移到 LangChain 的 `create_agent`；需要细粒度控制时可继续使用 Graph API。[v1 变更](https://docs.langchain.com/oss/python/releases/langgraph-v1) 正式使用前还需要为持久化选择相应存储后端；追踪、评估和托管部署可以结合 LangSmith 等配套服务。[生态与部署入口](https://docs.langchain.com/oss/python/langgraph/overview)

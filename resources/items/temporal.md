@@ -24,6 +24,7 @@ links:
 maintainer: Temporal Technologies 与社区
 form: 开源持久执行平台与托管云服务
 license: MIT（服务端）
+reviewedAt: '2026-12-03'
 ---
 
 ## 背景与目标
@@ -37,7 +38,7 @@ Temporal 为长时间运行的应用提供持久执行能力，使业务流程�
 - **代码定义流程**：通过 Workflow 表达分支、等待和多步骤任务，服务记录执行历史，支持中断后继续推进。[Workflow 概览](https://docs.temporal.io/workflows)
 - **外部操作管理**：把模型 API、业务服务或其他有副作用的操作放入 Activity，配置超时和重试策略。[Activity 概览](https://docs.temporal.io/activities)
 - **任务分发与执行**：Worker 从 Task Queue 获取工作，用不同队列和 Worker 配置承载不同工作负载。[Worker 概览](https://docs.temporal.io/workers)
-- **Agent 流程集成**：官方提供循环调用模型、工具执行、等待人工审批，以及多步骤数据处理的模式与示例。[Durable AI](https://docs.temporal.io/ai)
+- **Agent 流程集成**：官方 AI Cookbook 提供模型调用、工具执行、结构化输出、人工审批等示例，Durable AI 文档同时覆盖 Agent 状态与共享平台中的任务调度。[Durable AI](https://docs.temporal.io/ai)
 
 ## 核心概念与工作方式
 
