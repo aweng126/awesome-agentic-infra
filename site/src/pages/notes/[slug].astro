@@ -1,19 +1,23 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import DocumentView from '../../components/DocumentView.astro';
-import { getNotes, sitePath } from '../../lib/content';
+import { getNotes, getTopics, sitePath } from '../../lib/content';
 
 export async function getStaticPaths() {
-  const notes = await getNotes();
+  const [notes, topics] = await Promise.all([getNotes(), getTopics()]);
   return notes.map((note) => ({
     params: { slug: note.slug },
-    props: { note },
+    props: {
+      note,
+      relatedTopics: topics.filter((topic) => topic.learningNotes.some((guide) => guide.slug === note.slug)),
+    },
   }));
 }
 
-const { note } = Astro.props;
-const resourceLink = note.slug === 'agent-runtime-landscape'
-  ? { href: sitePath('topics/runtime-and-orchestration/'), title: '运行时与编排', label: '查看相关主题' }
+const { note, relatedTopics } = Astro.props;
+const relatedTopic = relatedTopics.length === 1 ? relatedTopics[0] : undefined;
+const resourceLink = relatedTopic
+  ? { href: sitePath(`topics/${relatedTopic.slug}/`), title: relatedTopic.zhTitle, label: '查看相关主题' }
   : { href: sitePath('resources/'), title: '搜索与筛选全部资源', label: '前往资源库' };
 ---
 

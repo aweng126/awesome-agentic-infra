@@ -20,6 +20,7 @@ const featuredGuides = [
   if (!note) throw new Error(`Missing homepage resource guide: ${featured.slug}`);
   return { ...note, ...featured };
 });
+const additionalGuides = notes.filter((note) => !featuredGuides.some((featured) => featured.slug === note.slug));
 const topicIcons: Record<string, string> = {
   'runtime-and-orchestration': 'runtime',
   'sandbox-and-execution': 'sandbox',
@@ -59,6 +60,16 @@ const topicIcons: Record<string, string> = {
             </a>
           ))}
         </div>
+        {additionalGuides.length > 0 && (
+          <div class="additional-guides">
+            <h3>专题全景</h3>
+            <ul aria-label="更多专题全景">
+              {additionalGuides.map((guide) => (
+                <li><a href={sitePath(`notes/${guide.slug}/`)}>{guide.title.split('：')[0]} <Icon name="arrow" size={14}/></a></li>
+              ))}
+            </ul>
+          </div>
+        )}
         <ul class="resource-stats" aria-label="资源收录概况">
           <li><a href={sitePath('topics/runtime-and-orchestration/')} data-stat="topics"><strong>{primaryTopics.length}</strong> 个主要主题</a></li>
           <li><a href={sitePath('resources/')} data-stat="resources"><strong>{resources.length}</strong> 条精选资源</a></li>
@@ -129,6 +140,12 @@ const topicIcons: Record<string, string> = {
   .guide-card-label :global(svg:last-child) { margin-left: auto; }
   .guide-card h3 { font-size: 19px; line-height: 1.5; margin-bottom: 9px; }
   .guide-card p { color: var(--muted); font-size: 13px; line-height: 1.8; }
+  .additional-guides { margin-top: 20px; }
+  .additional-guides h3 { font-size: 12px; color: var(--muted); font-weight: 550; margin-bottom: 10px; }
+  .additional-guides ul { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0; }
+  .additional-guides a { display: inline-flex; align-items: center; gap: 8px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); font-size: 12px; line-height: 1.6; }
+  .additional-guides a:hover { color: var(--accent); border-color: var(--accent); }
+  .additional-guides a :global(svg) { flex-shrink: 0; }
   .resource-stats { list-style: none; display: flex; flex-wrap: wrap; gap: 10px 26px; padding: 0; margin-top: 20px; color: var(--muted); font-size: 12px; }
   .resource-stats a { display: inline-flex; align-items: center; gap: 5px; }
   .resource-stats strong { color: var(--text); font-weight: 600; }

@@ -4,6 +4,7 @@
 
 ## 2026-12-03
 
+- [首页](https://blog.kingwen.cn/awesome-agentic-infra/)增加专题全景快捷入口，新导览自动加入列表；导览页底部按关联主题返回资源目录，并增加首页、导览目录、搜索与主题导航的一致性验证。
 - 新增 [Observability & Evaluation 全景](notes/observability-evaluation-landscape.md)，比较语义约定、插桩与观测平台，结合研究基准说明任务成功率、一致性及实验反馈流程。
 - 新增 [Managed Agent Runtime 全景](notes/managed-agent-runtime-landscape.md)，按自带代码、托管 Harness 与自托管方式说明职责边界，比较国内外代表平台、会话恢复和上线验收问题。
 - 新增 [Memory & Context 全景](notes/memory-context-landscape.md)，区分上下文窗口、会话与任务状态、长期记忆、知识检索及 KV cache，比较 Mem0、Graphiti、Letta Code 和 LlamaIndex OSS，补充记忆生命周期和评估问题。

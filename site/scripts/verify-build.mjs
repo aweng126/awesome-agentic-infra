@@ -201,6 +201,7 @@ for (const [file, document] of documents) {
   if (sidebar) assertTopicNavigation(sidebar, path.relative(root, file));
 }
 let sourceCount = 0;
+const guideTopics = new Map();
 for (const filename of resourceFiles) {
   const topicSlug = filename.slice(0, -3);
   const topic = documents.get(path.join(root, 'topics', topicSlug, 'index.html'));
@@ -256,6 +257,10 @@ for (const filename of resourceFiles) {
   assert.ok(!topic.querySelector('.reading-navigation'), `${filename}: topic navigation must not imitate article pagination`);
   const renderedOverviewLinks = new Set([...topic.querySelectorAll('.solution-overviews h3 a')].map((link) => link.getAttribute('href')));
   assert.deepEqual(renderedOverviewLinks, overviewLinks, `${filename}: solution overviews must match the Markdown source`);
+  for (const href of overviewLinks) {
+    if (!guideTopics.has(href)) guideTopics.set(href, new Set());
+    guideTopics.get(href).add(`${base}topics/${topicSlug}/`);
+  }
   assert.equal(Boolean(topic.getElementById('solution-overviews')), overviewLinks.size > 0, `${filename}: omit empty overview sections`);
   if (overviewLinks.size) {
     const sections = [...topic.querySelectorAll('.topic-section')];
@@ -475,6 +480,26 @@ assert.ok(imageEnd && compressedImage.length, 'PNG contains image data and its t
 assert.ok(inflateSync(Buffer.concat(compressedImage)).length > 0, 'PNG image data can be decompressed');
 const guideIndex = documents.get(path.join(root, 'notes/index.html'));
 assert.ok(guideIndex?.querySelector('h1')?.textContent.includes('资源导览'), 'The existing notes address remains the resource-guide index');
+const noteFiles = (await readdir('../notes')).filter(file => file.endsWith('.md') && file.toLowerCase() !== 'readme.md');
+const notePaths = new Set(noteFiles.map(file => `${base}notes/${file.slice(0, -3)}/`));
+const guideIndexLinks = [...guideIndex.querySelectorAll('.guide-list h2 a')].map(link => link.getAttribute('href'));
+assert.equal(guideIndexLinks.length, notePaths.size, 'Guide index includes each Markdown guide once');
+assert.deepEqual(new Set(guideIndexLinks), notePaths, 'Guide index links to all source guides');
+const featuredPaths = new Set(featuredGuides.map(guide => guide.getAttribute('href')));
+const additionalGuidePaths = [...home.querySelectorAll('.additional-guides a')].map(link => link.getAttribute('href'));
+const expectedAdditionalGuides = new Set([...notePaths].filter(href => !featuredPaths.has(href)));
+assert.equal(additionalGuidePaths.length, expectedAdditionalGuides.size, 'Homepage supplementary guides have no duplicates');
+assert.deepEqual(new Set(additionalGuidePaths), expectedAdditionalGuides, 'New guides are automatically exposed on the homepage');
+for (const href of notePaths) {
+  const guide = documents.get(path.join(root, href.slice(base.length), 'index.html'));
+  assert.ok(guide, `${href}: guide page must be generated`);
+  const searchMatches = searchItems.filter(item => item.url === href);
+  assert.equal(searchMatches.length, 1, `${href}: global search includes each guide once`);
+  assert.equal(searchMatches[0].title, guide.querySelector('h1').textContent, `${href}: search title matches the article`);
+  const related = guideTopics.get(href);
+  const expectedTarget = related?.size === 1 ? [...related][0] : `${base}resources/`;
+  assert.deepEqual([...guide.querySelectorAll('.document-navigation a')].map(link => link.getAttribute('href')), [`${base}notes/`, expectedTarget], `${href}: footer links to the guide index and its unique associated topic or the resource library`);
+}
 for (const [file, document] of documents) {
   if (path.relative(root, file).startsWith(`notes${path.sep}`)) {
     assert.ok(!document.querySelector('.reading-navigation'), `${file}: resource guides do not have an automatic article sequence`);
