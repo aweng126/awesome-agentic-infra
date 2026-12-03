@@ -9,6 +9,7 @@ import { readOfficialFeed } from '../src/lib/feed-transport';
 import { randomUUID } from 'node:crypto';
 import { classifyCandidate, indexDecisions, type Decision } from '../src/lib/editorial-review';
 import { escapeText } from '../src/lib/update-discovery';
+import { indexPublications, mergeDiscoveryArchive, type ArchivedCandidate } from '../src/lib/discovery-archive';
 import config from '../update-feeds.json';
 
 const options = { offline: false, days: 14, outDir: 'reports/update-discovery' };
@@ -57,12 +58,17 @@ const summary = summarizeDiscovery(report);
 const outDir = resolve(options.outDir);
 await mkdir(outDir, { recursive: true });
 const snapshotPath = resolve(outDir, 'seen.json');
-let seen: Record<string, string> = {};
-try {
-  seen = JSON.parse(await readFile(snapshotPath, 'utf8'));
-} catch (error) {
-  if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error;
+const archivePath = resolve(outDir, 'candidates.json');
+async function readPrevious<T>(path: string, fallback: T): Promise<T> {
+  try { return JSON.parse(await readFile(path, 'utf8')); }
+  catch (error) {
+    if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error;
+    return fallback;
+  }
 }
+const archive = await readPrevious<ArchivedCandidate[]>(archivePath, []);
+const seen = await readPrevious<Record<string, string>>(snapshotPath, {});
+for (const row of archive) seen[row.url] = row.fingerprint;
 const decisions = indexDecisions(JSON.parse(await readFile(new URL('../editorial-decisions.json', import.meta.url), 'utf8')) as Decision[]);
 const queue = report.candidates.map(candidate => ({...candidate, ...classifyCandidate(candidate, seen, decisions)}));
 const firstSeen = queue.filter(row => row.status === '新增').length;
@@ -95,6 +101,10 @@ const markdown = renderDiscoveryMarkdown(report, lines.join('\n'));
 await writeFile(`${outDir}/report.json`, `${JSON.stringify({ ...report, candidates: queue, summary }, null, 2)}\n`);
 await writeFile(`${outDir}/report.md`, markdown);
 if (summary.fetched) {
+  const merged = mergeDiscoveryArchive(archive, report.candidates, generatedAt, indexPublications(published));
+  const archiveTemp = archivePath + '.' + randomUUID();
+  await writeFile(archiveTemp, JSON.stringify(merged, null, 2) + '\n');
+  await rename(archiveTemp, archivePath);
   for (const row of queue) seen[row.url] = row.fingerprint;
   const temp = snapshotPath + '.' + randomUUID();
   await writeFile(temp, JSON.stringify(seen));

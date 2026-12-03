@@ -21,10 +21,14 @@ export function indexDecisions(rows: readonly Decision[]) {
   return decisions;
 }
 
-export function classifyCandidate(candidate: Candidate, previous: Record<string,string>, decisions: Map<string,Decision>) {
-  const fingerprint = createHash('sha256').update(JSON.stringify([
+export function candidateFingerprint(candidate: Candidate) {
+  return createHash('sha256').update(JSON.stringify([
     candidate.title, candidate.date ?? '', candidate.updatedAt ?? '',
   ])).digest('hex');
+}
+
+export function classifyCandidate(candidate: Candidate, previous: Record<string,string>, decisions: Map<string,Decision>) {
+  const fingerprint = candidateFingerprint(candidate);
   const decision = decisions.get(candidate.url);
   const prior = decision?.fingerprint ?? previous[candidate.url];
   const changed = !!prior && prior !== fingerprint;
