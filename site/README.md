@@ -180,3 +180,5 @@ npm run updates:discover -- --source qwen-code --days 7
 后续每次推送 `main` 都会先验证再自动发布。Pull Request 运行相同的验证与构建，但不发布；只有独立的部署任务拥有 Pages 写权限。验证失败时不会更新线上站点，可在 Actions 的对应任务日志中查看原因。
 
 站点只提供静态文件，无需自建服务器、数据库、额外后台账号或部署密钥。公开仓库可以使用 GitHub Free 提供的 Pages 托管，详见 [GitHub Pages 可用范围](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site#who-can-use-this-feature)。
+
+巡检报告末尾的「未来 30 天复核排期」列出到期日、角色批次、字段、上次核验日和官方入口。2026 年 12 月 26–29 日这一批有 20 条介绍和 4 项独立状态要复核。按日领取同角色资源，检查产品迁移、预览状态、许可证或关键接口，在对应资料中记录准确来源与实际核验日。JSON 报告的 `upcoming` 字段可用于整理分工。
