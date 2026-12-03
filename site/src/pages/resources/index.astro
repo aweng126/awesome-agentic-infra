@@ -5,7 +5,7 @@ import ResourceLinks from '../../components/ResourceLinks.astro';
 import ResourceMeta from '../../components/ResourceMeta.astro';
 import { getTopics, getResources, groupTopics, resourcePath, sitePath } from '../../lib/content';
 import { roleLabels, deliveryLabels, capabilityLabels } from '../../lib/resource-taxonomy';
-import { capabilityCoverage } from '../../lib/capability-coverage';
+import { capabilityCoverage, capabilityFilterGroups } from '../../lib/capability-coverage';
 const topics = await getTopics();
 const resources = await getResources();
 const coverage = capabilityCoverage(resources);
@@ -14,7 +14,7 @@ const relatedSlugs = new Set(topicGroups[1].topics.map((topic) => topic.slug));
 const types = [{id:'all',label:'全部类型'},{id:'project',label:'项目与平台'},{id:'paper',label:'论文'},{id:'spec',label:'协议规范'},{id:'article',label:'文章与文档'}];
 const typeLabel = Object.fromEntries(types.map(type=>[type.id,type.label]));
 const roles = Object.entries(roleLabels).filter(([role]) => resources.some((resource) => resource.role === role));
-const capabilities = Object.entries(capabilityLabels).filter(([id]) => resources.some(resource => resource.capabilities.some(item => item.id === id)));
+const capabilities = capabilityFilterGroups(resources);
 const deliveries = Object.entries(deliveryLabels).filter(([delivery]) => resources.some((resource) => resource.delivery === delivery));
 ---
 <SiteLayout title="资源库" description="按主题、资源类型和关键词，查找 Agent 基础设施项目、论文与技术资料。" active="resources">
@@ -45,7 +45,7 @@ const deliveries = Object.entries(deliveryLabels).filter(([delivery]) => resourc
           <select id="resource-delivery"><option value="all">全部交付方式</option>{deliveries.map(([value, label]) => <option value={value}>{label}</option>)}</select>
           {capabilities.length > 0 && <div class="capability-filter">
             <label for="resource-capability">已核验能力</label>
-            <select id="resource-capability" aria-describedby="capability-hint"><option value="all">全部能力</option>{capabilities.map(([value, label]) => <option value={value}>{label}</option>)}</select>
+            <select id="resource-capability" aria-describedby="capability-hint"><option value="all">全部能力</option>{capabilities.map(group => <optgroup label={group.label}>{group.options.map(option => <option value={option.id}>{option.label}</option>)}</optgroup>)}</select>
             <p id="capability-hint">当前覆盖 <strong data-capability-topics>{coverage.topicCount}</strong> 个主题、<strong data-capability-projects>{coverage.recordedCount}/{coverage.projectCount}</strong> 个项目；未收录不代表不支持。</p>
           </div>}
         </div>

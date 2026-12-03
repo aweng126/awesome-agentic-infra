@@ -7,7 +7,7 @@ test('primary and related topic counts preserve URL filters and combine correctl
     <main data-resource-explorer>
       <input id="resource-search" />
       <aside>
-        <select id="resource-capability"><option value="all">全部能力</option><option value="trace-analysis">执行追踪分析</option><option value="otel-export">遥测导出</option></select>
+        <select id="resource-capability"><option value="all">全部能力</option><optgroup label="可观测性与评估"><option value="trace-analysis">执行追踪分析</option><option value="otel-export">遥测导出</option></optgroup></select>
         <button data-topic="all">全部主题 <span data-topic-count>7</span></button>
         <div class="topic-filter-group" data-topic-group="primary">
           <p>主要主题</p>
@@ -27,6 +27,7 @@ test('primary and related topic counts preserve URL filters and combine correctl
         <button data-type="article">文章与文档</button>
       </nav>
       <p id="resource-count">共 7 条资源</p>
+      <div id="active-filters" hidden></div>
       <button id="reset-filters" hidden>清除筛选</button>
       <article id="tool-agent" class="resource-card" data-topic="tools" data-type="project" data-search="Agent 工具"></article>
       <article id="tool-spec" class="resource-card" data-topic="tools" data-type="spec" data-search="工具 协议"></article>
@@ -39,7 +40,7 @@ test('primary and related topic counts preserve URL filters and combine correctl
     </main>
   </body></html>`);
   const servingTopic = 'inference-and-model-serving';
-  let currentUrl = new URL(`https://example.test/awesome-agentic-infra/resources/?topic=${servingTopic}&type=project&q=agent&ref=notes`);
+  let currentUrl = new URL(`https://example.test/awesome-agentic-infra/resources/?topic=${servingTopic}&type=project&q=agent&capability=otel-export&ref=notes`);
   const globals = ['document', 'location', 'history'] as const;
   const originalDescriptors = globals.map(key => [key, Object.getOwnPropertyDescriptor(globalThis, key)] as const);
   context.after(() => {
@@ -95,6 +96,11 @@ test('primary and related topic counts preserve URL filters and combine correctl
 
   await import('../scripts/explorer');
   assert.equal(input.value, 'agent');
+  assert.equal(capabilitySelect.value, 'otel-export', 'Deep link restores the grouped capability option');
+  assertState({ all: 1, tools: 0, runtime: 0, [servingTopic]: 1 }, ['serving-vllm'], servingTopic, 'project');
+  click('#active-filters button[aria-label="移除筛选：遥测导出"]');
+  assert.equal(capabilitySelect.value, 'all');
+  assert.equal(currentUrl.searchParams.get('capability'), null);
   assertState({ all: 3, tools: 1, runtime: 1, [servingTopic]: 1 }, ['serving-vllm'], servingTopic, 'project');
 
   click('button[data-type="article"]');

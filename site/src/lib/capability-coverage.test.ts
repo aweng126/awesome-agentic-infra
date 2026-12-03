@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { capabilityCoverage } from './capability-coverage';
+import { capabilityCoverage, capabilityFilterGroups } from './capability-coverage';
+import { capabilityGroups, capabilityLabels } from './resource-taxonomy';
 import type { Resource } from './content';
 import { getResources } from './content';
 
@@ -17,4 +18,17 @@ test('capability coverage counts projects and unique evidenced dimensions and to
   const coverage = capabilityCoverage(await getResources());
   assert.ok(coverage.recordedCount >= 7);
   assert.ok(coverage.topicCount >= 2);
+});
+
+test('capability filter groups contain every taxonomy ID exactly once and omit unrecorded capabilities', async () => {
+  const groupedIds = capabilityGroups.flatMap(group => [...group.ids]);
+  assert.equal(groupedIds.length, new Set(groupedIds).size);
+  assert.deepEqual(new Set(groupedIds), new Set(Object.keys(capabilityLabels)));
+  const evidence = { id: 'context-retrieval', scope: 'scope', source: 'https://example.org' } as const;
+  assert.deepEqual(capabilityFilterGroups([{ capabilities: [evidence] }, { capabilities: [evidence] }]), [
+    { label: '记忆与上下文', options: [{ id: 'context-retrieval', label: capabilityLabels['context-retrieval'] }] },
+  ]);
+  assert.deepEqual(capabilityFilterGroups([]), []);
+  const resources = await getResources();
+  assert.deepEqual(new Set(capabilityFilterGroups(resources).flatMap(group => group.options.map(option => option.id))), new Set(resources.flatMap(resource => resource.capabilities.map(item => item.id))));
 });

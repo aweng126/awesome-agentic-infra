@@ -59,6 +59,13 @@ export const capabilityLabels = {
 
 export type ResourceCapability = keyof typeof capabilityLabels;
 
+/** Capability groups describe the nature of a capability, not a project's primary topic. */
+export const capabilityGroups = [
+  { label: '运行时与编排', ids: ['workflow-definition', 'workflow-recovery', 'human-review', 'execution-events', 'session-state', 'instance-state'] },
+  { label: '记忆与上下文', ids: ['memory-extraction', 'scoped-memory', 'context-retrieval', 'temporal-graph', 'versioned-memory', 'knowledge-indexing', 'index-persistence'] },
+  { label: '可观测性与评估', ids: ['trace-analysis', 'dataset-experiments', 'evaluation-scoring', 'dependency-instrumentation', 'otel-export'] },
+] as const satisfies readonly { label: string; ids: readonly ResourceCapability[] }[];
+
 export const resourceTypeLabels = {
   project: '项目与平台', paper: '论文', spec: '协议规范', article: '文章与文档',
 } as const;

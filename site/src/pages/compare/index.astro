@@ -33,7 +33,16 @@ const count = groups.reduce((sum, group) => sum + group.resources.length, 0);
           <table>
             <thead><tr><th scope="col">方案</th><th scope="col">主要定位</th><th scope="col">交付形态</th><th scope="col">许可证 / 条款</th><th scope="col">最近核验</th></tr></thead>
             <tbody>{group.resources.map(resource => <tr data-resource={resource.slug}>
-              <th scope="row"><a class="comparison-name" href={resourcePath(resource)}>{resource.name}</a><span class="comparison-topic">{resource.topicZhTitle}</span><a class="comparison-source" href={resource.url} target="_blank" rel="noopener noreferrer">官方来源 <Icon name="external" size={12}/><span class="sr-only">（新窗口）</span></a></th>
+              <th scope="row">
+                <a class="comparison-name" href={resourcePath(resource)}>{resource.name}</a>
+                <span class="comparison-topic">{resource.topicZhTitle}</span>
+                <a class="comparison-source" href={resource.url} target="_blank" rel="noopener noreferrer">官方来源 <Icon name="external" size={12}/><span class="sr-only">（新窗口）</span></a>
+                {resource.status && <div class="comparison-status">
+                  <span class="comparison-status-label">{resource.status.label}</span>
+                  <a href={resource.status.source} target="_blank" rel="noopener noreferrer">状态依据 <Icon name="external" size={11}/><span class="sr-only">（新窗口）</span></a>
+                  <span>核验于 <time datetime={resource.status.checked}>{resource.status.checked}</time></span>
+                </div>}
+              </th>
               <td class="comparison-description">{resource.description}{resource.capabilities.length > 0 && <ul class="comparison-capabilities" aria-label="已核验能力">{resource.capabilities.map(item => <li data-capability={item.id}><a href={item.source} target="_blank" rel="noopener noreferrer">{capabilityLabels[item.id]} <Icon name="external" size={11}/><span class="sr-only">（官方依据，新窗口）</span></a></li>)}</ul>}</td>
               <td><strong class="comparison-delivery">{resource.delivery ? deliveryLabels[resource.delivery] : '尚未记录'}</strong>{resource.form && <p>{resource.form}</p>}</td>
               <td class="comparison-license">{resource.license ?? '尚未记录'}</td>
@@ -76,6 +85,9 @@ const count = groups.reduce((sum, group) => sum + group.resources.length, 0);
   .comparison-name { font-weight: 600; color: var(--accent); font-size: 13px; }
   .comparison-topic { display: block; color: var(--muted); font-size: 11px; }
   .comparison-source { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; color: var(--muted); margin-top: 6px; }
+  .comparison-status { display: grid; gap: 4px; border-top: 1px solid var(--line); margin-top: 10px; padding-top: 8px; color: var(--muted); font-size: 11px; line-height: 1.6; }
+  .comparison-status-label { color: var(--text); font-weight: 550; }
+  .comparison-status a { display: inline-flex; align-items: center; gap: 4px; justify-self: start; color: var(--accent); }
   .comparison-delivery { display: block; margin-bottom: 4px; font-weight: 600; }
   td p { color: var(--muted); }
   .comparison-capabilities { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 5px; }

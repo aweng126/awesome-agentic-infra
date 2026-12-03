@@ -320,6 +320,9 @@ for (const resource of catalog.filter(item => item.type === 'project' && item.ro
 const comparableRoles = new Map([...roles].filter(([, members]) => members.length >= 2));
 const capabilityIds = new Set(catalog.flatMap(item => (item.capabilities ?? []).map(capability => capability.id)));
 assert.deepEqual(new Set([...explorer.querySelectorAll('#resource-capability option')].map(option => option.getAttribute('value'))), new Set(['all', ...capabilityIds]), 'Capability filter only lists evidenced IDs');
+const groupedCapabilityOptions = [...explorer.querySelectorAll('#resource-capability optgroup option')];
+assert.equal(groupedCapabilityOptions.length, capabilityIds.size, 'Every evidenced capability is grouped exactly once');
+assert.deepEqual(new Set(groupedCapabilityOptions.map(option => option.getAttribute('value'))), capabilityIds, 'Grouped capability options preserve the stable filter values');
 const projectRecords = catalog.filter(item => item.type === 'project');
 const capabilityRecords = projectRecords.filter(item => item.capabilities?.length);
 assert.equal(explorer.querySelector('[data-capability-topics]')?.textContent, String(new Set(capabilityRecords.map(item => item.topic)).size), 'Capability coverage counts recorded topics');
@@ -343,6 +346,13 @@ for (const [role, members] of comparableRoles) {
     assert.equal(row.querySelector('.comparison-source')?.getAttribute('href'), member.url);
     assert.equal(row.querySelector('.comparison-license')?.textContent, member.license ?? '尚未记录');
     assert.equal(row.querySelector('.comparison-review time')?.getAttribute('datetime') ?? null, member.reviewedAt ?? null);
+    const status = row.querySelector('.comparison-status');
+    assert.equal(Boolean(status), Boolean(member.status), 'Only recorded project status is shown');
+    if (member.status) {
+      assert.equal(status.querySelector('.comparison-status-label')?.textContent, member.status.label);
+      assert.equal(status.querySelector('a')?.getAttribute('href'), member.status.source);
+      assert.equal(status.querySelector('time')?.getAttribute('datetime'), member.status.checked, 'Status date remains separate from article review date');
+    }
     assert.deepEqual([...row.querySelectorAll('.comparison-capabilities li')].map(item => [item.getAttribute('data-capability'), item.querySelector('a').getAttribute('href')]), (member.capabilities ?? []).map(item => [item.id, item.source]), 'Comparison exposes only recorded evidence');
   }
 }
