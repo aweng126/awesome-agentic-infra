@@ -24,11 +24,24 @@ links:
 maintainer: 字节跳动 TRAE 团队
 form: 商业编程产品的本地 CLI 与 ACP 服务端
 reviewedAt: '2026-09-28'
+status:
+  label: CLI 2.0 限企业版旗舰版套餐客户
+  source: https://docs.trae.cn/cli_about-trae-code-cli-2#使用限制
+  checked: '2026-12-03'
+capabilities:
+  - id: session-state
+    scope: CLI 2.0 支持对话回溯和历史浏览，并提供独立的工作区变更回退功能；不可等同于任意文件的备份服务。
+    source: https://docs.trae.cn/cli_basic-usage
+  - id: human-review
+    scope: CLI 2.0 提供目录信任及按权限策略审批的机制，工作区范围外操作需按配置审查；自动评审不等同于人工授权。
+    source: https://docs.trae.cn/cli_permission-and-sandbox
 ---
 
 ## 背景与目标
 
 TraeCode CLI 将 TRAE 的编程 Agent 能力带到本地终端，围绕项目代码完成理解、修改、命令执行和变更评审。它提供交互式对话与程序化任务入口，方便团队将编程 Agent 接入日常开发和自动化流程。[CLI 概述](https://docs.trae.cn/cli_about-trae-code-cli-2)
+
+官方 CLI 2.0 文档注明当前仅 TRAE 企业版旗舰版套餐客户可使用；其他版本及套餐的能力范围应另行确认。[使用限制](https://docs.trae.cn/cli_about-trae-code-cli-2)
 
 ## 核心能力
 

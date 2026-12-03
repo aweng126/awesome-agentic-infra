@@ -22,6 +22,13 @@ links:
 maintainer: Meta
 form: 本地编程 Agent CLI、会话协议与 SDK
 reviewedAt: '2026-09-29'
+capabilities:
+  - id: session-state
+    scope: 会话协议及 SDK 支持读取、恢复已保存会话，接入方需独立核验文件状态及跨主机留存。
+    source: https://meta-models.github.io/muse-code-sdk/next/guides/quickstart/
+  - id: human-review
+    scope: 审批与沙箱是独立控制层；提供用户决定的审批模式，默认自动评审机制并不意味着每次都有人工确认。
+    source: https://dev.meta.ai/docs/muse-code/permissions
 ---
 
 ## 背景与目标

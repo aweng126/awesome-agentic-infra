@@ -25,6 +25,13 @@ maintainer: Moonshot AI（月之暗面）与社区
 form: 开源本地 Coding Agent 与 ACP 服务端
 license: MIT（CLI 源码）；模型与云端服务分别适用其条款
 reviewedAt: '2026-09-28'
+capabilities:
+  - id: session-state
+    scope: 本地 CLI 保存会话历史和元数据，支持浏览、恢复、分支及上下文压缩；会话副本不等于工作文件的完整备份。
+    source: https://moonshotai.github.io/kimi-code/en/guides/sessions
+  - id: human-review
+    scope: 默认交互权限模式对可能产生副作用的操作提供确认面板，用户可以拒绝；实际确认范围取决于权限策略。
+    source: https://moonshotai.github.io/kimi-code/en/guides/interaction
 ---
 
 ## 背景与目标

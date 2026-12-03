@@ -25,6 +25,13 @@ maintainer: 腾讯
 form: 本地 Coding Agent CLI，配套 TypeScript 与 Python SDK
 license: MIT（TypeScript Agent SDK 包）；CLI 与云端服务按腾讯服务条款
 reviewedAt: '2026-09-28'
+capabilities:
+  - id: execution-events
+    scope: 官方 Agent SDK 文档提供会话初始化、助手消息与结果消息，供宿主呈现进展及执行结果；审计留存需另行规划。
+    source: https://www.codebuddy.cn/docs/cli/sdk
+  - id: human-review
+    scope: Agent SDK 提供权限模式，默认确认规则允许用户审阅操作；接入应用仍须落实最小授权及实际确认流程。
+    source: https://www.codebuddy.cn/docs/cli/sdk
 ---
 
 ## 背景与目标

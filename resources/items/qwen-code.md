@@ -23,6 +23,13 @@ maintainer: 阿里 Qwen 团队与社区
 form: 开源本地 Coding Agent，附程序化 SDK
 license: Apache-2.0（CLI 与 TypeScript SDK）；模型与外部服务分别适用其条款
 reviewedAt: '2026-09-28'
+capabilities:
+  - id: session-state
+    scope: TypeScript SDK 通过会话标识关联多轮交互；具体会话恢复及业务状态留存应按实际接口版本核验。
+    source: https://qwenlm.github.io/qwen-code-docs/en/developers/sdk-typescript/
+  - id: execution-events
+    scope: SDK 提供分类的消息与结果流，供宿主显示交互进展；不等同于持久审计。
+    source: https://qwenlm.github.io/qwen-code-docs/en/developers/sdk-typescript/
 ---
 
 ## 背景与目标

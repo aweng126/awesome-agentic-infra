@@ -23,6 +23,13 @@ maintainer: 智谱 Z.ai
 form: 开源 Agent Harness、编程工作台与本地 CLI
 license: Apache-2.0（ZCode 仓库；第三方组件按各自许可）
 reviewedAt: '2026-09-28'
+capabilities:
+  - id: session-state
+    scope: 开源 CLI 当前源码文档提供会话新建、恢复及持久化机制；不同发行构建及工作区文件状态需单独核验。
+    source: https://github.com/zai-org/ZCode/blob/main/apps/zcode-cli/docs/usage/06-sessions.md
+  - id: human-review
+    scope: 当前源码的权限体系支持有副作用操作的确认及拒绝；需要真实审批客户端，权限规则不替代操作系统隔离。
+    source: https://github.com/zai-org/ZCode/blob/main/apps/zcode-cli/docs/usage/05-permissions.md
 ---
 
 ## 背景与目标

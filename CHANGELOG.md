@@ -4,6 +4,7 @@
 
 ## 2026-12-03
 
+- [运行时与编排](resources/runtime-and-orchestration.md)剩余六个 Agent Harness（Qwen Code、Kimi Code CLI、CodeBuddy Code、ZCode、TraeCode CLI、Muse Code）新增 12 项官方证据，覆盖会话、消息事件与人工确认；标注 CLI 2.0 套餐范围与源码构建差异。
 - [运行时与编排](resources/runtime-and-orchestration.md)的 Pi、Codex、Claude Agent SDK、OpenCode、Gemini CLI 与 GitHub Copilot SDK 新增 13 项官方能力证据，复用会话状态、执行事件与人工确认三个维度，明确会话历史与工作文件状态、实时事件与持久审计的区别；同步 Copilot SDK 的当前官方仓库地址。
 - 阿里云 AgentCore、OpenAI Agents API 与 Claude Managed Agents 新增 4 个能力维度、12 项一手证据，区分托管 Harness、工作空间治理、自有执行环境及完整服务自托管；部署与调度主题全部 13 个项目均具备能力记录。
 - [部署与调度](resources/deployment-and-scheduling.md)六个自带代码托管平台新增 5 个能力维度、18 项官方证据，区分会话亲和、文件和应用状态、运行时身份以及应用版本管理，并标注相关预览功能。
