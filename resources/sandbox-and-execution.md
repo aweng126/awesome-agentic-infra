@@ -14,6 +14,8 @@
 - <a id="resource-cube-sandbox"></a> [Cube Sandbox](https://github.com/TencentCloud/CubeSandbox) — 腾讯云开源的 Agent 沙箱服务，基于 RustVMM 与 KVM 提供 MicroVM 执行环境，支持自部署、E2B 兼容接口，以及环境模板、暂停恢复、快照克隆与回滚。 [项目介绍](items/cube-sandbox.md)
 - <a id="resource-docker-engine"></a> [Docker Engine](https://docs.docker.com/engine/) — 通用容器引擎，通过镜像、容器、网络和卷组织执行环境，可作为 Agent 代码与工具执行的基础组件；普通 Linux 容器共享其宿主内核，权限和挂载由环境配置控制。 [项目介绍](items/docker-engine.md)
 - <a id="resource-docker-sandboxes"></a> [Docker Sandboxes](https://docs.docker.com/ai/sandboxes/) — 面向 AI 编码 Agent 的沙箱产品，通过 sbx CLI 管理本地或 Docker 托管云端环境；本地采用 microVM 与独立 Docker daemon，支持工作目录接入、网络策略和环境留存，云端另提供 API 与 SDK。 [项目介绍](items/docker-sandboxes.md)
+- <a id="resource-cloudflare-sandboxes"></a> [Cloudflare Sandboxes（Sandbox SDK）](https://developers.cloudflare.com/sandbox/) — Cloudflare Workers 平台的沙箱执行能力，提供基于 microVM 的 Linux Containers 与 Dynamic Workers；Sandbox SDK 1.0 配合 Durable Objects 管理容器、文件及生命周期。 [项目介绍](items/cloudflare-sandboxes.md)
+- <a id="resource-aws-lambda-microvms"></a> [AWS Lambda MicroVMs](https://docs.aws.amazon.com/lambda/latest/dg/lambda-microvms-guide.html) — AWS Lambda 提供的无服务器沙箱计算服务，基于 Firecracker 提供独立微虚拟机，支持从预初始化镜像启动、暂停恢复、独立任务端点及生命周期管理。 [项目介绍](items/aws-lambda-microvms.md)
 
 ## Papers
 
