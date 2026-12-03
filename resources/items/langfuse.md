@@ -23,6 +23,16 @@ maintainer: Langfuse 团队（ClickHouse）与社区
 form: 可自托管的观测与评估平台，另提供云服务
 license: MIT（核心）；EE 目录使用独立许可
 reviewedAt: '2026-12-03'
+capabilities:
+  - id: trace-analysis
+    scope: 查看模型调用、工具及检索步骤的追踪数据、耗时和 Token 用量。
+    source: https://langfuse.com/docs/observability/overview
+  - id: dataset-experiments
+    scope: 组织测试样例，并对不同应用配置开展实验和结果比较。
+    source: https://langfuse.com/docs/evaluation/overview
+  - id: evaluation-scoring
+    scope: 支持模型、人工及自定义评价方式，对应用结果记录评分。
+    source: https://langfuse.com/docs/evaluation/overview
 ---
 
 ## 背景与目标

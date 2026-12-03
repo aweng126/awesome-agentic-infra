@@ -10,6 +10,7 @@ if (explorer) {
   const list = explorer.querySelector('.resource-list');
   const reset = document.querySelector<HTMLButtonElement>('#reset-filters')!;
   const roleSelect = document.querySelector<HTMLSelectElement>('#resource-role');
+  const capabilitySelect = document.querySelector<HTMLSelectElement>('#resource-capability');
   const deliverySelect = document.querySelector<HTMLSelectElement>('#resource-delivery');
   const activeFilters = document.querySelector<HTMLElement>('#active-filters');
   const params = new URLSearchParams(location.search);
@@ -18,9 +19,11 @@ if (explorer) {
   const validOption = (select: HTMLSelectElement | null, key: string) => [...(select?.options ?? [])].some(option => option.value === params.get(key)) ? params.get(key)! : 'all';
   let role = validOption(roleSelect, 'role');
   let delivery = validOption(deliverySelect, 'delivery');
+  let capability = validOption(capabilitySelect, 'capability');
   input.value = params.get('q') || '';
   if (roleSelect) roleSelect.value = role;
   if (deliverySelect) deliverySelect.value = delivery;
+  if (capabilitySelect) capabilitySelect.value = capability;
   const buttonLabel = (buttons: HTMLButtonElement[], field: 'topic' | 'type', value: string) => {
     const button = buttons.find(button => button.dataset[field] === value);
     return button?.textContent?.replace(/\s*\d+\s*$/u, '').trim() ?? value;
@@ -31,13 +34,13 @@ if (explorer) {
     const topicCounts = new Map<string, number>();
     const typeCounts = new Map<string, number>();
     for (const card of cards) {
-      const resource = {search:card.dataset.search || '',topic:card.dataset.topic || '',type:card.dataset.type || '',role:card.dataset.role,delivery:card.dataset.delivery};
-      const matchesOtherTopicFilters = matchesResource(resource,{query:input.value,topic:'all',type,role,delivery});
+      const resource = {search:card.dataset.search || '',topic:card.dataset.topic || '',type:card.dataset.type || '',role:card.dataset.role,delivery:card.dataset.delivery,capabilities:(card.dataset.capabilities || '').split(/\s+/u).filter(Boolean)};
+      const matchesOtherTopicFilters = matchesResource(resource,{query:input.value,topic:'all',type,role,delivery,capability});
       if (matchesOtherTopicFilters) {
         allTopicCount++;
         topicCounts.set(resource.topic, (topicCounts.get(resource.topic) || 0) + 1);
       }
-      if (matchesResource(resource,{query:input.value,topic,type:'all',role,delivery})) {
+      if (matchesResource(resource,{query:input.value,topic,type:'all',role,delivery,capability})) {
         typeCounts.set(resource.type, (typeCounts.get(resource.type) || 0) + 1);
       }
       const match = matchesOtherTopicFilters && (topic === 'all' || resource.topic === topic);
@@ -58,9 +61,9 @@ if (explorer) {
     });
     document.querySelector('#resource-count')!.textContent = `共 ${count} 条资源`;
     document.querySelector<HTMLElement>('#no-results')!.hidden = count !== 0;
-    reset.hidden = !input.value && [topic,type,role,delivery].every(value=>value==='all');
+    reset.hidden = !input.value && [topic,type,role,delivery,capability].every(value=>value==='all');
     const url = new URL(location.href);
-    for (const [key,value] of Object.entries({q:input.value,topic:topic==='all'?'':topic,type:type==='all'?'':type,role:role==='all'?'':role,delivery:delivery==='all'?'':delivery})) {
+    for (const [key,value] of Object.entries({q:input.value,topic:topic==='all'?'':topic,type:type==='all'?'':type,role:role==='all'?'':role,delivery:delivery==='all'?'':delivery,capability:capability==='all'?'':capability})) {
       if (value) url.searchParams.set(key,value); else url.searchParams.delete(key);
     }
     history.replaceState(null,'',url);
@@ -71,6 +74,7 @@ if (explorer) {
     if(type!=='all') chips.push({label:buttonLabel(typeButtons,'type',type),clear:()=>{type='all';}});
     if(role!=='all') chips.push({label:roleSelect?.selectedOptions[0]?.textContent ?? role,clear:()=>{role='all';if(roleSelect)roleSelect.value='all';}});
     if(delivery!=='all') chips.push({label:deliverySelect?.selectedOptions[0]?.textContent ?? delivery,clear:()=>{delivery='all';if(deliverySelect)deliverySelect.value='all';}});
+    if(capability!=='all') chips.push({label:capabilitySelect?.selectedOptions[0]?.textContent ?? capability,clear:()=>{capability='all';if(capabilitySelect)capabilitySelect.value='all';}});
     if(activeFilters) {
       activeFilters.hidden = !chips.length;
       for(const chip of chips) {
@@ -86,7 +90,8 @@ if (explorer) {
   typeButtons.forEach(button=>button.addEventListener('click',()=>{type=button.dataset.type!;update();}));
   roleSelect?.addEventListener('change',()=>{role=roleSelect.value;update();});
   deliverySelect?.addEventListener('change',()=>{delivery=deliverySelect.value;update();});
-  function clear() {topic='all';type='all';role='all';delivery='all';input.value='';if(roleSelect)roleSelect.value='all';if(deliverySelect)deliverySelect.value='all';update();input.focus();}
+  capabilitySelect?.addEventListener('change',()=>{capability=capabilitySelect.value;update();});
+  function clear() {topic='all';type='all';role='all';delivery='all';capability='all';if(capabilitySelect)capabilitySelect.value='all';input.value='';if(roleSelect)roleSelect.value='all';if(deliverySelect)deliverySelect.value='all';update();input.focus();}
   reset.addEventListener('click',clear);
   document.querySelector('[data-reset-all]')?.addEventListener('click',clear);
   update();

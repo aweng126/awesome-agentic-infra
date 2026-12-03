@@ -4,7 +4,7 @@ import Icon from '../../components/Icon.astro';
 import { getResourceProfiles, getResources, resourcePath, sitePath, repoUrl } from '../../lib/content';
 import ResourceMeta from '../../components/ResourceMeta.astro';
 import { comparableGroups } from '../../lib/resource-comparison';
-import { deliveryLabels } from '../../lib/resource-taxonomy';
+import { deliveryLabels, capabilityLabels } from '../../lib/resource-taxonomy';
 
 export async function getStaticPaths() {
   const [profiles, resources] = await Promise.all([getResourceProfiles(), getResources()]);
@@ -76,6 +76,15 @@ const editUrl = `${repoUrl}/edit/main/${resource.sourcePath}`;
           </nav>
         </details>}
         <div class="prose profile-body" set:html={resource.html} />
+        {resource.capabilities.length > 0 && <section class="profile-capabilities" aria-labelledby="profile-capabilities-title">
+          <h2 id="profile-capabilities-title">已核验能力</h2>
+          <p>仅展示有官方资料支持的能力及范围，未列出的能力尚未纳入结构化记录。</p>
+          <ul>{resource.capabilities.map(item => <li data-capability={item.id}>
+            <strong><a class="capability-filter-link" href={sitePath(`resources/?capability=${item.id}`)}>{capabilityLabels[item.id]}</a></strong>
+            <span>{item.scope}</span>
+            <a class="capability-source" href={item.source} target="_blank" rel="noopener noreferrer">官方依据 <Icon name="external" size={12}/><span class="sr-only">（新窗口）</span></a>
+          </li>)}</ul>
+        </section>}
         {group && <section class="related-resources" aria-labelledby="related-resources-title">
           <h2 id="related-resources-title">同类资源</h2>
           <p>按主要角色“{group.label}”关联，不代表功能等价或推荐排名。</p>
@@ -139,6 +148,14 @@ const editUrl = `${repoUrl}/edit/main/${resource.sourcePath}`;
   .profile-body :global(h2) { font-size: 21px; scroll-margin-top: 130px; }
   .profile-body :global(h3) { font-size: 16px; }
   .profile-body :global(li + li) { margin-top: 12px; }
+  .profile-capabilities { margin-top: 34px; padding-top: 22px; border-top: 1px solid var(--line); }
+  .profile-capabilities h2 { font-size: 16px; margin-bottom: 8px; }
+  .profile-capabilities p { font-size: 12px; color: var(--muted); line-height: 1.7; }
+  .profile-capabilities ul { list-style: none; margin: 10px 0 0; padding: 0; }
+  .profile-capabilities li { display: grid; gap: 6px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 13px; line-height: 1.7; }
+  .profile-capabilities a { color: var(--accent); }
+  .profile-capabilities a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .capability-source { justify-self: start; display: inline-flex; align-items: center; gap: 5px; font-size: 11px; }
   .related-resources { margin-top: 34px; padding: 20px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-alt); }
   .related-resources h2 { font-size: 16px; margin-bottom: 8px; }
   .related-resources p { font-size: 12px; color: var(--muted); line-height: 1.7; }

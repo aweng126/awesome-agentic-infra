@@ -4,7 +4,7 @@ import Icon from '../../components/Icon.astro';
 import ResourceLinks from '../../components/ResourceLinks.astro';
 import ResourceMeta from '../../components/ResourceMeta.astro';
 import { getTopics, getResources, groupTopics, resourcePath, sitePath } from '../../lib/content';
-import { roleLabels, deliveryLabels } from '../../lib/resource-taxonomy';
+import { roleLabels, deliveryLabels, capabilityLabels } from '../../lib/resource-taxonomy';
 const topics = await getTopics();
 const resources = await getResources();
 const topicGroups = groupTopics(topics);
@@ -12,6 +12,7 @@ const relatedSlugs = new Set(topicGroups[1].topics.map((topic) => topic.slug));
 const types = [{id:'all',label:'全部类型'},{id:'project',label:'项目与平台'},{id:'paper',label:'论文'},{id:'spec',label:'协议规范'},{id:'article',label:'文章与文档'}];
 const typeLabel = Object.fromEntries(types.map(type=>[type.id,type.label]));
 const roles = Object.entries(roleLabels).filter(([role]) => resources.some((resource) => resource.role === role));
+const capabilities = Object.entries(capabilityLabels).filter(([id]) => resources.some(resource => resource.capabilities.some(item => item.id === id)));
 const deliveries = Object.entries(deliveryLabels).filter(([delivery]) => resources.some((resource) => resource.delivery === delivery));
 ---
 <SiteLayout title="资源库" description="按主题、资源类型和关键词，查找 Agent 基础设施项目、论文与技术资料。" active="resources">
@@ -40,6 +41,11 @@ const deliveries = Object.entries(deliveryLabels).filter(([delivery]) => resourc
           <select id="resource-role"><option value="all">全部角色</option>{roles.map(([value, label]) => <option value={value}>{label}</option>)}</select>
           <label for="resource-delivery">交付方式</label>
           <select id="resource-delivery"><option value="all">全部交付方式</option>{deliveries.map(([value, label]) => <option value={value}>{label}</option>)}</select>
+          {capabilities.length > 0 && <div class="capability-filter">
+            <label for="resource-capability">已核验能力（试点）</label>
+            <select id="resource-capability" aria-describedby="capability-hint"><option value="all">全部能力</option>{capabilities.map(([value, label]) => <option value={value}>{label}</option>)}</select>
+            <p id="capability-hint">目前仅覆盖可观测性与评估主题中的项目；未收录不代表不支持。</p>
+          </div>}
         </div>
         </div>
         </details>
@@ -60,7 +66,7 @@ const deliveries = Object.entries(deliveryLabels).filter(([delivery]) => resourc
         </div>
         <div class="resource-list">
           {resources.map(resource => (
-              <article class="resource-card" id={resource.id} data-id={resource.id} data-title={resource.name} data-topic={resource.topicSlug} data-type={resource.type} data-role={resource.role} data-delivery={resource.delivery} data-search={`${resource.name} ${resource.aliases.join(' ')} ${resource.keywords.join(' ')} ${resource.description} ${resource.topicTitle} ${resource.topicZhTitle} ${resource.maintainer ?? ''} ${resource.form ?? ''} ${resource.role ? roleLabels[resource.role] : ''} ${resource.delivery ? deliveryLabels[resource.delivery] : ''}`}>
+              <article class="resource-card" id={resource.id} data-id={resource.id} data-title={resource.name} data-topic={resource.topicSlug} data-type={resource.type} data-role={resource.role} data-delivery={resource.delivery} data-capabilities={resource.capabilities.map(item => item.id).join(' ')} data-search={`${resource.name} ${resource.aliases.join(' ')} ${resource.keywords.join(' ')} ${resource.description} ${resource.topicTitle} ${resource.topicZhTitle} ${resource.maintainer ?? ''} ${resource.form ?? ''} ${resource.role ? roleLabels[resource.role] : ''} ${resource.delivery ? deliveryLabels[resource.delivery] : ''} ${resource.capabilities.map(item => capabilityLabels[item.id]).join(' ')}`}>
                 <div class="resource-card-heading">
                   <h2>{resource.hasProfile ? <a class="resource-profile-title" href={resourcePath(resource)} data-resource-profile-link>{resource.name}</a> : resource.name}</h2>
                   <span class="resource-type">{typeLabel[resource.type]}</span>
@@ -90,6 +96,8 @@ const deliveries = Object.entries(deliveryLabels).filter(([delivery]) => resourc
 </SiteLayout>
 
 <style>
+  .capability-filter { display: contents; }
+  #capability-hint { color: var(--muted); font-size: 11px; line-height: 1.7; margin-top: 6px; }
   .comparison-entry { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 18px; color: var(--accent); font-size: 13px; }
   .comparison-entry:hover { text-decoration: underline; text-underline-offset: 4px; }
   .resource-profile-title:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 5px; }

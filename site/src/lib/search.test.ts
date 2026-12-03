@@ -31,3 +31,13 @@ test('topic, type, and text constraints intersect instead of overriding each oth
   assert.equal(matchesResource(resource,{query:'',topic:'sandbox-and-execution',type:'paper'}),false);
   assert.equal(matchesResource(resource,{query:'',topic:'all',type:'all'}),true);
 });
+
+test('capability filter uses confirmed IDs only, not free-text mentions or missing records', () => {
+  const resource = { search: '执行追踪分析', topic: 'observability', type: 'project', capabilities: ['trace-analysis'] };
+  const filters = { query: '', topic: 'all', type: 'all', capability: 'trace-analysis' };
+  assert.equal(matchesResource(resource, filters), true);
+  assert.equal(matchesResource({ ...resource, capabilities: [] }, filters), false);
+  assert.equal(matchesResource({ ...resource, capabilities: undefined }, filters), false);
+  assert.equal(matchesResource(resource, { ...filters, topic: 'other' }), false);
+  assert.equal(matchesResource(resource, { ...filters, capability: 'all' }), true);
+});

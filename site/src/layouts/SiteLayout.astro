@@ -2,7 +2,7 @@
 import '../styles/global.css';
 import Icon from '../components/Icon.astro';
 import { getResources, getNotes, getSources, sitePath, resourcePath, resourceGuideLabel, repoUrl } from '../lib/content';
-import { roleLabels, deliveryLabels } from '../lib/resource-taxonomy';
+import { roleLabels, deliveryLabels, capabilityLabels } from '../lib/resource-taxonomy';
 import siteConfig from '../../site.config.json';
 interface Props { title: string; description?: string; active?: 'home' | 'guides' | 'topics' | 'resources' | 'sources' | 'changelog' | 'contributing'; }
 const { title, description = siteConfig.description, active = 'home' } = Astro.props;
@@ -25,7 +25,7 @@ const searchItems = [
   {title:'关联基础设施', description:'了解 Agent 与推理、模型服务基础设施的连接。', category:'站点导航', url:sitePath('topics/inference-and-model-serving/'), keywords:'模型 推理 serving 关联'},
   {title:'信息源', description:sources.description, category:'站点导航', url:sitePath('sources/'), keywords:'博客 常读 关注 来源 动态 研究 releases blog sources'},
   {title:'更新日志', description:'查看最近新增的资源、内容更新与站点改进。', category:'站点导航', url:sitePath('changelog/'), keywords:'更新 最近更新 新增 changelog updates'},
-  ...resources.map(r => ({title:r.name, description:r.description, category:r.topicZhTitle, url:resourcePath(r), keywords:[r.topicTitle, r.type, r.maintainer, r.form, ...r.aliases, ...r.keywords, r.role && roleLabels[r.role], r.delivery && deliveryLabels[r.delivery]].filter(Boolean).join(' ')})),
+  ...resources.map(r => ({title:r.name, description:r.description, category:r.topicZhTitle, url:resourcePath(r), keywords:[r.topicTitle, r.type, r.maintainer, r.form, ...r.aliases, ...r.keywords, ...r.capabilities.map(item => capabilityLabels[item.id]), r.role && roleLabels[r.role], r.delivery && deliveryLabels[r.delivery]].filter(Boolean).join(' ')})),
   ...notes.map(n => ({title:n.title, description:n.description, category:resourceGuideLabel(n.slug), url:sitePath(`notes/${n.slug}/`), keywords:'资源导览 方案总览 guide'})),
   ...sources.groups.flatMap(group => group.entries.map(entry => ({title:entry.name, description:entry.description, category:`信息源 · ${group.title}`, url:entry.url, keywords:'信息源 博客 关注 blog sources', external:true}))),
 ];

@@ -23,6 +23,16 @@ maintainer: Arize AI 团队与社区
 form: 源码可用的自托管观测与评估平台
 license: Elastic License 2.0（主仓库）
 reviewedAt: '2026-12-03'
+capabilities:
+  - id: trace-analysis
+    scope: 接收、查看模型及应用执行的追踪记录。
+    source: https://arize.com/docs/phoenix/get-started/get-started-tracing
+  - id: dataset-experiments
+    scope: 组织输入与可选参考输出的样例，比较实验及历次结果。
+    source: https://arize.com/docs/phoenix/datasets-and-experiments/overview-datasets
+  - id: evaluation-scoring
+    scope: 通过数据集关联的评估器对实验输出进行自动评分。
+    source: https://arize.com/docs/phoenix/datasets-and-experiments/overview-datasets
 ---
 
 ## 背景与目标

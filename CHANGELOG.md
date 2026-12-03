@@ -4,6 +4,7 @@
 
 ## 2026-12-03
 
+- 可观测性与评估主题试点结构化能力：Langfuse、Phoenix 和 OpenLLMetry 的 8 项能力记录均附官方资料与适用范围，接入[资源库筛选](https://blog.kingwen.cn/awesome-agentic-infra/resources/?capability=trace-analysis)及详情页、同类方案对比；未收录的能力不视为不支持。
 - 新增 [同类方案对比](https://blog.kingwen.cn/awesome-agentic-infra/compare/)，基于资源元数据按主要角色展示定位、交付方式、许可及最近核验日期；资源详情页提供同类资源入口，不引入质量排名。
 - 新增 [Agentic Infra 参考架构](notes/agentic-infra-reference-architecture.md)，以文档问答、受控表格处理、长任务为例，串联八个主题的组件职责、概念区别及选型路径。
 - [首页](https://blog.kingwen.cn/awesome-agentic-infra/)增加专题全景快捷入口，新导览自动加入列表；导览页底部按关联主题返回资源目录，并增加首页、导览目录、搜索与主题导航的一致性验证。

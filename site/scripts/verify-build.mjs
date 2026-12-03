@@ -318,6 +318,8 @@ for (const resource of catalog.filter(item => item.type === 'project' && item.ro
   roles.get(resource.role).push(resource);
 }
 const comparableRoles = new Map([...roles].filter(([, members]) => members.length >= 2));
+const capabilityIds = new Set(catalog.flatMap(item => (item.capabilities ?? []).map(capability => capability.id)));
+assert.deepEqual(new Set([...explorer.querySelectorAll('#resource-capability option')].map(option => option.getAttribute('value'))), new Set(['all', ...capabilityIds]), 'Capability filter only lists evidenced IDs');
 const expectedGroupIds = new Set([...comparableRoles.keys()].map(role => `role-${role}`));
 assert.deepEqual(new Set([...compare.querySelectorAll('.comparison-group')].map(group => group.id)), expectedGroupIds, 'Only roles with multiple projects are compared');
 assert.deepEqual(new Set([...compare.querySelectorAll('.comparison-index a')].map(link => link.getAttribute('href').slice(1))), expectedGroupIds, 'Comparison index covers each group');
@@ -335,11 +337,13 @@ for (const [role, members] of comparableRoles) {
     assert.equal(row.querySelector('.comparison-source')?.getAttribute('href'), member.url);
     assert.equal(row.querySelector('.comparison-license')?.textContent, member.license ?? '尚未记录');
     assert.equal(row.querySelector('.comparison-review time')?.getAttribute('datetime') ?? null, member.reviewedAt ?? null);
+    assert.deepEqual([...row.querySelectorAll('.comparison-capabilities li')].map(item => [item.getAttribute('data-capability'), item.querySelector('a').getAttribute('href')]), (member.capabilities ?? []).map(item => [item.id, item.source]), 'Comparison exposes only recorded evidence');
   }
 }
 for (const resource of catalog) {
   const card = explorer.getElementById(`${resource.topic}-${resource.anchor}`);
   assert.ok(card, `${resource.slug}: catalog record has a resource card`);
+  assert.deepEqual((card.getAttribute('data-capabilities') ?? '').split(/\s+/u).filter(Boolean), (resource.capabilities ?? []).map(item => item.id), `${resource.slug}: card capability IDs match the source`);
   const matches = searchItems.filter((item) => item.title === resource.name);
   assert.equal(matches.length, 1, `${resource.slug}: search includes one resource result`);
   const expectedPath = resource.hasProfile ? `${base}resources/${resource.slug}/` : `${base}topics/${resource.topic}/#${resource.anchor}`;
@@ -353,6 +357,14 @@ for (const resource of catalog) {
   assert.ok(topic.getElementById(resource.anchor).querySelector(`a[href="${expectedPath}"]`), `${resource.slug}: existing topic entry links to its introduction`);
   const page = documents.get(path.join(root, 'resources', resource.slug, 'index.html'));
   assert.ok(page?.querySelector('main.resource-profile'), `${resource.slug}: detail page uses the resource layout`);
+  const capabilitySection = page.querySelector('.profile-capabilities');
+  assert.equal(Boolean(capabilitySection), Boolean(resource.capabilities?.length), `${resource.slug}: omit unrecorded capability sections`);
+  for (const capability of resource.capabilities ?? []) {
+    const item = capabilitySection.querySelector(`li[data-capability="${capability.id}"]`);
+    assert.ok(item?.textContent.includes(capability.scope), `${resource.slug}: evidence includes scope`);
+    assert.equal(item.querySelector('.capability-source')?.getAttribute('href'), capability.source);
+    assert.equal(item.querySelector('.capability-filter-link')?.getAttribute('href'), `${base}resources/?capability=${capability.id}`);
+  }
   const comparable = resource.type === 'project' && comparableRoles.has(resource.role);
   const related = page.querySelector('.related-resources');
   assert.equal(Boolean(related), comparable, `${resource.slug}: related resources only appear for comparable projects`);

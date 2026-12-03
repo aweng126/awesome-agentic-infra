@@ -59,6 +59,22 @@ test('only substantive complete introductions become detail pages', () => {
   assert.throws(() => parseResourceDocument(document({}, body.replace('## 核心能力\n\n具体介绍内容。', '## 核心能力')), 'example'), /is empty/);
 });
 
+test('structured capabilities require a reviewed project, unique supported IDs, concise scope and official evidence URL', () => {
+  const capability = { id: 'trace-analysis', scope: '支持应用执行追踪。', source: 'https://example.org/tracing' };
+  const valid = { reviewedAt: '2026-12-03', capabilities: [capability] };
+  assert.deepEqual(parseResourceDocument(document(valid), 'example').capabilities, [capability]);
+  assert.deepEqual(parseResourceDocument(document(), 'example').capabilities, []);
+  for (const data of [
+    { capabilities: [capability] },
+    { ...valid, type: 'paper' },
+    { ...valid, capabilities: [] },
+    { ...valid, capabilities: [capability, capability] },
+    { ...valid, capabilities: [{ ...capability, id: '__proto__' }] },
+    { ...valid, capabilities: [{ ...capability, source: '' }] },
+    { ...valid, capabilities: [{ ...capability, scope: 'line\nbreak' }] },
+  ]) assert.throws(() => parseResourceDocument(document(data), 'example'), /capabilit/);
+});
+
 test('index synchronization preserves authored scope and overviews, stable anchors, ordering and official URLs', () => {
   const intro = '# Topic\n\n主题范围。\n\n';
   const tail = '\n\n## 方案总览\n\n- [总览](../notes/overview.md)\n\n[返回首页](../README.md)\n';

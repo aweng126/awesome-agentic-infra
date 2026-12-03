@@ -23,6 +23,13 @@ maintainer: Traceloop 团队与社区
 form: 开源 OpenTelemetry 插桩组件与 SDK
 license: Apache-2.0
 reviewedAt: '2026-12-03'
+capabilities:
+  - id: dependency-instrumentation
+    scope: 为支持的模型 SDK、向量数据库及框架提供 OpenTelemetry 插桩。
+    source: https://github.com/traceloop/openllmetry
+  - id: otel-export
+    scope: 导出标准 OpenTelemetry 数据，由兼容观测系统负责接收与展示。
+    source: https://github.com/traceloop/openllmetry
 ---
 
 ## 背景与目标

@@ -3,7 +3,7 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
 import Icon from '../../components/Icon.astro';
 import { getResources, resourcePath, sitePath } from '../../lib/content';
 import { comparableGroups } from '../../lib/resource-comparison';
-import { deliveryLabels } from '../../lib/resource-taxonomy';
+import { deliveryLabels, capabilityLabels } from '../../lib/resource-taxonomy';
 
 const groups = comparableGroups(await getResources());
 const count = groups.reduce((sum, group) => sum + group.resources.length, 0);
@@ -15,7 +15,7 @@ const count = groups.reduce((sum, group) => sum + group.resources.length, 0);
       <h1>同类方案对比<span class="accent-dot">。</span></h1>
       <p>按资源主要角色浏览 {groups.length} 类、{count} 个项目，比较定位、交付方式和许可；每项连接原始资源介绍。</p>
     </header>
-    <p class="comparison-intro">同组表示主要职责相同，不代表功能等价、兼容或质量排名。表格按资源目录顺序展示；未记录的字段显示为“尚未记录”。产品的实际版本、许可条款与地区可用性请以官方资料及具体部署方式为准。<a href={sitePath('resources/')}>返回资源库 <Icon name="arrow" size={14}/></a></p>
+    <p class="comparison-intro">同组表示主要职责相同，不代表功能等价、兼容或质量排名。表格按资源目录顺序展示；未记录的字段显示为“尚未记录”。能力标签目前仅覆盖可观测性项目，未列出不表示不支持。产品的实际版本、许可条款与地区可用性请以官方资料及具体部署方式为准。<a href={sitePath('resources/')}>返回资源库 <Icon name="arrow" size={14}/></a></p>
     <nav class="comparison-index" aria-labelledby="comparison-index-title" id="comparison-index">
       <h2 id="comparison-index-title">选择资源角色</h2>
       <ul>{groups.map(group => <li><a href={`#role-${group.role}`}>{group.label}<span>{group.resources.length}</span></a></li>)}</ul>
@@ -31,7 +31,7 @@ const count = groups.reduce((sum, group) => sum + group.resources.length, 0);
             <thead><tr><th scope="col">方案</th><th scope="col">主要定位</th><th scope="col">交付形态</th><th scope="col">许可证 / 条款</th><th scope="col">最近核验</th></tr></thead>
             <tbody>{group.resources.map(resource => <tr data-resource={resource.slug}>
               <th scope="row"><a class="comparison-name" href={resourcePath(resource)}>{resource.name}</a><span class="comparison-topic">{resource.topicZhTitle}</span><a class="comparison-source" href={resource.url} target="_blank" rel="noopener noreferrer">官方来源 <Icon name="external" size={12}/><span class="sr-only">（新窗口）</span></a></th>
-              <td class="comparison-description">{resource.description}</td>
+              <td class="comparison-description">{resource.description}{resource.capabilities.length > 0 && <ul class="comparison-capabilities" aria-label="已核验能力">{resource.capabilities.map(item => <li data-capability={item.id}><a href={item.source} target="_blank" rel="noopener noreferrer">{capabilityLabels[item.id]} <Icon name="external" size={11}/><span class="sr-only">（官方依据，新窗口）</span></a></li>)}</ul>}</td>
               <td><strong class="comparison-delivery">{resource.delivery ? deliveryLabels[resource.delivery] : '尚未记录'}</strong>{resource.form && <p>{resource.form}</p>}</td>
               <td class="comparison-license">{resource.license ?? '尚未记录'}</td>
               <td class="comparison-review">{resource.reviewedAt ? <time datetime={resource.reviewedAt}>{resource.reviewedAt}</time> : '尚未记录'}</td>
@@ -75,6 +75,8 @@ const count = groups.reduce((sum, group) => sum + group.resources.length, 0);
   .comparison-source { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; color: var(--muted); margin-top: 6px; }
   .comparison-delivery { display: block; margin-bottom: 4px; font-weight: 600; }
   td p { color: var(--muted); }
+  .comparison-capabilities { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 5px; }
+  .comparison-capabilities a { display: inline-flex; align-items: center; gap: 4px; color: var(--accent); border: 1px solid var(--line); border-radius: 4px; padding: 2px 6px; font-size: 11px; }
   .comparison-review { white-space: nowrap; }
   .return-index { margin-top: 12px; }
   @media (max-width: 760px) { .comparison-group h2 { font-size: 19px; } .comparison-index { padding: 16px; } }

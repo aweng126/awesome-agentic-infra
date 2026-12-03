@@ -5,11 +5,12 @@ import remarkParse from 'remark-parse';
 import remarkGfm from 'remark-gfm';
 import { visit } from 'unist-util-visit';
 import { topics } from './topic-metadata';
-import { roleLabels, deliveryLabels, resourceIntroLabel, type ResourceRole, type ResourceDelivery } from './resource-taxonomy';
+import { roleLabels, deliveryLabels, capabilityLabels, resourceIntroLabel, type ResourceRole, type ResourceDelivery, type ResourceCapability } from './resource-taxonomy';
 
 export type ResourceType = 'project' | 'paper' | 'spec' | 'article';
 export interface ResourceLink { label: string; url: string }
 export interface ResourceStatus { label: string; source: string; checked: string }
+export interface CapabilityEvidence { id: ResourceCapability; scope: string; source: string }
 export interface CatalogResource {
   slug: string;
   name: string;
@@ -28,6 +29,7 @@ export interface CatalogResource {
   keywords: string[];
   role?: ResourceRole;
   delivery?: ResourceDelivery;
+  capabilities: CapabilityEvidence[];
   reviewedAt?: string;
   links: ResourceLink[];
   body: string;
@@ -130,6 +132,23 @@ export function parseResourceDocument(markdown: string, slug: string): CatalogRe
   if (role && !Object.hasOwn(roleLabels, role)) throw new Error(`${slug}: unknown resource role ${role}.`);
   if (delivery && !Object.hasOwn(deliveryLabels, delivery)) throw new Error(`${slug}: unknown delivery ${delivery}.`);
   const reviewedAt = data.reviewedAt === undefined ? undefined : dateText(data.reviewedAt, `${slug}.reviewedAt`);
+  const capabilities: CapabilityEvidence[] = [];
+  if (data.capabilities !== undefined) {
+    if (type !== 'project' || !reviewedAt || !Array.isArray(data.capabilities) || !data.capabilities.length || data.capabilities.length > 16) {
+      throw new Error(`${slug}.capabilities: requires a reviewed project and 1–16 evidence records.`);
+    }
+    for (const [index, raw] of data.capabilities.entries()) {
+      const field = `${slug}.capabilities[${index}]`;
+      const value = object(raw, field);
+      const id = text(value.id, `${field}.id`) as ResourceCapability;
+      if (!Object.hasOwn(capabilityLabels, id) || capabilities.some(item => item.id === id)) {
+        throw new Error(`${field}: unknown or duplicate capability ${id}.`);
+      }
+      const scope = text(value.scope, `${field}.scope`);
+      if (scope.length > 200 || /[\r\n]/u.test(scope)) throw new Error(`${field}.scope: expected short single-line evidence scope.`);
+      capabilities.push({ id, scope, source: officialUrl(value.source, `${field}.source`) });
+    }
+  }
   const optionalText = Object.fromEntries(['publication', 'maintainer', 'form', 'license']
     .filter(field => data[field] !== undefined).map(field => [field, text(data[field], `${slug}.${field}`)]));
   visit(summaryTree, node => {
@@ -148,7 +167,7 @@ export function parseResourceDocument(markdown: string, slug: string): CatalogRe
     }
   }
   return { slug, name, summary, type, topic, url, anchor, order: Number(data.order), ...optionalText,
-    status, aliases, keywords, role, delivery, reviewedAt, links, body, hasProfile: Boolean(body), sourcePath: `resources/items/${slug}.md` };
+    status, aliases, keywords, role, delivery, capabilities, reviewedAt, links, body, hasProfile: Boolean(body), sourcePath: `resources/items/${slug}.md` };
 }
 
 export function validateResourceCatalog(records: CatalogResource[]): void {

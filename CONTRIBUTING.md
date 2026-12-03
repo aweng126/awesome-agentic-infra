@@ -67,6 +67,17 @@ links:
 
 `role` 和 `delivery` 的受控取值及中文名称见 [资源分类定义](https://github.com/aweng126/awesome-agentic-infra/blob/main/site/src/lib/resource-taxonomy.ts)。`form` 继续用自然语言解释具体产品形态；许可证单独记录，不能把“自部署”直接等同于开源。主题页内部按职责组织项目，分类来自同一条资源的 `role`，不新增重复条目或第二份分组清单。不同资源的角色可以用于理解分工，不表达质量排名。
 
+结构化能力字段 `capabilities` 正在可观测性与评估主题试点，仅适用于已记录 `reviewedAt` 的项目。每项包含受控能力 ID、简短适用范围及官方来源：
+
+```yaml
+capabilities:
+  - id: trace-analysis
+    scope: 查看应用执行步骤的追踪数据。
+    source: https://example.org/docs/tracing
+```
+
+每一项必须有直接的一手依据；不要仅根据 `keywords`、所属角色或相似产品推断能力。缺失字段仅表示未建立结构化记录，不表示产品不具备该能力。复核资源时同步检查已有能力、范围和依据；新增能力 ID 须先定义含义，避免相近标签重复。能力记录会用于资源筛选、详情页和同类方案对照。
+
 文件名和 `anchor` 发布后保持稳定，条目更名或简介更新时不改变已有访问地址。主题中的固定锚点由同步命令生成；原有的 `resources/<topic>.md#resource-*` 链接继续有效。
 
 ### 项目介绍

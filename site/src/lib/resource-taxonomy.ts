@@ -35,6 +35,17 @@ export const deliveryLabels = {
 export type ResourceRole = keyof typeof roleLabels;
 export type ResourceDelivery = keyof typeof deliveryLabels;
 
+/** Confirmed capabilities are deliberately distinct from roles and free-form search terms. */
+export const capabilityLabels = {
+  'trace-analysis': '执行追踪分析',
+  'dataset-experiments': '数据集与对照实验',
+  'evaluation-scoring': '任务结果评分',
+  'dependency-instrumentation': '依赖调用插桩',
+  'otel-export': 'OpenTelemetry 数据导出',
+} as const;
+
+export type ResourceCapability = keyof typeof capabilityLabels;
+
 export const resourceTypeLabels = {
   project: '项目与平台', paper: '论文', spec: '协议规范', article: '文章与文档',
 } as const;

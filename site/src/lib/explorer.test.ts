@@ -7,6 +7,7 @@ test('primary and related topic counts preserve URL filters and combine correctl
     <main data-resource-explorer>
       <input id="resource-search" />
       <aside>
+        <select id="resource-capability"><option value="all">全部能力</option><option value="trace-analysis">执行追踪分析</option><option value="otel-export">遥测导出</option></select>
         <button data-topic="all">全部主题 <span data-topic-count>7</span></button>
         <div class="topic-filter-group" data-topic-group="primary">
           <p>主要主题</p>
@@ -29,10 +30,10 @@ test('primary and related topic counts preserve URL filters and combine correctl
       <button id="reset-filters" hidden>清除筛选</button>
       <article id="tool-agent" class="resource-card" data-topic="tools" data-type="project" data-search="Agent 工具"></article>
       <article id="tool-spec" class="resource-card" data-topic="tools" data-type="spec" data-search="工具 协议"></article>
-      <article id="runtime-agent" class="resource-card" data-topic="runtime" data-type="project" data-search="Agent 运行时"></article>
+      <article id="runtime-agent" class="resource-card" data-topic="runtime" data-type="project" data-search="Agent 运行时" data-capabilities="trace-analysis"></article>
       <article id="runtime-paper" class="resource-card" data-topic="runtime" data-type="paper" data-search="Agent 调度论文"></article>
       <article id="runtime-sandbox" class="resource-card" data-topic="runtime" data-type="project" data-search="隔离 沙箱"></article>
-      <article id="serving-vllm" class="resource-card" data-topic="inference-and-model-serving" data-type="project" data-search="Agent 模型 推理 vLLM"></article>
+      <article id="serving-vllm" class="resource-card" data-topic="inference-and-model-serving" data-type="project" data-search="Agent 模型 推理 vLLM" data-capabilities="otel-export"></article>
       <article id="serving-paper" class="resource-card" data-topic="inference-and-model-serving" data-type="paper" data-search="Agent 模型 推理 调度论文"></article>
       <section id="no-results" hidden><button data-reset-all>查看全部资源</button></section>
     </main>
@@ -58,6 +59,14 @@ test('primary and related topic counts preserve URL filters and combine correctl
     },
   });
   const input = document.querySelector<HTMLInputElement>('#resource-search')!;
+  // Linkedom implements read-only select.value and lacks selectedOptions.
+  // Supply just these browser behaviors so the real explorer script can run.
+  const capabilitySelect = document.querySelector<HTMLSelectElement>('#resource-capability')!;
+  let selectedCapability = 'all';
+  Object.defineProperties(capabilitySelect, {
+    value: { get: () => selectedCapability, set: (value: string) => { selectedCapability = value; } },
+    selectedOptions: { get: () => [...capabilitySelect.options].filter(option => option.value === selectedCapability) },
+  });
   const click = (selector: string) => document.querySelector<HTMLButtonElement>(selector)!.click();
   const search = (value: string) => {
     input.value = value;
@@ -122,5 +131,17 @@ test('primary and related topic counts preserve URL filters and combine correctl
   click('button[data-topic="all"]');
   assertState({ all: 3, tools: 1, runtime: 1, [servingTopic]: 1 }, ['tool-agent', 'runtime-agent', 'serving-vllm'], 'all', 'project');
   click('[data-reset-all]');
+  assertState({ all: 7, tools: 2, runtime: 3, [servingTopic]: 2 }, allIds, 'all', 'all');
+  capabilitySelect.value = 'trace-analysis';
+  capabilitySelect.dispatchEvent(new window.Event('change'));
+  assert.equal(currentUrl.searchParams.get('capability'), 'trace-analysis');
+  assert.deepEqual([...document.querySelectorAll<HTMLElement>('.resource-card')].filter(card => !card.hidden).map(card => card.id), ['runtime-agent']);
+  assert.equal(document.querySelector('button[data-topic="runtime"] [data-topic-count]')?.textContent, '1');
+  assert.equal(document.querySelector<HTMLButtonElement>('#reset-filters')?.hidden, false);
+  click('button[data-topic="tools"]');
+  assert.equal(document.querySelector('#resource-count')?.textContent, '共 0 条资源');
+  click('#reset-filters');
+  assert.equal(capabilitySelect.value, 'all');
+  assert.equal(currentUrl.searchParams.get('capability'), null);
   assertState({ all: 7, tools: 2, runtime: 3, [servingTopic]: 2 }, allIds, 'all', 'all');
 });

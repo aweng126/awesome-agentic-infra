@@ -15,7 +15,7 @@ import siteConfig from '../../site.config.json';
 import changelogLegacy from './changelog-legacy.json';
 import type { ResourceRole, ResourceDelivery } from './resource-taxonomy';
 export { resourceIntroLabel } from './resource-taxonomy';
-import { loadResourceCatalog, parseResourceDocument, syncTopicMarkdown, type CatalogResource, type ResourceLink, type ResourceStatus } from './resource-catalog';
+import { loadResourceCatalog, parseResourceDocument, syncTopicMarkdown, type CatalogResource, type ResourceLink, type ResourceStatus, type CapabilityEvidence } from './resource-catalog';
 export { topics } from './topic-metadata';
 export type { ResourceLink, ResourceStatus } from './resource-catalog';
 
@@ -67,6 +67,7 @@ export interface Resource {
   keywords: string[];
   role?: ResourceRole;
   delivery?: ResourceDelivery;
+  capabilities: CapabilityEvidence[];
   links: ResourceLink[];
 }
 
@@ -370,6 +371,7 @@ export function extractResources(markdown: string, topic: TopicMetadata): Resour
     hasProfile: false,
     aliases: [],
     keywords: [],
+    capabilities: [],
     links: [{ label: '官方来源', url: link.url }],
   }));
 }
@@ -397,6 +399,7 @@ function catalogResource(item: CatalogResource): Resource {
     keywords: item.keywords,
     role: item.role,
     delivery: item.delivery,
+    capabilities: item.capabilities,
     links: item.links,
   };
 }
