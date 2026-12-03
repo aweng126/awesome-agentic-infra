@@ -73,6 +73,6 @@ flowchart TB
 - **工具接口与执行环境**：工具的发现和调用规则归入工具与协议，承载代码或浏览器操作的环境归入沙箱与执行。
 - **执行隔离与操作授权**：隔离边界归入沙箱，身份、权限、策略与审计归入安全与治理。
 
-跨主题项目只维护一个完整主条目，其他主题通过链接关联。查找具体框架和平台可继续阅读 [Agent Runtime 全景](agent-runtime-landscape.md)。
+跨主题项目只维护一个完整主条目，其他主题通过链接关联。想了解这些组件如何构成实际应用，可阅读 [Agentic Infra 参考架构](agentic-infra-reference-architecture.md)。查找具体框架和平台可继续阅读 [Agent Runtime 全景](agent-runtime-landscape.md)。
 
 [返回资源导览](README.md) · [返回首页](../README.md)

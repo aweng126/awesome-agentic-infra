@@ -62,8 +62,8 @@ const topicIcons: Record<string, string> = {
         </div>
         {additionalGuides.length > 0 && (
           <div class="additional-guides">
-            <h3>专题全景</h3>
-            <ul aria-label="更多专题全景">
+            <h3>专题与架构导览</h3>
+            <ul aria-label="更多专题与架构导览">
               {additionalGuides.map((guide) => (
                 <li><a href={sitePath(`notes/${guide.slug}/`)}>{guide.title.split('：')[0]} <Icon name="arrow" size={14}/></a></li>
               ))}

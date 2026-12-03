@@ -151,8 +151,10 @@ export interface Note {
   readingMinutes: number;
 }
 
-export function resourceGuideLabel(slug: string): '领域导览' | '方案总览' {
-  return slug === 'agentic-infra-overview' ? '领域导览' : '方案总览';
+export function resourceGuideLabel(slug: string): '领域导览' | '参考架构' | '方案总览' {
+  if (slug === 'agentic-infra-overview') return '领域导览';
+  if (slug === 'agentic-infra-reference-architecture') return '参考架构';
+  return '方案总览';
 }
 
 type TextNode = {
