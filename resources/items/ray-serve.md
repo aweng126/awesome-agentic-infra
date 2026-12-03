@@ -23,6 +23,13 @@ maintainer: Ray 团队与社区
 form: 开源 Python 分布式服务框架
 license: Apache-2.0
 reviewedAt: '2026-12-03'
+capabilities:
+  - id: service-composition
+    scope: 以 Deployment 封装业务函数或服务组件，并通过应用组合形成在线服务入口。
+    source: https://docs.ray.io/en/latest/serve/key-concepts.html
+  - id: replica-autoscaling
+    scope: 各 Deployment 可根据服务请求负载管理副本数；实际资源限制与状态保存方式需独立配置。
+    source: https://docs.ray.io/en/latest/serve/autoscaling-guide.html
 ---
 
 ## 背景与目标

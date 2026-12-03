@@ -23,6 +23,19 @@ maintainer: Kubernetes SIG Apps 与 Agent Sandbox 社区
 form: 开源 Kubernetes CRD、控制器与客户端 SDK
 license: Apache-2.0
 reviewedAt: '2026-12-03'
+capabilities:
+  - id: declarative-workload
+    scope: 以 Kubernetes 自定义资源描述有状态单实例环境，控制面与底层隔离运行时职责分开。
+    source: https://agent-sandbox.sigs.k8s.io/docs/
+  - id: environment-lifecycle
+    scope: 控制器负责声明的沙箱环境生命周期管理，具体状态保留能力依赖所选存储及运行时。
+    source: https://agent-sandbox.sigs.k8s.io/docs/
+  - id: environment-template
+    scope: 可复用 SandboxTemplate 定义平台批准的运行环境配置，供受控的资源申请流程使用。
+    source: https://agent-sandbox.sigs.k8s.io/docs/
+  - id: filesystem-persistence
+    scope: 支持稳定身份和可选持久存储；持久卷不等同于进程内存或完整环境快照。
+    source: https://agent-sandbox.sigs.k8s.io/docs/
 ---
 
 ## 背景与目标

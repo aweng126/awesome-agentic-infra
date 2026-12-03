@@ -27,6 +27,13 @@ status:
   source: https://keda.sh/
   checked: '2026-12-03'
 reviewedAt: '2026-12-03'
+capabilities:
+  - id: event-driven-scaling
+    scope: ScaledObject 连接 Kubernetes 工作负载与外部指标，按配置调节副本容量；不是业务工作流引擎。
+    source: https://keda.sh/docs/latest/concepts/
+  - id: job-scaling
+    scope: ScaledJob 为独立批处理任务管理 Kubernetes Job 容量；实际任务逻辑及结果验收由应用负责。
+    source: https://keda.sh/docs/latest/concepts/
 ---
 
 ## 背景与目标

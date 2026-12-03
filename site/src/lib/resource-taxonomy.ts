@@ -84,6 +84,11 @@ export const capabilityLabels = {
   'tool-scope-control': '工具范围控制',
   'mcp-tool-interface': 'MCP 工具接入',
   'browser-state-inspection': '浏览器页面状态读取',
+  'declarative-workload': '声明式工作负载管理',
+  'event-driven-scaling': '事件驱动伸缩',
+  'job-scaling': '批处理任务容量管理',
+  'service-composition': '服务组合与部署',
+  'replica-autoscaling': '服务副本自动伸缩',
 } as const;
 
 export type ResourceCapability = keyof typeof capabilityLabels;
@@ -95,6 +100,7 @@ export const capabilityGroups = [
   { label: '记忆与上下文', ids: ['memory-extraction', 'scoped-memory', 'context-retrieval', 'temporal-graph', 'versioned-memory', 'knowledge-indexing', 'index-persistence'] },
   { label: '工具与协议', ids: ['tool-discovery', 'account-connection', 'tool-scope-control', 'mcp-tool-interface', 'browser-state-inspection'] },
   { label: '推理与模型服务', ids: ['prefill-decode-separation', 'kv-aware-routing', 'model-api-unification', 'model-endpoint-routing', 'model-usage-tracking', 'prefix-cache', 'structured-output'] },
+  { label: '部署与调度', ids: ['declarative-workload', 'event-driven-scaling', 'job-scaling', 'service-composition', 'replica-autoscaling'] },
   { label: '安全与治理', ids: ['policy-decision', 'policy-verification', 'decision-audit', 'interaction-guardrails', 'tool-call-validation', 'workload-attestation', 'workload-identity-issuance'] },
   { label: '可观测性与评估', ids: ['trace-analysis', 'dataset-experiments', 'evaluation-scoring', 'dependency-instrumentation', 'otel-export'] },
 ] as const satisfies readonly { label: string; ids: readonly ResourceCapability[] }[];

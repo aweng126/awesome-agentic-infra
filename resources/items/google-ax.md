@@ -27,6 +27,13 @@ status:
   source: https://github.com/google/ax#ax
   checked: 2026-12-03
 reviewedAt: '2026-12-03'
+capabilities:
+  - id: declarative-workload
+    scope: Task 与 Workspace 分别描述工作负载及所需环境，当前规范仍在演进。
+    source: https://github.com/google/ax/blob/main/docs/concepts.md
+  - id: environment-lifecycle
+    scope: 任务资源提供状态查看及生命周期管理；实际运行环境由底层 Agent Substrate 承担。
+    source: https://github.com/google/ax/blob/main/docs/concepts.md
 ---
 
 ## 背景与目标
