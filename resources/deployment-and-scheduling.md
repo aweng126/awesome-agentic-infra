@@ -2,6 +2,14 @@
 
 收录 Agent 与工具服务的运行平台、工作负载编排和弹性伸缩组件。
 
+**方案定位**
+
+- **托管运行平台**：部署 Agent 代码或使用平台提供的 Harness，服务商承担执行环境和实例生命周期等基础设施；不同平台对会话、文件和应用状态的保存范围有所区别。
+- **工作负载编排**：[Agent Sandbox](items/agent-sandbox.md) 管理 Kubernetes 有状态沙箱，[Google AX](items/google-ax.md) 声明并协调 Agent 任务与环境。两者均需理解底层隔离运行时的职责。
+- **服务部署与弹性容量**：[Ray Serve](items/ray-serve.md) 可独立部署和伸缩模型、Agent 及工具服务；[KEDA](items/keda.md) 根据事件源调节 Kubernetes 工作负载容量。它们不替代 Agent 的业务流程或持久执行机制。
+
+选型时先确认是否需要自带代码、独立执行环境、跨会话状态、异步任务恢复及按事件伸缩，再结合自托管运维成本、功能状态、地域和数据治理要求比较。
+
 <!-- resources:start -->
 
 ## Projects & Platforms
@@ -10,7 +18,7 @@
 - <a id="resource-alibaba-cloud-agentcore"></a> [阿里云 AgentCore](https://help.aliyun.com/zh/agentcore/agentcore-product-overview) — 阿里云的 Agent 构建、运行与治理平台，支持托管 Harness、高代码开发和已有 Agent 纳管，并提供 Workspace 资源与身份权限管理。 [项目介绍](items/alibaba-cloud-agentcore.md)
 - <a id="resource-alibaba-cloud-agentrun"></a> [阿里云 AgentRun](https://help.aliyun.com/zh/agentrun/what-is-agentrun) — 基于函数计算的 Serverless Agent 基础设施平台，提供可分别使用的 Agent Runtime、Sandbox 与模型治理组件，支持会话亲和、实例生命周期管理和按需伸缩。 [项目介绍](items/alibaba-cloud-agentrun.md)
 - <a id="resource-amazon-bedrock-agentcore-runtime"></a> [Amazon Bedrock AgentCore Runtime](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agents-tools-runtime.html) — AWS 的 Agent 与工具托管环境，支持多种框架、长时间运行的会话、microVM 和实例计算类型，提供按需资源供给与文件系统持久化。其中 microVM 的托管会话存储处于 Preview 阶段。 [项目介绍](items/amazon-bedrock-agentcore-runtime.md)
-- <a id="resource-google-ax"></a> [Google AX](https://github.com/google/ax) — Google 开源、可自托管的声明式 Agent 工作负载编排平台，通过 Task、Workspace 和 Model 管理任务、工作环境与模型配置，基于 Kubernetes 上的 Agent Substrate 执行。当前核心规范仍在演进，详见 [概念文档](https://github.com/google/ax/blob/main/docs/concepts.md)。 [项目介绍](items/google-ax.md)
+- <a id="resource-google-ax"></a> [Google AX](https://github.com/google/ax) — Google 开源、可自托管的声明式 Agent 工作负载编排平台，通过 Task、Workspace、Model 和 Gateway 管理任务、环境、模型与网络策略，基于 Kubernetes 上的 Agent Substrate 执行。当前核心规范仍在演进，详见 [概念文档](https://github.com/google/ax/blob/main/docs/concepts.md)。 [项目介绍](items/google-ax.md)
 - <a id="resource-google-cloud-agent-runtime"></a> [Google Cloud Agent Runtime](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale) — Gemini Enterprise Agent Platform 的托管运行服务，原称 Vertex AI Agent Engine，可部署 ADK、LangGraph 等框架及自定义 Agent，提供伸缩、身份和网络接入，并与 Sessions、Memory Bank 配合使用。 [项目介绍](items/google-cloud-agent-runtime.md)
 - <a id="resource-keda"></a> [KEDA](https://keda.sh/docs/latest/concepts/) — 根据队列或其他外部事件驱动 Kubernetes 工作负载伸缩，通过 ScaledObject、ScaledJob 和事件触发器为异步 Agent 任务处理进程提供弹性资源。 [项目介绍](items/keda.md)
 - <a id="resource-microsoft-foundry-hosted-agents"></a> [Microsoft Foundry Hosted Agents](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/hosted-agents) — 在 Foundry Agent Service 中托管自带代码的 Agent 容器，由平台管理计算资源、会话和生命周期，并提供请求协议接入、独立 Agent 身份与会话文件持久化。 [项目介绍](items/microsoft-foundry-hosted-agents.md)
@@ -22,7 +30,7 @@
 
 ## Articles & Documentation
 
-- <a id="resource-build-a-tool-using-agent"></a> [Build a tool-using agent](https://docs.ray.io/en/latest/_collections/ray-overview/examples/langchain_agent_ray_serve/content/README.html) — Ray 官方教程，展示如何在 Anyscale 上将 Agent、模型和 MCP 工具分别部署为 Ray Serve 服务，涵盖 CPU 与 GPU 组件拆分、独立伸缩和服务间调用。
+- <a id="resource-build-a-tool-using-agent"></a> [Build a tool-using agent](https://docs.ray.io/en/latest/_collections/ray-overview/examples/langchain_agent_ray_serve/content/README.html) — Ray 官方教程，展示如何在 Anyscale 上将 Agent、模型和 MCP 工具分别部署为 Ray Serve 服务，涵盖 CPU 与 GPU 组件拆分、独立伸缩、服务间调用与 LangGraph 事件流；教程以天气查询 MCP 服务为例。
 
 <!-- resources:end -->
 

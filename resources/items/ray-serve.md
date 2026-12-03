@@ -22,6 +22,7 @@ links:
 maintainer: Ray 团队与社区
 form: 开源 Python 分布式服务框架
 license: Apache-2.0
+reviewedAt: '2026-12-03'
 ---
 
 ## 背景与目标
@@ -42,8 +43,8 @@ Ray Serve 根据服务请求量调整副本，Ray 集群层根据这些副本所
 
 ## 使用场景与接入方式
 
-它适用于把检索、模型推理、后处理和工具接口组织为在线服务，也可以将 Agent 业务逻辑作为入口组件。对于使用专用推理引擎的模型服务，Ray Serve 可以承担外部服务封装与分布式部署；Agent 的任务状态和执行流程由应用层继续定义。[服务范围](https://docs.ray.io/en/latest/serve/index.html)
+它适用于把检索、模型推理、后处理和工具接口组织为在线服务，也可以将 Agent 业务逻辑作为入口组件。对于使用专用推理引擎的模型服务，Ray Serve 可以承担外部服务封装与分布式部署，Ray Serve LLM 提供面向语言模型的专用部署接口；模型内核和推理优化仍取决于所选引擎。Agent 的任务状态和执行流程由应用层继续定义。[服务范围](https://docs.ray.io/en/latest/serve/index.html)
 
 接入时安装 Ray Serve，在 Python 类上声明 Deployment，通过 `bind` 组合应用，再使用 `serve.run` 或部署命令启动。官方入门从单机 HTTP 服务开始，后续可以配置副本、资源并部署到 Ray 集群。[快速开始](https://docs.ray.io/en/latest/serve/getting_started.html)
 
-需要把 Agent、模型与工具拆成服务时，可继续阅读本站收录的 [Ray 官方 Agent 部署教程](build-a-tool-using-agent.md)。
+Ray 官方文档还提供基于 MCP 服务组合的示例，可按各组件不同的资源需求与请求压力设置容量。需要把 Agent、模型与工具拆成服务时，可继续阅读本站收录的 [Ray 官方 Agent 部署教程](build-a-tool-using-agent.md)。

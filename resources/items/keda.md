@@ -25,7 +25,8 @@ license: Apache-2.0
 status:
   label: CNCF 毕业项目
   source: https://keda.sh/
-  checked: '2026-09-27'
+  checked: '2026-12-03'
+reviewedAt: '2026-12-03'
 ---
 
 ## 背景与目标
@@ -46,6 +47,6 @@ Scaler 负责读取某种外部事件源的指标；ScaledObject 指定需要伸
 
 ## 使用场景与接入方式
 
-它适合异步 Agent 任务消费者、批量工具执行进程以及根据队列积压调节并发的服务。应用把任务放入选定事件源，执行进程处理任务，KEDA 根据观测到的工作量调整运行实例；具体任务恢复机制可以独立于伸缩配置组织。
+它适合异步 Agent 任务消费者、批量工具执行进程以及根据队列积压调节并发的服务。应用把任务放入选定事件源，执行进程处理任务，KEDA 根据观测到的工作量调整运行实例；具体任务恢复机制可以独立于伸缩配置组织。例如 KEDA 2.21 文档提供 [Temporal Scaler](https://keda.sh/docs/2.21/scalers/temporal/)，可读取 Temporal 任务队列积压或指定 Worker Deployment 版本的积压指标。仅依赖积压判断可能在任务尚在执行时提前缩容，需结合运行任务数量及缩容策略评估。
 
 接入时在集群安装 KEDA，为工作负载选择对应 Scaler，配置触发阈值、认证和副本范围，再创建 ScaledObject 或 ScaledJob。缩容到零依赖能够在无运行副本时继续观测的事件源，CPU、内存触发器本身无法提供这一唤醒信号。[部署入口](https://keda.sh/docs/latest/deploy/)、[伸缩机制](https://keda.sh/docs/latest/concepts/)
