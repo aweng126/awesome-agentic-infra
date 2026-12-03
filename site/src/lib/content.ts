@@ -7,7 +7,7 @@ import remarkGfm from 'remark-gfm';
 import remarkRehype from 'remark-rehype';
 import rehypeSlug from 'rehype-slug';
 import rehypeStringify from 'rehype-stringify';
-import { visit } from 'unist-util-visit';
+import { visit, SKIP } from 'unist-util-visit';
 import type { Root as MarkdownRoot, Link, ListItem } from 'mdast';
 import type { Root as HtmlRoot } from 'hast';
 import { topics } from './topic-metadata';
@@ -316,6 +316,22 @@ export async function renderMarkdown(
           const src = String(node.properties.src ?? '');
           if (!src || !isSafeUrl(src)) delete node.properties.src;
         }
+      });
+      // Keep native table semantics and make horizontal overflow keyboard reachable.
+      let tableNumber = 0;
+      visit(tree, 'element', (node, index, parent) => {
+        if (node.tagName !== 'table' || index === undefined || !parent) return;
+        tableNumber++;
+        const header = node.children.find(child => child.type === 'element' && child.tagName === 'thead');
+        if (header) visit(header, 'element', (cell) => {
+          if (cell.tagName === 'th') cell.properties.scope = 'col';
+        });
+        parent.children[index] = {
+          type: 'element', tagName: 'div',
+          properties: { className: ['prose-table-scroll'], role: 'region', tabIndex: 0, ariaLabel: `表格 ${tableNumber}（可横向滚动）` },
+          children: [node],
+        };
+        return [SKIP, index + 1];
       });
     })
     .use(rehypeStringify)

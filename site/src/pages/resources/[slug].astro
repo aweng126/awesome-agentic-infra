@@ -33,7 +33,7 @@ const editUrl = `${repoUrl}/edit/main/${resource.sourcePath}`;
 ---
 
 <SiteLayout title={resource.name} description={resource.description} active="resources">
-  <main id="main-content" class="resource-profile" data-resource-profile data-reading-page data-library-path={sitePath('resources/')}>
+  <main id="main-content" tabindex="-1" class="resource-profile" data-resource-profile data-reading-page data-library-path={sitePath('resources/')}>
     <nav class="breadcrumbs" aria-label="面包屑">
       <a href={sitePath()}>首页</a><span aria-hidden="true">/</span>
       <a href={sitePath('resources/')} data-library-return>资源库</a><span aria-hidden="true">/</span>

@@ -5,7 +5,7 @@ import { getIndustry, sitePath, repoUrl } from '../../lib/content';
 const digest = await getIndustry();
 ---
 <SiteLayout title={digest.title} description={digest.description} active="industry">
-  <main id="main-content" class="container industry-page">
+  <main id="main-content" tabindex="-1" class="container industry-page">
     <header class="page-heading">
       <p class="eyebrow">EDITORIAL BRIEFING</p>
       <h1>{digest.title}<span class="accent-dot">。</span></h1>

@@ -50,6 +50,16 @@ for(const [file,document] of documents){
   const relative=path.relative(root,file);
   if(document.querySelectorAll('h1').length!==1)problems.push(`${relative}: expected one H1`);
   if(!document.querySelector('main#main-content'))problems.push(`${relative}: missing main target`);
+  assert.equal(document.querySelector('main#main-content')?.getAttribute('tabindex'), '-1', `${relative}: skip target can receive focus`);
+  if (file !== topicRedirectFile) assert.equal(document.querySelector('.skip-link')?.getAttribute('href'), '#main-content');
+  for (const table of document.querySelectorAll('.prose table')) {
+    const wrapper = table.parentElement;
+    assert.ok(wrapper.classList.contains('prose-table-scroll'), `${relative}: prose table has its own scroll region`);
+    assert.equal(wrapper.getAttribute('tabindex'), '0');
+    assert.equal(wrapper.getAttribute('role'), 'region');
+    assert.ok(wrapper.getAttribute('aria-label'));
+    assert.ok([...table.querySelectorAll('thead th')].every(cell => cell.getAttribute('scope') === 'col'));
+  }
   const ids = new Set();
   for (const element of document.querySelectorAll('[id]')) {
     const id = element.getAttribute('id');

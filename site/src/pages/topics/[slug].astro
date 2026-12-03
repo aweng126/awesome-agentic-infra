@@ -37,7 +37,7 @@ const resourceGroups = resourceTypes.map((kind) => {
 ---
 
 <SiteLayout title={`${topic.zhTitle} · ${sectionLabel}`} description={topic.description} active="topics">
-  <main id="main-content" class="topic-shell">
+  <main id="main-content" tabindex="-1" class="topic-shell">
     <aside class="topic-sidebar" aria-label="主题导航">
       <details class="topic-menu" open>
         <summary><span>切换主题 · {topic.zhTitle}</span><span aria-hidden="true">⌄</span></summary>

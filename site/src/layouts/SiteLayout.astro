@@ -64,7 +64,7 @@ const navigation = [
     <dialog id="search-dialog" aria-labelledby="search-title" data-search-index={sitePath('search-index.json')}>
       <div class="search-dialog-head"><Icon name="search" size={21}/><label id="search-title" class="sr-only" for="global-search">搜索资源、导览与信息源</label><input id="global-search" type="search" placeholder="搜索名称、别名、正文或信息源…" autocomplete="off"/><button class="icon-button" type="button" data-search-close aria-label="关闭搜索"><Icon name="close" size={19}/></button></div>
       <div class="search-dialog-meta"><span id="search-status" role="status">输入关键词，探索整个知识库</span><kbd>ESC 关闭</kbd></div>
-      <div id="search-results" class="search-results"></div>
+      <div id="search-results" class="search-results" aria-busy="false"></div>
     </dialog>
     <script>
       import '../scripts/global';
@@ -80,7 +80,7 @@ const navigation = [
   }
   @media (max-width: 900px) {
     .mobile-nav { gap: 23px; overflow-x: auto; scrollbar-width: thin; overscroll-behavior-x: contain; }
-    .mobile-nav a { flex-shrink: 0; padding-block: 3px; }
+    .mobile-nav a { flex-shrink: 0; padding-block: 3px; min-height: 36px; }
   }
   @media (max-width: 380px) {
     .mobile-nav { gap: 14px; padding-inline: 16px; }

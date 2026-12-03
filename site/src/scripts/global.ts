@@ -1,4 +1,5 @@
 import { initGlobalSearch } from './global-search';
+import { initMobileNavigation } from '../lib/mobile-navigation';
 
 const themeButton = document.querySelector<HTMLButtonElement>('.theme-toggle');
 function syncThemeButton() {
@@ -15,6 +16,7 @@ themeButton?.addEventListener('click',()=>{
 });
 
 initGlobalSearch(document);
+initMobileNavigation(document, window);
 
 const diagramBlocks = [...document.querySelectorAll<HTMLElement>('pre > code.language-mermaid')].map(code=>({pre:code.parentElement!,source:code.textContent || '',output:null as HTMLElement|null}));
 let diagramVersion = 0;

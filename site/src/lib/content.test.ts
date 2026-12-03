@@ -188,6 +188,8 @@ flowchart TD
     { depth: 2, id: '中文标题-1', text: '中文标题' },
   ]);
   assert.match(rendered.html, /<table>/u);
+  assert.match(rendered.html, /<div class="prose-table-scroll" role="region" tabindex="0" aria-label="表格 1（可横向滚动）"><table>/u);
+  assert.match(rendered.html, /<th scope="col">主题<\/th>/u);
   assert.match(rendered.html, /<strong>任务执行<\/strong>/u);
   assert.match(rendered.html, /<code class="language-mermaid">/u);
   assert.match(rendered.html, /flowchart TD/u);

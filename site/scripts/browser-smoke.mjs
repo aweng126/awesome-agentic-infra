@@ -1,0 +1,173 @@
+// Optional real-browser regression suite for the repository's own static build.
+// It uses a fresh temporary Chrome profile; it does not connect to a user's browser.
+import assert from 'node:assert/strict';
+import { spawn } from 'node:child_process';
+import { createServer } from 'node:http';
+import { access, mkdtemp, readFile, rm, stat } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+import { setTimeout as delay } from 'node:timers/promises';
+
+const { base, origin } = JSON.parse(await readFile(new URL('../site.config.json', import.meta.url), 'utf8'));
+const live = process.argv.slice(2).includes('--live');
+if (process.argv.slice(2).some(arg => arg !== '--live')) throw new Error('Usage: npm run test:browser -- [--live]');
+const candidates = [process.env.CHROME_BIN, '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+  '/usr/bin/google-chrome', '/usr/bin/google-chrome-stable', '/usr/bin/chromium'].filter(Boolean);
+let chrome;
+for (const filename of candidates) {
+  try { await access(filename); chrome = filename; break; } catch { /* Try another installed browser. */ }
+}
+if (!chrome) throw new Error('A local Chrome/Chromium is required. Set CHROME_BIN to an installed executable.');
+const root = path.resolve('dist');
+await access(path.join(root, 'index.html'));
+const mime = { '.html':'text/html; charset=utf-8', '.js':'text/javascript; charset=utf-8', '.css':'text/css; charset=utf-8', '.json':'application/json; charset=utf-8', '.svg':'image/svg+xml', '.png':'image/png', '.xml':'application/xml; charset=utf-8', '.woff2':'font/woff2' };
+const requests = [];
+let server, processHandle, client, profile;
+const report = [];
+const waitFor = async (condition, description, timeout = 12_000) => {
+  const deadline = Date.now() + timeout;
+  while (Date.now() < deadline) {
+    if (await condition()) return;
+    await delay(100);
+  }
+  throw new Error(`Timed out: ${description}`);
+};
+try {
+  let targetOrigin = origin;
+  if (!live) {
+    server = createServer(async (req, res) => {
+      try {
+        const url = new URL(req.url, 'http://localhost');
+        requests.push(url.pathname);
+        if (!url.pathname.startsWith(base)) { res.writeHead(404).end(); return; }
+        let file = path.resolve(root, decodeURIComponent(url.pathname.slice(base.length)));
+        if (file !== root && !file.startsWith(root + path.sep)) { res.writeHead(404).end(); return; }
+        if ((await stat(file)).isDirectory()) file = path.join(file, 'index.html');
+        const bytes = await readFile(file);
+        res.writeHead(200, { 'Content-Type': mime[path.extname(file)] ?? 'application/octet-stream' }).end(bytes);
+      } catch { res.writeHead(404).end(); }
+    });
+    await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+    targetOrigin = `http://127.0.0.1:${server.address().port}`;
+  }
+  profile = await mkdtemp(path.join(tmpdir(), 'agentic-browser-test-'));
+  let stderr = '', browserExited = false;
+  processHandle = spawn(chrome, ['--headless=new', '--no-first-run', '--no-default-browser-check',
+    '--disable-background-networking', '--disable-component-update', '--remote-debugging-port=0',
+    '--remote-debugging-address=127.0.0.1', `--user-data-dir=${profile}`, 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
+  processHandle.stderr.on('data', value => { stderr = (stderr + value).slice(-1500); });
+  processHandle.on('exit', () => { browserExited = true; });
+  let port;
+  await waitFor(async () => {
+    if (browserExited) throw new Error(`Chrome exited: ${stderr}`);
+    try { port = Number((await readFile(path.join(profile, 'DevToolsActivePort'), 'utf8')).split('\n')[0]); return !!port; }
+    catch { return false; }
+  }, 'isolated headless Chrome startup', 20_000);
+  const list = await (await fetch(`http://127.0.0.1:${port}/json/list`)).json();
+  const page = list.find(entry => entry.type === 'page');
+  assert.ok(page?.webSocketDebuggerUrl);
+  const debuggerUrl = new URL(page.webSocketDebuggerUrl);
+  assert.equal(debuggerUrl.hostname, '127.0.0.1', 'Only the fresh local browser is used');
+  client = new WebSocket(debuggerUrl);
+  await new Promise((resolve, reject) => {
+    const timer = setTimeout(() => reject(new Error('Chrome connection timeout')), 10_000);
+    client.addEventListener('open', () => { clearTimeout(timer); resolve(); }, { once:true });
+    client.addEventListener('error', error => { clearTimeout(timer); reject(error); }, { once:true });
+  });
+  let id = 0;
+  const pending = new Map();
+  client.addEventListener('message', event => {
+    const message = JSON.parse(event.data);
+    if (pending.has(message.id)) {
+      const { resolve, reject, timer } = pending.get(message.id);
+      clearTimeout(timer); pending.delete(message.id);
+      if (message.error) reject(new Error(message.error.message)); else resolve(message.result);
+    }
+  });
+  const command = (method, params = {}) => new Promise((resolve, reject) => {
+    const key = ++id;
+    const timer = setTimeout(() => { pending.delete(key); reject(new Error(`Chrome command timeout: ${method}`)); }, 15_000);
+    pending.set(key, { resolve, reject, timer });
+    client.send(JSON.stringify({ id: key, method, params }));
+  });
+  const evaluate = async expression => {
+    const { result, exceptionDetails } = await command('Runtime.evaluate', { expression, returnByValue:true, awaitPromise:true });
+    if (exceptionDetails) throw new Error(exceptionDetails.exception?.description ?? exceptionDetails.text);
+    return result.value;
+  };
+  const viewport = async (width, height) => command('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor:1, mobile:width <= 760 });
+  const navigate = async route => {
+    const url = new URL(base + route, targetOrigin);
+    await command('Page.navigate', { url: url.href });
+    await waitFor(() => evaluate(`location.pathname === ${JSON.stringify(url.pathname)} && document.readyState === 'complete'`), route || 'homepage');
+    await delay(200); // let initial responsive/requestAnimationFrame handlers run
+  };
+  let expectedWidth = 0;
+  const noOverflow = async (label) => {
+    const size = await evaluate('({ width: document.documentElement.clientWidth, scroll: document.documentElement.scrollWidth, inner: innerWidth })');
+    assert.equal(size.inner, expectedWidth, `${label}: layout viewport matches the test device`);
+    assert.ok(size.width <= expectedWidth && size.width >= expectedWidth - 20, `${label}: account for native scrollbar width`);
+    assert.ok(size.scroll <= size.width + 1, `${label}: document scroll width ${size.scroll} > viewport ${size.width}`);
+    report.push(`${label} ${size.width}px`);
+  };
+  await command('Page.enable');
+  await command('Runtime.enable');
+  for (const width of [320, 375, 768, 1024, 1440]) {
+    expectedWidth = width;
+    await viewport(width, width <= 760 ? 720 : 900);
+    await navigate('');
+    await noOverflow('home');
+    assert.equal(await evaluate('document.querySelector("[data-map-select]").disabled'), false);
+  }
+  await viewport(375, 720);
+  expectedWidth = 375;
+  await navigate('industry/');
+  await noOverflow('industry');
+  await navigate('changelog/');
+  await noOverflow('changelog');
+  const nav = await evaluate(`(() => { const nav=document.querySelector('.mobile-nav'), a=nav.querySelector('[aria-current=page]'); const n=nav.getBoundingClientRect(),r=a.getBoundingClientRect();return {visible:r.left>=n.left-1&&r.right<=n.right+1,scroll:nav.scrollLeft,max:nav.scrollWidth-nav.clientWidth}; })()`);
+  assert.ok(nav.visible, 'Current mobile navigation link is visible');
+  if (nav.max > 1) assert.ok(nav.scroll > 0, 'Later navigation entry triggers a horizontal reveal');
+  await navigate('resources/?topic=memory-and-context&type=project');
+  await noOverflow('filtered resource library');
+  assert.equal(await evaluate('document.querySelector("button[data-topic=memory-and-context]").getAttribute("aria-pressed")'), 'true');
+  assert.equal(await evaluate('document.querySelectorAll(".resource-card:not([hidden])").length'),
+    await evaluate('document.querySelectorAll(".resource-card[data-topic=memory-and-context][data-type=project]").length'));
+  // Real native dialog and focus, plus an independently checked IME confirmation event.
+  const countBefore = requests.filter(p => p.endsWith('/search-index.json')).length;
+  if (!live) assert.equal(countBefore, 0, 'Search index is not requested before opening search');
+  await evaluate(`(() => { const b=document.querySelector('[data-search-open]'); b.focus(); b.click(); })()`);
+  await waitFor(() => evaluate('document.querySelector("#search-dialog").open && document.querySelectorAll(".search-result").length > 0'), 'search results');
+  if (!live) assert.equal(requests.filter(p => p.endsWith('/search-index.json')).length, countBefore + 1, 'Search index loads on first open');
+  const dialog = await evaluate(`(() => { const d=document.querySelector('#search-dialog'),r=d.getBoundingClientRect();return {focus:document.activeElement.id,font:getComputedStyle(document.querySelector('#global-search')).fontSize,bottom:r.bottom,height:innerHeight}; })()`);
+  assert.equal(dialog.focus, 'global-search');
+  assert.equal(dialog.font, '16px');
+  assert.ok(dialog.bottom <= dialog.height + 1, 'Search dialog fits the mobile viewport');
+  const composed = await evaluate(`(() => { const i=document.querySelector('#global-search');i.dispatchEvent(new CompositionEvent('compositionstart',{bubbles:true}));i.value='记忆';i.dispatchEvent(new InputEvent('input',{bubbles:true,isComposing:true}));const e=new KeyboardEvent('keydown',{key:'Enter',bubbles:true,cancelable:true,isComposing:true});i.dispatchEvent(e);i.dispatchEvent(new CompositionEvent('compositionend',{bubbles:true}));return !e.defaultPrevented; })()`);
+  assert.equal(composed, true);
+  assert.equal(await evaluate('document.querySelector("#search-dialog").open'), true);
+  await evaluate('document.querySelector("[data-search-close]").click()');
+  await waitFor(() => evaluate('!document.querySelector("#search-dialog").open'), 'dialog closes');
+  assert.equal(await evaluate('document.activeElement.hasAttribute("data-search-open")'), true, 'Search restores focus');
+  await navigate('notes/agentic-infra-reference-architecture/');
+  await noOverflow('reference architecture');
+  const tables = await evaluate(`[...document.querySelectorAll('.prose-table-scroll')].map(t=>({focus:t.tabIndex,width:t.clientWidth,scroll:t.scrollWidth,columns:[...t.querySelectorAll('thead th')].every(c=>c.scope==='col')}))`);
+  assert.ok(tables.length && tables.every(t => t.focus === 0 && t.columns), 'Markdown tables have native header semantics and focusable regions');
+  assert.ok(tables.some(t => t.scroll > t.width), 'A wide table scrolls within its own region');
+  await navigate('compare/');
+  await noOverflow('comparison tables');
+  await evaluate('document.querySelector(".skip-link").focus()');
+  await command('Input.dispatchKeyEvent', { type:'keyDown', key:'Enter', code:'Enter', windowsVirtualKeyCode:13 });
+  await command('Input.dispatchKeyEvent', { type:'keyUp', key:'Enter', code:'Enter', windowsVirtualKeyCode:13 });
+  await waitFor(() => evaluate('document.activeElement.id==="main-content"'), 'skip-link focuses main');
+  console.log('Browser smoke passed:', report.join(' · '), '| mobile nav, search/IME/focus, table overflow and keyboard skip tested');
+} finally {
+  client?.close();
+  if (processHandle && processHandle.exitCode === null) {
+    processHandle.kill('SIGTERM');
+    await Promise.race([new Promise(resolve => processHandle.once('exit', resolve)), delay(1500)]);
+    if (processHandle.exitCode === null) processHandle.kill('SIGKILL');
+  }
+  if (server) await new Promise(resolve => server.close(resolve));
+  if (profile) await rm(profile, { recursive:true, force:true }).catch(() => {});
+}

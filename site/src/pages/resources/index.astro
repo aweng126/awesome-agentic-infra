@@ -18,7 +18,7 @@ const capabilities = capabilityFilterGroups(resources);
 const deliveries = Object.entries(deliveryLabels).filter(([delivery]) => resources.some((resource) => resource.delivery === delivery));
 ---
 <SiteLayout title="资源库" description="按主题、资源类型和关键词，查找 Agent 基础设施项目、论文与技术资料。" active="resources">
-  <main id="main-content" class="container explorer" data-resource-explorer>
+  <main id="main-content" tabindex="-1" class="container explorer" data-resource-explorer>
     <div class="page-heading"><p class="eyebrow">THE RESOURCE LIBRARY</p><h1>查找基础设施资料<span class="accent-dot">。</span></h1><p>按主题、类型或关键词筛选，了解项目与方案，继续探索官方资料。</p></div>
     <nav class="selection-entries" aria-label="选型导航">
       <a class="comparison-entry" href={sitePath('compare/')}>按角色比较同类方案 <Icon name="arrow" size={16}/></a>
@@ -126,7 +126,7 @@ const deliveries = Object.entries(deliveryLabels).filter(([delivery]) => resourc
   .product-filters label:not(:first-child) { margin-top: 5px; }
   .product-filters select { width: 100%; min-width: 0; padding: 8px 9px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--text); font: inherit; font-size: 11px; }
   .type-filters button { display: inline-flex; align-items: center; gap: 7px; }
-  [data-type-count] { opacity: .65; font: 9px var(--font-mono); }
+  [data-type-count] { font: 9px var(--font-mono); }
   .topic-filter-group { margin-top: 22px; }
   .topic-filter-group + .topic-filter-group { padding-top: 18px; border-top: 1px solid var(--line); }
   .topic-filter-group h3 { margin: 0 11px 9px; font-size: 11px; font-weight: 500; letter-spacing: .05em; color: var(--muted); }
@@ -144,5 +144,7 @@ const deliveries = Object.entries(deliveryLabels).filter(([delivery]) => resourc
     .topic-filter-group .topic-filters { margin-bottom: 0; padding-bottom: 8px; }
     .filter-sidebar { margin-bottom: 18px; }
     .product-filters { margin-top: 15px; }
+    .product-filters select { min-height: 42px; font-size: 16px; }
+    .filter-panel > summary { min-height: 44px; }
   }
 </style>

@@ -12,7 +12,7 @@ const coverage = capabilityCoverage(groups.flatMap(group => group.resources));
 const count = groups.reduce((sum, group) => sum + group.resources.length, 0);
 ---
 <SiteLayout title="同类方案对比" description="按资源主要角色比较 Agent 基础设施方案的功能定位、交付形态、许可证与最近核验日期。" active="resources">
-  <main id="main-content" class="container comparison">
+  <main id="main-content" tabindex="-1" class="container comparison">
     <header class="page-heading">
       <p class="eyebrow">COMPARE BY ROLE</p>
       <h1>同类方案对比<span class="accent-dot">。</span></h1>

@@ -11,7 +11,7 @@ const feedsBySource = new Map(feeds.map(feed => [feed.sourceUrl, feed]));
 ---
 
 <SiteLayout title={sources.title} description={sources.description} active="sources">
-  <main id="main-content" class="sources-page">
+  <main id="main-content" tabindex="-1" class="sources-page">
     <header class="sources-heading">
       <p class="eyebrow">SOURCES TO FOLLOW</p>
       <h1>{sources.title}<span class="accent-dot">。</span></h1>

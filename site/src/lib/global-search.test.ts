@@ -39,9 +39,11 @@ test('global search fetches only on open, retries a failed response and keeps la
   assert.equal(calls, 0);
   click('[data-search-open]');
   assert.match(status.textContent!, /正在加载/);
+  assert.equal(document.querySelector('#search-results')?.getAttribute('aria-busy'), 'true');
   await flush();
   assert.equal(calls, 1);
   assert.match(status.textContent!, /未能加载/);
+  assert.equal(document.querySelector('#search-results')?.getAttribute('aria-busy'), 'false');
   click('.search-show-all');
   await flush();
   assert.equal(calls, 2);
@@ -56,6 +58,24 @@ test('global search fetches only on open, retries a failed response and keeps la
   input.dispatchEvent(new window.Event('input'));
   assert.equal(document.querySelectorAll('.search-result').length, 1);
   assert.match(document.querySelector('.search-result p')!.textContent!, /独有正文/);
+  // IME candidate confirmation must not navigate or replace search results mid-composition.
+  let focused: HTMLElement = input;
+  Object.defineProperty(document, 'activeElement', { get: () => focused });
+  input.dispatchEvent(new window.Event('compositionstart'));
+  input.value = '任务上下文';
+  input.dispatchEvent(new window.Event('input'));
+  assert.equal(document.querySelectorAll('.search-result').length, 1, 'composition keeps current results');
+  const press = (key: string, isComposing = false) => {
+    const event = new window.Event('keydown', { bubbles: true, cancelable: true });
+    Object.defineProperties(event, { key: { value: key }, isComposing: { value: isComposing } });
+    dialog.dispatchEvent(event);
+    return event.defaultPrevented;
+  };
+  assert.equal(press('Enter', true), false);
+  input.dispatchEvent(new window.Event('compositionend'));
+  assert.equal(document.querySelectorAll('.search-result').length, 2);
+  focused = document.querySelector<HTMLButtonElement>('[data-search-close]')!;
+  assert.equal(press('ArrowDown'), false, 'close button keeps native keyboard behavior');
   click('[data-search-close]');
   click('[data-search-open]');
   await flush();

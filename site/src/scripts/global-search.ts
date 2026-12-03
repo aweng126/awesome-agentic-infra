@@ -17,6 +17,7 @@ export function initGlobalSearch(document: Document, fetchIndex: typeof fetch = 
   });
   let items: SearchItem[] | undefined;
   let loading = false;
+  let composing = false;
   let previousFocus: HTMLElement | null = null;
   let resultLimit = 12;
   function search() {
@@ -75,11 +76,12 @@ export function initGlobalSearch(document: Document, fetchIndex: typeof fetch = 
     if (items) { search(); return; }
     if (loading) return;
     loading = true;
+    results!.setAttribute('aria-busy', 'true');
     status!.textContent = '正在加载搜索索引…';
     results!.replaceChildren();
     try {
       items = await getIndex();
-      if (dialog!.open) search();
+      if (dialog!.open && !composing) search();
     } catch {
       if (dialog!.open) {
         status!.textContent = '未能加载搜索索引，请重试';
@@ -87,11 +89,12 @@ export function initGlobalSearch(document: Document, fetchIndex: typeof fetch = 
         retry.type = 'button';
         retry.className = 'search-show-all';
         retry.textContent = '重新加载搜索索引';
-        retry.addEventListener('click', () => void loadAndSearch());
+        retry.addEventListener('click', () => { input!.focus(); void loadAndSearch(); });
         results!.replaceChildren(retry);
       }
     } finally {
       loading = false;
+      results!.setAttribute('aria-busy', 'false');
     }
   }
   function openSearch() {
@@ -108,16 +111,22 @@ export function initGlobalSearch(document: Document, fetchIndex: typeof fetch = 
     const rect = dialog.getBoundingClientRect();
     if (event.target === dialog && (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom)) dialog.close();
   });
-  input.addEventListener('input', () => { resultLimit = 12; if (items) search(); });
+  const refresh = () => { resultLimit = 12; if (items) search(); };
+  input.addEventListener('compositionstart', () => { composing = true; });
+  input.addEventListener('compositionend', () => { composing = false; refresh(); });
+  input.addEventListener('input', event => { if (!composing && !(event as InputEvent).isComposing) refresh(); });
   dialog.addEventListener('keydown', event => {
+    // Enter is also used to commit Chinese/Japanese IME candidates; never open a result then.
+    if (composing || event.isComposing || event.keyCode === 229 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     const links = [...results.querySelectorAll<HTMLAnchorElement>('a')];
     const at = links.indexOf(document.activeElement as HTMLAnchorElement);
+    if (!links.length || (at < 0 && document.activeElement !== input)) return;
     if (event.key === 'ArrowDown') { event.preventDefault(); links[Math.min(at + 1, links.length - 1)]?.focus(); }
     if (event.key === 'ArrowUp') { event.preventDefault(); if (at <= 0) input.focus(); else links[at - 1]?.focus(); }
     if (event.key === 'Enter' && document.activeElement === input) { event.preventDefault(); links[0]?.click(); }
   });
   document.addEventListener('keydown', event => {
-    if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+    if (!composing && !event.isComposing && event.keyCode !== 229 && (event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
       event.preventDefault();
       if (dialog.open) dialog.close();
       else openSearch();
