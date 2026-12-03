@@ -20,6 +20,16 @@ links:
 maintainer: Microsoft
 form: Foundry Agent Service 的容器化 Agent 托管服务
 reviewedAt: '2026-12-03'
+capabilities:
+  - id: managed-app-deployment
+    scope: 托管自带代码或框架的 Agent 容器，应用仍负责业务编排逻辑和支持的服务接口。
+    source: https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/hosted-agents
+  - id: filesystem-persistence
+    scope: 普通卷支撑的会话可保留会话文件；启动基线内存快照的持久化语义不同。
+    source: https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/hosted-agents
+  - id: runtime-state-store
+    scope: 提供服务器端 JSON 键值状态存储，由应用或集成框架显式写入；不会自动保存完整业务状态。
+    source: https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/agent-state-store
 ---
 
 ## 背景与目标

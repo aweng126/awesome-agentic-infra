@@ -22,6 +22,16 @@ links:
 maintainer: 火山引擎
 form: AgentKit 平台的 Serverless Agent 托管运行服务
 reviewedAt: '2026-12-03'
+capabilities:
+  - id: managed-app-deployment
+    scope: 支持托管自有代码或容器镜像，并通过平台接口管理服务发布；需满足框架与运行接口要求。
+    source: https://docs.volcengine.com/docs/agentkit/agent-runtime-overview?lang=zh
+  - id: replica-autoscaling
+    scope: 平台可按请求并发及资源负载管理实例容量，并允许配置常驻实例；具体限额需核对平台设置。
+    source: https://docs.volcengine.com/docs/agentkit/agent-runtime-overview?lang=zh
+  - id: runtime-identity
+    scope: 运行时支持 IAM 角色与访问规则配置；应用团队应按实际业务范围授权。
+    source: https://docs.volcengine.com/docs/agentkit/agent-runtime-overview?lang=zh
 ---
 
 ## 背景与目标

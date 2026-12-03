@@ -24,6 +24,16 @@ status:
   source: https://cloud.tencent.com/document/product/1814/137850
   checked: '2026-12-03'
 reviewedAt: '2026-12-03'
+capabilities:
+  - id: managed-app-deployment
+    scope: 弹性部署提供稳定服务入口并管理实例；该功能处于 Beta，官方建议用于测试与 PoC。
+    source: https://cloud.tencent.com/document/product/1814/137850
+  - id: session-affinity
+    scope: 弹性部署可配置会话亲和，默认不启用；仅表示实例复用策略，不能代替业务状态管理。该功能为 Beta。
+    source: https://cloud.tencent.com/document/product/1814/137850
+  - id: replica-autoscaling
+    scope: 弹性部署可按请求负载和配置的实例容量调节后端实例；功能仍为 Beta。
+    source: https://cloud.tencent.com/document/product/1814/137850
 ---
 
 ## 背景与目标

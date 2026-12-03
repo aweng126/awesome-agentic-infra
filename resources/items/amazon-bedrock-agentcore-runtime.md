@@ -26,6 +26,16 @@ status:
   source: https://aws.amazon.com/about-aws/whats-new/2025/10/amazon-bedrock-agentcore-available/
   checked: 2026-12-03
 reviewedAt: '2026-12-03'
+capabilities:
+  - id: managed-app-deployment
+    scope: 托管开发者自有 Agent 或工具应用，框架和业务逻辑由应用团队维护。
+    source: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agents-tools-runtime.html
+  - id: execution-isolation
+    scope: microVM 计算类型提供会话级隔离；不同计算类型的运行、身份及状态边界需要分别确认。
+    source: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agents-tools-runtime.html
+  - id: filesystem-persistence
+    scope: 按计算类型提供文件系统配置，包括处于 Preview 的 microVM 会话存储、实例卷及外部文件系统。
+    source: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-filesystem-configurations.html
 ---
 
 ## 背景与目标

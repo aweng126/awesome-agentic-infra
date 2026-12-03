@@ -89,19 +89,24 @@ export const capabilityLabels = {
   'job-scaling': '批处理任务容量管理',
   'service-composition': '服务组合与部署',
   'replica-autoscaling': '服务副本自动伸缩',
+  'managed-app-deployment': '自带代码的应用托管',
+  'session-affinity': '会话亲和',
+  'release-management': '应用版本与发布管理',
+  'runtime-state-store': '应用状态存储',
+  'runtime-identity': '运行时身份配置',
 } as const;
 
 export type ResourceCapability = keyof typeof capabilityLabels;
 
 /** Capability groups describe the nature of a capability, not a project's primary topic. */
 export const capabilityGroups = [
-  { label: '运行时与编排', ids: ['workflow-definition', 'workflow-recovery', 'human-review', 'execution-events', 'session-state', 'instance-state'] },
+  { label: '运行时与编排', ids: ['workflow-definition', 'workflow-recovery', 'human-review', 'execution-events', 'session-state', 'instance-state', 'runtime-state-store'] },
   { label: '沙箱与执行环境', ids: ['execution-isolation', 'environment-lifecycle', 'environment-template', 'execution-state-preservation', 'filesystem-persistence', 'resource-limits', 'egress-policy', 'browser-session-management', 'browser-observability'] },
   { label: '记忆与上下文', ids: ['memory-extraction', 'scoped-memory', 'context-retrieval', 'temporal-graph', 'versioned-memory', 'knowledge-indexing', 'index-persistence'] },
   { label: '工具与协议', ids: ['tool-discovery', 'account-connection', 'tool-scope-control', 'mcp-tool-interface', 'browser-state-inspection'] },
   { label: '推理与模型服务', ids: ['prefill-decode-separation', 'kv-aware-routing', 'model-api-unification', 'model-endpoint-routing', 'model-usage-tracking', 'prefix-cache', 'structured-output'] },
-  { label: '部署与调度', ids: ['declarative-workload', 'event-driven-scaling', 'job-scaling', 'service-composition', 'replica-autoscaling'] },
-  { label: '安全与治理', ids: ['policy-decision', 'policy-verification', 'decision-audit', 'interaction-guardrails', 'tool-call-validation', 'workload-attestation', 'workload-identity-issuance'] },
+  { label: '部署与调度', ids: ['declarative-workload', 'event-driven-scaling', 'job-scaling', 'service-composition', 'replica-autoscaling', 'managed-app-deployment', 'session-affinity', 'release-management'] },
+  { label: '安全与治理', ids: ['policy-decision', 'policy-verification', 'decision-audit', 'interaction-guardrails', 'tool-call-validation', 'workload-attestation', 'workload-identity-issuance', 'runtime-identity'] },
   { label: '可观测性与评估', ids: ['trace-analysis', 'dataset-experiments', 'evaluation-scoring', 'dependency-instrumentation', 'otel-export'] },
 ] as const satisfies readonly { label: string; ids: readonly ResourceCapability[] }[];
 

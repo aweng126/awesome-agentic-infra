@@ -22,6 +22,16 @@ links:
 maintainer: 阿里云
 form: 基于函数计算的 Serverless Agent 云服务
 reviewedAt: '2026-12-03'
+capabilities:
+  - id: managed-app-deployment
+    scope: 基于函数计算托管自带业务逻辑的 Agent 应用，支持代码包和自定义镜像等交付方式。
+    source: https://help.aliyun.com/zh/agentrun/what-is-agentrun
+  - id: session-affinity
+    scope: 运行服务可让同一会话尽量关联同一实例；实例亲和不等同于业务状态持久化。
+    source: https://help.aliyun.com/zh/agentrun/what-is-agentrun
+  - id: release-management
+    scope: 运行时提供版本、服务端点与灰度发布能力；具体发布配置按应用类型核对。
+    source: https://help.aliyun.com/zh/agentrun/what-is-agentrun
 ---
 
 ## 背景与目标

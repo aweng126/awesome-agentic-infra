@@ -26,6 +26,16 @@ status:
   source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/release-notes
   checked: '2026-12-03'
 reviewedAt: '2026-12-03'
+capabilities:
+  - id: managed-app-deployment
+    scope: 支持来自源代码、容器镜像或 Agent 对象的托管发布；不同交付方式对语言和接口的要求不同。
+    source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/deploy-an-agent
+  - id: release-management
+    scope: 不可变 Revision 与版本间流量管理当前为 Preview；发布前应核对功能状态与可用范围。
+    source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/manage-revisions-and-traffic
+  - id: runtime-identity
+    scope: 可将 Agent 资源关联独立身份或自定义服务账号，云资源的实际访问权限由使用方管理。
+    source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/deploy-an-agent
 ---
 
 ## 背景与目标
