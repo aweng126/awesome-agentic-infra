@@ -27,6 +27,13 @@ status:
   source: https://github.com/agentscope-ai/agentscope-runtime#archive-notice
   checked: 2026-12-03
 reviewedAt: '2026-12-03'
+capabilities:
+  - id: human-review
+    scope: 2.0 开发文档中的工具权限系统可要求人工确认；实际策略应由部署方定义。
+    source: https://docs.agentscope.io/latest/en/building-blocks/permission-system/overview
+  - id: session-state
+    scope: 2.0 Agent Service 将交互历史与运行状态关联到会话；开发文档所述功能需核对实际版本。
+    source: https://docs.agentscope.io/latest/en/deploy/agent-service
 ---
 
 ## 背景与目标

@@ -27,6 +27,13 @@ status:
   source: https://github.com/microsoft/autogen
   checked: 2026-12-03
 reviewedAt: '2026-12-03'
+capabilities:
+  - id: human-review
+    scope: 历史 AgentChat API 提供用户参与交互的方式；官方仓库已归档，详见维护状态。
+    source: https://microsoft.github.io/autogen/stable/user-guide/agentchat-user-guide/tutorial/human-in-the-loop.html
+  - id: session-state
+    scope: 历史 AgentChat API 支持显式导出和加载 Agent 或 Team 状态，应用负责存储；非托管会话服务。
+    source: https://microsoft.github.io/autogen/stable/user-guide/agentchat-user-guide/tutorial/state.html
 ---
 
 ## 背景与目标

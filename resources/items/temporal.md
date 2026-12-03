@@ -25,6 +25,13 @@ maintainer: Temporal Technologies 与社区
 form: 开源持久执行平台与托管云服务
 license: MIT（服务端）
 reviewedAt: '2026-12-03'
+capabilities:
+  - id: workflow-definition
+    scope: 使用代码表达工作流定义，工作流负责流程控制，外部操作由 Activity 承担。
+    source: https://docs.temporal.io/workflows
+  - id: workflow-recovery
+    scope: 根据已保存的事件历史重建工作流执行状态，不等同于恢复进程内存快照。
+    source: https://docs.temporal.io/workflows
 ---
 
 ## 背景与目标

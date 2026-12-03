@@ -23,6 +23,10 @@ maintainer: Cloudflare 与社区
 form: 开源 SDK 与 Cloudflare 托管运行环境
 license: MIT（SDK）
 reviewedAt: '2026-12-03'
+capabilities:
+  - id: instance-state
+    scope: Agent 实例状态保存在 SQLite，并可与已连接客户端同步；实例状态并非独立业务工作流检查点。
+    source: https://developers.cloudflare.com/agents/agent-class/state/
 ---
 
 ## 背景与目标

@@ -29,6 +29,19 @@ status:
   source: https://docs.langchain.com/oss/python/releases/langgraph-v1
   checked: 2026-12-03
 reviewedAt: '2026-12-03'
+capabilities:
+  - id: workflow-definition
+    scope: 以共享状态、节点与边组织业务流程，支持确定性步骤与模型步骤组合。
+    source: https://docs.langchain.com/oss/python/langgraph/overview
+  - id: workflow-recovery
+    scope: Checkpointer 保存线程级图状态，支持恢复；实际持久化依赖配置的后端。
+    source: https://docs.langchain.com/oss/python/langgraph/persistence
+  - id: human-review
+    scope: 支持通过中断等待人工输入或状态检查，是否设置业务审批由应用决定。
+    source: https://docs.langchain.com/oss/python/langgraph/overview
+  - id: execution-events
+    scope: 提供流式执行输出与事件，供应用展示任务进展。
+    source: https://docs.langchain.com/oss/python/langgraph/overview
 ---
 
 ## 背景与目标

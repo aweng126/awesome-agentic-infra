@@ -23,6 +23,10 @@ maintainer: 火山引擎与社区
 form: 开源 Python Agent 开发工具包
 license: Apache-2.0
 reviewedAt: '2026-12-03'
+capabilities:
+  - id: session-state
+    scope: Runner 接入会话服务与可配置记忆组件；未提供状态后端时可使用内存实现，不默认跨进程持久化。
+    source: https://github.com/volcengine/veadk-python/blob/main/veadk/runner.py
 ---
 
 ## 背景与目标

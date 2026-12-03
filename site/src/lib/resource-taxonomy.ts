@@ -49,6 +49,12 @@ export const capabilityLabels = {
   'versioned-memory': '记忆版本管理',
   'knowledge-indexing': '知识数据索引',
   'index-persistence': '索引持久化',
+  'workflow-definition': '工作流定义',
+  'workflow-recovery': '工作流状态与恢复',
+  'human-review': '人工介入与确认',
+  'execution-events': '执行事件',
+  'session-state': '会话与交互状态',
+  'instance-state': '实例状态持久化',
 } as const;
 
 export type ResourceCapability = keyof typeof capabilityLabels;

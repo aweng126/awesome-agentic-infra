@@ -23,6 +23,13 @@ maintainer: Google 与社区
 form: 开源 Agent 开发工具包
 license: Apache-2.0（Python SDK）
 reviewedAt: '2026-12-03'
+capabilities:
+  - id: workflow-definition
+    scope: 官方图工作流抽象用于定义业务步骤及分支；各语言与版本的支持范围需分别核对。
+    source: https://adk.dev/graphs/
+  - id: execution-events
+    scope: 通过 Event 表达交互、动作与状态变化，应用可以读取相应执行结果。
+    source: https://adk.dev/events/
 ---
 
 ## 背景与目标

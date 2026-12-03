@@ -1,6 +1,6 @@
 ---
 name: Strands Agents（Harness SDK）
-summary: 开源的 Python / TypeScript Agent Harness SDK，提供执行循环、工具接入、上下文与会话管理等组件，并提供预装配的 Strands harness，支持快速构建和定制 Agent。
+summary: 开源的 Python / TypeScript / Rust Agent Harness SDK，提供执行循环、工具接入、上下文与会话管理等组件，并提供预装配的 Strands harness，支持快速构建和定制 Agent。
 type: project
 topic: runtime-and-orchestration
 aliases: ["Strands", "Strands Agents", "Strands Agents SDK", "Strands Harness SDK", "Strands harness", "harness-sdk"]
@@ -25,11 +25,18 @@ maintainer: Strands Agents 团队与社区
 form: 开源 Agent Harness SDK 与预装配 Harness
 license: Apache-2.0
 reviewedAt: '2026-09-28'
+capabilities:
+  - id: session-state
+    scope: Session Manager 可将消息和状态交给配置的存储后端保存，需区分持久化与内存后端。
+    source: https://strandsagents.com/docs/user-guide/sdk/agents/session-management/
+  - id: human-review
+    scope: Harness SDK 提供在特定操作之前请求人工确认的机制，具体权限策略由使用方定义。
+    source: https://strandsagents.com/docs/user-guide/sdk/agents/approve-before-acting/
 ---
 
 ## 背景与目标
 
-Strands Agents 为开发者提供构建 Agent Harness 的组件：围绕模型组织执行循环、工具、上下文和状态，让模型能够持续调用工具并推进任务。它提供 Python 与 TypeScript SDK，在应用进程中运行，开发者可以选择模型提供方及部署位置。[项目介绍](https://github.com/strands-agents/harness-sdk)
+Strands Agents 为开发者提供构建 Agent Harness 的组件：围绕模型组织执行循环、工具、上下文和状态，让模型能够持续调用工具并推进任务。官方文档提供 Python、TypeScript 和 Rust SDK 的使用说明，各语言的功能与集成支持范围需分别确认；SDK 在应用进程中运行，开发者可以选择模型提供方及部署位置。[SDK 概览](https://strandsagents.com/docs/user-guide/sdk/) · [项目介绍](https://github.com/strands-agents/harness-sdk)
 
 项目提供两个使用入口：**Strands Harness SDK** 供开发者自行组合执行循环与各项组件；**Strands harness** 在 SDK 上预装配工具、上下文管理、会话、记忆及默认指令，便于从一个可运行的 Agent 开始定制。[SDK 概览](https://strandsagents.com/docs/user-guide/sdk/) · [Harness 概览](https://strandsagents.com/docs/user-guide/harness/)
 

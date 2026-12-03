@@ -23,6 +23,19 @@ maintainer: Microsoft 与社区
 form: 开源 Agent 与工作流开发框架
 license: MIT
 reviewedAt: '2026-12-03'
+capabilities:
+  - id: workflow-definition
+    scope: 使用图 API 表达显式执行路径；Python 另有实验性函数式工作流 API。
+    source: https://learn.microsoft.com/en-us/agent-framework/concepts/workflows/
+  - id: workflow-recovery
+    scope: 图工作流在 superstep 边界保存检查点；函数式 API 的步骤缓存语义不同。
+    source: https://learn.microsoft.com/en-us/agent-framework/concepts/workflows/
+  - id: human-review
+    scope: 工作流提供请求外部人工输入的接口，应用负责业务审批和权限边界。
+    source: https://learn.microsoft.com/en-us/agent-framework/concepts/workflows/
+  - id: execution-events
+    scope: 工作流和执行器事件可用于呈现执行阶段与活动。
+    source: https://learn.microsoft.com/en-us/agent-framework/concepts/workflows/
 ---
 
 ## 背景与目标

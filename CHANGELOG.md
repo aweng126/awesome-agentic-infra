@@ -4,6 +4,7 @@
 
 ## 2026-12-03
 
+- [运行时与编排](resources/runtime-and-orchestration.md)的 8 个开发框架和 Temporal 工作流引擎建立 6 个能力维度、20 项证据记录，区分工作流、会话、实例状态与人工介入；Strands SDK 介绍补齐官方 Rust 文档信息。
 - [记忆与上下文](resources/memory-and-context.md)四个项目新增 7 个受控能力维度、10 项一手证据记录，区分记忆提取、范围划分、上下文检索、时序图、记忆版本与索引；资源库和对比页自动显示已记录项目覆盖率。
 - 可观测性与评估主题试点结构化能力：Langfuse、Phoenix 和 OpenLLMetry 的 8 项能力记录均附官方资料与适用范围，接入[资源库筛选](https://blog.kingwen.cn/awesome-agentic-infra/resources/?capability=trace-analysis)及详情页、同类方案对比；未收录的能力不视为不支持。
 - 新增 [同类方案对比](https://blog.kingwen.cn/awesome-agentic-infra/compare/)，基于资源元数据按主要角色展示定位、交付方式、许可及最近核验日期；资源详情页提供同类资源入口，不引入质量排名。
