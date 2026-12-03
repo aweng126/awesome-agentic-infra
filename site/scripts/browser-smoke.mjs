@@ -149,6 +149,24 @@ try {
   await evaluate('document.querySelector("[data-search-close]").click()');
   await waitFor(() => evaluate('!document.querySelector("#search-dialog").open'), 'dialog closes');
   assert.equal(await evaluate('document.activeElement.hasAttribute("data-search-open")'), true, 'Search restores focus');
+  // On a short mobile viewport, this guide's first diagram is below the fold.
+  await viewport(375, 420);
+  await navigate('notes/agentic-infra-overview/');
+  const deferred = await evaluate(`(() => { const code=document.querySelector('pre > code.language-mermaid'); return {top:code.parentElement.getBoundingClientRect().top, height:innerHeight, rendered:document.querySelectorAll('.mermaid-diagram').length, engine:performance.getEntriesByType('resource').some(item=>item.name.includes('mermaid.core'))}; })()`);
+  assert.ok(deferred.top > deferred.height + 160, 'Test diagram starts outside the prefetch margin');
+  assert.equal(deferred.rendered,0);
+  assert.equal(deferred.engine,false,'Mermaid engine is not requested before a diagram is near the viewport');
+  await evaluate('document.querySelector("pre > code.language-mermaid").parentElement.scrollIntoView({block:"center",behavior:"instant"})');
+  await waitFor(() => evaluate('document.querySelectorAll(".mermaid-diagram svg").length===1'), 'visible diagram renders', 25_000);
+  assert.equal(await evaluate('document.querySelectorAll(".diagram-source pre > code.language-mermaid").length'),1);
+  assert.equal(await evaluate('document.querySelector(".mermaid-diagram").tabIndex'),0);
+  assert.equal(await evaluate('performance.getEntriesByType("resource").some(item=>item.name.includes("mermaid.core"))'),true);
+  const oldDiagram = await evaluate('document.querySelector(".mermaid-diagram svg").id');
+  await evaluate('document.querySelector(".theme-toggle").click()');
+  await waitFor(() => evaluate(`document.querySelector(".mermaid-diagram svg").id !== ${JSON.stringify(oldDiagram)}`), 'already viewed diagram follows theme');
+  assert.equal(await evaluate('document.querySelectorAll(".diagram-source").length'),1);
+  report.push('diagram import deferred until viewport');
+  await viewport(375, 720);
   await navigate('notes/agentic-infra-reference-architecture/');
   await noOverflow('reference architecture');
   const tables = await evaluate(`[...document.querySelectorAll('.prose-table-scroll')].map(t=>({focus:t.tabIndex,width:t.clientWidth,scroll:t.scrollWidth,columns:[...t.querySelectorAll('thead th')].every(c=>c.scope==='col')}))`);

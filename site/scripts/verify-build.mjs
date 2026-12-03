@@ -97,6 +97,32 @@ for(const [file,document] of documents){
     assert.ok(canonical, `${relative}: canonical URL is present`);
     if (relative !== '404.html') assert.equal(canonical, absolute(pagePath), `${relative}: canonical uses the configured page URL`);
     assert.equal(document.querySelector('meta[property="og:url"]')?.getAttribute('content'), canonical, `${relative}: Open Graph URL matches the canonical`);
+    assert.equal(document.querySelector('meta[property="og:locale"]')?.getAttribute('content'), 'zh_CN');
+    assert.equal(document.querySelector('meta[name="twitter:description"]')?.getAttribute('content'), document.querySelector('meta[name="description"]')?.getAttribute('content'));
+    assert.equal(document.querySelector('meta[name="twitter:image"]')?.getAttribute('content'), document.querySelector('meta[property="og:image"]')?.getAttribute('content'));
+    const ld = [...document.querySelectorAll('script[type="application/ld+json"]')];
+    if (relative === '404.html') {
+      assert.equal(document.querySelector('meta[name="robots"]')?.getAttribute('content'), 'noindex, follow');
+      assert.equal(ld.length, 0, 'Error page does not advertise indexable structured content');
+    } else {
+      assert.equal(ld.length, 1, `${relative}: one structured metadata graph`);
+      const graph = JSON.parse(ld[0].textContent)['@graph'];
+      const website = graph.find(node => node['@type'] === 'WebSite');
+      const page = graph.find(node => node['@type'] === 'WebPage');
+      assert.equal(website?.url, absolute(base));
+      assert.equal(page?.url, canonical);
+      assert.equal(page?.inLanguage, 'zh-CN');
+      assert.equal(page?.description, document.querySelector('meta[name="description"]').getAttribute('content'));
+      assert.equal(page?.isPartOf?.['@id'], website?.['@id']);
+      if (page.breadcrumb) {
+        const crumbs = graph.find(node => node['@id'] === page.breadcrumb['@id']);
+        const items = crumbs.itemListElement;
+        assert.equal(items[0].item, absolute(base));
+        assert.equal(items.at(-1).item, canonical);
+        assert.deepEqual(items.map(item => item.position), items.map((_, index) => index + 1));
+        for (const item of items) await verifyLocalUrl(item.item, `${relative}: structured breadcrumb`);
+      }
+    }
     assert.equal(document.querySelector('meta[property="og:image"]')?.getAttribute('content'), absolute(`${base}social-card.png`), `${relative}: Open Graph uses the shared absolute PNG URL`);
     assert.equal(document.querySelector('meta[property="og:image:width"]')?.getAttribute('content'), '1200', `${relative}: sharing image width is declared`);
     assert.equal(document.querySelector('meta[property="og:image:height"]')?.getAttribute('content'), '630', `${relative}: sharing image height is declared`);
@@ -483,6 +509,11 @@ for (const resource of catalog) {
   assert.ok(topic.getElementById(resource.anchor).querySelector(`a[href="${expectedPath}"]`), `${resource.slug}: existing topic entry links to its introduction`);
   const page = documents.get(path.join(root, 'resources', resource.slug, 'index.html'));
   assert.ok(page?.querySelector('main.resource-profile'), `${resource.slug}: detail page uses the resource layout`);
+  const schemaGraph = JSON.parse(page.querySelector('script[type="application/ld+json"]').textContent)['@graph'];
+  const pageSchema = schemaGraph.find(node => node['@type'] === 'WebPage');
+  assert.equal(pageSchema.lastReviewed, resource.reviewedAt, `${resource.slug}: only the recorded content review date appears in metadata`);
+  assert.deepEqual(schemaGraph.find(node => node['@type'] === 'BreadcrumbList').itemListElement.map(crumb => crumb.item),
+    [absolute(base), absolute(`${base}resources/`), absolute(expectedPath)]);
   const capabilitySection = page.querySelector('.profile-capabilities');
   assert.equal(Boolean(capabilitySection), Boolean(resource.capabilities?.length), `${resource.slug}: omit unrecorded capability sections`);
   for (const capability of resource.capabilities ?? []) {

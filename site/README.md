@@ -34,6 +34,12 @@ npm run preview
 
 前三个命令分别执行 Astro / TypeScript 检查、内容处理测试和静态构建。`test:browser` 使用已安装的 Chrome / Chromium 及独立临时配置，检查 320–1440px 的真实浏览器布局、键盘与触控相关交互、搜索和表格滚动；需要指定安装路径时设置 `CHROME_BIN`。默认在本机临时服务器测试构建产物，`npm run test:browser -- --live` 可复核正式站点；不会使用已有浏览器会话。Pages 工作流在发布前也执行浏览器冒烟测试。最后一个命令用于查看 `dist/` 中的构建结果，访问地址同样保留 `/awesome-agentic-infra/` 前缀。构建目录和依赖目录由本地或 CI 生成，不需要提交。
 
+## 图表与页面索引
+
+Mermaid 示意图沿用 Markdown 源码；浏览器接近图表视口时才加载绘制引擎。主题切换只更新已请求的图表，图示源码在绘制完成后仍可展开；失败时保留源码。浏览器冒烟测试验证初始请求、滚动绘制及主题切换。
+
+页面规范地址和站点地图与页面实际路径一致；输出 [WebSite](https://schema.org/WebSite) / [WebPage](https://schema.org/WebPage) JSON-LD，资料页的最近内容核验日期作为 lastReviewed，资源详情与导览依据可见面包屑生成 BreadcrumbList。不会推断作者、评分或修改日期。404 与旧主题跳转页使用 noindex，页内查询筛选保留资源库的规范路径。
+
 ## 更新内容
 
 | 修改目标 | 编辑位置 |

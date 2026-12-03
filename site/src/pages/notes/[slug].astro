@@ -21,7 +21,8 @@ const resourceLink = relatedTopic
   : { href: sitePath('resources/'), title: '搜索与筛选全部资源', label: '前往资源库' };
 ---
 
-<SiteLayout title={note.title} description={note.description} active="guides">
+<SiteLayout title={note.title} description={note.description} active="guides"
+  breadcrumbs={[{name:'首页',href:sitePath()},{name:'资源导览',href:sitePath('notes/')},{name:note.title,href:sitePath(`notes/${note.slug}/`)}]}>
   <DocumentView
     title={note.title}
     kind="note"
