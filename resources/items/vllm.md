@@ -25,6 +25,13 @@ maintainer: vLLM 团队与社区
 form: 开源模型推理库与在线服务引擎
 license: Apache-2.0
 reviewedAt: '2026-12-03'
+capabilities:
+  - id: prefix-cache
+    scope: 自动前缀缓存允许共享相同输入前缀的请求复用已保留的 KV 状态；不替代发送对话上下文。
+    source: https://docs.vllm.ai/en/latest/features/automatic_prefix_caching/
+  - id: structured-output
+    scope: 提供 JSON Schema、正则等结构约束，输出结构符合约束不代表内容准确或业务操作获准。
+    source: https://docs.vllm.ai/en/latest/features/structured_outputs/
 ---
 
 ## 背景与目标

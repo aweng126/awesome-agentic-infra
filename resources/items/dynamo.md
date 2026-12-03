@@ -5,7 +5,7 @@ type: project
 topic: inference-and-model-serving
 aliases: ["NVIDIA Dynamo"]
 keywords: ["分布式推理", "KV cache", "缓存路由", "Prefill Decode 分离", "NIXL", "KVBM"]
-role: inference-engine
+role: inference-orchestration
 delivery: self-hosted
 url: https://github.com/ai-dynamo/dynamo
 anchor: resource-dynamo
@@ -25,6 +25,13 @@ maintainer: NVIDIA 与 Dynamo 社区
 form: 开源分布式模型推理服务框架
 license: Apache-2.0
 reviewedAt: '2026-12-03'
+capabilities:
+  - id: prefill-decode-separation
+    scope: 在支持的推理后端上协调独立的 Prefill 和 Decode 工作进程池；不直接实现模型计算。
+    source: https://docs.nvidia.com/dynamo/latest/knowledge-base/overview
+  - id: kv-aware-routing
+    scope: 依据可复用的 KV 状态和工作进程负载选择后端，取决于实际后端及部署支持。
+    source: https://docs.nvidia.com/dynamo/latest/knowledge-base/concepts/system-architecture/kv-aware-routing
 ---
 
 ## 背景与目标

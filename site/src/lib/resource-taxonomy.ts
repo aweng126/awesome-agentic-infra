@@ -13,6 +13,7 @@ export const roleLabels = {
   'tool-integration': '工具集成',
   'tool-server': '工具服务',
   'inference-engine': '推理引擎',
+  'inference-orchestration': '分布式推理服务编排',
   'model-gateway': '模型网关',
   'hosted-runtime': '托管运行平台',
   'workload-orchestration': '工作负载管理',
@@ -55,6 +56,13 @@ export const capabilityLabels = {
   'execution-events': '执行事件',
   'session-state': '会话与交互状态',
   'instance-state': '实例状态持久化',
+  'prefill-decode-separation': 'Prefill / Decode 分离',
+  'kv-aware-routing': 'KV 缓存感知路由',
+  'model-api-unification': '统一模型接口',
+  'model-endpoint-routing': '模型端点路由',
+  'model-usage-tracking': '模型用量与费用记录',
+  'prefix-cache': '推理前缀缓存',
+  'structured-output': '结构化输出约束',
 } as const;
 
 export type ResourceCapability = keyof typeof capabilityLabels;
@@ -63,6 +71,7 @@ export type ResourceCapability = keyof typeof capabilityLabels;
 export const capabilityGroups = [
   { label: '运行时与编排', ids: ['workflow-definition', 'workflow-recovery', 'human-review', 'execution-events', 'session-state', 'instance-state'] },
   { label: '记忆与上下文', ids: ['memory-extraction', 'scoped-memory', 'context-retrieval', 'temporal-graph', 'versioned-memory', 'knowledge-indexing', 'index-persistence'] },
+  { label: '推理与模型服务', ids: ['prefill-decode-separation', 'kv-aware-routing', 'model-api-unification', 'model-endpoint-routing', 'model-usage-tracking', 'prefix-cache', 'structured-output'] },
   { label: '可观测性与评估', ids: ['trace-analysis', 'dataset-experiments', 'evaluation-scoring', 'dependency-instrumentation', 'otel-export'] },
 ] as const satisfies readonly { label: string; ids: readonly ResourceCapability[] }[];
 

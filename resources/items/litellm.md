@@ -25,6 +25,16 @@ maintainer: BerriAI 与 LiteLLM 社区
 form: 开源多模型 SDK 与 AI 网关；另有企业功能
 license: 核心 MIT；litellm/enterprise 目录采用单独许可
 reviewedAt: '2026-12-03'
+capabilities:
+  - id: model-api-unification
+    scope: SDK 或网关提供统一模型访问接口；各模型提供方的请求类型和参数支持范围仍有区别。
+    source: https://docs.litellm.ai/docs/
+  - id: model-endpoint-routing
+    scope: Router 将逻辑模型映射到配置的实际部署并提供请求分配与失败处理；不是推理工作进程调度。
+    source: https://docs.litellm.ai/docs/routing
+  - id: model-usage-tracking
+    scope: 网关提供模型调用用量、费用记录与查询，可用字段和价格依据需结合实际模型和配置确认。
+    source: https://docs.litellm.ai/docs/proxy/cost_tracking
 ---
 
 ## 背景与目标
