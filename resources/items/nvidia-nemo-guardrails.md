@@ -23,6 +23,13 @@ maintainer: NVIDIA NeMo 团队与社区
 form: 开源 LLM 应用检查与控制库
 license: Apache-2.0（Python 库）
 reviewedAt: '2026-12-03'
+capabilities:
+  - id: interaction-guardrails
+    scope: 通过配置的输入、检索、对话和输出检查处理应用内容；实际覆盖取决于检查规则和运行引擎。
+    source: https://docs.nvidia.com/nemo/guardrails/about-nemo-guardrails-library/rail-types
+  - id: tool-call-validation
+    scope: Execution Rails 可对工具调用、参数及结果进行检查；身份认证与真实业务授权应由独立控制负责。
+    source: https://docs.nvidia.com/nemo/guardrails/about-nemo-guardrails-library/rail-types
 ---
 
 ## 背景与目标

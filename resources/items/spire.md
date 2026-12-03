@@ -27,6 +27,13 @@ status:
   source: https://github.com/spiffe/spire
   checked: 2026-12-03
 reviewedAt: '2026-12-03'
+capabilities:
+  - id: workload-attestation
+    scope: 使用节点与工作负载证明，将实际运行的软件进程与登记的身份条件关联；依赖受支持的环境与证明插件。
+    source: https://spiffe.io/docs/latest/spire-about/spire-concepts/
+  - id: workload-identity-issuance
+    scope: 向符合身份条件的工作负载交付可验证的 SVID 身份材料，供服务间认证；不直接决定业务操作权限。
+    source: https://spiffe.io/docs/latest/spire-about/spire-concepts/
 ---
 
 ## 背景与目标

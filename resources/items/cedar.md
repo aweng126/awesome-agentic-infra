@@ -23,6 +23,13 @@ maintainer: Cedar 项目维护者与社区
 form: 开源授权策略语言与评估库
 license: Apache-2.0
 reviewedAt: '2026-12-03'
+capabilities:
+  - id: policy-decision
+    scope: 根据主体、动作、资源、上下文及应用策略计算授权结果；实际放行或拒绝由接入方负责。
+    source: https://docs.cedarpolicy.com/auth/authorization.html
+  - id: policy-verification
+    scope: 根据 Schema 验证策略中实体类型、动作及属性等是否一致，不能代替业务权限评审。
+    source: https://docs.cedarpolicy.com/policies/validation.html
 ---
 
 ## 背景与目标

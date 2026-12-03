@@ -27,6 +27,16 @@ status:
   source: https://www.openpolicyagent.org/docs
   checked: 2026-12-03
 reviewedAt: '2026-12-03'
+capabilities:
+  - id: policy-decision
+    scope: 根据结构化输入、策略与数据评估授权规则；将决策与实际业务执行分别管理。
+    source: https://www.openpolicyagent.org/docs
+  - id: policy-verification
+    scope: 提供 Rego 策略测试能力，使用代表性业务数据验证允许与拒绝条件。
+    source: https://www.openpolicyagent.org/docs/policy-testing
+  - id: decision-audit
+    scope: 启用决策日志后可为策略查询记录决策及相关元数据；日志中的敏感信息需按授权范围处理。
+    source: https://www.openpolicyagent.org/docs/management-decision-logs
 ---
 
 ## 背景与目标

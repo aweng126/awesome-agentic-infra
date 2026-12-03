@@ -63,6 +63,13 @@ export const capabilityLabels = {
   'model-usage-tracking': '模型用量与费用记录',
   'prefix-cache': '推理前缀缓存',
   'structured-output': '结构化输出约束',
+  'policy-decision': '授权策略决策',
+  'policy-verification': '策略验证与测试',
+  'decision-audit': '策略决策审计',
+  'interaction-guardrails': '交互内容检查',
+  'tool-call-validation': '工具调用检查',
+  'workload-attestation': '工作负载身份验证',
+  'workload-identity-issuance': '工作负载身份证明签发',
 } as const;
 
 export type ResourceCapability = keyof typeof capabilityLabels;
@@ -72,6 +79,7 @@ export const capabilityGroups = [
   { label: '运行时与编排', ids: ['workflow-definition', 'workflow-recovery', 'human-review', 'execution-events', 'session-state', 'instance-state'] },
   { label: '记忆与上下文', ids: ['memory-extraction', 'scoped-memory', 'context-retrieval', 'temporal-graph', 'versioned-memory', 'knowledge-indexing', 'index-persistence'] },
   { label: '推理与模型服务', ids: ['prefill-decode-separation', 'kv-aware-routing', 'model-api-unification', 'model-endpoint-routing', 'model-usage-tracking', 'prefix-cache', 'structured-output'] },
+  { label: '安全与治理', ids: ['policy-decision', 'policy-verification', 'decision-audit', 'interaction-guardrails', 'tool-call-validation', 'workload-attestation', 'workload-identity-issuance'] },
   { label: '可观测性与评估', ids: ['trace-analysis', 'dataset-experiments', 'evaluation-scoring', 'dependency-instrumentation', 'otel-export'] },
 ] as const satisfies readonly { label: string; ids: readonly ResourceCapability[] }[];
 
