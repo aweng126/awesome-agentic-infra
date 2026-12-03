@@ -59,7 +59,7 @@ AX 当前接口为 `v1alpha1`，核心概念与规范仍在演进，见 [项目�
 | --- | --- | --- | --- | --- |
 | 阿里云 | [AgentCore](../resources/items/alibaba-cloud-agentcore.md) | 智能体构建与治理平台 | 多种构建方式、已有 Agent 接入、模型与工具集成、团队协作和运行管理 | [产品概述](https://help.aliyun.com/zh/agentcore/agentcore-product-overview) |
 | 阿里云 | [AgentRun](../resources/items/alibaba-cloud-agentrun.md) | Serverless Agent 基础设施平台 | Agent 托管、沙箱、模型治理、工具管理与观测集成 | [产品概述](https://help.aliyun.com/zh/agentrun/what-is-agentrun) |
-| 火山引擎（字节跳动） | [AgentKit Runtime](../resources/items/volcengine-agentkit-runtime.md) | AgentKit 中的 Agent 运行托管服务 | 多框架接入、代码包或镜像部署、弹性伸缩、会话服务配套 | [Runtime 概述](https://docs.volcengine.com/docs/agentkit/Agent_runtime_overview?lang=zh) |
+| 火山引擎（字节跳动） | [AgentKit Runtime](../resources/items/volcengine-agentkit-runtime.md) | AgentKit 中的 Agent 运行托管服务 | 多框架接入、代码包或镜像部署、弹性伸缩、会话服务配套 | [Runtime 概述](https://docs.volcengine.com/docs/agentkit/agent-runtime-overview?lang=zh) |
 | AWS | [Amazon Bedrock AgentCore Runtime](../resources/items/amazon-bedrock-agentcore-runtime.md) | AgentCore 中的 Agent 与工具托管服务 | 多框架与多模型支持、microVM V2 快照启动或 Instances、会话存储、身份与观测集成 | [Runtime 概述](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agents-tools-runtime.html) |
 | Google Cloud | [Agent Runtime](../resources/items/google-cloud-agent-runtime.md) | Gemini Enterprise Agent Platform 中的托管运行服务 | ADK 等框架接入、部署与伸缩、观测，以及配套的会话、记忆与反馈服务 | [产品与组件概览](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale) |
 | Microsoft Azure | [Foundry Hosted Agents](../resources/items/microsoft-foundry-hosted-agents.md) | Foundry Agent Service 中的自定义代码托管服务 | 自带代码与框架部署、弹性运行、会话文件与独立 State Store、身份管理 | [产品概述](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/hosted-agents) |

@@ -21,6 +21,7 @@ links:
     url: https://agentcore.console.aliyun.com
 maintainer: 阿里云
 form: Agent 构建、托管与治理云平台
+reviewedAt: '2026-12-03'
 ---
 
 ## 背景与目标
@@ -29,8 +30,8 @@ form: Agent 构建、托管与治理云平台
 
 ## 核心能力
 
-- **多种 Agent 接入方式**：支持直接配置托管 Harness、编写高代码 Agent，以及纳管已有 Agent，适应不同的开发起点。
-- **复用能力资产**：统一管理模型连接、凭证、Skill 和 MCP 工具，将业务能力绑定到 Agent。
+- **多种 Agent 接入方式**：支持直接配置托管 Harness、编写高代码 Agent，以及纳管已有 Agent，适应不同的开发起点。另有外部 Agent 注册模式，基本概念文档仍标明待上线，应与已有纳管方式区分。
+- **复用配置与能力资产**：统一管理模型连接、凭证、Skill 和 MCP 工具，将业务能力绑定到 Agent，也可以通过配置模板复用同类 Agent 的设置。
 - **团队协作**：通过 Team 组织多个 Agent，并为 Agent 配置角色与子 Agent。
 - **统一管理**：围绕工作空间组织资源、身份权限和观测入口，减少在多个系统之间分别维护配置的工作。
 
@@ -40,7 +41,7 @@ form: Agent 构建、托管与治理云平台
 
 Workspace 是资源的组织边界；Agent 是执行任务的单元；Team 则描述 Agent 之间的组织关系。模型连接保存供应商端点与访问配置，连接下的模型记录可供 Agent 选择的能力。Skill 和 MCP 工具作为可复用资产，为 Agent 增加业务操作入口。
 
-因此，使用平台既可以从创建一个托管 Agent 开始，也可以从整理已有 Agent 与工具开始。Workspace 支持按项目或业务线拆分，并可配置 VPC 连接，具体创建步骤见 [Workspace 指南](https://help.aliyun.com/zh/agentcore/manage-workspace)。
+因此，使用平台既可以从创建一个托管 Agent 开始，也可以从整理已有 Agent 与工具开始。Workspace 支持按项目或业务线拆分，并可配置 VPC 连接；存储可由平台账号或用户账号承载的 OSS 提供，另可开启 Skill 正式发布前的安全扫描。具体创建步骤见 [Workspace 指南](https://help.aliyun.com/zh/agentcore/manage-workspace)。
 
 ## 使用场景与接入方式
 

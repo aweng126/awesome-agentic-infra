@@ -4,6 +4,7 @@
 
 ## 2026-12-03
 
+- 复核四个国内托管运行平台：补充阿里云 AgentCore 的 Workspace 存储与发布治理、AgentRun 的伸缩和模型代理、腾讯云 Agent Runtime 的 Beta 地域及配置边界，更新火山引擎 AgentKit Runtime 的生态组件与文档入口。
 - 更新 [Amazon Bedrock AgentCore Runtime](resources/items/amazon-bedrock-agentcore-runtime.md) 的 microVM V2 快照启动与会话存储边界、[Google Cloud Agent Runtime](resources/items/google-cloud-agent-runtime.md) 的长任务和反馈服务，以及 [Foundry Hosted Agents](resources/items/microsoft-foundry-hosted-agents.md) 的状态存储、会话与启动快照区别。
 - 完成[工具与协议](resources/tools-and-protocols.md)主题复核：更新 Composio 会话文档入口、会话策略与授权范围说明，补充 Playwright MCP 和 CLI/Skills 的定位差异及安全边界。
 - 完成[可观测性与评估](resources/observability-and-evaluation.md)主题复核和方案定位导读，更新 Langfuse v4 数据模型及 Beta 扩展能力、OpenLLMetry 与遥测规范的关系、Phoenix PXI 辅助分析与独立许可边界。
