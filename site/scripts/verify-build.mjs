@@ -282,6 +282,10 @@ await verifyLocalUrl(searchIndexPath, 'Global search index');
 for (const item of searchItems.filter(item => !item.external)) await verifyLocalUrl(item.url, `Search: ${item.title}`);
 const sourcesPage = documents.get(path.join(root, 'sources/index.html'));
 assert.ok(sourcesPage, 'The information-source directory is generated');
+const feedConfig = JSON.parse(await readFile(new URL('../update-feeds.json', import.meta.url), 'utf8'));
+const feedBySource = new Map(feedConfig.map(feed => [feed.sourceUrl, feed.feedUrl]));
+assert.equal(sourcesPage.querySelector('[data-feed-count]')?.textContent, String(feedConfig.length), 'Source page displays the configured feed count');
+assert.equal(sourcesPage.querySelectorAll('.source-subscribe').length, feedConfig.length, 'Only source directory entries with configured feeds offer subscriptions');
 const sourceGroups = [];
 for (const node of parser.parse(await readFile('../SOURCES.md', 'utf8')).children) {
   if (node.type === 'heading' && node.depth === 2) sourceGroups.push({ title: textContent(node), entries: [] });
@@ -309,6 +313,12 @@ for (const [index, group] of sourceGroups.entries()) {
     assert.equal(link.getAttribute('target'), '_blank', `${entry.name}: external source opens a new tab`);
     assert.ok(link.getAttribute('rel').split(/\s+/u).includes('noopener'), `${entry.name}: external source isolates the opener`);
     assert.equal(row.querySelector('p')?.textContent, entry.description, `${entry.name}: reading reason matches Markdown`);
+    const subscription = row.querySelector('.source-subscribe');
+    assert.equal(subscription?.getAttribute('href'), feedBySource.get(entry.url), `${entry.name}: subscription matches the official feed configuration`);
+    if (subscription) {
+      assert.equal(subscription.getAttribute('target'), '_blank');
+      assert.ok(subscription.getAttribute('rel').split(/\s+/u).includes('noopener'));
+    }
     const matches = searchItems.filter(item => item.external && item.url === entry.url);
     assert.equal(matches.length, 1, `${entry.name}: global search includes the source exactly once`);
     assert.equal(matches[0].title, entry.name, `${entry.name}: search uses the source name`);

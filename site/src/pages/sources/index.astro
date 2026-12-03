@@ -1,9 +1,13 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import Icon from '../../components/Icon.astro';
-import { getSources, sitePath, repoUrl } from '../../lib/content';
+import { getSources, getResources, sitePath, repoUrl } from '../../lib/content';
+import { validateFeedConfigs } from '../../lib/update-discovery';
+import feedConfig from '../../../update-feeds.json';
 
-const sources = await getSources();
+const [sources, resources] = await Promise.all([getSources(), getResources()]);
+const feeds = validateFeedConfigs(feedConfig, sources.groups.flatMap(group => group.entries), resources.map(resource => resource.slug));
+const feedsBySource = new Map(feeds.map(feed => [feed.sourceUrl, feed]));
 ---
 
 <SiteLayout title={sources.title} description={sources.description} active="sources">
@@ -12,6 +16,7 @@ const sources = await getSources();
       <p class="eyebrow">SOURCES TO FOLLOW</p>
       <h1>{sources.title}<span class="accent-dot">。</span></h1>
       <p>{sources.description}</p>
+      <p class="source-feed-note"><strong data-feed-count>{feeds.length}</strong> 个信息源已登记 RSS / Atom 订阅入口，同时用于定期发现候选更新。候选需人工复核后方可收录，本站不自动发布源站内容。</p>
     </header>
 
     <nav class="source-navigation" aria-label="信息源分类">
@@ -30,7 +35,12 @@ const sources = await getSources();
                   <Icon name="external" size={13} />
                   <span class="sr-only">（新窗口）</span>
                 </a>
-                <p>{source.description}</p>
+                <div class="source-description">
+                  <p>{source.description}</p>
+                  {feedsBySource.has(source.url) && <a class="source-subscribe" href={feedsBySource.get(source.url)!.feedUrl} target="_blank" rel="noopener noreferrer" aria-label={`订阅 ${source.name} 官方 RSS 或 Atom（新窗口）`}>
+                    官方 RSS / Atom <Icon name="external" size={12}/>
+                  </a>}
+                </div>
               </li>
             ))}
           </ul>
@@ -49,7 +59,9 @@ const sources = await getSources();
   .sources-page { max-width: 1000px; margin: 0 auto; padding: 56px 36px 72px; }
   .sources-heading .eyebrow { margin-bottom: 15px; }
   .sources-heading h1 { font-size: clamp(30px, 4vw, 42px); line-height: 1.4; letter-spacing: -.045em; }
-  .sources-heading > p:last-child { max-width: 720px; margin-top: 16px; color: var(--muted); font-size: 14px; line-height: 1.9; }
+  .sources-heading > p { max-width: 720px; margin-top: 16px; color: var(--muted); font-size: 14px; line-height: 1.9; }
+  .sources-heading .source-feed-note { padding: 10px 13px; margin-top: 15px; background: var(--surface-alt); border: 1px solid var(--line); border-radius: 6px; font-size: 12px; }
+  .source-feed-note strong { color: var(--text); }
   .source-navigation { display: flex; flex-wrap: wrap; gap: 5px 23px; margin-top: 25px; padding-bottom: 25px; color: var(--muted); font-size: 12px; }
   .source-navigation a { padding-block: 5px; }
   .source-navigation a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 5px; }
@@ -67,6 +79,9 @@ const sources = await getSources();
   .source-name :global(svg) { align-self: center; color: var(--muted); }
   .source-name:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
   .source-list p { min-width: 0; color: var(--muted); font-size: 13px; line-height: 1.9; overflow-wrap: anywhere; }
+  .source-description { min-width: 0; }
+  .source-subscribe { display: inline-flex; align-items: center; gap: 5px; margin-top: 5px; color: var(--accent); font-size: 11px; line-height: 1.8; }
+  .source-subscribe:hover { text-decoration: underline; text-underline-offset: 3px; }
   .sources-footer { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 28px; font-size: 12px; }
   .sources-footer a:first-child { color: var(--accent); }
   .sources-footer a:last-child { color: var(--muted); }
@@ -74,7 +89,7 @@ const sources = await getSources();
   .sources-footer a > span[aria-hidden] { margin-left: 5px; }
   @media (max-width: 600px) {
     .sources-page { padding: 38px 20px 54px; }
-    .sources-heading > p:last-child { font-size: 13px; }
+    .sources-heading > p { font-size: 13px; }
     .source-navigation { column-gap: 17px; margin-top: 19px; padding-bottom: 18px; }
     .source-group { padding-top: 23px; }
     .source-group + .source-group { margin-top: 11px; }
