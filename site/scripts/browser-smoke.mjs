@@ -1,5 +1,7 @@
 // Optional real-browser regression suite for the repository's own static build.
 // It uses a fresh temporary Chrome profile; it does not connect to a user's browser.
+import { gzipSync } from 'node:zlib';
+import { measureSearch } from './measure-search.mjs';
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { createServer } from 'node:http';
@@ -10,7 +12,8 @@ import { setTimeout as delay } from 'node:timers/promises';
 
 const { base, origin } = JSON.parse(await readFile(new URL('../site.config.json', import.meta.url), 'utf8'));
 const live = process.argv.slice(2).includes('--live');
-if (process.argv.slice(2).some(arg => arg !== '--live')) throw new Error('Usage: npm run test:browser -- [--live]');
+const measure = process.argv.includes('--measure-search');
+if (process.argv.slice(2).some(arg => !['--live', '--measure-search'].includes(arg))) throw new Error('Usage: npm run test:browser -- [--live] [--measure-search]');
 const candidates = [process.env.CHROME_BIN, '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
   '/usr/bin/google-chrome', '/usr/bin/google-chrome-stable', '/usr/bin/chromium'].filter(Boolean);
 let chrome;
@@ -44,7 +47,12 @@ try {
         if (file !== root && !file.startsWith(root + path.sep)) { res.writeHead(404).end(); return; }
         if ((await stat(file)).isDirectory()) file = path.join(file, 'index.html');
         const bytes = await readFile(file);
-        res.writeHead(200, { 'Content-Type': mime[path.extname(file)] ?? 'application/octet-stream' }).end(bytes);
+        const headers = { 'Content-Type': mime[path.extname(file)] ?? 'application/octet-stream' };
+        if (measure && /\b(?:html|json)$/.test(path.extname(file)) && req.headers['accept-encoding']?.includes('gzip')) {
+          res.writeHead(200, {...headers, 'Content-Encoding':'gzip'}).end(gzipSync(bytes));
+        } else {
+          res.writeHead(200, headers).end(bytes);
+        }
       } catch { res.writeHead(404).end(); }
     });
     await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
@@ -261,6 +269,7 @@ try {
   await command('Input.dispatchKeyEvent', { type:'keyDown', key:'Enter', code:'Enter', windowsVirtualKeyCode:13 });
   await command('Input.dispatchKeyEvent', { type:'keyUp', key:'Enter', code:'Enter', windowsVirtualKeyCode:13 });
   await waitFor(() => evaluate('document.activeElement.id==="main-content"'), 'skip-link focuses main');
+  if (measure) await measureSearch({ viewport, navigate, command, evaluate });
   console.log('Browser smoke passed:', report.join(' · '), '| mobile nav, search/IME/focus, table overflow and keyboard skip tested');
 } finally {
   client?.close();

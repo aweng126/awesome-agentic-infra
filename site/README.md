@@ -186,3 +186,7 @@ npm run updates:discover -- --source qwen-code --days 7
 每周候选队列按审阅状态、关联项目（或信息源）和发布渠道归组。首次发现与上次见过的候选分别显示，预发布版本集中排列。报告 JSON 为每条候选提供 `url` 和 `fingerprint`。编辑核对原文后，在 `site/editorial-decisions.json` 记录这两个值、`status`（`follow` 待跟进或 `skip` 已略过）以及 `reason`。正式收录状态取自 INDUSTRY.md。标题或订阅时间变化会重新进入待复核组，由编辑判断正文改动。原址静默修改正文仍依赖人工巡检。
 
 本地在同一输出目录重跑会复用 `seen.json`。每周任务通过 Actions 缓存接续上次可用快照，缓存过期时从当前窗口重新建立基线。已提交的人工决定可跨窗口保留。
+
+## 移动搜索性能基线
+
+在 `site` 下运行 `npm run build`，再运行 `npm run test:browser -- --measure-search`。隔离 Chrome 使用 375 × 720 CSS 像素视口，按本机 CPU 和回环网络速度运行。五次重新加载均关闭浏览器网络缓存，本地测试服务器对 HTML 和 JSON 使用 gzip。输出每次测量和中位数。字节数取浏览器报告的压缩响应体大小，首次打开计时到结果进入 DOM，输入计时从派发 `mem0` 输入事件到对应首项进入 DOM。
