@@ -308,6 +308,35 @@ for (const [index, group] of sourceGroups.entries()) {
 }
 assert.equal(searchItems.find(item => item.title === '主题导航')?.url, defaultTopicPath, 'Search opens topic content directly');
 assert.equal(searchItems.find(item => item.title === '关联基础设施')?.url, servingPath, 'Related-infrastructure search opens the Serving content directly');
+const compare = documents.get(path.join(root, 'compare/index.html'));
+assert.ok(compare?.querySelector('main.comparison'), 'Comparison page is generated');
+assert.equal(explorer.querySelector('.comparison-entry')?.getAttribute('href'), `${base}compare/`, 'Resource library links to comparisons');
+assert.equal(searchItems.filter(item => item.url === `${base}compare/`).length, 1, 'Search includes the comparison entry once');
+const roles = new Map();
+for (const resource of catalog.filter(item => item.type === 'project' && item.role)) {
+  if (!roles.has(resource.role)) roles.set(resource.role, []);
+  roles.get(resource.role).push(resource);
+}
+const comparableRoles = new Map([...roles].filter(([, members]) => members.length >= 2));
+const expectedGroupIds = new Set([...comparableRoles.keys()].map(role => `role-${role}`));
+assert.deepEqual(new Set([...compare.querySelectorAll('.comparison-group')].map(group => group.id)), expectedGroupIds, 'Only roles with multiple projects are compared');
+assert.deepEqual(new Set([...compare.querySelectorAll('.comparison-index a')].map(link => link.getAttribute('href').slice(1))), expectedGroupIds, 'Comparison index covers each group');
+for (const [role, members] of comparableRoles) {
+  const group = compare.getElementById(`role-${role}`);
+  const rows = [...group.querySelectorAll('tbody tr')];
+  assert.equal(rows.length, members.length, `${role}: comparison table has every project once`);
+  assert.deepEqual(new Set(rows.map(row => row.getAttribute('data-resource'))), new Set(members.map(item => item.slug)), `${role}: group membership matches the catalog`);
+  assert.equal(group.querySelector('.comparison-group-heading a')?.getAttribute('href'), `${base}resources/?type=project&role=${role}`);
+  for (const member of members) {
+    const row = group.querySelector(`[data-resource="${member.slug}"]`);
+    const expectedPath = member.hasProfile ? `${base}resources/${member.slug}/` : `${base}topics/${member.topic}/#${member.anchor}`;
+    assert.equal(row.querySelector('.comparison-name')?.getAttribute('href'), expectedPath);
+    assert.equal(row.querySelector('.comparison-name')?.textContent, member.name);
+    assert.equal(row.querySelector('.comparison-source')?.getAttribute('href'), member.url);
+    assert.equal(row.querySelector('.comparison-license')?.textContent, member.license ?? '尚未记录');
+    assert.equal(row.querySelector('.comparison-review time')?.getAttribute('datetime') ?? null, member.reviewedAt ?? null);
+  }
+}
 for (const resource of catalog) {
   const card = explorer.getElementById(`${resource.topic}-${resource.anchor}`);
   assert.ok(card, `${resource.slug}: catalog record has a resource card`);
@@ -324,6 +353,16 @@ for (const resource of catalog) {
   assert.ok(topic.getElementById(resource.anchor).querySelector(`a[href="${expectedPath}"]`), `${resource.slug}: existing topic entry links to its introduction`);
   const page = documents.get(path.join(root, 'resources', resource.slug, 'index.html'));
   assert.ok(page?.querySelector('main.resource-profile'), `${resource.slug}: detail page uses the resource layout`);
+  const comparable = resource.type === 'project' && comparableRoles.has(resource.role);
+  const related = page.querySelector('.related-resources');
+  assert.equal(Boolean(related), comparable, `${resource.slug}: related resources only appear for comparable projects`);
+  if (comparable) {
+    const members = [...compare.getElementById(`role-${resource.role}`).querySelectorAll('tbody tr')];
+    const expectedPeers = members.filter(row => row.getAttribute('data-resource') !== resource.slug).slice(0, 3)
+      .map(row => row.querySelector('.comparison-name').getAttribute('href'));
+    assert.deepEqual([...related.querySelectorAll('li a')].map(link => link.getAttribute('href')), expectedPeers, `${resource.slug}: related entries are other same-role projects in catalog order`);
+    assert.equal(related.querySelector('.related-compare')?.getAttribute('href'), `${base}compare/#role-${resource.role}`);
+  }
   assert.equal(page.querySelector('h1').textContent.trim(), resource.name, `${resource.slug}: detail title uses catalog data`);
   assert.ok(resource.bodyHeadings.length > 0, `${resource.slug}: introduction declares substantive sections`);
   assert.deepEqual([...page.querySelectorAll('.profile-body h2')].map((node) => node.textContent.trim()), resource.bodyHeadings,

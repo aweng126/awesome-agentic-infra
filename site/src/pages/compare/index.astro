@@ -1,0 +1,81 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import Icon from '../../components/Icon.astro';
+import { getResources, resourcePath, sitePath } from '../../lib/content';
+import { comparableGroups } from '../../lib/resource-comparison';
+import { deliveryLabels } from '../../lib/resource-taxonomy';
+
+const groups = comparableGroups(await getResources());
+const count = groups.reduce((sum, group) => sum + group.resources.length, 0);
+---
+<SiteLayout title="同类方案对比" description="按资源主要角色比较 Agent 基础设施方案的功能定位、交付形态、许可证与最近核验日期。" active="resources">
+  <main id="main-content" class="container comparison">
+    <header class="page-heading">
+      <p class="eyebrow">COMPARE BY ROLE</p>
+      <h1>同类方案对比<span class="accent-dot">。</span></h1>
+      <p>按资源主要角色浏览 {groups.length} 类、{count} 个项目，比较定位、交付方式和许可；每项连接原始资源介绍。</p>
+    </header>
+    <p class="comparison-intro">同组表示主要职责相同，不代表功能等价、兼容或质量排名。表格按资源目录顺序展示；未记录的字段显示为“尚未记录”。产品的实际版本、许可条款与地区可用性请以官方资料及具体部署方式为准。<a href={sitePath('resources/')}>返回资源库 <Icon name="arrow" size={14}/></a></p>
+    <nav class="comparison-index" aria-labelledby="comparison-index-title" id="comparison-index">
+      <h2 id="comparison-index-title">选择资源角色</h2>
+      <ul>{groups.map(group => <li><a href={`#role-${group.role}`}>{group.label}<span>{group.resources.length}</span></a></li>)}</ul>
+    </nav>
+    {groups.map(group => (
+      <section class="comparison-group" id={`role-${group.role}`} aria-labelledby={`title-${group.role}`}>
+        <div class="comparison-group-heading">
+          <h2 id={`title-${group.role}`}>{group.label} <span>{group.resources.length} 项</span></h2>
+          <a href={sitePath(`resources/?type=project&role=${group.role}`)}>在资源库筛选 <Icon name="arrow" size={14}/></a>
+        </div>
+        <div class="table-wrap" role="region" aria-labelledby={`title-${group.role}`} tabindex="0">
+          <table>
+            <thead><tr><th scope="col">方案</th><th scope="col">主要定位</th><th scope="col">交付形态</th><th scope="col">许可证 / 条款</th><th scope="col">最近核验</th></tr></thead>
+            <tbody>{group.resources.map(resource => <tr data-resource={resource.slug}>
+              <th scope="row"><a class="comparison-name" href={resourcePath(resource)}>{resource.name}</a><span class="comparison-topic">{resource.topicZhTitle}</span><a class="comparison-source" href={resource.url} target="_blank" rel="noopener noreferrer">官方来源 <Icon name="external" size={12}/><span class="sr-only">（新窗口）</span></a></th>
+              <td class="comparison-description">{resource.description}</td>
+              <td><strong class="comparison-delivery">{resource.delivery ? deliveryLabels[resource.delivery] : '尚未记录'}</strong>{resource.form && <p>{resource.form}</p>}</td>
+              <td class="comparison-license">{resource.license ?? '尚未记录'}</td>
+              <td class="comparison-review">{resource.reviewedAt ? <time datetime={resource.reviewedAt}>{resource.reviewedAt}</time> : '尚未记录'}</td>
+            </tr>)}</tbody>
+          </table>
+        </div>
+        <a class="return-index" href="#comparison-index">返回角色目录 ↑</a>
+      </section>
+    ))}
+  </main>
+</SiteLayout>
+
+<style>
+  .comparison { padding-bottom: 64px; }
+  .comparison-intro { font-size: 13px; line-height: 1.85; color: var(--muted); max-width: 900px; }
+  .comparison-intro a { display: inline-flex; align-items: center; gap: 5px; color: var(--accent); margin-left: 8px; }
+  .comparison-index { margin: 28px 0 42px; padding: 20px; background: var(--surface-alt); border: 1px solid var(--line); border-radius: var(--radius); scroll-margin-top: 130px; }
+  .comparison-index h2 { font-size: 15px; margin-bottom: 14px; }
+  .comparison-index ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .comparison-index a { display: inline-flex; align-items: center; gap: 10px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 6px; color: var(--accent); background: var(--surface); font-size: 12px; }
+  .comparison-index a:hover { border-color: var(--accent); }
+  .comparison-index a span { color: var(--muted); font-size: 10px; }
+  .comparison-group { margin-bottom: 44px; scroll-margin-top: 130px; }
+  .comparison-group-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 14px; margin-bottom: 14px; }
+  .comparison-group h2 { font-size: 22px; line-height: 1.4; }
+  .comparison-group h2 span { font-size: 11px; font-weight: 400; color: var(--muted); }
+  .comparison-group-heading > a, .return-index { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; color: var(--accent); }
+  .comparison a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .table-wrap { max-width: 100%; overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; }
+  .table-wrap:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  table { border-collapse: collapse; width: 100%; min-width: 780px; background: var(--surface); text-align: left; font-size: 12px; line-height: 1.7; }
+  thead { background: var(--surface-alt); }
+  th, td { padding: 12px 14px; vertical-align: top; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+  tbody tr:last-child > * { border-bottom: 0; }
+  th[scope="row"] { width: 20%; font-weight: 500; }
+  td:nth-child(2) { width: 35%; }
+  td:nth-child(3) { width: 23%; }
+  td:nth-child(4) { width: 14%; }
+  .comparison-name { font-weight: 600; color: var(--accent); font-size: 13px; }
+  .comparison-topic { display: block; color: var(--muted); font-size: 11px; }
+  .comparison-source { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; color: var(--muted); margin-top: 6px; }
+  .comparison-delivery { display: block; margin-bottom: 4px; font-weight: 600; }
+  td p { color: var(--muted); }
+  .comparison-review { white-space: nowrap; }
+  .return-index { margin-top: 12px; }
+  @media (max-width: 760px) { .comparison-group h2 { font-size: 19px; } .comparison-index { padding: 16px; } }
+</style>
