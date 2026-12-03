@@ -42,6 +42,8 @@ capabilities:
 
 Amazon Bedrock AgentCore Runtime 是 AWS 提供的 Agent 与工具托管环境，面向把本地 Agent 代码部署为可调用服务的需求。它支持 LangGraph、Strands 等框架，也接受自定义 Agent；模型可以来自 Amazon Bedrock 或其他提供方。Runtime 主要承担执行环境和会话托管，应用继续决定 Agent 的业务逻辑。[产品概览](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agents-tools-runtime.html)
 
+注意区分 **AgentCore Runtime** 和 **AgentCore harness**：Runtime 负责应用部署及会话执行环境，后者提供托管的 Agent 执行循环、默认配置和上下文管理，并使用 Runtime 作为底层执行环境。AWS 于 2026 年 11 月介绍了基于 Strands harness 的托管默认能力及生命周期检查机制；这些属于 Harness 服务的能力，不应直接记作任意自带代码的 Runtime 应用已具备的能力。[官方更新](https://aws.amazon.com/blogs/machine-learning/amazon-bedrock-agentcore-harness-adds-strands-harness-defaults-built-in-tools-and-lifecycle-hooks/)
+
 ## 核心能力
 
 - **运行托管**：部署 Agent 或工具服务，提供调用入口，并管理运行资源和会话生命周期。

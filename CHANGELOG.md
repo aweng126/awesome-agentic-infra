@@ -4,6 +4,9 @@
 
 ## 2026-12-03
 
+- [行业动态](INDUSTRY.md)补充 Cloudflare 站点检索、SageMaker HyperPod 全局推理网关和 AgentCore Harness 更新三条经原文核验的进展；在 [AgentCore Runtime](resources/items/amazon-bedrock-agentcore-runtime.md) 介绍中明确 Runtime 与托管 Harness 的职责区别。
+- [AgentBench](resources/items/agentbench.md) 与 [τ-bench](resources/items/tau-bench.md) 新增独立论文导读，比较跨环境任务能力、真实业务结果验证及重复运行可靠性，说明指标与评估边界；既有资源定位和标识不变。
+
 - [资源库](https://blog.kingwen.cn/awesome-agentic-infra/resources/)与资源详情新增收藏、取消收藏，支持[我的收藏](https://blog.kingwen.cn/awesome-agentic-infra/resources/?favorites=1)和其他条件组合筛选；收藏仅保存在当前浏览器，无需登录，不上传个人收藏数据。
 - 图表示意图改为接近视口时才加载 Mermaid 并绘制，已浏览图表随主题更新，保留可展开源码及键盘滚动；补充页面结构化元数据、社交分享信息及 404 禁止索引，项目最近核验日期与真实导航路径同步输出。
 - 改善移动端与无障碍阅读：当前导航项自动横向显现，搜索支持中文输入法组合输入并适配小屏可滚动对话框，提升次级文字对比度、触控区域和跳到正文的键盘焦点；Markdown 表格保留语义并提供独立键盘滚动区域。

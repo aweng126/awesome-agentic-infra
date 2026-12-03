@@ -21,8 +21,8 @@
 
 ## Papers
 
-- <a id="resource-agentbench"></a> [AgentBench: Evaluating LLMs as Agents](https://arxiv.org/abs/2308.03688)（2024，ICLR；预印本首发于 2023 年）— 在多种交互环境中评估 LLM 作为 Agent 的能力，提供环境接口、任务执行与评测流程。附 [官方实现](https://github.com/THUDM/AgentBench)。
-- <a id="resource-tau-bench"></a> [τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains](https://arxiv.org/abs/2406.12045)（2025，ICLR；预印本首发于 2024 年）— 评估用户交互、工具调用和领域规则约束下的任务完成情况，涵盖工具执行结果与重复运行的一致性。附 [官方实现](https://github.com/sierra-research/tau-bench)。
+- <a id="resource-agentbench"></a> [AgentBench: Evaluating LLMs as Agents](https://arxiv.org/abs/2308.03688)（2024，ICLR；预印本首发于 2023 年）— 在多种交互环境中评估 LLM 作为 Agent 的能力，提供环境接口、任务执行与评测流程。附 [官方实现](https://github.com/THUDM/AgentBench)。 [论文导读](items/agentbench.md)
+- <a id="resource-tau-bench"></a> [τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains](https://arxiv.org/abs/2406.12045)（2025，ICLR；预印本首发于 2024 年）— 评估用户交互、工具调用和领域规则约束下的任务完成情况，涵盖工具执行结果与重复运行的一致性。附 [官方实现](https://github.com/sierra-research/tau-bench)。 [论文导读](items/tau-bench.md)
 
 ## Specifications
 
