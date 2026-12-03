@@ -1,7 +1,7 @@
 import { appendFile, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { getSources } from '../src/lib/content';
+import { getSources, getIndustry } from '../src/lib/content';
 import { loadResourceCatalog } from '../src/lib/resource-catalog';
 import { auditResource } from '../src/lib/resource-audit';
 import { collectCandidates, parseUpdateFeed, renderDiscoveryMarkdown, summarizeDiscovery, validateFeedConfigs, type FeedResult } from '../src/lib/update-discovery';
@@ -28,7 +28,7 @@ for (let index = 0; index < args.length; index++) {
   } else throw new Error(`Unknown option: ${flag}`);
 }
 const repositoryRoot = fileURLToPath(new URL('../../', import.meta.url));
-const [directory, catalog] = await Promise.all([getSources(), loadResourceCatalog(repositoryRoot)]);
+const [directory, catalog, industry] = await Promise.all([getSources(), loadResourceCatalog(repositoryRoot), getIndustry()]);
 const feeds = validateFeedConfigs(config, directory.groups.flatMap(group => group.entries), catalog.map(item => item.slug));
 for (const id of selected) if (!feeds.some(feed => feed.id === id)) throw new Error(`Unknown configured feed: ${id}`);
 const resources = await Promise.all(catalog.map(async item => auditResource(await readFile(`${repositoryRoot}/${item.sourcePath}`, 'utf8'), item.slug)));
@@ -48,7 +48,8 @@ for (const source of feeds) {
   }
 }
 const generatedAt = new Date().toISOString();
-const report = collectCandidates(results, resources, generatedAt, options.days, options.offline ? 'offline' : 'online');
+const published = industry.editions.flatMap(edition => edition.items.map(item => ({ source: item.source, editionDate: edition.date })));
+const report = collectCandidates(results, resources, generatedAt, options.days, options.offline ? 'offline' : 'online', published);
 const summary = summarizeDiscovery(report);
 const markdown = renderDiscoveryMarkdown(report);
 const outDir = resolve(options.outDir);

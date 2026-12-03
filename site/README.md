@@ -6,7 +6,7 @@
 
 项目站点继承账号个人站点的自定义域名 `blog.kingwen.cn`，原地址 `https://aweng126.github.io/awesome-agentic-infra/` 会跳转到上述地址。这是 [GitHub Pages 的域名继承规则](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/about-custom-domains-and-github-pages#using-a-custom-domain-across-multiple-repositories)。本仓库的 **Custom domain** 保持为空即可，路径前缀仍为 `/awesome-agentic-infra/`。
 
-站点在构建时读取根目录的 `resources/`、`notes/`、`CHANGELOG.md` 和 `CONTRIBUTING.md`。日常整理资源或修改导览时，直接编辑这些 Markdown 文件即可，GitHub 文档和网页共用一份内容。
+站点在构建时读取根目录的 `resources/`、`notes/`、`SOURCES.md`、`INDUSTRY.md`、`CHANGELOG.md` 和 `CONTRIBUTING.md`。日常整理资源或修改导览时，直接编辑这些 Markdown 文件即可，GitHub 文档和网页共用一份内容。
 
 ## 本地开发
 
@@ -127,11 +127,17 @@ npm run updates:discover -- --source qwen-code --days 7
 
 配置在 [update-feeds.json](update-feeds.json)，每条必须对照 [信息源](../SOURCES.md) 中的已登记官网及现有资源 ID；没有可靠 RSS / Atom 的入口仍可人工阅读。仅请求已登记的公开 HTTPS 订阅 URL，不跟随重定向，不访问候选文章正文。限制网络超时与响应大小。仅解析标题、链接、发布时间（或更新时间）并拒绝不符合配置来源范围的记录。
 
-报告默认保存至 `reports/update-discovery/report.md`、`report.json`，可用 `--out-dir` 指定其他位置。按规范化 URL 去重，保留来源、明确配置的资源关联和已有资源引用；相同资源的线索合并统计。日期未提供的条目单独标记，超出窗口的记录不进入候选；源读取失败会显式进入报告。新链接只是未被现有资源引用的线索，既不代表新发布，也不代表适合收录。短期连续运行的时间窗口可能重叠，不能以候选条数计算本周期唯一行业事件。
+报告默认保存至 `reports/update-discovery/report.md`、`report.json`，可用 `--out-dir` 指定其他位置。按规范化 URL 去重，保留来源、明确配置的资源关联和已有资源引用；相同资源的线索合并统计。日期未提供的条目单独标记，超出窗口的记录不进入候选；源读取失败会显式进入报告。新链接只是未被现有资源引用的线索，既不代表新发布，也不代表适合收录。短期连续运行的时间窗口可能重叠，不能以候选条数计算本周期唯一行业事件。 已发表的行业动态会按原文 URL 标记收录日期，不再计为新链接。
 
 [候选发现工作流](../.github/workflows/update-discovery.yml) 每周二 03:10 UTC（北京时间 11:10）独立运行，也可手动调整 1–90 天窗口。任务仅持有仓库读取权限；Markdown / JSON 附件保存 30 天。即便部分源访问失败，报告也保留错误状态；全部源均无法读取时结果标记为失败。工作流不提交文件、不创建 Issue、不发送消息，也不属于 Pages 发布任务。信息源页面显示相同配置的官方订阅入口；构建只校验配置，不联网收集候选。
 
 编辑者先查报告中的资源关联与已有引用，打开原始一手资料人工复核，确认是否有实质性变化、是否符合收录范围。如果需修改资源，按贡献指南同步索引、更新相关内容与核验日期，并完整测试和发布；不适合收录的线索不进入站点。这样避免把标题或版本号变化直接当作事实更新。
+
+### 行业动态
+
+经过筛选的技术进展保存在 [INDUSTRY.md](../INDUSTRY.md)，使用 `## YYYY-MM-DD` 表示本站核验收录日期；每条采用 `- [标题](官方原文URL) · 原文发布日期 · [主题名称](resources/主题.md) — 摘要及关注点`。主题必须为现有主题、原文为已登记官方来源的 HTTPS 链接且不能重复，原文日期不得晚于收录日期。构建校验格式、日期、来源范围及链接，不读取候选报告、不联网验证原文事实；人工必须对照正文，特别注意 RSS 更新日期与原始发布日期的差异。
+
+独立页面 `/industry/` 展示收录日期及原文日期，首页仅选取最近一期最多三条，搜索可直接定位到稳定条目锚点。源文章标题或更新日期变化不是自动发布依据，行业动态不纳入项目资源统计，也不替代本站更新日志。
 
 ### 维护更新日志
 

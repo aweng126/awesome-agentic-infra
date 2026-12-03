@@ -1,0 +1,71 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import Icon from '../../components/Icon.astro';
+import { getIndustry, sitePath, repoUrl } from '../../lib/content';
+const digest = await getIndustry();
+---
+<SiteLayout title={digest.title} description={digest.description} active="industry">
+  <main id="main-content" class="container industry-page">
+    <header class="page-heading">
+      <p class="eyebrow">EDITORIAL BRIEFING</p>
+      <h1>{digest.title}<span class="accent-dot">。</span></h1>
+      <p>{digest.description}</p>
+    </header>
+    <nav class="industry-navigation" aria-label="行业动态相关资源">
+      <a href={sitePath('sources/')}>查看官方信息源 <Icon name="arrow" size={14}/></a>
+      <a href={sitePath('changelog/')}>本站更新日志 <Icon name="arrow" size={14}/></a>
+    </nav>
+    <nav class="industry-edition-index" aria-label="收录日期">
+      <strong>按收录日期</strong>
+      {digest.editions.map(edition => <a href={`#${edition.id}`}>{edition.date} · {edition.items.length} 条</a>)}
+    </nav>
+    {digest.editions.map(edition => <section class="industry-edition" id={edition.id} aria-labelledby={`title-${edition.id}`}>
+      <div class="edition-heading">
+        <h2 id={`title-${edition.id}`}><time datetime={edition.date}>{edition.date}</time></h2>
+        <span>本站核验收录 · {edition.items.length} 条</span>
+      </div>
+      <div class="industry-items">
+        {edition.items.map(item => <article class="industry-item" id={item.id}>
+          <div class="industry-item-meta">
+            <a class="industry-topic" href={sitePath(`topics/${item.topic}/`)}>{item.topicLabel}</a>
+            <span>原文发布 <time datetime={item.sourceDate}>{item.sourceDate}</time></span>
+          </div>
+          <h3>{item.title}</h3>
+          <p>{item.summary}</p>
+          <div class="industry-item-links">
+            <a class="industry-source" href={item.source} target="_blank" rel="noopener noreferrer">官方原文 <Icon name="external" size={13}/><span class="sr-only">（新窗口）</span></a>
+            <a href={sitePath(`resources/?topic=${item.topic}`)}>查看相关主题资源 <Icon name="arrow" size={13}/></a>
+            <a class="industry-permalink" href={`#${item.id}`}>本条链接</a>
+          </div>
+        </article>)}
+      </div>
+    </section>)}
+    <p class="industry-endnote">内容来自人工核对官方原文后的简要整理。<a href={`${repoUrl}/edit/main/INDUSTRY.md`} target="_blank" rel="noopener noreferrer">在 GitHub 补充或修正 <Icon name="external" size={12}/><span class="sr-only">（新窗口）</span></a></p>
+  </main>
+</SiteLayout>
+
+<style>
+  .industry-page { max-width: 1000px; padding-bottom: 70px; }
+  .industry-page .page-heading > p:last-child { max-width: 740px; }
+  .industry-navigation, .industry-edition-index { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; font-size: 12px; }
+  .industry-navigation { color: var(--accent); margin-bottom: 24px; }
+  .industry-navigation a, .industry-item-links a { display: inline-flex; align-items: center; gap: 6px; }
+  .industry-edition-index { padding: 15px 18px; background: var(--surface-alt); border: 1px solid var(--line); border-radius: 7px; color: var(--muted); }
+  .industry-edition-index a { color: var(--accent); }
+  .industry-edition { margin-top: 34px; scroll-margin-top: 135px; }
+  .edition-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 20px; margin-bottom: 12px; }
+  .edition-heading h2 { font-size: 21px; font-family: var(--font-mono); }
+  .edition-heading span { color: var(--muted); font-size: 11px; }
+  .industry-item { margin-bottom: 13px; padding: 18px 21px; border: 1px solid var(--line); border-radius: 7px; background: var(--surface); scroll-margin-top: 135px; }
+  .industry-item:target { border-color: var(--accent); }
+  .industry-item-meta { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px 14px; color: var(--muted); font-size: 11px; }
+  .industry-topic { padding: 3px 8px; border-radius: 5px; background: var(--accent-soft); color: var(--accent); font-weight: 550; }
+  .industry-item h3 { font-size: 17px; line-height: 1.6; margin-top: 10px; overflow-wrap: anywhere; }
+  .industry-item > p { font-size: 13px; line-height: 1.9; color: var(--muted); margin-top: 8px; }
+  .industry-item-links { display: flex; flex-wrap: wrap; gap: 10px 17px; margin-top: 13px; font-size: 12px; color: var(--accent); }
+  .industry-item-links .industry-permalink { color: var(--muted); }
+  .industry-page a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .industry-endnote { color: var(--muted); font-size: 12px; line-height: 1.8; margin-top: 30px; }
+  .industry-endnote a { display: inline-flex; align-items: center; gap: 5px; color: var(--accent); }
+  @media (max-width: 760px) { .industry-item { padding: 15px; } .edition-heading h2 { font-size: 18px; } }
+</style>

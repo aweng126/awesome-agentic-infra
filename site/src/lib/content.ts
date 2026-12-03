@@ -13,6 +13,7 @@ import type { Root as HtmlRoot } from 'hast';
 import { topics } from './topic-metadata';
 import siteConfig from '../../site.config.json';
 import changelogLegacy from './changelog-legacy.json';
+import { parseIndustry } from './industry';
 import type { ResourceRole, ResourceDelivery } from './resource-taxonomy';
 export { resourceIntroLabel } from './resource-taxonomy';
 import { loadResourceCatalog, parseResourceDocument, syncTopicMarkdown, type CatalogResource, type ResourceLink, type ResourceStatus, type CapabilityEvidence } from './resource-catalog';
@@ -226,6 +227,7 @@ export function rewriteMarkdownUrl(url: string, sourcePath: string): string | nu
   if (/^CONTRIBUTING\.md$/iu.test(localPath)) return `${sitePath('contributing/')}${suffix}`;
   if (/^CHANGELOG\.md$/iu.test(localPath)) return `${sitePath('changelog/')}${suffix}`;
   if (/^SOURCES\.md$/iu.test(localPath)) return `${sitePath('sources/')}${suffix}`;
+  if (/^INDUSTRY\.md$/iu.test(localPath)) return `${sitePath('industry/')}${suffix}`;
   if (/^notes\/README\.md$/iu.test(localPath)) return `${sitePath('notes/')}${suffix}`;
 
   const profile = localPath.match(/^resources\/items\/([a-z0-9]+(?:-[a-z0-9]+)*)\.md$/u);
@@ -537,6 +539,11 @@ export function parseSources(markdown: string): SourceDirectory {
 
 export async function getSources(): Promise<SourceDirectory> {
   return parseSources(await readFile(`${repositoryRoot}/SOURCES.md`, 'utf8'));
+}
+
+export async function getIndustry() {
+  const [markdown, sources] = await Promise.all([readFile(`${repositoryRoot}/INDUSTRY.md`, 'utf8'), getSources()]);
+  return parseIndustry(markdown, sources.groups.flatMap(group => group.entries));
 }
 
 function noteDescription(tree: MarkdownRoot): string {

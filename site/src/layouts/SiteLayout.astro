@@ -3,7 +3,7 @@ import '../styles/global.css';
 import Icon from '../components/Icon.astro';
 import { sitePath, repoUrl } from '../lib/content';
 import siteConfig from '../../site.config.json';
-interface Props { title: string; description?: string; active?: 'home' | 'guides' | 'topics' | 'resources' | 'sources' | 'changelog' | 'contributing'; }
+interface Props { title: string; description?: string; active?: 'home' | 'guides' | 'topics' | 'resources' | 'sources' | 'industry' | 'changelog' | 'contributing'; }
 const { title, description = siteConfig.description, active = 'home' } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const navigation = [
@@ -12,6 +12,7 @@ const navigation = [
   { id: 'topics', label: '主题导航', href: sitePath('topics/runtime-and-orchestration/') },
   { id: 'resources', label: '资源库', href: sitePath('resources/') },
   { id: 'sources', label: '信息源', href: sitePath('sources/') },
+  { id: 'industry', label: '行业动态', href: sitePath('industry/') },
   { id: 'changelog', label: '更新日志', href: sitePath('changelog/') },
 ];
 
@@ -74,7 +75,7 @@ const navigation = [
 <style>
   @media (min-width: 901px) and (max-width: 1150px) {
     .header-inner { gap: 18px; }
-    .desktop-nav { gap: 16px; font-size: 13px; }
+    .desktop-nav { gap: 13px; font-size: 13px; }
     .search-trigger kbd { display: none; }
   }
   @media (max-width: 900px) {

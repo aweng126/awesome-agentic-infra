@@ -26,6 +26,7 @@ export interface Candidate extends FeedEntry {
   sources: string[];
   resourceHints: string[];
   referencedBy: string[];
+  publishedEdition?: string;
 }
 export interface DiscoveryReport {
   generatedAt: string;
@@ -135,7 +136,8 @@ export function parseUpdateFeed(xml: string, source: FeedSource): { entries: Fee
   return { entries, invalid };
 }
 
-export function collectCandidates(results: readonly FeedResult[], resources: readonly AuditResource[], generatedAt: string, days: number, mode: DiscoveryReport['mode']): DiscoveryReport {
+export function collectCandidates(results: readonly FeedResult[], resources: readonly AuditResource[], generatedAt: string, days: number, mode: DiscoveryReport['mode'],
+  published: readonly { source: string; editionDate: string }[] = []): DiscoveryReport {
   const now = Date.parse(generatedAt);
   if (!Number.isFinite(now) || !Number.isInteger(days) || days < 1 || days > 90) throw new Error('Invalid discovery window.');
   const cutoff = now - days * 86_400_000;
@@ -148,6 +150,7 @@ export function collectCandidates(results: readonly FeedResult[], resources: rea
     }
   }
   const candidates = new Map<string, Candidate>();
+  const publishedByUrl = new Map(published.map(item => [canonicalUpdateUrl(item.source), item.editionDate]));
   let outsideWindow = 0, futureDated = 0, duplicateEntries = 0;
   for (const feed of results) {
     if (feed.state !== 'ok') continue;
@@ -167,7 +170,8 @@ export function collectCandidates(results: readonly FeedResult[], resources: rea
         continue;
       }
       candidates.set(entry.url, { ...entry, sources: [feed.source.id], resourceHints: [...feed.source.resourceSlugs],
-        referencedBy: [...(referenced.get(entry.url) ?? [])].sort() });
+        referencedBy: [...(referenced.get(entry.url) ?? [])].sort(),
+        ...(publishedByUrl.has(entry.url) ? { publishedEdition: publishedByUrl.get(entry.url) } : {}) });
     }
   }
   const ordered = [...candidates.values()].sort((a, b) => (b.date ?? '').localeCompare(a.date ?? '') || a.url.localeCompare(b.url));
@@ -179,8 +183,9 @@ export function summarizeDiscovery(report: DiscoveryReport) {
     configured: report.sources.length, fetched: report.sources.filter(source => source.state === 'ok').length,
     failed: report.sources.filter(source => source.state === 'needs-review').length,
     notRequested: report.sources.filter(source => source.state === 'not-requested').length,
-    newLinks: report.candidates.filter(candidate => !candidate.referencedBy.length).length,
-    existingLinks: report.candidates.filter(candidate => candidate.referencedBy.length).length,
+    newLinks: report.candidates.filter(candidate => !candidate.referencedBy.length && !candidate.publishedEdition).length,
+    existingLinks: report.candidates.filter(candidate => candidate.referencedBy.length && !candidate.publishedEdition).length,
+    publishedLinks: report.candidates.filter(candidate => candidate.publishedEdition).length,
     undated: report.candidates.filter(candidate => !candidate.date).length,
     duplicates: report.duplicateEntries, invalidEntries: report.sources.reduce((n, source) => n + source.invalid, 0),
     outsideWindow: report.outsideWindow, futureDated: report.futureDated,
@@ -198,7 +203,7 @@ export function renderDiscoveryMarkdown(report: DiscoveryReport): string {
     `生成时间：${report.generatedAt} · 回看 ${report.days} 天 · ${report.mode === 'offline' ? '离线配置校验' : '在线收集'}`, '',
     '**本报告不是已核验行业动态。** 仅收集标题、来源链接、发布时间或更新时间；不访问候选正文、不自动更新资源与核验日期、不发布内容。', '',
     `- 已读取 ${summary.fetched}/${summary.configured} 个订阅源；待处理错误 ${summary.failed}；未请求 ${summary.notRequested}。`,
-    `- 新链接 ${summary.newLinks}；已引用链接 ${summary.existingLinks}；无日期 ${summary.undated}；去重 ${summary.duplicates}。`,
+    `- 新链接 ${summary.newLinks}；已引用链接 ${summary.existingLinks}；已收录行业动态 ${summary.publishedLinks}；无日期 ${summary.undated}；去重 ${summary.duplicates}。`,
     `- 超出时间范围 ${summary.outsideWindow}；异常未来日期 ${summary.futureDated}；不符合来源范围或格式的条目 ${summary.invalidEntries}。`,
     '', '## 来源状态', '',
     ...report.sources.map(({source, state, invalid, reason}) =>
@@ -216,14 +221,15 @@ export function renderDiscoveryMarkdown(report: DiscoveryReport): string {
     ...[...resourceCounts].sort(([a], [b]) => a.localeCompare(b)).map(([slug, count]) => `- ${slug}：${count} 条`),
     `- 未关联具体资源：${unmatched} 条`);
   for (const [title, candidates] of [
-    ['新链接（待判断是否收录）', report.candidates.filter(candidate => !candidate.referencedBy.length)],
-    ['已有引用（核对是否有实质变化）', report.candidates.filter(candidate => candidate.referencedBy.length)],
+    ['新链接（待判断是否收录）', report.candidates.filter(candidate => !candidate.referencedBy.length && !candidate.publishedEdition)],
+    ['已有引用（核对是否有实质变化）', report.candidates.filter(candidate => candidate.referencedBy.length && !candidate.publishedEdition)],
+    ['已收录行业动态（避免重复发布）', report.candidates.filter(candidate => candidate.publishedEdition)],
   ] as const) {
     lines.push('', `## ${title}`, '');
     if (!candidates.length) lines.push('本次没有记录；不能据此判断源站没有更新。');
     for (const candidate of candidates) {
       const date = candidate.date ? `${candidate.date.slice(0, 10)}（${candidate.dateKind === 'published' ? '发布' : '更新'}）` : '日期未提供';
-      lines.push(`- ${date} · [${escapeText(candidate.title)}](<${candidate.url}>) · 来源：${candidate.sources.join('、')}${candidate.resourceHints.length ? ` · 关联线索：${candidate.resourceHints.join('、')}` : ''}${candidate.referencedBy.length ? ` · 已引用：${candidate.referencedBy.join('、')}` : ''}`);
+      lines.push(`- ${date} · [${escapeText(candidate.title)}](<${candidate.url}>) · 来源：${candidate.sources.join('、')}${candidate.resourceHints.length ? ` · 关联线索：${candidate.resourceHints.join('、')}` : ''}${candidate.referencedBy.length ? ` · 已引用：${candidate.referencedBy.join('、')}` : ''}${candidate.publishedEdition ? ` · 收录日期：${candidate.publishedEdition}` : ''}`);
     }
   }
   return `${lines.join('\n')}\n`;

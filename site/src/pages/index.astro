@@ -2,11 +2,12 @@
 import SiteLayout from '../layouts/SiteLayout.astro';
 import Icon from '../components/Icon.astro';
 import InfrastructureMap from '../components/InfrastructureMap.astro';
-import { getTopics, getResources, getNotes, getChangelog, groupTopics, resourceGuideLabel, sitePath, topicScopeLabels } from '../lib/content';
+import { getTopics, getResources, getNotes, getChangelog, getIndustry, groupTopics, resourceGuideLabel, sitePath, topicScopeLabels } from '../lib/content';
 const topics = await getTopics();
 const resources = await getResources();
 const updates = await getChangelog();
 const recentChanges = updates.slice(0, 3);
+const latestIndustry = (await getIndustry()).editions[0];
 const projectProfileCount = resources.filter((resource) => resource.type === 'project' && resource.hasProfile).length;
 const topicGroups = groupTopics(topics);
 const primaryTopics = topicGroups.find((group) => group.id === 'primary')?.topics ?? [];
@@ -104,6 +105,18 @@ const topicIcons: Record<string, string> = {
         ))}
       </aside>
     </section>
+    {latestIndustry && <section class="industry-preview container" aria-labelledby="industry-preview-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">INDUSTRY BRIEFING</p><h2 id="industry-preview-title">行业动态<span class="accent-dot">。</span></h2><p class="industry-preview-description">选读经过原文核验的技术进展 · <time datetime={latestIndustry.date}>{latestIndustry.date}</time> 收录</p></div>
+        <a class="inline-link" href={sitePath('industry/')}>查看全部动态 <Icon name="arrow" size={17}/></a>
+      </div>
+      <ul class="industry-preview-list">
+        {latestIndustry.items.slice(0, 3).map(item => <li>
+          <div><span>{item.topicLabel}</span> · <time datetime={item.sourceDate}>{item.sourceDate}</time></div>
+          <a href={sitePath(`industry/#${item.id}`)}>{item.title} <Icon name="arrow" size={14}/></a>
+        </li>)}
+      </ul>
+    </section>}
     {recentChanges.length > 0 && (
       <section class="recent-updates container" aria-labelledby="recent-updates-title">
         <div class="section-heading">
@@ -154,6 +167,15 @@ const topicIcons: Record<string, string> = {
   .recent-update-summary { color: var(--muted); }
   .recent-update-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 11px; font-size: 11px; }
   .recent-updates { padding-top: 20px; padding-bottom: 54px; }
+  .industry-preview { padding-top: 20px; padding-bottom: 35px; }
+  .industry-preview-description { color: var(--muted); font-size: 12px; margin-top: 12px; line-height: 1.7; }
+  .industry-preview-list { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; list-style: none; padding: 0; }
+  .industry-preview-list li { min-width: 0; padding: 16px; border: 1px solid var(--line); border-radius: 7px; background: var(--surface); }
+  .industry-preview-list li > div { color: var(--muted); font-size: 11px; line-height: 1.7; margin-bottom: 8px; }
+  .industry-preview-list a { display: inline-flex; align-items: baseline; gap: 6px; font-size: 14px; line-height: 1.6; overflow-wrap: anywhere; }
+  .industry-preview-list a :global(svg) { flex-shrink: 0; }
+  .industry-preview-list a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+  @media (max-width: 760px) { .industry-preview-list { grid-template-columns: 1fr; } }
   .recent-update-list { border-top: 1px solid var(--line); }
   .recent-update { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 24px; padding: 22px 0; border-bottom: 1px solid var(--line); }
   .recent-update-date { padding-top: 3px; color: var(--muted); font: 11px/1.9 var(--font-mono); }

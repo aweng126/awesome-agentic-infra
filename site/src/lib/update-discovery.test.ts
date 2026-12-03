@@ -74,7 +74,7 @@ test('candidate report deduplicates URLs, groups references, keeps failures and 
   ];
   const report = collectCandidates(results, [{ slug: 'project-a', name: 'A', links: [{ url: fresh.url + '?utm_source=blog', source: 'body' }] }],
     '2026-12-03T00:00:00Z', 14, 'online');
-  assert.deepEqual(summarizeDiscovery(report), { configured: 3, fetched: 2, failed: 1, notRequested: 0, newLinks: 1, existingLinks: 1,
+  assert.deepEqual(summarizeDiscovery(report), { configured: 3, fetched: 2, failed: 1, notRequested: 0, newLinks: 1, existingLinks: 1, publishedLinks: 0,
     undated: 1, duplicates: 1, invalidEntries: 1, outsideWindow: 1, futureDated: 1 });
   assert.deepEqual(report.candidates[0].sources, ['official-blog', 'second-source']);
   assert.deepEqual(report.candidates[0].resourceHints, ['project-a', 'project-b']);
@@ -89,4 +89,8 @@ test('candidate report deduplicates URLs, groups references, keeps failures and 
   const offline = collectCandidates([{ source, state: 'not-requested', invalid: 0, entries: [] }], [], '2026-12-03T00:00:00Z', 14, 'offline');
   assert.equal(summarizeDiscovery(offline).notRequested, 1);
   assert.equal(summarizeDiscovery(offline).fetched, 0);
+  const published = collectCandidates(results, [], '2026-12-03T00:00:00Z', 14, 'online', [{source: fresh.url, editionDate: '2026-12-02'}]);
+  assert.equal(summarizeDiscovery(published).publishedLinks, 1);
+  assert.equal(summarizeDiscovery(published).newLinks, 1);
+  assert.match(renderDiscoveryMarkdown(published), /收录日期：2026-12-02/);
 });

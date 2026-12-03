@@ -33,7 +33,7 @@ const directory = `${repositoryRoot}/resources/items`;
 const filenames = (await readdir(directory)).filter(name => name.endsWith('.md')).sort();
 if (!filenames.length) throw new Error('No resource documents found.');
 const resources = await Promise.all(filenames.map(async filename => auditResource(await readFile(`${directory}/${filename}`, 'utf8'), filename.slice(0, -3))));
-const additionalPaths = ['SOURCES.md', ...((await readdir(`${repositoryRoot}/notes`)).filter(name => name.endsWith('.md')).sort().map(name => `notes/${name}`)),
+const additionalPaths = ['SOURCES.md', 'INDUSTRY.md', ...((await readdir(`${repositoryRoot}/notes`)).filter(name => name.endsWith('.md')).sort().map(name => `notes/${name}`)),
   ...((await readdir(`${repositoryRoot}/resources`)).filter(name => name.endsWith('.md')).sort().map(name => `resources/${name}`))];
 const additionalDocuments = await Promise.all(additionalPaths.map(async path => auditMarkdownDocument(await readFile(`${repositoryRoot}/${path}`, 'utf8'), path)));
 const generatedAt = new Date().toISOString();

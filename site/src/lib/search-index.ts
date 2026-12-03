@@ -1,10 +1,10 @@
-import { getResources, getNotes, getSources, getPublicSearchText, sitePath, resourcePath, resourceGuideLabel } from './content';
+import { getResources, getNotes, getSources, getIndustry, getPublicSearchText, sitePath, resourcePath, resourceGuideLabel } from './content';
 import { roleLabels, deliveryLabels, capabilityLabels } from './resource-taxonomy';
 import type { SearchItem } from './search';
 
 /** Generate once as a static JSON asset rather than embedding it in every page. */
 export async function getSearchIndex(): Promise<SearchItem[]> {
-  const [resources, notes, sources] = await Promise.all([getResources(), getNotes(), getSources()]);
+  const [resources, notes, sources, industry] = await Promise.all([getResources(), getNotes(), getSources(), getIndustry()]);
   const bodies = await getPublicSearchText(notes);
   return [
     {title:'资源导览', description:'从领域划分了解基础设施，通过方案全景浏览开发框架、Agent Harness、运行平台与 Agent 产品。', category:'站点导航', url:sitePath('notes/'), keywords:'领域 概览 全景 方案 总览 导览 guides landscape'},
@@ -12,6 +12,7 @@ export async function getSearchIndex(): Promise<SearchItem[]> {
     {title:'主题导航', description:'从运行时与编排开始阅读，通过侧栏切换主题，浏览项目、平台与参考资料。', category:'站点导航', url:sitePath('topics/runtime-and-orchestration/'), keywords:'主题 导航 项目 topics'},
     {title:'关联基础设施', description:'了解 Agent 与推理、模型服务基础设施的连接。', category:'站点导航', url:sitePath('topics/inference-and-model-serving/'), keywords:'模型 推理 serving 关联'},
     {title:'信息源', description:sources.description, category:'站点导航', url:sitePath('sources/'), keywords:'博客 常读 关注 来源 动态 研究 releases blog sources'},
+    {title:'行业动态', description:industry.description, category:'站点导航', url:sitePath('industry/'), keywords:'行业动态 技术进展 原文 核验 industry'},
     {title:'更新日志', description:'查看最近新增的资源、内容更新与站点改进。', category:'站点导航', url:sitePath('changelog/'), keywords:'更新 最近更新 新增 changelog updates'},
     ...resources.map(r => ({
       title:r.name, description:r.description, category:r.topicZhTitle, url:resourcePath(r), aliases:r.aliases,
@@ -25,6 +26,10 @@ export async function getSearchIndex(): Promise<SearchItem[]> {
       url:sitePath(`notes/${n.slug}/`), keywords:'资源导览 方案总览 guide',
       body:bodies.get(sitePath(`notes/${n.slug}/`)),
     })),
+    ...industry.editions.flatMap(edition => edition.items.map(item => ({
+      title:item.title, description:item.summary, category:`行业动态 · ${item.topicLabel}`,
+      url:sitePath(`industry/#${item.id}`), keywords:`${item.topicLabel} ${item.sourceDate} ${edition.date} ${new URL(item.source).hostname}`,
+    }))),
     ...sources.groups.flatMap(group => group.entries.map(entry => ({
       title:entry.name, description:entry.description, category:`信息源 · ${group.title}`, url:entry.url,
       keywords:'信息源 博客 关注 blog sources', external:true,

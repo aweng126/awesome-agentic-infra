@@ -3,6 +3,7 @@ import path from 'node:path';
 import assert from 'node:assert/strict';
 import { DOMParser, parseHTML } from 'linkedom';
 import { inflateSync } from 'node:zlib';
+import { createHash } from 'node:crypto';
 import { runInNewContext } from 'node:vm';
 import { unified } from 'unified';
 import remarkParse from 'remark-parse';
@@ -61,10 +62,13 @@ for(const [file,document] of documents){
       const navigation = document.querySelector(selector);
       const links = [...(navigation?.querySelectorAll('a[href]') ?? [])];
       assert.deepEqual(links.map((link) => [link.textContent.trim(), link.getAttribute('href')]), [
-        ['首页', base], ['资源导览', `${base}notes/`], ['主题导航', defaultTopicPath], ['资源库', `${base}resources/`], ['信息源', `${base}sources/`], ['更新日志', `${base}changelog/`],
-      ], `${relative}: ${selector} exposes the six direct navigation entries`);
+        ['首页', base], ['资源导览', `${base}notes/`], ['主题导航', defaultTopicPath], ['资源库', `${base}resources/`], ['信息源', `${base}sources/`], ['行业动态', `${base}industry/`], ['更新日志', `${base}changelog/`],
+      ], `${relative}: ${selector} exposes the seven direct navigation entries`);
       if (relative === path.join('sources', 'index.html')) {
         assert.deepEqual(links.filter(link => link.getAttribute('aria-current') === 'page').map(link => link.getAttribute('href')), [`${base}sources/`], `${relative}: sources has its own active navigation entry in ${selector}`);
+      }
+      if (relative === path.join('industry', 'index.html')) {
+        assert.deepEqual(links.filter(link => link.getAttribute('aria-current') === 'page').map(link => link.getAttribute('href')), [`${base}industry/`], `${relative}: editorial digest has its own active navigation entry`);
       }
       if (relative.startsWith(`notes${path.sep}`)) {
         assert.deepEqual(links.filter(link => link.getAttribute('aria-current') === 'page').map(link => link.getAttribute('href')), [`${base}notes/`], `${relative}: guides have their own active navigation entry in ${selector}`);
@@ -282,6 +286,47 @@ await verifyLocalUrl(searchIndexPath, 'Global search index');
 for (const item of searchItems.filter(item => !item.external)) await verifyLocalUrl(item.url, `Search: ${item.title}`);
 const sourcesPage = documents.get(path.join(root, 'sources/index.html'));
 assert.ok(sourcesPage, 'The information-source directory is generated');
+const industryPage = documents.get(path.join(root, 'industry/index.html'));
+assert.ok(industryPage?.querySelector('main.industry-page'), 'Independent editorial digest is generated');
+assert.equal(sourcesPage.querySelector('.industry-link')?.getAttribute('href'), `${base}industry/`);
+const industryEditions = [];
+for (const node of parser.parse(await readFile('../INDUSTRY.md', 'utf8')).children) {
+  if (node.type === 'heading' && node.depth === 2) industryEditions.push({date: textContent(node), items: []});
+  if (node.type === 'list') {
+    for (const item of node.children) {
+      const [article, date, subject, summary] = item.children[0].children;
+      const url = new URL(article.url);
+      url.hash = '';
+      for (const key of [...url.searchParams.keys()]) if (/^utm_/iu.test(key)) url.searchParams.delete(key);
+      url.searchParams.sort();
+      const id = `industry-item-${createHash('sha256').update(url.href).digest('hex').slice(0, 16)}`;
+      industryEditions.at(-1).items.push({ id, url: url.href, title: textContent(article), date: date.value.match(/\d{4}-\d{2}-\d{2}/u)[0],
+        topic: subject.url.match(/^resources\/(.+)\.md$/u)[1], label: textContent(subject), summary: summary.value.replace(/^\s*—\s*/u, '').trim() });
+    }
+  }
+}
+industryEditions.sort((a,b) => b.date.localeCompare(a.date));
+assert.deepEqual([...industryPage.querySelectorAll('.industry-edition')].map(section => section.id), industryEditions.map(edition => `industry-${edition.date}`));
+for (const edition of industryEditions) {
+  const section = industryPage.getElementById(`industry-${edition.date}`);
+  assert.equal(section.querySelector('.edition-heading time').getAttribute('datetime'), edition.date);
+  const items = [...section.querySelectorAll('.industry-item')];
+  assert.deepEqual(items.map(item => item.id), edition.items.map(item => item.id));
+  for (const [index, item] of edition.items.entries()) {
+    const row = items[index];
+    assert.equal(row.querySelector('.industry-item-meta time').getAttribute('datetime'), item.date, 'Original source date is separate from editorial date');
+    assert.equal(row.querySelector('.industry-topic').getAttribute('href'), `${base}topics/${item.topic}/`);
+    assert.equal(row.querySelector('h3').textContent, item.title);
+    assert.equal(row.querySelector('p').textContent, item.summary);
+    assert.equal(row.querySelector('.industry-source').getAttribute('href'), item.url);
+    assert.equal(row.querySelector('.industry-permalink').getAttribute('href'), `#${item.id}`);
+    const indexed = searchItems.filter(data => data.url === `${base}industry/#${item.id}`);
+    assert.equal(indexed.length, 1);
+    assert.equal(indexed[0].title, item.title);
+  }
+}
+assert.deepEqual([...home.querySelectorAll('.industry-preview-list a')].map(link => link.getAttribute('href')),
+  industryEditions[0].items.slice(0, 3).map(item => `${base}industry/#${item.id}`), 'Homepage highlights first three items of the latest reviewed edition');
 const feedConfig = JSON.parse(await readFile(new URL('../update-feeds.json', import.meta.url), 'utf8'));
 const feedBySource = new Map(feedConfig.map(feed => [feed.sourceUrl, feed.feedUrl]));
 assert.equal(sourcesPage.querySelector('[data-feed-count]')?.textContent, String(feedConfig.length), 'Source page displays the configured feed count');
