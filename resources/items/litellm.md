@@ -23,7 +23,8 @@ links:
     url: https://github.com/BerriAI/litellm/blob/main/LICENSE
 maintainer: BerriAI 与 LiteLLM 社区
 form: 开源多模型 SDK 与 AI 网关；另有企业功能
-license: 核心 MIT；enterprise 目录采用单独许可
+license: 核心 MIT；litellm/enterprise 目录采用单独许可
+reviewedAt: '2026-12-03'
 ---
 
 ## 背景与目标
@@ -34,6 +35,7 @@ LiteLLM 面向应用需要同时接入多个模型服务商的情况，将不同
 
 - **多模型接入**：通过统一调用接口访问云模型与兼容的自建模型端点，覆盖聊天、嵌入等多种请求类型。[SDK 文档](https://docs.litellm.ai/docs/)
 - **路由与回退**：为同一逻辑模型配置多个实际部署，并使用负载均衡、重试、冷却和失败回退策略。[Router](https://docs.litellm.ai/docs/routing)
+- **网关扩展**：除模型访问，官方产品文档提供 MCP Gateway、Agent Gateway 和自动路由等入口；相应能力与授权范围应按所用版本确认。[文档](https://docs.litellm.ai/docs/)
 - **集中访问管理**：网关提供虚拟密钥、用量跟踪和日志等能力，供团队统一管理模型调用入口。[网关概览](https://github.com/BerriAI/litellm#what-is-litellm)
 
 ## 核心概念与工作方式
@@ -44,6 +46,6 @@ Router 将逻辑模型与一组实际部署关联，根据选定策略分配流�
 
 ## 使用场景与接入方式
 
-LiteLLM 适合跨模型服务商开发、集中提供模型 API、为不同团队统计用量，以及为应用配置备用模型端点。可以先通过 SDK 替换应用中的模型调用，也可以部署网关后，将兼容客户端的服务地址指向网关。[网关入门](https://docs.litellm.ai/docs/proxy/quick_start)
+LiteLLM 适合跨模型服务商开发、集中提供模型 API、为不同团队统计用量，以及为应用配置备用模型端点。可以先通过 SDK 替换应用中的模型调用，也可以部署网关后，将兼容客户端的服务地址指向网关。官方仓库正在推进独立 SDK 分发包 litellm-core，其与完整包共享导入名，不应同时安装；发布可用性以对应版本为准。[网关入门](https://docs.litellm.ai/docs/proxy/quick_start)
 
-项目同时提供开源代码和企业功能。仓库许可证明确区分：核心代码采用 MIT，`enterprise/` 目录采用单独许可。部署时应结合实际需要的认证、管理和支持功能，查看相应版本的功能与授权范围。[许可说明](https://github.com/BerriAI/litellm/blob/main/LICENSE)
+项目同时提供开源代码和企业功能。仓库许可证明确区分：核心代码采用 MIT，`litellm/enterprise/` 目录采用单独许可。部署时应结合实际需要的认证、管理和支持功能，查看相应版本的功能与授权范围。[许可说明](https://github.com/BerriAI/litellm/blob/main/LICENSE)

@@ -17,6 +17,7 @@
   - 2026-12-03：复核 AWS、Google Cloud 与 Microsoft Foundry 三个托管运行平台，更新平台版本、持久化与协议说明；全库覆盖 58/76 条。
   - 2026-12-03：复核阿里云 AgentCore、AgentRun、腾讯云 Agent Runtime 与火山引擎 AgentKit Runtime 四个国内平台；全库覆盖 62/76 条。
   - 2026-12-03：复核 Agent Sandbox、Google AX、KEDA、Ray Serve 及 Ray 官方 Agent 教程，部署与调度主题 14 条均有核验记录；全库覆盖 67/76 条。
+  - 2026-12-03：复核 Dynamo、LiteLLM、SGLang、vLLM，推理与模型服务主题全部 5 条具备核验记录；全库覆盖 71/76 条。
 - [ ] 根据官方来源补充近期值得收录的新资源，并同步索引和更新日志。
   - 2026-12-03：补充 OpenAI Agents API 与 Claude Managed Agents 两个托管 Harness 运行服务，后者含新近提供的完整服务自托管方式；资源总数 74，核验记录覆盖 33/74。
   - 2026-12-03：补充 Cloudflare Sandboxes（Sandbox SDK 1.0）及 AWS Lambda MicroVMs，扩展沙箱托管服务覆盖；资源总数 76，核验记录覆盖 41/76。

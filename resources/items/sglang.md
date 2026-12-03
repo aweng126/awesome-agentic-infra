@@ -24,6 +24,7 @@ links:
 maintainer: SGLang 社区；项目由 LMSYS 托管
 form: 开源大模型与多模态推理服务框架
 license: Apache-2.0
+reviewedAt: '2026-12-03'
 ---
 
 ## 背景与目标
@@ -40,10 +41,10 @@ SGLang 面向大语言模型与多模态模型的推理服务，关注从单机�
 
 应用向模型服务发送提示词或消息列表，服务加载指定模型，处理输入并生成结果。开发者可以使用兼容 OpenAI 的聊天接口，也可以调用原生生成接口，选择一次性返回或流式接收输出。[请求教程](https://docs.sglang.io/docs/basic_usage/send_request)
 
-缓存机制复用的是模型推理过程中的中间状态。工具解析器则负责识别模型输出中的函数名称与参数。应用收到工具调用后，仍需要接入真实工具执行并组织后续请求；Agent 的会话记忆与任务流程可以在调用 SGLang 的上层服务中维护。[工具调用流程](https://docs.sglang.io/docs/advanced_features/tool_parser)
+缓存机制复用的是模型推理过程中的中间状态。Session-Aware Radix Cache 可按照会话标识优先保留相关缓存，但内存不足时仍可能回收；它不补全对话历史，调用方仍需提交本轮所需上下文。[会话缓存说明](https://docs.sglang.io/docs/advanced_features/session_radix_cache)工具解析器则负责识别模型输出中的函数名称与参数。应用收到工具调用后，仍需要接入真实工具执行并组织后续请求；Agent 的会话记忆与任务流程可以在调用 SGLang 的上层服务中维护。[工具调用流程](https://docs.sglang.io/docs/advanced_features/tool_parser)
 
 ## 使用场景与接入方式
 
-SGLang 适合自建 Agent 模型端点、需要结构化响应的业务服务，以及多个请求共享较长提示词前缀的推理场景。支持的模型和硬件范围由版本与相应配置决定，可以从官方文档选择模型部署方式。[模型与运行环境](https://docs.sglang.io/)
+SGLang 适合自建 Agent 模型端点、需要结构化响应的业务服务，以及多个请求共享较长提示词前缀的推理场景。官方当前提供 GPU、TPU、NPU、CPU 与 Apple Silicon 等硬件入口，支持的模型和功能范围由版本与相应配置决定，可以从官方文档选择模型部署方式。[模型与运行环境](https://docs.sglang.io/)
 
 接入时安装对应硬件环境的依赖，指定模型路径启动服务，然后通过 HTTP 或兼容客户端发送请求。若应用需要工具调用，应同时选择模型适用的解析器；需要固定数据结构时，传入输出约束并在应用中处理返回结果。[快速开始](https://docs.sglang.io/docs/basic_usage/send_request)、[结构化输出](https://docs.sglang.io/docs/advanced_features/structured_outputs)
