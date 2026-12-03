@@ -360,6 +360,14 @@ for (const resource of catalog) {
   const card = explorer.getElementById(`${resource.topic}-${resource.anchor}`);
   assert.ok(card, `${resource.slug}: catalog record has a resource card`);
   assert.deepEqual((card.getAttribute('data-capabilities') ?? '').split(/\s+/u).filter(Boolean), (resource.capabilities ?? []).map(item => item.id), `${resource.slug}: card capability IDs match the source`);
+  const cardEvidence = card.querySelector('[data-capability-evidence]');
+  assert.equal(Boolean(cardEvidence), Boolean(resource.capabilities?.length), `${resource.slug}: card evidence is only generated for recorded capabilities`);
+  if (cardEvidence) {
+    assert.ok(cardEvidence.hasAttribute('hidden'), 'Unfiltered resource cards remain compact before interaction');
+    assert.deepEqual([...cardEvidence.querySelectorAll('li')].map(item => [item.getAttribute('data-evidence-capability'), item.querySelector('.resource-evidence-scope')?.textContent, item.querySelector('.resource-evidence-source')?.getAttribute('href')]),
+      resource.capabilities.map(item => [item.id, item.scope, item.source]), `${resource.slug}: card displays the exact matching scope and source`);
+    assert.ok([...cardEvidence.querySelectorAll('li')].every(item => item.hasAttribute('hidden')), 'Evidence rows are revealed only after capability selection');
+  }
   const matches = searchItems.filter((item) => item.title === resource.name);
   assert.equal(matches.length, 1, `${resource.slug}: search includes one resource result`);
   const expectedPath = resource.hasProfile ? `${base}resources/${resource.slug}/` : `${base}topics/${resource.topic}/#${resource.anchor}`;

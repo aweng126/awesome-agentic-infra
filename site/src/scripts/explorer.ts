@@ -45,6 +45,16 @@ if (explorer) {
       }
       const match = matchesOtherTopicFilters && (topic === 'all' || resource.topic === topic);
       card.hidden = !match;
+      const evidence = card.querySelector<HTMLElement>('[data-capability-evidence]');
+      if (evidence) {
+        let hasVisibleEvidence = false;
+        for (const item of evidence.querySelectorAll<HTMLElement>('[data-evidence-capability]')) {
+          const show = match && capability !== 'all' && item.dataset.evidenceCapability === capability;
+          item.hidden = !show;
+          hasVisibleEvidence ||= show;
+        }
+        evidence.hidden = !hasVisibleEvidence;
+      }
       if (match) count++;
     }
     if (list) [...cards].sort((a,b) => searchRank(b.dataset.title ?? '',input.value)-searchRank(a.dataset.title ?? '',input.value)).forEach(card => list.append(card));

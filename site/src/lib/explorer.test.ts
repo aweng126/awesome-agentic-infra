@@ -31,10 +31,14 @@ test('primary and related topic counts preserve URL filters and combine correctl
       <button id="reset-filters" hidden>清除筛选</button>
       <article id="tool-agent" class="resource-card" data-topic="tools" data-type="project" data-search="Agent 工具"></article>
       <article id="tool-spec" class="resource-card" data-topic="tools" data-type="spec" data-search="工具 协议"></article>
-      <article id="runtime-agent" class="resource-card" data-topic="runtime" data-type="project" data-search="Agent 运行时" data-capabilities="trace-analysis"></article>
+      <article id="runtime-agent" class="resource-card" data-topic="runtime" data-type="project" data-search="Agent 运行时" data-capabilities="trace-analysis">
+        <ul data-capability-evidence hidden><li data-evidence-capability="trace-analysis" hidden>trace evidence</li></ul>
+      </article>
       <article id="runtime-paper" class="resource-card" data-topic="runtime" data-type="paper" data-search="Agent 调度论文"></article>
       <article id="runtime-sandbox" class="resource-card" data-topic="runtime" data-type="project" data-search="隔离 沙箱"></article>
-      <article id="serving-vllm" class="resource-card" data-topic="inference-and-model-serving" data-type="project" data-search="Agent 模型 推理 vLLM" data-capabilities="otel-export"></article>
+      <article id="serving-vllm" class="resource-card" data-topic="inference-and-model-serving" data-type="project" data-search="Agent 模型 推理 vLLM" data-capabilities="otel-export trace-analysis">
+        <ul data-capability-evidence hidden><li data-evidence-capability="otel-export" hidden>export evidence</li><li data-evidence-capability="trace-analysis" hidden>trace evidence</li></ul>
+      </article>
       <article id="serving-paper" class="resource-card" data-topic="inference-and-model-serving" data-type="paper" data-search="Agent 模型 推理 调度论文"></article>
       <section id="no-results" hidden><button data-reset-all>查看全部资源</button></section>
     </main>
@@ -98,9 +102,12 @@ test('primary and related topic counts preserve URL filters and combine correctl
   assert.equal(input.value, 'agent');
   assert.equal(capabilitySelect.value, 'otel-export', 'Deep link restores the grouped capability option');
   assertState({ all: 1, tools: 0, runtime: 0, [servingTopic]: 1 }, ['serving-vllm'], servingTopic, 'project');
+  const visibleEvidence = () => [...document.querySelectorAll<HTMLElement>('[data-evidence-capability]')].filter(item => !item.hidden && !item.closest<HTMLElement>('[data-capability-evidence]')!.hidden).map(item => item.dataset.evidenceCapability);
+  assert.deepEqual(visibleEvidence(), ['otel-export'], 'Only the matching capability evidence is shown for the selected project');
   click('#active-filters button[aria-label="移除筛选：遥测导出"]');
   assert.equal(capabilitySelect.value, 'all');
   assert.equal(currentUrl.searchParams.get('capability'), null);
+  assert.deepEqual(visibleEvidence(), [], 'Removing the capability filter restores compact cards');
   assertState({ all: 3, tools: 1, runtime: 1, [servingTopic]: 1 }, ['serving-vllm'], servingTopic, 'project');
 
   click('button[data-type="article"]');
@@ -141,13 +148,16 @@ test('primary and related topic counts preserve URL filters and combine correctl
   capabilitySelect.value = 'trace-analysis';
   capabilitySelect.dispatchEvent(new window.Event('change'));
   assert.equal(currentUrl.searchParams.get('capability'), 'trace-analysis');
-  assert.deepEqual([...document.querySelectorAll<HTMLElement>('.resource-card')].filter(card => !card.hidden).map(card => card.id), ['runtime-agent']);
+  assert.deepEqual([...document.querySelectorAll<HTMLElement>('.resource-card')].filter(card => !card.hidden).map(card => card.id), ['runtime-agent', 'serving-vllm']);
+  assert.deepEqual(visibleEvidence(), ['trace-analysis', 'trace-analysis']);
   assert.equal(document.querySelector('button[data-topic="runtime"] [data-topic-count]')?.textContent, '1');
   assert.equal(document.querySelector<HTMLButtonElement>('#reset-filters')?.hidden, false);
   click('button[data-topic="tools"]');
   assert.equal(document.querySelector('#resource-count')?.textContent, '共 0 条资源');
+  assert.deepEqual(visibleEvidence(), [], 'Other filters suppress evidence for hidden results');
   click('#reset-filters');
   assert.equal(capabilitySelect.value, 'all');
   assert.equal(currentUrl.searchParams.get('capability'), null);
   assertState({ all: 7, tools: 2, runtime: 3, [servingTopic]: 2 }, allIds, 'all', 'all');
+  assert.deepEqual(visibleEvidence(), []);
 });

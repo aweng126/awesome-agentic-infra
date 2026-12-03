@@ -4,6 +4,7 @@
 
 ## 2026-12-03
 
+- [资源库](https://blog.kingwen.cn/awesome-agentic-infra/resources/?capability=policy-decision)筛选已核验能力后，匹配资源卡片直接显示该能力的适用范围与官方依据；移除筛选后恢复紧凑列表。
 - [安全与治理](resources/security-and-governance.md)四个项目新增 7 个能力维度、9 项一手证据，区分工作负载身份、授权决策、策略验证、审计日志及交互和工具调用检查。
 - [推理与模型服务](resources/inference-and-model-serving.md)四个项目新增 7 个能力维度、9 项官方证据；区分模型网关、执行引擎与分布式服务编排，将 Dynamo 的主要角色校正为分布式推理服务编排。
 - [资源库](https://blog.kingwen.cn/awesome-agentic-infra/resources/)按能力职责分组筛选项，保持链接参数不变；[同类方案对比](https://blog.kingwen.cn/awesome-agentic-infra/compare/)展示已记录项目状态、官方依据及独立核验日期，避免把历史项目与当前版本混淆。
