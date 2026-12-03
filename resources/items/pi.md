@@ -23,6 +23,13 @@ maintainer: Earendil 与社区
 form: 开源 Agent Harness、终端 CLI 与可嵌入 SDK
 license: MIT
 reviewedAt: '2026-09-28'
+capabilities:
+  - id: session-state
+    scope: 本地会话保存对话历史，支持恢复、分支及上下文压缩；会话分支不意味着工作目录文件随之回滚。
+    source: https://docs.pi.dev/latest/sessions
+  - id: execution-events
+    scope: SDK 提供消息更新和运行生命周期事件，供宿主应用展示进展；不等同于集中式审计服务。
+    source: https://docs.pi.dev/latest/sdk
 ---
 
 ## 背景与目标

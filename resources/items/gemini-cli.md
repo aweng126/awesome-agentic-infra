@@ -23,6 +23,13 @@ maintainer: Google 与开源社区
 form: 开源终端 Agent 与可程序化调用的 CLI
 license: Apache-2.0（CLI）
 reviewedAt: '2026-09-28'
+capabilities:
+  - id: session-state
+    scope: 交互式 CLI 提供历史会话浏览、恢复、分支等管理能力；恢复对话与还原文件需分开理解。
+    source: https://geminicli.com/docs/cli/tutorials/session-management/
+  - id: human-review
+    scope: 默认交互模式对可能修改文件等操作提供用户确认界面，应由用户核对操作内容；实际行为受权限策略影响。
+    source: https://geminicli.com/docs/reference/tools/
 ---
 
 ## 背景与目标

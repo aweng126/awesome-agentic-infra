@@ -31,7 +31,7 @@ Agent Runtime 生态涵盖开发框架、可以直接使用或集成的 Agent Ha
 | [Claude Agent SDK（Claude Code）](../resources/items/claude-agent-sdk.md) | Anthropic | 在程序中使用 Claude Code 的执行能力 | Python / TypeScript SDK；工具、会话、权限与 Hooks | [SDK 文档](https://code.claude.com/docs/en/agent-sdk/overview) |
 | [OpenCode](../resources/items/opencode.md) | OpenCode 团队与社区 | 可嵌入应用的开源编程 Agent | SDK 内嵌运行、客户端接口与插件扩展 | [SDK 文档](https://opencode.ai/v2/docs/build/sdk) |
 | [Gemini CLI](../resources/items/gemini-cli.md) | Google 与社区 | 终端中的开源编程 Agent | 交互 CLI、Headless 模式及 JSON / JSONL 输出 | [文档](https://geminicli.com/docs/) |
-| [GitHub Copilot SDK](../resources/items/github-copilot.md) | GitHub | 将 Copilot CLI 的 Agent 能力集成到应用 | 多语言 SDK；会话、工具及执行事件 | [SDK 仓库](https://github.com/github/copilot-sdk) |
+| [GitHub Copilot SDK](../resources/items/github-copilot.md) | GitHub | 将 Copilot CLI 的 Agent 能力集成到应用 | 多语言 SDK；会话、工具及执行事件 | [SDK 仓库](https://github.com/microsoft/copilot-sdk) |
 | [Qwen Code](../resources/items/qwen-code.md) | 阿里巴巴 Qwen 团队与社区 | 面向代码任务的开源 Agent | Headless CLI、SDK、MCP 与编辑器集成 | [仓库](https://github.com/QwenLM/qwen-code) |
 | [Kimi Code CLI](../resources/items/kimi-code.md) | 月之暗面 Moonshot AI | 面向终端及编辑器的编程 Agent | 命令行、ACP 与程序化接入 | [仓库](https://github.com/MoonshotAI/kimi-code) |
 | [CodeBuddy Code](../resources/items/codebuddy-code.md) | 腾讯 | 可接入研发流程的编程 Agent | Headless CLI、Agent SDK、工具与会话控制 | [CLI 文档](https://www.codebuddy.cn/docs/cli/quickstart) |

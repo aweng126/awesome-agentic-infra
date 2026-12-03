@@ -22,6 +22,16 @@ links:
 maintainer: OpenAI
 form: 开源 Agent Harness、CLI、SDK 与 App Server
 reviewedAt: '2026-09-28'
+capabilities:
+  - id: session-state
+    scope: App Server 以线程及轮次组织会话，支持读取已保存历史、恢复和分支；对话恢复不代表项目文件同步回滚。
+    source: https://learn.chatgpt.com/docs/app-server
+  - id: execution-events
+    scope: App Server 提供轮次及交互项的状态通知，用于客户端展示消息、进度及完成状态。
+    source: https://learn.chatgpt.com/docs/app-server
+  - id: human-review
+    scope: 依据权限配置发出操作确认请求，由客户端呈现给用户并反馈决定；接入方仍须落实授权与最小权限。
+    source: https://learn.chatgpt.com/docs/app-server#approvals
 ---
 
 ## 背景与目标

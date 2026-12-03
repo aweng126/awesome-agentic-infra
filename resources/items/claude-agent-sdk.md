@@ -23,6 +23,13 @@ maintainer: Anthropic
 form: 运行 Claude Code 执行组件的 Python / TypeScript SDK
 license: Python SDK 源码为 MIT；Agent SDK 使用受 Anthropic 商业条款约束，各组件许可分别适用
 reviewedAt: '2026-09-28'
+capabilities:
+  - id: session-state
+    scope: SDK 保存对话历史，支持继续、恢复及分支；会话持久化与文件检查点是不同机制。
+    source: https://code.claude.com/docs/en/agent-sdk/sessions
+  - id: human-review
+    scope: SDK 提供权限确认及用户输入接口，接入应用需负责呈现确认内容、取得真实用户决定并处理拒绝。
+    source: https://code.claude.com/docs/en/agent-sdk/user-input
 ---
 
 ## 背景与目标

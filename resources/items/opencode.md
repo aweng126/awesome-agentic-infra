@@ -23,6 +23,13 @@ maintainer: Anomaly 与社区
 form: 开源编码 Agent、独立服务与可嵌入 SDK
 license: MIT（OpenCode 仓库）
 reviewedAt: '2026-09-28'
+capabilities:
+  - id: session-state
+    scope: SDK 提供显式会话资源，用于组织交互；应用需独立规划业务状态和项目文件的管理。
+    source: https://opencode.ai/docs/build/sdk
+  - id: execution-events
+    scope: 客户端支持实时事件订阅；官方说明该订阅不回放历史事件，不能代替持久审计记录。
+    source: https://opencode.ai/docs/build/client/
 ---
 
 ## 背景与目标

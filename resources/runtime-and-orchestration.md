@@ -23,7 +23,7 @@
 - <a id="resource-claude-agent-sdk"></a> [Claude Agent SDK（Claude Code）](https://code.claude.com/docs/en/agent-sdk/overview) — 将 Claude Code 的执行循环、内置工具和上下文管理开放给 Python 与 TypeScript 应用，提供会话、权限、Hooks、MCP 与子 Agent 接口。 [项目介绍](items/claude-agent-sdk.md)
 - <a id="resource-opencode"></a> [OpenCode](https://opencode.ai/v2/docs/build/) — 开源编码 Agent，提供可独立运行的服务、客户端 API 与内嵌 SDK，支持围绕会话、工具和插件构建自定义 Agent 界面与自动化流程。 [项目介绍](items/opencode.md)
 - <a id="resource-gemini-cli"></a> [Gemini CLI](https://github.com/google-gemini/gemini-cli) — Google 开源的终端 Agent，组合 Gemini 模型、文件与命令工具、项目上下文和会话管理，可通过 Headless 模式接入脚本与自动化流程。 [项目介绍](items/gemini-cli.md)
-- <a id="resource-github-copilot"></a> [GitHub Copilot SDK（Copilot CLI）](https://github.com/github/copilot-sdk) — 将 Copilot CLI 的 Agent 执行能力开放给应用的多语言 SDK，支持会话、流式事件、自定义工具和 MCP，复用任务规划与工具执行能力。 [项目介绍](items/github-copilot.md)
+- <a id="resource-github-copilot"></a> [GitHub Copilot SDK（Copilot CLI）](https://github.com/microsoft/copilot-sdk) — 将 Copilot CLI 的 Agent 执行能力开放给应用的多语言 SDK，支持会话、流式事件、自定义工具和 MCP，复用任务规划与工具执行能力。 [项目介绍](items/github-copilot.md)
 - <a id="resource-qwen-code"></a> [Qwen Code](https://github.com/QwenLM/qwen-code) — 阿里 Qwen 团队的开源 Coding Agent，提供本地执行循环、工具与会话管理，可通过非交互 CLI、SDK 和 ACP 接入自动化流程。 [项目介绍](items/qwen-code.md)
 - <a id="resource-kimi-code"></a> [Kimi Code CLI](https://github.com/MoonshotAI/kimi-code) — 月之暗面的开源本地 Coding Agent，提供工具执行、子 Agent、非交互命令和 ACP，并通过实验性本地 API 暴露会话控制能力。 [项目介绍](items/kimi-code.md)
 - <a id="resource-codebuddy-code"></a> [CodeBuddy Code](https://www.codebuddy.cn/docs/cli/quickstart) — 腾讯的本地 Coding Agent CLI，支持无头执行、会话恢复、MCP 与权限控制，并提供 TypeScript、Python Agent SDK 接入研发自动化。 [项目介绍](items/codebuddy-code.md)
