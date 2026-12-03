@@ -22,13 +22,18 @@ export async function getStaticPaths() {
 const { resource, group, crossTopics } = Astro.props;
 const relatedResources = group?.resources.filter(item => item.slug !== resource.slug).slice(0, 3) ?? [];
 const typeLabels = { project: '项目与平台', paper: '论文', spec: '协议规范', article: '文章与文档' };
-const toc = resource.headings.filter((heading) => heading.depth <= 3);
+const toc = [
+  ...resource.headings.filter((heading) => heading.depth <= 3),
+  ...(resource.capabilities.length ? [{ depth: 2, id: 'profile-capabilities-title', text: '已核验能力' }] : []),
+  ...(group ? [{ depth: 2, id: 'related-resources-title', text: '同类资源' }] : []),
+  ...(crossTopics.length ? [{ depth: 2, id: 'cross-topic-title', text: '跨主题的共同能力' }] : []),
+];
 const topicPath = sitePath(`topics/${resource.topicSlug}/`);
 const editUrl = `${repoUrl}/edit/main/${resource.sourcePath}`;
 ---
 
 <SiteLayout title={resource.name} description={resource.description} active="resources">
-  <main id="main-content" class="resource-profile" data-resource-profile data-library-path={sitePath('resources/')}>
+  <main id="main-content" class="resource-profile" data-resource-profile data-reading-page data-library-path={sitePath('resources/')}>
     <nav class="breadcrumbs" aria-label="面包屑">
       <a href={sitePath()}>首页</a><span aria-hidden="true">/</span>
       <a href={sitePath('resources/')} data-library-return>资源库</a><span aria-hidden="true">/</span>
@@ -73,9 +78,9 @@ const editUrl = `${repoUrl}/edit/main/${resource.sourcePath}`;
       </aside>
 
       <article class="profile-article" aria-labelledby="resource-title">
-        {toc.length > 0 && <details class="mobile-toc">
+        {toc.length > 0 && <details class="mobile-toc" id="page-toc">
           <summary>本页目录 <span aria-hidden="true">+</span></summary>
-          <nav aria-label="本页目录">
+          <nav aria-label="本页目录" data-reading-toc>
             <ul>{toc.map((heading) => <li class:list={{ 'toc-child': heading.depth > 2 }}><a href={`#${heading.id}`}>{heading.text}</a></li>)}</ul>
           </nav>
         </details>}
@@ -110,6 +115,7 @@ const editUrl = `${repoUrl}/edit/main/${resource.sourcePath}`;
           <a class="cross-topic-guide" href={sitePath('notes/agentic-infra-reference-architecture/')}>阅读跨主题参考架构 <Icon name="arrow" size={14}/></a>
         </section>}
         <footer class="profile-footer">
+          {toc.length > 0 && <a class="mobile-toc-return" href="#page-toc">返回本页目录 ↑</a>}
           <a class="profile-topic-link" href={topicPath}>浏览{resource.topicZhTitle}资源 <Icon name="arrow" size={15}/></a>
           <a href={editUrl} target="_blank" rel="noopener noreferrer">在 GitHub 改进本页 <Icon name="external" size={13}/></a>
         </footer>
@@ -118,13 +124,13 @@ const editUrl = `${repoUrl}/edit/main/${resource.sourcePath}`;
       <aside class="profile-toc" aria-label="本页目录">
         <div class="toc-sticky">
           <p>本页目录</p>
-          <nav><ul>{toc.map((heading) => <li class:list={{ 'toc-child': heading.depth > 2 }}><a href={`#${heading.id}`}>{heading.text}</a></li>)}</ul></nav>
+          <nav data-reading-toc><ul>{toc.map((heading) => <li class:list={{ 'toc-child': heading.depth > 2 }}><a href={`#${heading.id}`}>{heading.text}</a></li>)}</ul></nav>
           <a class="back-to-library" href={sitePath('resources/')} data-library-return>返回资源库 <Icon name="arrow" size={14}/></a>
         </div>
       </aside>
     </div>
   </main>
-  <script>import '../../scripts/profile';</script>
+  <script>import '../../scripts/profile'; import '../../scripts/reading-toc';</script>
 </SiteLayout>
 
 <style>
@@ -164,7 +170,7 @@ const editUrl = `${repoUrl}/edit/main/${resource.sourcePath}`;
   .profile-body :global(h3) { font-size: 16px; }
   .profile-body :global(li + li) { margin-top: 12px; }
   .profile-capabilities { margin-top: 34px; padding-top: 22px; border-top: 1px solid var(--line); }
-  .profile-capabilities h2 { font-size: 16px; margin-bottom: 8px; }
+  .profile-capabilities h2 { font-size: 16px; margin-bottom: 8px; scroll-margin-top: 140px; }
   .profile-capabilities p { font-size: 12px; color: var(--muted); line-height: 1.7; }
   .profile-capabilities ul { list-style: none; margin: 10px 0 0; padding: 0; }
   .profile-capabilities li { display: grid; gap: 6px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 13px; line-height: 1.7; }
@@ -172,7 +178,7 @@ const editUrl = `${repoUrl}/edit/main/${resource.sourcePath}`;
   .profile-capabilities a:hover { text-decoration: underline; text-underline-offset: 3px; }
   .capability-source { justify-self: start; display: inline-flex; align-items: center; gap: 5px; font-size: 11px; }
   .related-resources { margin-top: 34px; padding: 20px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-alt); }
-  .related-resources h2 { font-size: 16px; margin-bottom: 8px; }
+  .related-resources h2 { font-size: 16px; margin-bottom: 8px; scroll-margin-top: 140px; }
   .related-resources p { font-size: 12px; color: var(--muted); line-height: 1.7; }
   .related-resources ul { list-style: none; padding: 13px 0; margin: 0; }
   .related-resources li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; padding: 8px 0; font-size: 13px; }
@@ -180,7 +186,7 @@ const editUrl = `${repoUrl}/edit/main/${resource.sourcePath}`;
   .related-resources a { color: var(--accent); }
   .related-resources a:hover { text-decoration: underline; text-underline-offset: 3px; }
   .cross-topic-resources { margin-top: 34px; padding: 20px; border: 1px solid var(--line); border-radius: 8px; }
-  .cross-topic-resources h2 { font-size: 16px; margin-bottom: 8px; }
+  .cross-topic-resources h2 { font-size: 16px; margin-bottom: 8px; scroll-margin-top: 140px; }
   .cross-topic-resources p { font-size: 12px; color: var(--muted); line-height: 1.7; }
   .cross-topic-resources ul { list-style: none; margin: 14px 0; padding: 0; }
   .cross-topic-resources li { display: grid; gap: 8px; padding: 10px 0; font-size: 12px; }
@@ -193,15 +199,17 @@ const editUrl = `${repoUrl}/edit/main/${resource.sourcePath}`;
   .related-compare { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; }
   .profile-footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 13px 20px; margin-top: 38px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 11px; color: var(--muted); }
   .profile-footer a { display: inline-flex; align-items: center; gap: 6px; }
+  .profile-footer .mobile-toc-return { display: none; color: var(--accent); }
   .profile-footer a:hover { color: var(--accent); }
   .profile-footer .profile-topic-link { color: var(--accent); }
   .profile-toc { align-self: stretch; min-width: 0; padding: 5px 0 0 21px; }
-  .toc-sticky { position: sticky; top: 124px; }
+  .toc-sticky { position: sticky; top: 124px; max-height: calc(100dvh - 150px); overflow-y: auto; scrollbar-width: thin; }
   .toc-sticky > p { margin-bottom: 18px; font-size: 11px; color: var(--muted); }
   .profile-toc ul, .mobile-toc ul { list-style: none; padding: 0; margin: 0; }
   .profile-toc li { margin-top: 13px; font-size: 11px; line-height: 1.7; }
   .profile-toc li a { display: block; padding-left: 12px; border-left: 1px solid var(--line); color: var(--muted); }
-  .profile-toc li a:hover { color: var(--accent); border-color: var(--accent); }
+  .profile-toc li a:hover, .profile-toc li a[aria-current="location"] { color: var(--accent); border-color: var(--accent); }
+  [data-reading-toc] a[aria-current="location"] { font-weight: 650; }
   .toc-child { padding-left: 12px; }
   .back-to-library { display: inline-flex; align-items: center; gap: 8px; padding-top: 23px; margin-top: 24px; border-top: 1px solid var(--line); color: var(--accent); font-size: 11px; }
   .mobile-toc { display: none; }
@@ -224,11 +232,12 @@ const editUrl = `${repoUrl}/edit/main/${resource.sourcePath}`;
     .profile-facts .profile-status { grid-column: 1 / -1; }
     .status-reference { flex-direction: row; flex-wrap: wrap; gap: 6px 14px; }
     .profile-article { border-top: 0; padding-top: 26px; }
-    .mobile-toc { display: block; margin-bottom: 30px; border: 1px solid var(--line); border-radius: 7px; padding: 13px 16px; font-size: 12px; color: var(--muted); }
+    .mobile-toc { display: block; margin-bottom: 30px; border: 1px solid var(--line); border-radius: 7px; padding: 13px 16px; font-size: 12px; color: var(--muted); scroll-margin-top: 140px; }
     .mobile-toc summary { display: flex; justify-content: space-between; cursor: pointer; }
     .mobile-toc ul { padding-top: 13px; }
     .mobile-toc li { padding-block: 6px; }
-    .mobile-toc a:hover { color: var(--accent); }
+    .mobile-toc a:hover, .mobile-toc a[aria-current="location"] { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+    .profile-footer .mobile-toc-return { display: inline-flex; flex-basis: 100%; }
     .profile-toc { display: none; }
     .profile-body :global(h2) { font-size: 20px; }
   }

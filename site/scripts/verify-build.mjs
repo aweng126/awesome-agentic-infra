@@ -450,6 +450,10 @@ for (const resource of catalog) {
     assert.deepEqual([...related.querySelectorAll('li a')].map(link => link.getAttribute('href')), expectedPeers, `${resource.slug}: related entries are other same-role projects in catalog order`);
     assert.equal(related.querySelector('.related-compare')?.getAttribute('href'), `${base}compare/#role-${resource.role}`);
   }
+  const tocTargets = [...page.querySelectorAll('.profile-toc [data-reading-toc] a')].map(link => link.getAttribute('href'));
+  for (const [section, id] of [[capabilitySection, '#profile-capabilities-title'], [related, '#related-resources-title'], [cross, '#cross-topic-title']]) {
+    assert.equal(tocTargets.includes(id), Boolean(section), `${resource.slug}: directory includes generated sections only when present`);
+  }
   assert.equal(page.querySelector('h1').textContent.trim(), resource.name, `${resource.slug}: detail title uses catalog data`);
   assert.ok(resource.bodyHeadings.length > 0, `${resource.slug}: introduction declares substantive sections`);
   assert.deepEqual([...page.querySelectorAll('.profile-body h2')].map((node) => node.textContent.trim()), resource.bodyHeadings,
@@ -628,6 +632,19 @@ for (const href of notePaths) {
   assert.deepEqual([...guide.querySelectorAll('.document-navigation a')].map(link => link.getAttribute('href')), [`${base}notes/`, expectedTarget], `${href}: footer links to the guide index and its unique associated topic or the resource library`);
 }
 for (const [file, document] of documents) {
+  const reader = document.querySelector('[data-reading-page]');
+  if (reader) {
+    const navs = [...reader.querySelectorAll('[data-reading-toc]')];
+    if (navs.length) {
+      assert.equal(navs.length, 2, `${file}: both desktop and mobile contents are available`);
+      const links = navs.map(nav => [...nav.querySelectorAll('a')].map(link => link.getAttribute('href')));
+      assert.deepEqual(links[0], links[1], `${file}: mobile and desktop contents point to identical anchors`);
+      assert.equal(links[0].length, new Set(links[0]).size, `${file}: contents anchors are unique`);
+      assert.ok(links[0].every(href => href.startsWith('#') && document.getElementById(decodeURIComponent(href.slice(1)))), `${file}: all reading targets exist`);
+      assert.equal(reader.querySelector('.mobile-toc-return')?.getAttribute('href'), '#page-toc');
+      assert.ok(reader.querySelector('#page-toc'));
+    }
+  }
   if (path.relative(root, file).startsWith(`notes${path.sep}`)) {
     assert.ok(!document.querySelector('.reading-navigation'), `${file}: resource guides do not have an automatic article sequence`);
     assert.ok(!document.querySelector('main').textContent.includes('研究笔记'), `${file}: guides use the resource-focused positioning`);
