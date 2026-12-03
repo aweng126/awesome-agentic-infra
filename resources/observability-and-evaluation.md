@@ -30,4 +30,8 @@
 
 <!-- resources:end -->
 
+## 方案总览
+
+- [Observability & Evaluation 全景：执行追踪、任务评估与持续改进](../notes/observability-evaluation-landscape.md)
+
 [返回首页](../README.md)

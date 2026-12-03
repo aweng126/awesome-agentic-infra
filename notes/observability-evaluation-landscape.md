@@ -1,0 +1,99 @@
+# Observability & Evaluation 全景：执行追踪、任务评估与持续改进
+
+Agent 任务往往不是一次模型请求，而是包括多轮推理、记忆读取、工具调用、状态更新和最终交付的执行过程。可观测性帮助了解运行中发生了什么，评估帮助判断结果是否符合要求。本篇整理遥测、观测平台、业务评估和研究基准的关系，提供可用于方案选型的阅读路径。
+
+## 三类问题需要分别回答
+
+| 层次 | 要回答的问题 | 主要数据 |
+| --- | --- | --- |
+| 可观测性（Observability） | 任务在哪里耗时、失败，经历了哪些步骤？ | Trace、Span、异常、耗时、模型用量 |
+| 质量评估（Evaluation） | 输出、业务操作与最终状态是否符合预期？ | 测试样例、参考答案、业务状态、评分、人工反馈 |
+| 公开基准（Benchmark） | 在特定任务分布及实验条件下，Agent 表现如何？ | 环境、任务定义、评分规则、实验结果 |
+
+一个任务可能所有调用均正常返回，但并未完成用户要求；反过来，某些可恢复的步骤失败也不一定意味着任务最终失败。因此不能用 HTTP 成功率、模型调用成功率或 Trace 数量替代任务成功率。
+
+## 从执行记录到改进闭环
+
+```mermaid
+flowchart TB
+    accTitle: Agent 观测与评估的反馈闭环
+    accDescr: 应用执行产生遥测，经过采集与传输进入观测系统；经过授权筛选的样例进入数据集，与实验配置和评价规则一起形成评估结果，反馈给应用版本迭代。
+    App[Agent 执行与业务结果]
+    Telemetry[插桩与遥测]
+    Backend[观测平台]
+    Dataset[经过筛选的测试集]
+    Config[实验版本与评价规则]
+    Eval[评估结果与人工复核]
+    App --> Telemetry --> Backend
+    Backend --> Dataset
+    Dataset --> Eval
+    Config --> Eval
+    App --> Eval
+    Eval --> Config
+    Eval --> App
+```
+
+### 追踪数据如何组织
+
+- **Span / Observation**：表示一步操作，例如模型请求、检索或工具调用，记录起止时间、状态及相关属性。
+- **Trace**：将相关操作组织为一次分布式执行过程。应用可在业务任务层关联多个 Trace，尤其是涉及异步等待或跨服务继续执行的任务。
+- **Session / Task ID**：应用定义的会话或任务标识，用于关联多轮请求、实际任务状态、执行版本和产物；通常不能只依靠一次 Trace 推断完整业务生命周期。
+
+对于模型与工具调用的通用表达，可阅读 [OpenTelemetry GenAI 语义约定](../resources/items/opentelemetry-genai-semantic-conventions.md)。约定中的字段及稳定性随规范发展，应核对 SDK、Collector 和后端采用的版本；它并不规定一套完整的 Agent 业务状态或记忆系统。
+
+## 观测与评估方案对比
+
+| 方案 | 主要职责 | 交付方式与注意事项 |
+| --- | --- | --- |
+| [OpenTelemetry GenAI Semantic Conventions](../resources/items/opentelemetry-genai-semantic-conventions.md) | 规范模型、Agent 和工具相关的遥测表达 | 语义规范，不是 SDK 或 Trace 存储服务；[官方规范](https://github.com/open-telemetry/semantic-conventions-genai) |
+| [OpenLLMetry](../resources/items/openllmetry.md) | 应用插桩、工作流标记与 OpenTelemetry 数据导出 | Apache-2.0 SDK / 插桩组件；需配合接收端，覆盖范围取决于框架集成；[官方仓库](https://github.com/traceloop/openllmetry) |
+| [Langfuse](../resources/items/langfuse.md) | 执行追踪、数据集、评估与提示词管理 | 自托管与云服务；核心 MIT，EE 功能采用独立许可；[观测文档](https://langfuse.com/docs/observability/overview) |
+| [Phoenix](../resources/items/phoenix.md) | OpenTelemetry 追踪、数据集、实验及评估 | 主仓库 Elastic License 2.0，源码可用自托管平台；与托管产品 Arize AX 分开评估；[数据集和实验](https://arize.com/docs/phoenix/datasets-and-experiments/overview-datasets) |
+
+这些不是四个相互排斥的后端。语义约定负责字段，插桩组件产生记录，OTLP 等协议及可选 Collector 负责传输或处理，观测平台负责查询、展示和评估。系统也可在已有观测体系上只增加所需的 Agent 遥测；不同平台接收同一标准协议，并不保证字段、展示和实验功能完全一致。
+
+在 Langfuse 中，可按 Observation、Trace 与 Session 理解运行记录；其 v4 数据模型主要以 Observation 为记录单位。[Langfuse 数据模型](https://langfuse.com/docs/observability/data-model) 在 Phoenix 中，可将带有输入及可选参考输出的样例组织成 Dataset，用 Experiment 记录应用配置对样例的运行表现。[Phoenix 数据集](https://arize.com/docs/phoenix/datasets-and-experiments/overview-datasets)
+
+## 任务评估：不仅看最终文本
+
+以内部文档整理助手为例，测试样例可要求读取一份虚构的项目会议记录，输出带来源的摘要和行动项，并在测试工作区创建一份结果文档。评估应独立核对引用来源、内容完整性、实际产物和授权范围，而不是仅依据 Agent 宣称“已完成”。
+
+| 指标 | 建议定义 | 注意事项 |
+| --- | --- | --- |
+| 任务成功率 | 满足明确验收条件的任务数 / 参与评估的任务数 | 对中断、超时、未完成设定统一的记录规则 |
+| 结果准确性 | 事实、引用、结构或实际业务状态与参考条件一致 | 对开放式任务定义评分标准并抽样人工复核 |
+| 错误成功声明 | 宣称完成但未满足验收条件的任务数量及比例 | 明确分母是全部任务还是声称成功的任务 |
+| 重复执行一致性 | 同一任务重复运行时符合验收条件的表现 | 固定任务定义、测试环境与版本，记录试验次数 |
+| 耗时与资源 | 端到端耗时、步骤数量、Token 用量与费用 | 同时报告成功、失败与超时，避免只统计成功样例 |
+
+对于有明确业务状态的任务，优先使用可验证的状态或产物作为评价依据。语言模型评估器适合辅助判断摘要质量等开放式结果，但仍需对评分偏差、漏判和误判进行人工校验。测试集应既包含正常流程，也包含空结果、缺少信息、工具暂不可用等合法业务边界。
+
+## 如何阅读研究基准
+
+| 基准 | 研究重点 | 对应用评估的启发 |
+| --- | --- | --- |
+| [AgentBench](../resources/items/agentbench.md) | ICLR 2024 工作，在八类交互环境中研究模型作为 Agent 执行任务的能力 | 评价任务中的交互与执行能力，而非只评价单轮答案；[原论文](https://arxiv.org/abs/2308.03688) |
+| [τ-bench](../resources/items/tau-bench.md) | ICLR 2025 工作，研究工具、Agent 与用户在领域规则约束下的交互 | 使用最终数据库状态与目标状态对照，并以 pass^k 衡量重复试验均成功的可靠性；[原论文](https://arxiv.org/abs/2406.12045) |
+
+基准分数依赖任务、工具、环境、模型和评估设置。它们提供研究方法，不是对任意业务或部署平台性能的保证，也不能替代本团队的验收数据集与业务测试。
+
+## 持续改进的落地顺序
+
+1. **明确业务验收**：先定义什么算完成，并保留独立的结果核验方法和人工复核入口。
+2. **建立追踪**：记录任务标识、版本、模型和工具步骤、最终状态。确认异步及跨服务任务能被完整关联。
+3. **建立测试集**：在获授权或使用合成数据的条件下，把有代表性的真实问题类型整理成固定、可版本化的样例。
+4. **开展对照实验**：记录 Agent 代码、模型、提示词、工具和环境版本，以同一数据集与评分规则比较配置。
+5. **发布及回顾**：核对质量、运行稳定性和成本变化；对异常进行分类，补充测试样例，并保留结果与应用版本的关联。
+
+生产数据不是默认可收集的测试素材。输入输出、工具参数和检索内容可能包含个人信息、内部资料或凭据；应按授权、用途和必要性决定是否记录，优先使用有限字段和脱敏样例，设定访问权限、保留期限和删除方式。自托管同样需要独立的数据治理。
+
+## 继续阅读
+
+- [可观测性与评估资源](../resources/observability-and-evaluation.md)：追踪与评估平台、语义约定和论文目录。
+- [Agent Runtime 全景](agent-runtime-landscape.md)：理解需要观测的执行系统和工作流。
+- [Managed Agent Runtime 全景](managed-agent-runtime-landscape.md)：运行平台、任务会话、版本与部署边界。
+- [Memory & Context 全景](memory-context-landscape.md)：长期记忆和检索的生命周期及质量评价。
+- [Sandbox & Execution 全景](sandbox-execution-landscape.md)：区分应用追踪、执行环境状态和任务产物。
+- [安全与治理资源](../resources/security-and-governance.md)：授权、身份和数据治理相关组件。
+
+[返回资源导览](README.md) · [返回首页](../README.md)
