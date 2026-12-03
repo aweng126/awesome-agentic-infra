@@ -155,7 +155,7 @@ npm --prefix site run resources:check
 
 每周的独立巡检任务在 GitHub Actions 中提供摘要和 JSON / Markdown 附件，覆盖资源条目、信息源、主题及导览的外链；只有资源条目参与事实复核。也可运行 `npm --prefix site run resources:audit -- --offline` 检查核验日期，或用 `--limit 3` 抽查外部链接。403、429、超时等结果属于待复核，不能直接据此删除资源；具体命令与报告含义见 [站点维护说明](site/README.md#外部链接与事实复核)。
 
-官方 RSS / Atom 候选发现独立于巡检与发布。使用 `npm --prefix site run updates:discover` 或查看每周发现工作流的报告，先对重复线索及已有引用归并复核，再以一手来源判断是否补充内容；不依据订阅标题或更新时间自动填充核验日期。信息源订阅地址及与资源的关联在 [配置](https://github.com/aweng126/awesome-agentic-infra/blob/main/site/update-feeds.json) 中维护，详见 [候选更新维护说明](site/README.md#官方信息源候选更新)。
+GitHub 每天采集已登记的官方 RSS / Atom，将候选累计保存在 `discovery-data` 分支。编辑网站时读取积压候选，结合当前收录和编辑记录归并复核，再以一手来源判断是否补充内容。订阅地址及与资源的关联在 [配置](https://github.com/aweng126/awesome-agentic-infra/blob/main/site/update-feeds.json) 中维护，操作步骤见[每日采集与按需编辑](site/README.md#每日采集与按需编辑)。
 
 [行业动态](INDUSTRY.md)独立于站点更新日志：按本站实际核验收录日期使用二级标题，逐条列出官方原文、原文发布日期、相关主题和原创中文摘要。核对正文日期而非 RSS 时间戳，排除旧文重新推送、重复发布及无实质变化的版本；厂商声明、观点与本站独立测评必须明确区分。页面自动生成稳定条目链接，搜索和首页同步使用同一份 Markdown。行业动态不计入正式项目与能力证据统计，需修改资源时另按资源规范核验。
 

@@ -2,7 +2,7 @@ name: Discover official source updates
 
 on:
   schedule:
-    - cron: '10 3 * * 2'
+    - cron: '17 1 * * *'
   workflow_dispatch:
     inputs:
       days:
@@ -20,6 +20,7 @@ concurrency:
 
 jobs:
   discover:
+    if: github.ref == 'refs/heads/main'
     name: Collect candidates for editorial review
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -29,8 +30,17 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v7
-        with:
-          persist-credentials: false
+
+      - name: Restore collected candidates
+        run: |
+          dir=reports/update-discovery
+          mkdir -p "$dir"
+          remote_ref=$(git ls-remote --heads origin refs/heads/discovery-data)
+          if [[ -n "$remote_ref" ]]; then
+            git fetch --no-tags --depth=1 origin refs/heads/discovery-data
+            git show FETCH_HEAD:candidates.json > "$dir/candidates.json"
+            git rev-parse FETCH_HEAD > "$dir/archive-base"
+          fi
 
       - name: Set up Node.js
         uses: actions/setup-node@v7
@@ -41,13 +51,6 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
-
-      - name: Restore previous candidate fingerprints
-        uses: actions/cache@v4
-        with:
-          path: site/reports/update-discovery/seen.json
-          key: editorial-seen-v1-${{ github.run_id }}-${{ github.run_attempt }}
-          restore-keys: editorial-seen-v1-
 
       - name: Collect title, date and official link only
         env:
@@ -63,3 +66,38 @@ jobs:
           path: site/reports/update-discovery/
           if-no-files-found: warn
           retention-days: 30
+
+  archive:
+    name: Persist candidates on discovery-data
+    needs: discover
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: official-update-review
+          path: ${{ runner.temp }}/discovery
+      - name: Commit only when candidate data changed
+        run: |
+          report="$RUNNER_TEMP/discovery"
+          if [[ -f "$report/archive-base" ]]; then
+            git fetch --no-tags --depth=1 origin refs/heads/discovery-data
+            if [[ "$(git rev-parse FETCH_HEAD)" != "$(cat "$report/archive-base")" ]]; then
+              echo "Archive changed during collection. Rerun against the new head." >&2
+              exit 1
+            fi
+            git switch --detach FETCH_HEAD
+          else
+            git switch --orphan discovery-data
+          fi
+          cp "$report/candidates.json" candidates.json
+          git add -- candidates.json
+          if git diff --cached --quiet; then
+            echo "Candidate archive is up to date."
+            exit 0
+          fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Refresh collected candidates'
+          git push origin HEAD:refs/heads/discovery-data
