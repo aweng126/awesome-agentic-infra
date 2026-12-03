@@ -4,6 +4,7 @@
 
 ## 2026-12-03
 
+- 完成[可观测性与评估](resources/observability-and-evaluation.md)主题复核和方案定位导读，更新 Langfuse v4 数据模型及 Beta 扩展能力、OpenLLMetry 与遥测规范的关系、Phoenix PXI 辅助分析与独立许可边界。
 - 完成[运行时与编排](resources/runtime-and-orchestration.md)主题剩余五个项目的复核：补充 Cloudflare Agents 的 Harness 分层与模块迁移、Google ADK 2.0 图工作流语言支持、AgentScope 上下文管理、VeADK 飞书渠道和多实例会话存储，以及 Paperclip 的连接权限与预算层级。
 - 更新 [AutoGen](resources/items/autogen.md) 原仓库归档状态与迁移建议，补充 [Microsoft Agent Framework](resources/items/microsoft-agent-framework.md) 的 Harness Agent 与 Go SDK 预览、[LangGraph](resources/items/langgraph.md) 的生态分层和 v1 迁移提示、[Temporal](resources/items/temporal.md) 的 AI Cookbook。
 - 新增 [Cloudflare Sandboxes](resources/items/cloudflare-sandboxes.md) 与 [AWS Lambda MicroVMs](resources/items/aws-lambda-microvms.md) 介绍，补充基于 Durable Objects 的沙箱管理和无服务器微虚拟机执行环境。

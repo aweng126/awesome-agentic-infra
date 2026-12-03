@@ -4,7 +4,7 @@ summary: LLM 应用观测与评估平台，提供执行追踪、数据集和提�
 type: project
 topic: observability-and-evaluation
 aliases: []
-keywords: ["可观测性", "Trace", "评估", "提示词管理", "数据集", "OpenTelemetry"]
+keywords: ["可观测性", "Trace", "评估", "提示词管理", "数据集", "OpenTelemetry", "Skill Management", "AI Gateway"]
 role: observability-platform
 delivery: hybrid
 url: https://github.com/langfuse/langfuse
@@ -22,6 +22,7 @@ links:
 maintainer: Langfuse 团队（ClickHouse）与社区
 form: 可自托管的观测与评估平台，另提供云服务
 license: MIT（核心）；EE 目录使用独立许可
+reviewedAt: '2026-12-03'
 ---
 
 ## 背景与目标
@@ -34,9 +35,11 @@ Langfuse 面向 LLM 应用开发和运行中的观测需求：一次回答可能
 - **评估与反馈**：支持模型评分、代码评估、人工标注和用户反馈，将质量信息关联到执行记录。[评估说明](https://langfuse.com/docs/evaluation/overview)
 - **提示词与数据集管理**：保存提示词版本，组织测试数据并开展实验，为应用修改提供可重复的比较入口。[功能介绍](https://github.com/langfuse/langfuse#-core-features)
 
+- **扩展能力（Beta）**：新增 Skill 版本管理、生产 Trace 主题归类及 AI Gateway；后者提供统一模型调用入口与观测信息，但这些功能仍处于 Beta，不应默认所有部署版本均可使用。[官方能力列表](https://github.com/langfuse/langfuse)
+
 ## 核心概念与工作方式
 
-Observation 表示一个模型调用、检索或工具操作；Trace 将同一次请求的多个步骤关联起来，Session 则可以把多轮交互中的 Trace 组织在一起。应用通过 SDK、框架集成或 OpenTelemetry 发送数据，平台按这些关系展示执行过程。[数据模型](https://langfuse.com/docs/observability/data-model)
+Observation 表示一个模型调用、检索或工具操作；Trace 将同一次请求的多个步骤关联起来，Session 则可以把多轮交互中的 Trace 组织在一起。应用通过 SDK、框架集成或 OpenTelemetry 发送数据，平台按这些关系展示执行过程。当前 v4 数据模型以 Observation 为主要记录单位，同一 Trace 的用户、会话和标签等属性由 SDK 随 Observation 传播，便于按步骤查询与聚合。[数据模型](https://langfuse.com/docs/observability/data-model)
 
 追踪数据在应用侧可以批量发送，短生命周期程序需要在结束前处理尚未发出的记录。Langfuse 提供自托管部署和 Cloud 服务；核心代码采用 MIT，仓库中 EE 目录的功能使用独立许可证。[数据发送](https://langfuse.com/docs/observability/data-model) · [许可范围](https://github.com/langfuse/langfuse/blob/main/LICENSE)
 

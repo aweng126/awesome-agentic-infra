@@ -2,6 +2,15 @@
 
 收录 Agent 执行追踪、模型与工具调用观测、任务评估和实验管理平台，以及基准论文与遥测规范。
 
+**方案定位**
+
+- **语义约定**：[OpenTelemetry GenAI Semantic Conventions](items/opentelemetry-genai-semantic-conventions.md) 规定遥测字段的含义，不负责采集或存储。
+- **采集与传输**：[OpenLLMetry](items/openllmetry.md) 为应用和依赖组件提供插桩，可借助 OpenTelemetry Collector 将调用链发送到兼容后端。
+- **分析与改进**：[Langfuse](items/langfuse.md) 和 [Phoenix](items/phoenix.md) 提供追踪检索、实验管理、提示词及评估工具；选型需考虑自托管方式、许可、数据治理和所用框架的兼容性。
+- **任务基准**：[AgentBench](items/agentbench.md) 与 [τ-bench](items/tau-bench.md) 属于评测研究资源，用于理解任务成功率、一致性等指标，不是线上观测后端。
+
+这些组件可以共同使用：应用采集执行信息，观测平台帮助定位问题，把具有代表性的任务组织进测试集，再评估修改后的表现。采集输入输出时应根据数据敏感性和用途确定记录范围。
+
 <!-- resources:start -->
 
 ## Projects & Platforms

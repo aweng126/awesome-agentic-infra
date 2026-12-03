@@ -12,6 +12,7 @@
   - 2026-12-03：完成沙箱与执行环境主题 8 个项目的复核，与已核验的 DeltaBox 论文共同形成该主题完整基线；全库核验记录覆盖 39/74 条。
   - 2026-12-03：复核运行时与编排主题的 AutoGen、Microsoft Agent Framework、LangGraph、Temporal，确认归档、Harness 与编排能力变化；全库覆盖 45/76 条。
   - 2026-12-03：复核 AgentScope、Cloudflare Agents、Google ADK、VeADK、Paperclip，运行时与编排主题现有资源均具备核验记录；全库覆盖 50/76 条。
+  - 2026-12-03：复核 Langfuse、OpenLLMetry、Phoenix，配合先前核验的论文和规范，可观测性与评估主题形成完整基线；全库覆盖 53/76 条。
 - [ ] 根据官方来源补充近期值得收录的新资源，并同步索引和更新日志。
   - 2026-12-03：补充 OpenAI Agents API 与 Claude Managed Agents 两个托管 Harness 运行服务，后者含新近提供的完整服务自托管方式；资源总数 74，核验记录覆盖 33/74。
   - 2026-12-03：补充 Cloudflare Sandboxes（Sandbox SDK 1.0）及 AWS Lambda MicroVMs，扩展沙箱托管服务覆盖；资源总数 76，核验记录覆盖 41/76。
