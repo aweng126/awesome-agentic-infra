@@ -22,13 +22,14 @@ links:
 maintainer: Google 与社区
 form: 开源 Agent 开发工具包
 license: Apache-2.0（Python SDK）
+reviewedAt: '2026-12-03'
 ---
 
 ## 背景与目标
 
 Google ADK 为 Agent 的开发、调试、评估和部署提供统一工具，采用代码定义模型、工具及协作流程。它既支持由模型决定下一步的 Agent，也支持把普通函数和 Agent 放进明确的工作流，方便从单个助手扩展到多步骤应用。[官方介绍](https://adk.dev/)
 
-ADK 属于应用开发框架，模型服务和最终运行环境可以分别选择。官方提供多个语言 SDK，各语言支持的具体能力和版本可在对应文档中查看。[开发入口](https://adk.dev/get-started/)
+ADK 属于应用开发框架，模型服务和最终运行环境可以分别选择。官方提供 Python、TypeScript、Go、Java 和 Kotlin SDK，各语言支持的具体能力和版本可在对应文档中查看。[开发入口](https://adk.dev/get-started/)
 
 ## 核心能力
 
@@ -41,7 +42,7 @@ ADK 属于应用开发框架，模型服务和最终运行环境可以分别选�
 
 Agent 描述单个任务角色的行为，Tool 提供外部能力，Session 保存一次交互的状态与事件。应用向 Runner 传入用户消息，Runner 驱动 Agent 执行并产出事件，事件再用于更新会话和向客户端返回结果。[技术概览](https://adk.dev/get-started/about/)、[事件说明](https://adk.dev/events/)
 
-图工作流进一步把 Agent、代码函数、工具及人工输入放到同一执行图中，由明确的连线决定后续步骤。这与顺序或并行 Agent 模板共同构成不同粒度的编排方式。[图工作流](https://adk.dev/graphs/)
+ADK 2.0 引入图工作流，把 Agent、代码函数、工具及人工输入放到同一执行图中，由明确的连线决定后续步骤。官方区分显式图、代码定义的动态工作流与预置模板三种组织方式。图工作流支持 Python、TypeScript、Go 2.0 以及 Kotlin 1.5（Kotlin 中仍为实验功能），不应默认所有 SDK 具备相同能力。[图工作流](https://adk.dev/graphs/)
 
 ## 使用场景与接入方式
 

@@ -24,6 +24,7 @@ links:
 maintainer: Paperclip Labs 与社区
 form: 开源组织级 Agent 协作平台
 license: MIT
+reviewedAt: '2026-12-03'
 ---
 
 ## 背景与目标
@@ -36,7 +37,8 @@ Paperclip 面向同时管理多个 Agent 的场景，把目标、成员职责、
 
 - **目标与任务管理**：使用 Company、Project、Goal 和任务关联工作背景，让任务分配与组织目标保持联系。[核心概念](https://docs.paperclip.ing/guides/welcome/key-concepts/)
 - **成员与运行协调**：为 Agent 设置角色和汇报关系，通过 Heartbeat 唤醒处理工作，并记录每次运行的结果及会话信息。[核心概念](https://docs.paperclip.ing/guides/welcome/key-concepts/)
-- **审批与预算**：提供审批关口、成本记录及 Agent 预算，用户可以检查进度、干预工作或暂停成员。[项目能力](https://github.com/paperclipai/paperclip)
+- **审批与预算**：提供审批关口、组织/项目/Agent 层级预算及成本记录，用户可以检查进度、干预工作或暂停成员。[项目能力](https://github.com/paperclipai/paperclip)
+- **连接与权限**：连接外部业务服务时，可以分别管理人员访问、Agent 使用资格与操作审批；任务产出也可集中预览与反馈。[项目能力](https://github.com/paperclipai/paperclip)
 - **多种执行端接入**：通过 Adapter 连接本地 Agent、命令行程序或 HTTP 服务，也支持独立开发适配插件。[Adapter 文档](https://docs.paperclip.ing/reference/adapters/overview/)
 
 ## 核心概念与工作方式

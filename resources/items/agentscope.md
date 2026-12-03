@@ -25,7 +25,8 @@ license: Apache-2.0
 status:
   label: 2.0 已整合原 Runtime 能力
   source: https://github.com/agentscope-ai/agentscope-runtime#archive-notice
-  checked: 2026-09-27
+  checked: 2026-12-03
+reviewedAt: '2026-12-03'
 ---
 
 ## 背景与目标
@@ -38,6 +39,7 @@ AgentScope 围绕模型的推理和工具使用能力组织 Agent 应用，提�
 
 - **推理与执行循环**：组合模型、工具、结构化输出、事件流与上下文管理，支持工具顺序或并发执行，以及中断后继续处理。[Agent 概览](https://docs.agentscope.io/latest/en/building-blocks/agent/overview)
 - **工具权限与人工介入**：在工具或资源访问时检查权限，允许应用向用户请求确认，并依据确认结果继续运行。[权限系统](https://docs.agentscope.io/latest/en/building-blocks/permission-system/overview)
+- **上下文与记忆**：中间件支持上下文压缩、工具结果卸载及外部上下文注入，记忆组件支持可切换后端（如 ReMe、Mem0）。[项目能力列表](https://github.com/agentscope-ai/agentscope)
 - **应用服务**：提供多租户、多会话的服务后端，可组合持久化、工作空间、沙箱与团队协作，并连接 Web 界面或消息渠道。[服务架构](https://docs.agentscope.io/latest/en/deploy/agent-service)
 
 ## 核心概念与工作方式

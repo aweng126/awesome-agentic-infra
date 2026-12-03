@@ -4,6 +4,7 @@
 
 ## 2026-12-03
 
+- 完成[运行时与编排](resources/runtime-and-orchestration.md)主题剩余五个项目的复核：补充 Cloudflare Agents 的 Harness 分层与模块迁移、Google ADK 2.0 图工作流语言支持、AgentScope 上下文管理、VeADK 飞书渠道和多实例会话存储，以及 Paperclip 的连接权限与预算层级。
 - 更新 [AutoGen](resources/items/autogen.md) 原仓库归档状态与迁移建议，补充 [Microsoft Agent Framework](resources/items/microsoft-agent-framework.md) 的 Harness Agent 与 Go SDK 预览、[LangGraph](resources/items/langgraph.md) 的生态分层和 v1 迁移提示、[Temporal](resources/items/temporal.md) 的 AI Cookbook。
 - 新增 [Cloudflare Sandboxes](resources/items/cloudflare-sandboxes.md) 与 [AWS Lambda MicroVMs](resources/items/aws-lambda-microvms.md) 介绍，补充基于 Durable Objects 的沙箱管理和无服务器微虚拟机执行环境。
 - 完成[沙箱与执行环境](resources/sandbox-and-execution.md)主题复核，更新 [Daytona](resources/items/daytona.md) 的 v2 文档和原仓库归档状态、[E2B](resources/items/e2b.md) 的 Embed 自托管与快照能力、[gVisor](resources/items/gvisor.md) 的 CNCF 项目状态，并完善 Cube Sandbox、Docker Sandboxes 等介绍。

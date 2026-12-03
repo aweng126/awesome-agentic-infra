@@ -22,6 +22,7 @@ links:
 maintainer: Cloudflare 与社区
 form: 开源 SDK 与 Cloudflare 托管运行环境
 license: MIT（SDK）
+reviewedAt: '2026-12-03'
 ---
 
 ## 背景与目标
@@ -34,6 +35,7 @@ SDK 是应用代码中的开发组件，实际部署依托 Cloudflare 的托管�
 
 - **持久状态与实时同步**：提供实例级状态、SQLite 查询和客户端同步，让网页能够订阅 Agent 的状态变化。[状态管理](https://developers.cloudflare.com/agents/runtime/lifecycle/state/)
 - **通信与工具接入**：支持 HTTP、WebSocket、可调用方法和 MCP，可连接聊天界面、外部系统及工具服务。[Agents API](https://developers.cloudflare.com/agents/runtime/agents-api/)
+- **Harness 接入**：官方将 Agent loop 与 Durable Object Runtime 分层，文档列出 Pi、OpenCode 和 Think 等 Harness 入口；SDK 提供持久状态与运行能力，而非限定模型循环的实现。[组成说明](https://developers.cloudflare.com/agents/)
 - **后台工作**：支持延迟、一次性和周期调度，并可组合 Cloudflare Workflows 处理多步任务及等待人工输入。[任务调度](https://developers.cloudflare.com/agents/runtime/execution/schedule-tasks/)、[能力列表](https://github.com/cloudflare/agents)
 
 ## 核心概念与工作方式
@@ -44,4 +46,4 @@ SDK 是应用代码中的开发组件，实际部署依托 Cloudflare 的托管�
 
 ## 使用场景与接入方式
 
-可用于长期会话助手、实时协作界面、定期处理任务及连接外部事件的自动化应用。可从官方 starter 创建项目，或在现有 Workers 项目中安装 `agents`，配置 Durable Object 绑定及 SQLite migration，再进行本地开发和部署。SDK 的 MIT 许可适用于代码，托管运行资源使用 Cloudflare 服务。[仓库示例](https://github.com/cloudflare/agents)
+可用于长期会话助手、实时协作界面、定期处理任务及连接外部事件的自动化应用。可从官方 starter 创建项目，或在现有 Workers 项目中安装 `agents`，配置 Durable Object 绑定及 SQLite migration，再进行本地开发和部署。面向聊天应用，原 SDK 中的 AI Chat 入口已逐步迁移至独立的 `@cloudflare/ai-chat` 包，新项目也可评估更高层的 `@cloudflare/think`。[包说明](https://github.com/cloudflare/agents) SDK 的 MIT 许可适用于代码，托管运行资源使用 Cloudflare 服务。[仓库示例](https://github.com/cloudflare/agents)

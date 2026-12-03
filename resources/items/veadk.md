@@ -22,6 +22,7 @@ links:
 maintainer: 火山引擎与社区
 form: 开源 Python Agent 开发工具包
 license: Apache-2.0
+reviewedAt: '2026-12-03'
 ---
 
 ## 背景与目标
@@ -35,6 +36,7 @@ VeADK 是火山引擎提供的开源 Agent 开发工具包，将模型访问、�
 - **Agent 与模型配置**：在 Agent 中配置模型、工具和指令，连接模型 API，也可添加知识库、子 Agent 和追踪组件。[Agent 组件](https://github.com/volcengine/veadk-python/blob/main/veadk/agent.py)
 - **会话与记忆**：Runner 关联用户及会话标识，通过会话服务管理交互，并连接配置的短期或长期记忆组件。[Runner 组件](https://github.com/volcengine/veadk-python/blob/main/veadk/runner.py)
 - **多种执行组织**：提供顺序、并行和循环 Agent 组件，组合多个处理环节；Runner 也支持文本及多模态输入。[执行入口](https://github.com/volcengine/veadk-python/blob/main/veadk/runner.py)
+- **飞书渠道集成**：提供 FeishuChannelExtension 将飞书会话与 Runner 的用户、会话标识关联，以复用记忆及追踪能力。[渠道说明](https://github.com/volcengine/veadk-python#feishu-bot-channel)
 - **AgentKit 应用集成**：通过应用工厂包装根 Agent，提供平台 API、Web UI、健康检查及 Agent 拓扑接口。[应用集成](https://github.com/volcengine/veadk-python#agentkit-application)
 
 ## 核心概念与工作方式
@@ -45,4 +47,4 @@ Agent 描述行为和可用能力，Runner 驱动一次交互，把输入转换�
 
 ## 使用场景与接入方式
 
-可用于接入火山引擎模型与相关服务的业务助手、多 Agent 应用及 AgentKit 部署项目。安装 `veadk-python`，配置模型名称、API 地址和凭证后运行最小示例；再按实际需求加入存储、追踪和平台集成组件。[快速开始](https://github.com/volcengine/veadk-python#have-a-try)
+可用于接入火山引擎模型与相关服务的业务助手、多 Agent 应用及 AgentKit 部署项目。安装 `veadk-python`，配置模型名称、API 地址和凭证后运行最小示例；再按实际需求加入存储、追踪和平台集成组件。多实例 Runtime 部署时，官方建议采用数据库支持的短期记忆存储，以便在不同实例间访问会话。[部署说明](https://github.com/volcengine/veadk-python#agentkit-application)[快速开始](https://github.com/volcengine/veadk-python#have-a-try)
