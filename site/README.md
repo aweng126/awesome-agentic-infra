@@ -102,7 +102,7 @@ npm run resources:audit -- --limit 3
 npm run resources:audit -- --out-dir /tmp/agentic-infra-audit
 ```
 
-默认报告为 `reports/resource-audit/report.md` 和 `report.json`。脚本从资源 frontmatter、简介和正文收集 HTTP(S) 链接，去除片段后按 URL 去重，保留引用位置；跟随并记录重定向，限制并发、超时和重试，拒绝本地或私有目标。`--concurrency` 可设为 1–8，`--timeout-ms` 为 1000–30000；完整巡检采用 15 分钟时间预算，未请求的链接明确标记为未巡检。
+默认报告为 `reports/resource-audit/report.md` 和 `report.json`。脚本从资源 frontmatter、简介和正文，以及 `SOURCES.md`、`notes/*.md`、`resources/*.md` 中收集 HTTP(S) 链接，去除片段后按 URL 去重，保留资源和文档的引用位置；附加文档单独计数，不计入资源事实复核。巡检跟随并记录重定向，限制并发、超时和重试，拒绝本地或私有目标。`--concurrency` 可设为 1–8，`--timeout-ms` 为 1000–30000；完整巡检采用 15 分钟时间预算，未请求的链接明确标记为未巡检。
 
 404、410 归为疑似失效；403、429、DNS 错误、超时和其他异常进入待复核，不自动当作死链。先检查是否存在官方新入口或访问限制，再修改内容。配置错误会使命令失败；在线巡检若没有任何选中链接被确认可达，也会在保存报告后以退出码 2 结束。访问结果、跳转链和事实待办全部保留在报告中，不能将部分抽样或离线报告解读为全部链接通过。
 

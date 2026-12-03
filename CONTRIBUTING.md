@@ -142,7 +142,7 @@ npm --prefix site run resources:check
 
 链接暂时不可访问时，先确认是否为迁移、访问限制或临时故障；有官方新入口就更新链接。发现项目停止维护时核对官方声明，保留有价值的背景信息并注明状态。
 
-每周的独立巡检任务在 GitHub Actions 中提供摘要和 JSON / Markdown 附件，也可运行 `npm --prefix site run resources:audit -- --offline` 检查核验日期，或用 `--limit 3` 抽查外部链接。403、429、超时等结果属于待复核，不能直接据此删除资源；具体命令与报告含义见 [站点维护说明](site/README.md#外部链接与事实复核)。
+每周的独立巡检任务在 GitHub Actions 中提供摘要和 JSON / Markdown 附件，覆盖资源条目、信息源、主题及导览的外链；只有资源条目参与事实复核。也可运行 `npm --prefix site run resources:audit -- --offline` 检查核验日期，或用 `--limit 3` 抽查外部链接。403、429、超时等结果属于待复核，不能直接据此删除资源；具体命令与报告含义见 [站点维护说明](site/README.md#外部链接与事实复核)。
 
 提交的资源简介与修订内容沿用本仓库的 [CC BY 4.0](LICENSE) 许可。引用内容保留来源，第三方内容的许可不因被收录而改变。
 

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { auditResource, checkAuditLink, deduplicateLinks, isPublicAddress, pendingFactReviews, renderAuditMarkdown,
+import { auditResource, auditMarkdownDocument, checkAuditLink, deduplicateLinks, isPublicAddress, pendingFactReviews, renderAuditMarkdown,
   summarizeAudit, unsafeUrlReason, type AuditLink, type AuditRequest } from './resource-audit';
 
 test('audit deduplicates metadata and Markdown sources while keeping each reference', () => {
@@ -27,6 +27,16 @@ reviewedAt: '2026-09-10'
   assert.equal(links[1].references[0].source, 'status.source');
   assert.throws(() => auditResource('---\nname: x\nsummary: x\nurl: https://example.org\nreviewedAt: 2026-02-30\n---\n', 'bad'), /real YYYY-MM-DD/);
   assert.throws(() => auditResource('---\nname: x\nname: y\n---\n', 'bad'), /Map keys must be unique/);
+});
+
+test('additional documents contribute external references without inflating resource counts', () => {
+  const resource = auditResource('---\nname: Example\nsummary: x\nurl: https://example.org/guide\n---\n', 'example');
+  const sources = auditMarkdownDocument('[Guide](https://example.org/guide#top) · [Blog](https://example.org/blog) · [Local](notes/README.md)', 'SOURCES.md');
+  const note = auditMarkdownDocument('[Guide](https://example.org/guide#other) · [Local](../resources/items/example.md)', 'notes/guide.md');
+  const links = deduplicateLinks([resource, sources, note]);
+  assert.equal(links.length, 2);
+  assert.deepEqual(links[0].references.map(entry => entry.slug), ['example', 'SOURCES.md', 'notes/guide.md']);
+  assert.equal(pendingFactReviews([resource], '2026-09-27', 90).length, 1);
 });
 
 test('audit refuses local/private/reserved hosts including encoded IPv4 and IPv6', () => {
@@ -77,9 +87,10 @@ test('fact review separates missing baseline and stale status; reports never cou
     ['old', 'reviewedAt', 'stale'], ['new', 'reviewedAt', 'missing'], ['new', 'status.checked', 'stale'],
   ]);
   assert.throws(() => pendingFactReviews([{ slug: 'future', name: 'Future', reviewedAt: '2026-09-28', links: [] }], '2026-09-27', 90), /future/);
-  const report = { generatedAt: '2026-09-27T00:00:00.000Z', mode: 'offline' as const, maxAgeDays: 90, resources: 2, selected: 1, facts,
+  const report = { generatedAt: '2026-09-27T00:00:00.000Z', mode: 'offline' as const, maxAgeDays: 90, resources: 2, additionalDocuments: 1, selected: 1, facts,
     links: [{ ...link, state: 'not-checked' as const, reason: 'offline', attempts: 0, redirects: [] }] };
   assert.equal(summarizeAudit(report).ok, 0);
+  assert.equal(summarizeAudit(report).additionalDocuments, 1);
   assert.equal(summarizeAudit(report).requested, 0);
   assert.equal(summarizeAudit(report)['not-checked'], 1);
   const markdown = renderAuditMarkdown(report);

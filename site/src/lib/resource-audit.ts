@@ -27,24 +27,48 @@ export interface FactReview {
   checked?: string;
   ageDays?: number;
 }
-export interface AuditResource {
+export interface AuditDocument {
   slug: string;
   name: string;
+  links: { url: string; source: string }[];
+}
+export interface AuditResource extends AuditDocument {
   reviewedAt?: string;
   statusChecked?: string;
-  links: { url: string; source: string }[];
 }
 export interface AuditReport {
   generatedAt: string;
   mode: 'online' | 'offline';
   maxAgeDays: number;
   resources: number;
+  additionalDocuments: number;
   selected: number;
   links: LinkResult[];
   facts: FactReview[];
 }
 
 const parser = unified().use(remarkParse).use(remarkGfm);
+
+function addHttpLink(links: AuditDocument['links'], url: string, source: string, identifier: string): void {
+  if (!/^https?:\/\//iu.test(url)) return;
+  let parsed: URL;
+  try { parsed = new URL(url); } catch { throw new Error(`${identifier}.${source}: invalid URL.`); }
+  parsed.hash = '';
+  links.push({ url: parsed.href, source });
+}
+
+function addMarkdownLinks(links: AuditDocument['links'], markdown: string, source: string, identifier: string): void {
+  visit(parser.parse(markdown), (node) => {
+    if (node.type === 'link' || node.type === 'image' || node.type === 'definition') addHttpLink(links, node.url, source, identifier);
+  });
+}
+
+/** Non-resource files contribute links, but never create fact-review records. */
+export function auditMarkdownDocument(markdown: string, sourcePath: string): AuditDocument {
+  const links: AuditDocument['links'] = [];
+  addMarkdownLinks(links, markdown, 'body', sourcePath);
+  return { slug: sourcePath, name: sourcePath, links };
+}
 
 function date(value: unknown, field: string): string | undefined {
   if (value === undefined) return undefined;
@@ -69,29 +93,20 @@ export function auditResource(markdown: string, slug: string): AuditResource {
   }
   if (!/^https?:\/\//iu.test(data.url)) throw new Error(`${slug}.url: expected an HTTP(S) source.`);
   const links: AuditResource['links'] = [];
-  const add = (url: string, source: string) => {
-    if (!/^https?:\/\//iu.test(url)) return;
-    let parsed: URL;
-    try { parsed = new URL(url); } catch { throw new Error(`${slug}.${source}: invalid URL.`); }
-    parsed.hash = '';
-    links.push({ url: parsed.href, source });
-  };
   const walk = (value: unknown, field: string) => {
-    if (typeof value === 'string') add(value, field);
+    if (typeof value === 'string') addHttpLink(links, value, field, slug);
     else if (Array.isArray(value)) value.forEach((item, index) => walk(item, `${field}[${index}]`));
     else if (value && typeof value === 'object') Object.entries(value).forEach(([key, item]) => walk(item, field ? `${field}.${key}` : key));
   };
   walk(data, '');
   for (const [source, text] of [['summary', data.summary], ['body', match[2]]]) {
-    visit(parser.parse(text), (node) => {
-      if (node.type === 'link' || node.type === 'image' || node.type === 'definition') add(node.url, source);
-    });
+    addMarkdownLinks(links, text, source, slug);
   }
   return { slug, name: data.name, reviewedAt: date(data.reviewedAt, `${slug}.reviewedAt`),
     statusChecked: date(data.status?.checked, `${slug}.status.checked`), links };
 }
 
-export function deduplicateLinks(resources: AuditResource[]): AuditLink[] {
+export function deduplicateLinks(resources: AuditDocument[]): AuditLink[] {
   const links = new Map<string, AuditLink>();
   for (const resource of resources) for (const link of resource.links) {
     const record = links.get(link.url) ?? { url: link.url, references: [] };
@@ -239,7 +254,7 @@ export async function checkAuditLink(link: AuditLink, options: {
 export function summarizeAudit(report: AuditReport) {
   const states = Object.fromEntries((['ok', 'redirected', 'suspect-broken', 'needs-review', 'blocked', 'not-checked'] as const)
     .map(state => [state, report.links.filter(link => link.state === state).length])) as Record<AuditState, number>;
-  return { resources: report.resources, uniqueLinks: report.links.length, selected: report.selected,
+  return { resources: report.resources, additionalDocuments: report.additionalDocuments, uniqueLinks: report.links.length, selected: report.selected,
     requested: report.links.filter(link => link.attempts > 0).length, ...states, facts: report.facts.length };
 }
 
@@ -251,11 +266,11 @@ export function renderAuditMarkdown(report: AuditReport): string {
   const labels: Record<AuditState, string> = { ok: '可达', redirected: '重定向', 'suspect-broken': '疑似失效', 'needs-review': '待复核', blocked: '安全限制', 'not-checked': '未巡检' };
   return [
     '# 资源维护报告', '', `生成时间：${report.generatedAt}。模式：${report.mode === 'offline' ? '离线（未发出网络请求）' : '在线'}。`, '',
-    `资源 ${totals.resources} 项；去重链接 ${totals.uniqueLinks} 个；本次选择 ${totals.selected} 个；实际请求 ${totals.requested} 个。`,
+    `资源 ${totals.resources} 项；附加文档 ${totals.additionalDocuments} 篇；去重链接 ${totals.uniqueLinks} 个；本次选择 ${totals.selected} 个；实际请求 ${totals.requested} 个。`,
     `可达 ${totals.ok}，重定向 ${totals.redirected}，疑似失效 ${totals['suspect-broken']}，待复核 ${totals['needs-review']}，安全限制 ${totals.blocked}，未巡检 ${totals['not-checked']}。`, '',
     '403、429、超时和其他访问异常只进入待复核，不据此删除资源。重定向和疑似失效也需要检查官方新入口。', '',
     '## 链接复核', '',
-    ...(rows.length ? ['| 结果 | 资源 | 链接 | 说明 |', '| --- | --- | --- | --- |', ...rows.map(link =>
+    ...(rows.length ? ['| 结果 | 资源或文档 | 链接 | 说明 |', '| --- | --- | --- | --- |', ...rows.map(link =>
       `| ${labels[link.state]} | ${names(link)} | ${text(link.url)} | ${text(link.reason)}${link.redirects.length ? `；跳转至 ${text(link.finalUrl ?? link.redirects.at(-1)!.to)}` : ''} |`)]
       : [report.mode === 'offline' ? '本次未联网，不能据此判断外部链接是否健康。' : '已请求的链接没有需要复核的结果；未巡检链接不计为通过。']), '',
     '## 事实复核', '',

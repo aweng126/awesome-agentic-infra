@@ -1,7 +1,7 @@
 import { appendFile, mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { resolve } from 'node:path';
-import { auditResource, checkAuditLink, deduplicateLinks, pendingFactReviews, renderAuditMarkdown, summarizeAudit,
+import { auditResource, auditMarkdownDocument, checkAuditLink, deduplicateLinks, pendingFactReviews, renderAuditMarkdown, summarizeAudit,
   unsafeUrlReason, type AuditReport, type LinkResult } from '../src/lib/resource-audit';
 import { loadResourceCatalog } from '../src/lib/resource-catalog';
 
@@ -33,10 +33,13 @@ const directory = `${repositoryRoot}/resources/items`;
 const filenames = (await readdir(directory)).filter(name => name.endsWith('.md')).sort();
 if (!filenames.length) throw new Error('No resource documents found.');
 const resources = await Promise.all(filenames.map(async filename => auditResource(await readFile(`${directory}/${filename}`, 'utf8'), filename.slice(0, -3))));
+const additionalPaths = ['SOURCES.md', ...((await readdir(`${repositoryRoot}/notes`)).filter(name => name.endsWith('.md')).sort().map(name => `notes/${name}`)),
+  ...((await readdir(`${repositoryRoot}/resources`)).filter(name => name.endsWith('.md')).sort().map(name => `resources/${name}`))];
+const additionalDocuments = await Promise.all(additionalPaths.map(async path => auditMarkdownDocument(await readFile(`${repositoryRoot}/${path}`, 'utf8'), path)));
 const generatedAt = new Date().toISOString();
 const reviewDate = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(generatedAt));
 const facts = pendingFactReviews(resources, reviewDate, options.maxAgeDays);
-const links = deduplicateLinks(resources);
+const links = deduplicateLinks([...resources, ...additionalDocuments]);
 const selected = Math.min(links.length, options.limit);
 const results: LinkResult[] = links.map(link => ({ ...link, state: 'not-checked',
   reason: options.offline ? '离线运行，未发出网络请求' : '未纳入本次 limit 范围', attempts: 0, redirects: [] }));
@@ -52,7 +55,7 @@ await Promise.all(Array.from({ length: options.concurrency }, async () => {
 }));
 for (let index = next; index < selected; index++) results[index].reason = '巡检时间预算耗尽，本次未请求';
 const report: AuditReport = { generatedAt, mode: options.offline ? 'offline' : 'online', maxAgeDays: options.maxAgeDays,
-  resources: resources.length, selected, links: results, facts };
+  resources: resources.length, additionalDocuments: additionalDocuments.length, selected, links: results, facts };
 const summary = summarizeAudit(report);
 const markdown = renderAuditMarkdown(report);
 const outDir = resolve(options.outDir);
