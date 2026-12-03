@@ -25,6 +25,19 @@ maintainer: Paperclip Labs 与社区
 form: 开源组织级 Agent 协作平台
 license: MIT
 reviewedAt: '2026-12-03'
+capabilities:
+  - id: human-review
+    scope: 组织治理层为需审批的决策提供待办队列，用户可同意、拒绝或要求修订；不替代接入 Runtime 的工具级权限控制。
+    source: https://docs.paperclip.ing/guides/day-to-day/approvals/
+  - id: task-activity-view
+    scope: 组织仪表盘显示成员与任务状态、待审批事项和近期活动，供负责人检查进度与异常；具体产物正确性仍需人工验收。
+    source: https://docs.paperclip.ing/guides/day-to-day/dashboard/
+  - id: budget-governance
+    scope: 费用与预算模块记录已知运行支出并约束组织资源使用；部分计费数据可能为估算、未知或待入账，不等同于个人支付预算。
+    source: https://docs.paperclip.ing/guides/day-to-day/costs/
+  - id: session-state
+    scope: 部分适配器支持已有会话的延续，实际历史保存与恢复行为取决于所接入的 Runtime 和版本，平台不保证任意运行环境状态可恢复。
+    source: https://docs.paperclip.ing/reference/adapters/overview/
 ---
 
 ## 背景与目标

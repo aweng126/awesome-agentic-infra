@@ -5,7 +5,7 @@ import { capabilityGroups, capabilityLabels } from './resource-taxonomy';
 import type { Resource } from './content';
 import { getResources } from './content';
 
-test('capability coverage counts projects and unique evidenced dimensions and topics without treating missing records as negative evidence', async () => {
+test('capability coverage counts projects and unique evidenced dimensions and topics without treating missing records as negative evidence', () => {
   const evidence = { id: 'trace-analysis', scope: 'scope', source: 'https://example.org' } as const;
   const records: Pick<Resource, 'type' | 'topicSlug' | 'capabilities'>[] = [
     { type: 'project', topicSlug: 'one', capabilities: [evidence] },
@@ -15,9 +15,17 @@ test('capability coverage counts projects and unique evidenced dimensions and to
   ];
   assert.deepEqual(capabilityCoverage(records), { projectCount: 3, recordedCount: 2, topicCount: 2, dimensionCount: 1, evidenceCount: 2 });
   assert.deepEqual(capabilityCoverage([]), { projectCount: 0, recordedCount: 0, topicCount: 0, dimensionCount: 0, evidenceCount: 0 });
-  const coverage = capabilityCoverage(await getResources());
-  assert.ok(coverage.recordedCount >= 7);
-  assert.ok(coverage.topicCount >= 2);
+});
+
+test('every published project retains at least one reviewed capability record', async () => {
+  const resources = await getResources();
+  const projects = resources.filter(resource => resource.type === 'project');
+  assert.ok(projects.length > 0);
+  const missing = projects.filter(resource => !resource.capabilities.length || !resource.reviewedAt);
+  assert.deepEqual(missing.map(resource => resource.slug), [], 'Published projects without reviewed capability evidence');
+  const coverage = capabilityCoverage(resources);
+  assert.equal(coverage.recordedCount, coverage.projectCount);
+  assert.equal(coverage.topicCount, new Set(projects.map(resource => resource.topicSlug)).size);
 });
 
 test('capability filter groups contain every taxonomy ID exactly once and omit unrecorded capabilities', async () => {

@@ -4,6 +4,7 @@
 
 ## 2026-12-03
 
+- [Paperclip](resources/items/paperclip.md)新增 4 项官方能力证据，区分组织审批、进度、预算和会话适配职责；全库 66 个项目均至少有一项结构化能力证据（63 个维度、163 项记录），新增发布覆盖回归检查；论文、规范和文章仍按独立标准维护。
 - [通用与个人 Agent 产品](notes/agent-runtime-landscape.md#通用与个人-agent-产品)四个项目新增 3 个能力维度、9 项官方证据，区分产品层持久记忆、用户可见任务进度、人工确认与支付预算，不将产品功能等同于通用 SDK 或审计接口。
 - [运行时与编排](resources/runtime-and-orchestration.md)剩余六个 Agent Harness（Qwen Code、Kimi Code CLI、CodeBuddy Code、ZCode、TraeCode CLI、Muse Code）新增 12 项官方证据，覆盖会话、消息事件与人工确认；标注 CLI 2.0 套餐范围与源码构建差异。
 - [运行时与编排](resources/runtime-and-orchestration.md)的 Pi、Codex、Claude Agent SDK、OpenCode、Gemini CLI 与 GitHub Copilot SDK 新增 13 项官方能力证据，复用会话状态、执行事件与人工确认三个维度，明确会话历史与工作文件状态、实时事件与持久审计的区别；同步 Copilot SDK 的当前官方仓库地址。
