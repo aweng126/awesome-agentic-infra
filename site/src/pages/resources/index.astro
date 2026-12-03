@@ -20,7 +20,10 @@ const deliveries = Object.entries(deliveryLabels).filter(([delivery]) => resourc
 <SiteLayout title="资源库" description="按主题、资源类型和关键词，查找 Agent 基础设施项目、论文与技术资料。" active="resources">
   <main id="main-content" class="container explorer" data-resource-explorer>
     <div class="page-heading"><p class="eyebrow">THE RESOURCE LIBRARY</p><h1>查找基础设施资料<span class="accent-dot">。</span></h1><p>按主题、类型或关键词筛选，了解项目与方案，继续探索官方资料。</p></div>
-    <a class="comparison-entry" href={sitePath('compare/')}>按角色比较同类方案 <Icon name="arrow" size={16}/></a>
+    <nav class="selection-entries" aria-label="选型导航">
+      <a class="comparison-entry" href={sitePath('compare/')}>按角色比较同类方案 <Icon name="arrow" size={16}/></a>
+      <a class="comparison-entry" href={sitePath('notes/agentic-infra-reference-architecture/')}>阅读跨主题参考架构 <Icon name="arrow" size={16}/></a>
+    </nav>
     <div class="explorer-search"><Icon name="search" size={22}/><label class="sr-only" for="resource-search">搜索资源</label><input id="resource-search" type="search" autocomplete="off" placeholder="搜索名称、技术机制或关键词，如 sandbox、记忆、MCP…"/><span>已收录 {resources.length} 条</span></div>
     <div class="explorer-layout">
       <aside class="filter-sidebar" aria-label="按主题筛选">
@@ -107,7 +110,8 @@ const deliveries = Object.entries(deliveryLabels).filter(([delivery]) => resourc
 <style>
   .capability-filter { display: contents; }
   #capability-hint { color: var(--muted); font-size: 11px; line-height: 1.7; margin-top: 6px; }
-  .comparison-entry { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 18px; color: var(--accent); font-size: 13px; }
+  .selection-entries { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-bottom: 18px; }
+  .comparison-entry { display: inline-flex; align-items: center; gap: 8px; color: var(--accent); font-size: 13px; }
   .comparison-entry:hover { text-decoration: underline; text-underline-offset: 4px; }
   .resource-capability-evidence { list-style: none; margin: 8px 0 14px; padding: 10px 14px; border-inline-start: 3px solid var(--accent); border-radius: 0 6px 6px 0; background: var(--surface-alt); }
   .resource-capability-evidence li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 5px 9px; font-size: 12px; line-height: 1.8; overflow-wrap: anywhere; }

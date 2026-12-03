@@ -390,6 +390,32 @@ for (const resource of catalog) {
     assert.equal(item.querySelector('.capability-filter-link')?.getAttribute('href'), `${base}resources/?capability=${capability.id}`);
   }
   const comparable = resource.type === 'project' && comparableRoles.has(resource.role);
+  const cross = page.querySelector('.cross-topic-resources');
+  const expectedCross = new Map();
+  if (resource.type === 'project') {
+    for (const evidence of resource.capabilities ?? []) {
+      for (const candidate of projectRecords) {
+        if (candidate.topic === resource.topic || !(candidate.capabilities ?? []).some(item => item.id === evidence.id)) continue;
+        const key = `${evidence.id}:${candidate.topic}`;
+        expectedCross.set(key, (expectedCross.get(key) ?? 0) + 1);
+      }
+    }
+  }
+  assert.equal(Boolean(cross), expectedCross.size > 0, `${resource.slug}: cross-topic evidence navigation appears only when recorded matches exist`);
+  if (cross) {
+    const links = [...cross.querySelectorAll('[data-cross-topic]')];
+    assert.equal(links.length, expectedCross.size);
+    for (const link of links) {
+      const id = link.closest('[data-cross-capability]').getAttribute('data-cross-capability');
+      const topic = link.getAttribute('data-cross-topic');
+      const key = `${id}:${topic}`;
+      assert.equal(Number(link.getAttribute('data-cross-count')), expectedCross.get(key), `${resource.slug}: recorded cross-topic count`);
+      assert.equal(link.getAttribute('href'), `${base}resources/?topic=${topic}&type=project&capability=${id}`);
+      expectedCross.delete(key);
+    }
+    assert.equal(expectedCross.size, 0);
+    assert.equal(cross.querySelector('.cross-topic-guide')?.getAttribute('href'), `${base}notes/agentic-infra-reference-architecture/`);
+  }
   const related = page.querySelector('.related-resources');
   assert.equal(Boolean(related), comparable, `${resource.slug}: related resources only appear for comparable projects`);
   if (comparable) {

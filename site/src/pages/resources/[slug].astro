@@ -3,7 +3,7 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
 import Icon from '../../components/Icon.astro';
 import { getResourceProfiles, getResources, resourcePath, sitePath, repoUrl } from '../../lib/content';
 import ResourceMeta from '../../components/ResourceMeta.astro';
-import { comparableGroups } from '../../lib/resource-comparison';
+import { comparableGroups, crossTopicCapabilities } from '../../lib/resource-comparison';
 import { deliveryLabels, capabilityLabels } from '../../lib/resource-taxonomy';
 
 export async function getStaticPaths() {
@@ -11,11 +11,15 @@ export async function getStaticPaths() {
   const groups = comparableGroups(resources);
   return profiles.map((resource) => ({
     params: { slug: resource.slug },
-    props: { resource, group: groups.find(group => group.resources.some(item => item.slug === resource.slug)) ?? null },
+    props: {
+      resource,
+      group: groups.find(group => group.resources.some(item => item.slug === resource.slug)) ?? null,
+      crossTopics: crossTopicCapabilities(resource, resources),
+    },
   }));
 }
 
-const { resource, group } = Astro.props;
+const { resource, group, crossTopics } = Astro.props;
 const relatedResources = group?.resources.filter(item => item.slug !== resource.slug).slice(0, 3) ?? [];
 const typeLabels = { project: '项目与平台', paper: '论文', spec: '协议规范', article: '文章与文档' };
 const toc = resource.headings.filter((heading) => heading.depth <= 3);
@@ -94,6 +98,17 @@ const editUrl = `${repoUrl}/edit/main/${resource.sourcePath}`;
           </li>)}</ul>
           <a class="related-compare" href={sitePath(`compare/#role-${group.role}`)}>比较该角色的全部 {group.resources.length} 项方案 <Icon name="arrow" size={14}/></a>
         </section>}
+        {crossTopics.length > 0 && <section class="cross-topic-resources" aria-labelledby="cross-topic-title">
+          <h2 id="cross-topic-title">跨主题的共同能力</h2>
+          <p>其他主题中也有项目记录了以下能力。按照实际证据导航，不代表方案可互换；请对照各自的适用范围与职责。</p>
+          <ul>{crossTopics.map(({id, topics}) => <li data-cross-capability={id}>
+            <strong>{capabilityLabels[id]}</strong>
+            <div class="cross-topic-links">{topics.map(({topic, label, count}) =>
+              <a data-cross-topic={topic} data-cross-count={count} href={sitePath(`resources/?topic=${topic}&type=project&capability=${id}`)}>{label}<span>{count} 项</span><Icon name="arrow" size={13}/></a>
+            )}</div>
+          </li>)}</ul>
+          <a class="cross-topic-guide" href={sitePath('notes/agentic-infra-reference-architecture/')}>阅读跨主题参考架构 <Icon name="arrow" size={14}/></a>
+        </section>}
         <footer class="profile-footer">
           <a class="profile-topic-link" href={topicPath}>浏览{resource.topicZhTitle}资源 <Icon name="arrow" size={15}/></a>
           <a href={editUrl} target="_blank" rel="noopener noreferrer">在 GitHub 改进本页 <Icon name="external" size={13}/></a>
@@ -164,6 +179,17 @@ const editUrl = `${repoUrl}/edit/main/${resource.sourcePath}`;
   .related-resources li span { color: var(--muted); font-size: 11px; }
   .related-resources a { color: var(--accent); }
   .related-resources a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .cross-topic-resources { margin-top: 34px; padding: 20px; border: 1px solid var(--line); border-radius: 8px; }
+  .cross-topic-resources h2 { font-size: 16px; margin-bottom: 8px; }
+  .cross-topic-resources p { font-size: 12px; color: var(--muted); line-height: 1.7; }
+  .cross-topic-resources ul { list-style: none; margin: 14px 0; padding: 0; }
+  .cross-topic-resources li { display: grid; gap: 8px; padding: 10px 0; font-size: 12px; }
+  .cross-topic-resources li + li { border-top: 1px solid var(--line); }
+  .cross-topic-links { display: flex; flex-wrap: wrap; gap: 7px; }
+  .cross-topic-links a { display: inline-flex; align-items: center; gap: 7px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 5px; color: var(--accent); background: var(--surface-alt); }
+  .cross-topic-links span { color: var(--muted); white-space: nowrap; font-size: 11px; }
+  .cross-topic-resources a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .cross-topic-guide { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--accent); }
   .related-compare { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; }
   .profile-footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 13px 20px; margin-top: 38px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 11px; color: var(--muted); }
   .profile-footer a { display: inline-flex; align-items: center; gap: 6px; }
