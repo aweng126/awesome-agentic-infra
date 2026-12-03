@@ -13,6 +13,7 @@ export interface FeedEntry {
   url: string;
   title: string;
   date?: string;
+  updatedAt?: string;
   dateKind?: 'published' | 'updated';
 }
 export interface FeedResult {
@@ -131,7 +132,7 @@ export function parseUpdateFeed(xml: string, source: FeedSource): { entries: Fee
     const published = parseFeedDate(childText(node, isAtom ? 'published' : 'pubDate'));
     const updated = isAtom ? parseFeedDate(childText(node, 'updated')) : undefined;
     const date = published ?? updated;
-    entries.push({ title, url, ...(date ? { date, dateKind: published ? 'published' as const : 'updated' as const } : {}) });
+    entries.push({ title, url, ...(updated && published && updated > published ? { updatedAt: updated } : {}), ...(date ? { date, dateKind: published ? 'published' as const : 'updated' as const } : {}) });
   }
   return { entries, invalid };
 }
@@ -155,12 +156,14 @@ export function collectCandidates(results: readonly FeedResult[], resources: rea
   for (const feed of results) {
     if (feed.state !== 'ok') continue;
     for (const entry of feed.entries) {
-      const timestamp = entry.date ? Date.parse(entry.date) : undefined;
+      const activityDate = entry.updatedAt ?? entry.date;
+      const timestamp = activityDate ? Date.parse(activityDate) : undefined;
       if (timestamp !== undefined && timestamp > now) { futureDated++; continue; }
       if (timestamp !== undefined && timestamp < cutoff) { outsideWindow++; continue; }
       const existing = candidates.get(entry.url);
       if (existing) {
         duplicateEntries++;
+        if (entry.updatedAt && (!existing.updatedAt || entry.updatedAt > existing.updatedAt)) existing.updatedAt = entry.updatedAt;
         existing.sources = [...new Set([...existing.sources, feed.source.id])];
         existing.resourceHints = [...new Set([...existing.resourceHints, ...feed.source.resourceSlugs])];
         // Prefer a known publication time to an update time or an undated entry.
@@ -192,18 +195,18 @@ export function summarizeDiscovery(report: DiscoveryReport) {
   };
 }
 
-function escapeText(value: string) {
+export function escapeText(value: string) {
   return value.replace(/&/gu, '&amp;').replace(/</gu, '&lt;').replace(/>/gu, '&gt;').replace(/[\\`*_{}\[\]()!#|]/gu, '\\$&');
 }
 
-export function renderDiscoveryMarkdown(report: DiscoveryReport): string {
+export function renderDiscoveryMarkdown(report: DiscoveryReport, queue?: string): string {
   const summary = summarizeDiscovery(report);
   const lines = [
     '# 官方信息源候选更新（待人工复核）', '',
     `生成时间：${report.generatedAt} · 回看 ${report.days} 天 · ${report.mode === 'offline' ? '离线配置校验' : '在线收集'}`, '',
     '**本报告不是已核验行业动态。** 仅收集标题、来源链接、发布时间或更新时间；不访问候选正文、不自动更新资源与核验日期、不发布内容。', '',
     `- 已读取 ${summary.fetched}/${summary.configured} 个订阅源；待处理错误 ${summary.failed}；未请求 ${summary.notRequested}。`,
-    `- 新链接 ${summary.newLinks}；已引用链接 ${summary.existingLinks}；已收录行业动态 ${summary.publishedLinks}；无日期 ${summary.undated}；去重 ${summary.duplicates}。`,
+    `- 尚未引用链接 ${summary.newLinks}；已引用链接 ${summary.existingLinks}；已收录行业动态 ${summary.publishedLinks}；无日期 ${summary.undated}；去重 ${summary.duplicates}。`,
     `- 超出时间范围 ${summary.outsideWindow}；异常未来日期 ${summary.futureDated}；不符合来源范围或格式的条目 ${summary.invalidEntries}。`,
     '', '## 来源状态', '',
     ...report.sources.map(({source, state, invalid, reason}) =>
@@ -220,6 +223,7 @@ export function renderDiscoveryMarkdown(report: DiscoveryReport): string {
     '同一资源下的多条更新可以集中复核；关联线索不代表该资源已有实质变化。同一候选可能关联多个资源。', '',
     ...[...resourceCounts].sort(([a], [b]) => a.localeCompare(b)).map(([slug, count]) => `- ${slug}：${count} 条`),
     `- 未关联具体资源：${unmatched} 条`);
+  if (queue !== undefined) return [...lines, '', queue].join('\n');
   for (const [title, candidates] of [
     ['新链接（待判断是否收录）', report.candidates.filter(candidate => !candidate.referencedBy.length && !candidate.publishedEdition)],
     ['已有引用（核对是否有实质变化）', report.candidates.filter(candidate => candidate.referencedBy.length && !candidate.publishedEdition)],

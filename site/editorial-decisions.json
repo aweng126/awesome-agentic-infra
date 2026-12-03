@@ -1,0 +1,20 @@
+[
+  {
+    "url": "https://www.langchain.com/blog/evaluating-openwiki-with-wikibench",
+    "fingerprint": "42dad66bc6243c7a89fc9955aa669a626c846c8c73577b93b1c98fbcbec125b2",
+    "status": "skip",
+    "reason": "原文发布于 2026-08-26，本期订阅再次出现。"
+  },
+  {
+    "url": "https://www.langchain.com/blog/langsmith-alerts",
+    "fingerprint": "bcf69bb6b5007c566bf7c2107b138e73d9b99182e986a70b4b50b1d2daec6bba",
+    "status": "skip",
+    "reason": "原文发布于 2025-04-22，本期订阅再次出现。"
+  },
+  {
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.29.3",
+    "fingerprint": "3eb1669e9f4698fc1f4866d18777b0279f6a75de133cd312f78f084edaa380bc",
+    "status": "follow",
+    "reason": "核对稳定版更新对现有 Qwen Code 导读的影响。"
+  }
+]

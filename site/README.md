@@ -182,3 +182,7 @@ npm run updates:discover -- --source qwen-code --days 7
 站点只提供静态文件，无需自建服务器、数据库、额外后台账号或部署密钥。公开仓库可以使用 GitHub Free 提供的 Pages 托管，详见 [GitHub Pages 可用范围](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site#who-can-use-this-feature)。
 
 巡检报告末尾的「未来 30 天复核排期」列出到期日、角色批次、字段、上次核验日和官方入口。2026 年 12 月 26–29 日这一批有 20 条介绍和 4 项独立状态要复核。按日领取同角色资源，检查产品迁移、预览状态、许可证或关键接口，在对应资料中记录准确来源与实际核验日。JSON 报告的 `upcoming` 字段可用于整理分工。
+
+每周候选队列按审阅状态、关联项目（或信息源）和发布渠道归组。首次发现与上次见过的候选分别显示，预发布版本集中排列。报告 JSON 为每条候选提供 `url` 和 `fingerprint`。编辑核对原文后，在 `site/editorial-decisions.json` 记录这两个值、`status`（`follow` 待跟进或 `skip` 已略过）以及 `reason`。正式收录状态取自 INDUSTRY.md。标题或订阅时间变化会重新进入待复核组，由编辑判断正文改动。原址静默修改正文仍依赖人工巡检。
+
+本地在同一输出目录重跑会复用 `seen.json`。每周任务通过 Actions 缓存接续上次可用快照，缓存过期时从当前窗口重新建立基线。已提交的人工决定可跨窗口保留。
