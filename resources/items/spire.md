@@ -25,7 +25,8 @@ license: Apache-2.0
 status:
   label: CNCF 毕业项目
   source: https://github.com/spiffe/spire
-  checked: 2026-09-27
+  checked: 2026-12-03
+reviewedAt: '2026-12-03'
 ---
 
 ## 背景与目标
@@ -46,6 +47,6 @@ SPIFFE ID 是身份标识，Trust Domain 表示身份管理的信任域，SVID �
 
 ## 使用场景与接入方式
 
-在由多个服务组成的 Agent 平台中，可以把任务执行服务、工具服务等视为工作负载，为它们建立服务间身份。这是 SPIRE 通用能力在 Agent 系统中的应用：它负责身份与互信，业务层仍需决定已识别的调用方可以执行哪些操作。[能力范围](https://github.com/spiffe/spire)
+在由多个服务组成的 Agent 平台中，可以把任务执行服务、工具服务等视为工作负载，为它们建立服务间身份。这是 SPIRE 通用能力在 Agent 系统中的应用：它负责身份与互信，业务层仍需决定已识别的调用方可以执行哪些操作。SPIRE 官方还提供与 Envoy、OPA 组合使用的集成资料，因此工作负载身份与业务授权可以形成相互独立的控制。参见 [SPIRE 文档](https://spiffe.io/docs/latest/spire-about/)。[能力范围](https://github.com/spiffe/spire)
 
 接入时部署 Server 和各节点上的 Agent，配置证明插件，登记工作负载，再由应用或代理使用 Workload API 获取身份材料。官方提供本地和 Kubernetes 等入门路径，可先验证两个服务之间的身份获取与连接过程。[入门教程](https://spiffe.io/docs/latest/try/)

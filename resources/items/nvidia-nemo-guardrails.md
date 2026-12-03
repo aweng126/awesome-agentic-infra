@@ -1,6 +1,6 @@
 ---
 name: NVIDIA NeMo Guardrails
-summary: 为 LLM 应用提供可编程检查流程，通过 Colang、execution rails 和自定义动作，在 Agent 的输入、检索、工具执行与输出阶段接入应用规则。
+summary: 为 LLM 应用提供可编程检查流程，通过可配置 Rails、Colang 和自定义动作，为 Agent 的输入、检索、工具交互与输出提供检查能力；各运行引擎的支持范围有所区别。
 type: project
 topic: security-and-governance
 aliases: ["NeMo Guardrails", "Nemo Guardrails"]
@@ -22,6 +22,7 @@ links:
 maintainer: NVIDIA NeMo 团队与社区
 form: 开源 LLM 应用检查与控制库
 license: Apache-2.0（Python 库）
+reviewedAt: '2026-12-03'
 ---
 
 ## 背景与目标
@@ -32,6 +33,7 @@ NeMo Guardrails 为 LLM 应用增加可编程的检查与控制流程。应用�
 
 - **分阶段检查**：在输入、检索、对话、工具执行和输出阶段接入不同的 Rail，按配置验证、修改或阻止内容。[Rail 类型](https://docs.nvidia.com/nemo/guardrails/about-nemo-guardrails-library/rail-types)
 - **流程配置**：使用 YAML 配置模型、提示词与运行选项，通过 Colang 表达对话流程及事件驱动行为。[组件概览](https://docs.nvidia.com/nemo/guardrails/about-nemo-guardrails-library/overview)
+- **运行引擎**：LLMRails 采用 Colang 运行时，IORails 则支持基于 Rail Manifest 的检查路径。当前 Guardrails 门面可按配置选择引擎；生产接入应核对实际配置与版本的能力支持，避免假定两种引擎完全等价。[引擎说明](https://docs.nvidia.com/nemo/guardrails/about-nemo-guardrails-library/overview)
 - **自定义扩展**：通过 Python Action、工具或外部 API 接入业务检查，也可组合已有检测模型和服务。[项目能力](https://github.com/NVIDIA-NeMo/Guardrails)
 
 ## 核心概念与工作方式
@@ -42,6 +44,6 @@ Rail 表示应用交互中某个阶段的控制流程。Input Rail 处理用户�
 
 ## 使用场景与接入方式
 
-面向用户的助手、带检索的问答系统和会调用外部工具的 Agent，可以按所需阶段配置检查。接入时安装 `nemoguardrails`，准备配置目录，选择模型及所需检查组件，再通过 `RailsConfig` 与 `LLMRails` 接入 Python 应用，或启动 API Server。[安装指南](https://docs.nvidia.com/nemo/guardrails/get-started/installation-guide) · [接入示例](https://docs.nvidia.com/nemo/guardrails/about-nemo-guardrails-library/overview)
+面向用户的助手、带检索的问答系统和会调用外部工具的 Agent，可以按所需阶段配置检查。接入时安装 `nemoguardrails`，准备配置目录，选择模型及所需检查组件，再通过 `RailsConfig` 与受支持的运行引擎接入 Python 应用，或启动 API Server。[安装指南](https://docs.nvidia.com/nemo/guardrails/get-started/installation-guide) · [接入示例](https://docs.nvidia.com/nemo/guardrails/about-nemo-guardrails-library/overview)
 
 开源库的 Apache-2.0 许可与具体检测模型、外部 API、微服务产品的使用条件分别适用，部署所需组件由实际选择的 Rail 决定。[库许可](https://github.com/NVIDIA-NeMo/Guardrails#license)

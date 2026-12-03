@@ -25,7 +25,8 @@ license: Apache-2.0
 status:
   label: CNCF 毕业项目
   source: https://www.openpolicyagent.org/docs
-  checked: 2026-09-27
+  checked: 2026-12-03
+reviewedAt: '2026-12-03'
 ---
 
 ## 背景与目标
@@ -46,6 +47,6 @@ Input 是本次请求携带的数据，Policy 是 Rego 编写的规则，Data �
 
 ## 使用场景与接入方式
 
-在 Agent 场景中，工具网关可以把用户身份、工具名称、目标资源及请求参数组织为输入，交给 OPA 判断调用范围。这是对通用策略接口的应用示例，所需输入和规则仍要由业务系统定义，不能由模型自行决定授权结果。[接口模式](https://www.openpolicyagent.org/docs/integration)
+在 Agent 场景中，工具网关可以把用户身份、工具名称、目标资源及请求参数组织为输入，交给 OPA 判断调用范围。OPA 官方已有专门的 [Agent Tool Calling](https://www.openpolicyagent.org/docs/agent-tool-calling) 指南，介绍使用 Rego 对结构化工具调用做授权判断。这是对通用策略接口的应用示例，所需输入和规则仍要由业务系统定义，不能由模型自行决定授权结果。[接口模式](https://www.openpolicyagent.org/docs/integration)
 
 可以先用命令行或在线 Playground 验证 Rego 规则，再将评估入口接入业务服务，并为允许、拒绝和缺少字段等输入建立测试。项目属于 CNCF 毕业项目，代码采用 Apache-2.0。[项目入口](https://github.com/open-policy-agent/opa) · [测试指南](https://www.openpolicyagent.org/docs/policy-testing)

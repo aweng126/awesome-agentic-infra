@@ -22,6 +22,7 @@ links:
 maintainer: Cedar 项目维护者与社区
 form: 开源授权策略语言与评估库
 license: Apache-2.0
+reviewedAt: '2026-12-03'
 ---
 
 ## 背景与目标
@@ -32,11 +33,11 @@ Cedar 将应用中的授权逻辑表达为独立策略，回答某个主体是�
 
 - **权限表达**：用主体、动作、资源与条件描述允许或禁止的操作，支持基于角色和属性的授权模型。[项目概览](https://github.com/cedar-policy/cedar)
 - **策略评估**：根据请求、策略和实体数据返回允许或拒绝结果，并提供参与决策的策略及错误诊断。[授权流程](https://docs.cedarpolicy.com/auth/authorization.html)
-- **策略验证**：根据 Schema 检查实体类型、动作和属性使用是否一致，帮助在发布前发现策略问题。[验证说明](https://docs.cedarpolicy.com/policies/validation.html)
+- **策略验证**：根据 Schema 检查实体类型、动作和属性使用是否一致，帮助在发布前发现策略问题。当前语言参考为 4.6 版，可按所用引擎版本核对策略语法和验证能力。[验证说明](https://docs.cedarpolicy.com/policies/validation.html)
 
 ## 核心概念与工作方式
 
-请求包含 Principal、Action、Resource、Context 四部分。Entity 数据补充主体与资源的属性及关系，Policy 描述授权规则。Cedar 默认拒绝没有匹配许可的请求；匹配的禁止策略优先于许可策略。应用需要提供相关实体数据，并在收到结果后执行相应控制。[请求与决策规则](https://docs.cedarpolicy.com/auth/authorization.html)
+请求包含 Principal、Action、Resource、Context 四部分。Entity 数据补充主体与资源的属性及关系，Policy 描述授权规则。Cedar 默认拒绝没有匹配许可的请求；匹配的禁止策略优先于许可策略。应用还应检查评估诊断并制定错误处理策略，不能只把返回的允许结果视为全部安全检查均已通过。应用需要提供相关实体数据，并在收到结果后执行相应控制。[请求与决策规则](https://docs.cedarpolicy.com/auth/authorization.html)
 
 Schema 用于定义应用认可的类型和动作，主要服务于策略验证；执行授权请求时，引擎根据传入的策略与实体求值。这一区别有助于理解策略编写阶段与请求处理阶段各自需要哪些信息。[Schema 与验证](https://docs.cedarpolicy.com/policies/validation.html)
 
