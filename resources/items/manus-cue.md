@@ -26,6 +26,10 @@ status:
   source: https://manus.im/blog/introducing-manus-2-0
   checked: '2026-09-29'
 reviewedAt: '2026-09-29'
+capabilities:
+  - id: budget-governance
+    scope: 官方发布介绍明确用户设定支付预算；这是个人产品的支付范围，不是模型用量额度或每项支付均需人工批准的承诺。
+    source: https://manus.im/blog/introducing-manus-2-0
 ---
 
 ## 背景与目标

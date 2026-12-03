@@ -50,11 +50,13 @@ export const capabilityLabels = {
   'versioned-memory': '记忆版本管理',
   'knowledge-indexing': '知识数据索引',
   'index-persistence': '索引持久化',
+  'persistent-personal-memory': '个人 Agent 持久记忆',
   'workflow-definition': '工作流定义',
   'workflow-recovery': '工作流状态与恢复',
   'human-review': '人工介入与确认',
   'execution-events': '执行事件',
   'session-state': '会话与交互状态',
+  'task-activity-view': '用户可见的任务进度',
   'instance-state': '实例状态持久化',
   'prefill-decode-separation': 'Prefill / Decode 分离',
   'kv-aware-routing': 'KV 缓存感知路由',
@@ -96,6 +98,7 @@ export const capabilityLabels = {
   'runtime-identity': '运行时身份配置',
   'managed-harness': '平台提供 Harness',
   'workspace-governance': '工作空间资源治理',
+  'budget-governance': '预算约束与费用治理',
   'execution-environment-choice': '执行环境归属选择',
   'self-hosted-service-option': '完整运行服务自托管选项',
 } as const;
@@ -104,13 +107,13 @@ export type ResourceCapability = keyof typeof capabilityLabels;
 
 /** Capability groups describe the nature of a capability, not a project's primary topic. */
 export const capabilityGroups = [
-  { label: '运行时与编排', ids: ['workflow-definition', 'workflow-recovery', 'human-review', 'execution-events', 'session-state', 'instance-state', 'runtime-state-store'] },
+  { label: '运行时与编排', ids: ['workflow-definition', 'workflow-recovery', 'human-review', 'execution-events', 'session-state', 'task-activity-view', 'instance-state', 'runtime-state-store'] },
   { label: '沙箱与执行环境', ids: ['execution-isolation', 'environment-lifecycle', 'environment-template', 'execution-state-preservation', 'filesystem-persistence', 'resource-limits', 'egress-policy', 'browser-session-management', 'browser-observability'] },
-  { label: '记忆与上下文', ids: ['memory-extraction', 'scoped-memory', 'context-retrieval', 'temporal-graph', 'versioned-memory', 'knowledge-indexing', 'index-persistence'] },
+  { label: '记忆与上下文', ids: ['memory-extraction', 'scoped-memory', 'context-retrieval', 'temporal-graph', 'versioned-memory', 'knowledge-indexing', 'index-persistence', 'persistent-personal-memory'] },
   { label: '工具与协议', ids: ['tool-discovery', 'account-connection', 'tool-scope-control', 'mcp-tool-interface', 'browser-state-inspection'] },
   { label: '推理与模型服务', ids: ['prefill-decode-separation', 'kv-aware-routing', 'model-api-unification', 'model-endpoint-routing', 'model-usage-tracking', 'prefix-cache', 'structured-output'] },
   { label: '部署与调度', ids: ['declarative-workload', 'event-driven-scaling', 'job-scaling', 'service-composition', 'replica-autoscaling', 'managed-app-deployment', 'session-affinity', 'release-management', 'managed-harness', 'execution-environment-choice', 'self-hosted-service-option'] },
-  { label: '安全与治理', ids: ['policy-decision', 'policy-verification', 'decision-audit', 'interaction-guardrails', 'tool-call-validation', 'workload-attestation', 'workload-identity-issuance', 'runtime-identity', 'workspace-governance'] },
+  { label: '安全与治理', ids: ['policy-decision', 'policy-verification', 'decision-audit', 'interaction-guardrails', 'tool-call-validation', 'workload-attestation', 'workload-identity-issuance', 'runtime-identity', 'workspace-governance', 'budget-governance'] },
   { label: '可观测性与评估', ids: ['trace-analysis', 'dataset-experiments', 'evaluation-scoring', 'dependency-instrumentation', 'otel-export'] },
 ] as const satisfies readonly { label: string; ids: readonly ResourceCapability[] }[];
 

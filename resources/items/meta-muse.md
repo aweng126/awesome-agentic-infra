@@ -24,6 +24,16 @@ links:
 maintainer: Meta
 form: 托管个人 Agent 应用与连接器平台
 reviewedAt: '2026-09-29'
+capabilities:
+  - id: persistent-personal-memory
+    scope: 个人 Agent 产品支持跨对话记忆，并提供查看和编辑记忆文件的入口；这不是面向开发者的通用记忆存储 API。
+    source: https://muse.ai/blog/how-we-designed-muse
+  - id: task-activity-view
+    scope: 产品提供目标进度与活动记录界面，用户可查看任务进展及已批准的权限；不等同于可导出的完整运行审计。
+    source: https://muse.ai/blog/how-we-designed-muse
+  - id: human-review
+    scope: 当安全系统判定需要确认时，产品通过独立审批界面取得用户决定，按明确授权范围执行；不应把对话中的同意视为通用权限。
+    source: https://muse.ai/blog/security-and-safety-for-ai-agents-our-approach-with-muse
 ---
 
 ## 背景与目标

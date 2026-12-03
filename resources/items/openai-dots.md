@@ -26,6 +26,16 @@ status:
   source: https://learn.chatgpt.com/docs/dots#access
   checked: '2026-09-30'
 reviewedAt: '2026-09-30'
+capabilities:
+  - id: persistent-personal-memory
+    scope: Dots 使用相关 ChatGPT 记忆与自身保存的工作笔记延续偏好和职责；两类记忆不同，且笔记不是完整对话转录。
+    source: https://learn.chatgpt.com/docs/dots/tasks-and-memory
+  - id: task-activity-view
+    scope: Activity 用于查看任务进度、文件、结果及待用户决定的事项；界面展示不代表完整遥测和审计。
+    source: https://learn.chatgpt.com/docs/dots/controls
+  - id: human-review
+    scope: 可能影响账户或共享信息的操作接受权限和安全检查，必要时用户审批或亲自完成；连接应用不等同于授权其所有操作。
+    source: https://learn.chatgpt.com/docs/dots/controls
 ---
 
 ## 背景与目标

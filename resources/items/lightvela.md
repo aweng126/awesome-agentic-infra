@@ -26,6 +26,13 @@ status:
   source: https://lightvela.com/changelog
   checked: '2026-09-30'
 reviewedAt: '2026-09-30'
+capabilities:
+  - id: persistent-personal-memory
+    scope: 同一托管 Bot 的长期记忆可在不同会话延续，管理台可查看持久记忆和用户画像、调整容量；通过对话维护后需要核对。
+    source: https://lightvela.com/docs/configuration/memory/
+  - id: scoped-memory
+    scope: 长期记忆以当前 Bot 为范围；同一 Bot 的已连接通道可使用共同记忆，其他 Bot 的内容应分别复核。
+    source: https://lightvela.com/docs/configuration/memory/
 ---
 
 ## 背景与目标
