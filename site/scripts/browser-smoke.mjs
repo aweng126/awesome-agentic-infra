@@ -155,6 +155,30 @@ try {
     assert.equal(await evaluate('document.activeElement.id'), 'industry-topic-filter');
   }
   report.push('industry topic links, counts, direct anchors and empty state');
+  for (const slug of ['runtime-and-orchestration', 'deployment-and-scheduling']) {
+    await navigate(`topics/${slug}/`);
+    await noOverflow(slug);
+    const indexLink = '#topic-resource-index a[href^="#role-"]';
+    const groupHash = await evaluate(`document.querySelector('${indexLink}').hash`);
+    assert.ok(await evaluate(`document.querySelector('${indexLink}').getBoundingClientRect().height >= 44`));
+    const jumpToGroup = async () => {
+      await evaluate(`document.querySelector('${indexLink}').click()`);
+      await waitFor(() => evaluate(`document.activeElement.id === ${JSON.stringify(groupHash.slice(1))}`), 'role heading focused');
+    };
+    await jumpToGroup();
+    const group = `document.querySelector(${JSON.stringify(groupHash)}).closest('.resource-role-group')`;
+    await evaluate(`${group}.querySelector('.topic-index-return').click()`);
+    assert.equal(await evaluate('document.activeElement.id'), 'topic-resource-index');
+    await jumpToGroup();
+    const link = `${group}.querySelector('.topic-resource-title a')`;
+    const entryId = await evaluate(`${link}.closest('li').id`);
+    await evaluate(`${link}.click()`);
+    await waitFor(() => evaluate("!!document.querySelector('.profile-topic-link')"), 'resource detail');
+    await evaluate("document.querySelector('.profile-topic-link').click()");
+    await waitFor(() => evaluate(`location.pathname.endsWith('/topics/${slug}/') && location.hash === ${JSON.stringify('#' + entryId)} && document.readyState === 'complete'`), 'return to original resource');
+    await waitFor(() => evaluate(`(() => { const {top} = document.querySelector(':target').getBoundingClientRect(); return top >= 0 && top < innerHeight; })()`), 'resource visible after return');
+  }
+  report.push('mobile topic index, role groups and return to the same resource');
   await navigate('changelog/');
   await noOverflow('changelog');
   const nav = await evaluate(`(() => { const nav=document.querySelector('.mobile-nav'), a=nav.querySelector('[aria-current=page]'); const n=nav.getBoundingClientRect(),r=a.getBoundingClientRect();return {visible:r.left>=n.left-1&&r.right<=n.right+1,scroll:nav.scrollLeft,max:nav.scrollWidth-nav.clientWidth}; })()`);

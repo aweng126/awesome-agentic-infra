@@ -20,6 +20,7 @@ const topicGroups = groupTopics(topics);
 const isRelated = topic.scope === 'serving';
 const sectionLabel = isRelated ? '关联基础设施' : '主题导航';
 const editUrl = `${repoUrl}/edit/main/${topic.sourcePath}`;
+const showResourceIndex = ['runtime-and-orchestration', 'deployment-and-scheduling'].includes(topic.slug);
 const resourceTypes = [
   { type: 'project', title: '项目与平台', id: 'projects--platforms' },
   { type: 'paper', title: '论文', id: 'papers' },
@@ -30,7 +31,7 @@ const resourceGroups = resourceTypes.map((kind) => {
   const entries = (topic.entries as Resource[]).filter((resource) => resource.type === kind.type);
   const roles = [...new Set(entries.map((resource) => resource.role ?? ''))];
   return { ...kind, entries, groups: roles.map((role) => ({
-    role,
+    anchor: roles.length > 1 ? `role-${kind.type}-${role || 'other'}` : kind.id,
     label: role ? roleLabels[role as keyof typeof roleLabels] : '其他资料',
     entries: entries.filter((resource) => (resource.role ?? '') === role),
   })) };
@@ -74,6 +75,13 @@ const resourceGroups = resourceTypes.map((kind) => {
         {industryCount > 0 && <a class="topic-industry-link" data-topic-industry-count={industryCount} href={sitePath(`industry/?topic=${topic.slug}`)}>阅读相关行业动态 · {industryCount} 条 <Icon name="arrow" size={14}/></a>}
       </header>
 
+      {showResourceIndex && <nav class="topic-resource-index" id="topic-resource-index" tabindex="-1" aria-labelledby="resource-index-heading">
+        <h2 id="resource-index-heading">本页资源目录</h2>
+        <ul>{resourceGroups.map((kind) => kind.groups.map((group) => <li>
+          <a href={`#${group.anchor}`}>{kind.groups.length > 1 ? group.label : kind.title}<span>（{group.entries.length}）</span></a>
+        </li>))}</ul>
+      </nav>}
+
       <section class="topic-section topic-intro" aria-labelledby="topic-guide">
         <h2 id="topic-guide">{isRelated ? '关联范围' : '主题范围'}</h2>
         <div class="prose" set:html={topic.introHtml} />
@@ -83,9 +91,9 @@ const resourceGroups = resourceTypes.map((kind) => {
         <div class="section-top"><h2 id="reference-materials">资源清单</h2><span>{topic.entries.length} 条资料</span></div>
         <div class="reference-list">
           {resourceGroups.map((kind) => <section class="resource-kind" aria-labelledby={kind.id}>
-            <h3 id={kind.id}>{kind.title}</h3>
+            <h3 id={kind.id} tabindex="-1">{kind.title}</h3>
             {kind.groups.map((group) => <div class="resource-role-group">
-              {kind.groups.length > 1 && <h4 class="resource-role-title">{group.label}</h4>}
+              {kind.groups.length > 1 && <h4 class="resource-role-title" id={group.anchor} tabindex="-1">{group.label}</h4>}
               <ul>
                 {group.entries.map((resource) => <li id={resource.anchor} class="topic-resource-entry">
                   <p class="topic-resource-title">{resource.hasProfile ? <a href={resourcePath(resource)}>{resource.name}</a> : resource.name}</p>
@@ -94,6 +102,7 @@ const resourceGroups = resourceTypes.map((kind) => {
                   <ResourceLinks resource={resource}/>
                 </li>)}
               </ul>
+              {showResourceIndex && <a class="topic-index-return" href="#topic-resource-index">返回本页资源目录 ↑</a>}
             </div>)}
           </section>)}
         </div>
@@ -143,6 +152,15 @@ const resourceGroups = resourceTypes.map((kind) => {
   .topic-industry-link { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; margin-top: 10px; color: var(--accent); font-size: 12px; }
   .topic-industry-link:hover { text-decoration: underline; text-underline-offset: 3px; }
   .topic-section { margin-top: 36px; }
+  .topic-resource-index, .topic-index-return { display: none; }
+  .topic-resource-index, .resource-role-title { scroll-margin-top: 140px; }
+  @media (max-width: 959px) {
+    .topic-resource-index { display: block; margin: 24px 0; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+    .topic-resource-index h2 { font-size: 16px; }
+    .topic-resource-index ul { display: flex; flex-wrap: wrap; gap: 0 16px; list-style: none; padding: 0; margin: 5px 0 0; }
+    .topic-resource-index a, .topic-index-return { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); font-size: 13px; }
+    .topic-resource-index a span { color: var(--muted); }
+  }
   .topic-section h2 { font-size: 19px; line-height: 1.5; scroll-margin-top: 140px; }
   .topic-intro > h2 { margin-bottom: 17px; }
   .section-top { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 18px; }

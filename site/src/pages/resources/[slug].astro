@@ -134,7 +134,7 @@ const editUrl = `${repoUrl}/edit/main/${resource.sourcePath}`;
         </section>}
         <footer class="profile-footer">
           {toc.length > 0 && <a class="mobile-toc-return" href="#page-toc">返回本页目录 ↑</a>}
-          <a class="profile-topic-link" href={topicPath}>浏览{resource.topicZhTitle}资源 <Icon name="arrow" size={15}/></a>
+          <a class="profile-topic-link" href={`${topicPath}#${resource.anchor}`}>在{resource.topicZhTitle}中定位本条资源 <Icon name="arrow" size={15}/></a>
           <a href={editUrl} target="_blank" rel="noopener noreferrer">在 GitHub 改进本页 <Icon name="external" size={13}/></a>
         </footer>
       </article>

@@ -4,6 +4,8 @@
 
 ## 2026-12-03
 
+- [运行时与编排](resources/runtime-and-orchestration.md)和[部署与调度](resources/deployment-and-scheduling.md)在小屏上提供分组目录，组尾可以返回目录。从资源详情页页尾可以回到主题清单里刚读过的那一条。
+- [行业动态](INDUSTRY.md)中的 AWS Harness 更新可直接打开 AgentCore Runtime 和 Strands Agents SDK 的详情，两篇详情也能回到该条动态并阅读 AWS 原文。
 - 资源库全部 76 条资料现有独立详情。新增 [MemGPT](resources/items/memgpt-towards-llms-as-operating-systems.md)、[PagedAttention](resources/items/pagedattention.md) 与 [DeltaBox](resources/items/deltabox.md) 论文导读，以及 [Ray 部署教程](resources/items/build-a-tool-using-agent.md)和 [OWASP 防护资料](resources/items/owasp-agentic-security-initiative.md)阅读指引。
 
 - [行业动态](https://blog.kingwen.cn/awesome-agentic-infra/industry/)增加主题筛选与关联数量，支持从主题页直接查看对应动态；收录日期目录随筛选更新，原有文章链接仍可直达。
