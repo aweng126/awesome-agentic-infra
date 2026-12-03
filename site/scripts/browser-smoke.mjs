@@ -123,6 +123,30 @@ try {
   expectedWidth = 375;
   await navigate('industry/');
   await noOverflow('industry');
+  await waitFor(() => evaluate('!document.querySelector("#industry-topic-filter").disabled'), 'industry topic filter initialized');
+  const industryTotal = await evaluate('document.querySelectorAll(".industry-item").length');
+  const industryTopic = 'inference-and-model-serving';
+  const industryMatchCount = await evaluate(`document.querySelectorAll('.industry-item[data-industry-topic="${industryTopic}"]').length`);
+  assert.ok(industryMatchCount > 0 && industryMatchCount < industryTotal);
+  await navigate(`topics/${industryTopic}/`);
+  assert.equal(await evaluate('document.querySelector("[data-topic-industry-count]").dataset.topicIndustryCount'), String(industryMatchCount));
+  await evaluate('document.querySelector("[data-topic-industry-count]").click()');
+  await waitFor(() => evaluate(`document.querySelector('#industry-topic-filter')?.value === '${industryTopic}'`), 'topic link opens filtered industry archive');
+  await noOverflow('filtered industry');
+  assert.equal(await evaluate('document.querySelectorAll(".industry-item:not([hidden])").length'), industryMatchCount);
+  const outsideAnchor = await evaluate(`document.querySelector('.industry-item:not([data-industry-topic="${industryTopic}"])').id`);
+  await evaluate(`location.hash = ${JSON.stringify('#' + outsideAnchor)}`);
+  await waitFor(() => evaluate('document.querySelector("#industry-topic-filter").value === "all"'), 'direct article link overrides unrelated topic');
+  assert.equal(await evaluate('document.querySelectorAll(".industry-item:not([hidden])").length'), industryTotal);
+  const emptyTopic = await evaluate(`[...document.querySelectorAll('#industry-topic-filter option')].find(option=>option.textContent.endsWith('（0）'))?.value ?? null`);
+  if (emptyTopic) {
+    await evaluate(`(() => {const s=document.querySelector('#industry-topic-filter');s.value=${JSON.stringify(emptyTopic)};s.dispatchEvent(new Event('change'));})()`);
+    assert.equal(await evaluate('document.querySelector("[data-industry-empty]").hidden'), false);
+    assert.equal(await evaluate('document.querySelectorAll(".industry-item:not([hidden])").length'), 0);
+    await evaluate('document.querySelector("[data-industry-empty] button").click()');
+    assert.equal(await evaluate('document.activeElement.id'), 'industry-topic-filter');
+  }
+  report.push('industry topic links, counts, direct anchors and empty state');
   await navigate('changelog/');
   await noOverflow('changelog');
   const nav = await evaluate(`(() => { const nav=document.querySelector('.mobile-nav'), a=nav.querySelector('[aria-current=page]'); const n=nav.getBoundingClientRect(),r=a.getBoundingClientRect();return {visible:r.left>=n.left-1&&r.right<=n.right+1,scroll:nav.scrollLeft,max:nav.scrollWidth-nav.clientWidth}; })()`);

@@ -3,7 +3,7 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
 import Icon from '../../components/Icon.astro';
 import ResourceLinks from '../../components/ResourceLinks.astro';
 import ResourceMeta from '../../components/ResourceMeta.astro';
-import { getTopics, groupTopics, sitePath, resourcePath, repoUrl, topicScopeLabels, type Resource } from '../../lib/content';
+import { getTopics, getIndustry, groupTopics, sitePath, resourcePath, repoUrl, topicScopeLabels, type Resource } from '../../lib/content';
 import { roleLabels } from '../../lib/resource-taxonomy';
 
 export async function getStaticPaths() {
@@ -14,7 +14,8 @@ export async function getStaticPaths() {
 }
 
 const { topic } = Astro.props;
-const topics = await getTopics();
+const [topics, industry] = await Promise.all([getTopics(), getIndustry()]);
+const industryCount = industry.editions.flatMap(edition => edition.items).filter(item => item.topic === topic.slug).length;
 const topicGroups = groupTopics(topics);
 const isRelated = topic.scope === 'serving';
 const sectionLabel = isRelated ? '关联基础设施' : '主题导航';
@@ -70,6 +71,7 @@ const resourceGroups = resourceTypes.map((kind) => {
         <p class="eyebrow">{topicScopeLabels[topic.scope]}</p>
         <h1>{topic.zhTitle}</h1>
         <p class="topic-subtitle">{topic.title}</p>
+        {industryCount > 0 && <a class="topic-industry-link" data-topic-industry-count={industryCount} href={sitePath(`industry/?topic=${topic.slug}`)}>阅读相关行业动态 · {industryCount} 条 <Icon name="arrow" size={14}/></a>}
       </header>
 
       <section class="topic-section topic-intro" aria-labelledby="topic-guide">
@@ -138,6 +140,8 @@ const resourceGroups = resourceTypes.map((kind) => {
   .topic-header .eyebrow { margin-bottom: 14px; }
   h1 { font-size: clamp(29px, 3.2vw, 40px); line-height: 1.4; letter-spacing: -.045em; }
   .topic-subtitle { margin-top: 10px; font-size: 15px; color: var(--muted); }
+  .topic-industry-link { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; margin-top: 10px; color: var(--accent); font-size: 12px; }
+  .topic-industry-link:hover { text-decoration: underline; text-underline-offset: 3px; }
   .topic-section { margin-top: 36px; }
   .topic-section h2 { font-size: 19px; line-height: 1.5; scroll-margin-top: 140px; }
   .topic-intro > h2 { margin-bottom: 17px; }

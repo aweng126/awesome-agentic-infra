@@ -364,6 +364,26 @@ for (const node of parser.parse(await readFile('../INDUSTRY.md', 'utf8')).childr
   }
 }
 industryEditions.sort((a,b) => b.date.localeCompare(a.date));
+const allIndustryItems = industryEditions.flatMap(edition => edition.items);
+const topicOptions = [...industryPage.querySelectorAll('#industry-topic-filter option')];
+assert.equal(topicOptions.length, resourceFiles.length + 1, 'Industry filter includes all real topic options');
+assert.equal(topicOptions[0].getAttribute('value'), 'all');
+assert.equal(topicOptions[0].textContent, `全部主题（${allIndustryItems.length}）`);
+assert.equal(industryPage.querySelector('[data-industry-result-count]').textContent, `共 ${allIndustryItems.length} 条动态`);
+for (const filename of resourceFiles) {
+  const slug = filename.slice(0, -3);
+  const matching = allIndustryItems.filter(item => item.topic === slug);
+  const topicDocument = documents.get(path.join(root, 'topics', slug, 'index.html'));
+  const option = topicOptions.find(option => option.getAttribute('value') === slug);
+  assert.ok(option, `${slug}: topic has a filter option`);
+  assert.ok(option.textContent.endsWith(`（${matching.length}）`), `${slug}: industry filter count comes from the editorial digest`);
+  const link = topicDocument.querySelector('.topic-industry-link');
+  assert.equal(Boolean(link), matching.length > 0, `${slug}: only display related industry link when published items exist`);
+  if (link) {
+    assert.equal(link.getAttribute('data-topic-industry-count'), String(matching.length));
+    assert.equal(link.getAttribute('href'), `${base}industry/?topic=${slug}`);
+  }
+}
 assert.deepEqual([...industryPage.querySelectorAll('.industry-edition')].map(section => section.id), industryEditions.map(edition => `industry-${edition.date}`));
 for (const edition of industryEditions) {
   const section = industryPage.getElementById(`industry-${edition.date}`);
@@ -373,6 +393,7 @@ for (const edition of industryEditions) {
   for (const [index, item] of edition.items.entries()) {
     const row = items[index];
     assert.equal(row.querySelector('.industry-item-meta time').getAttribute('datetime'), item.date, 'Original source date is separate from editorial date');
+    assert.equal(row.getAttribute('data-industry-topic'), item.topic);
     assert.equal(row.querySelector('.industry-topic').getAttribute('href'), `${base}topics/${item.topic}/`);
     assert.equal(row.querySelector('h3').textContent, item.title);
     assert.equal(row.querySelector('p').textContent, item.summary);

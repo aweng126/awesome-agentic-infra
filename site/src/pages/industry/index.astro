@@ -2,10 +2,13 @@
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import Icon from '../../components/Icon.astro';
 import { getIndustry, sitePath, repoUrl } from '../../lib/content';
+import { topics } from '../../lib/topic-metadata';
 const digest = await getIndustry();
+const items = digest.editions.flatMap(edition => edition.items);
+const topicCounts = new Map(topics.map(topic => [topic.slug, items.filter(item => item.topic === topic.slug).length]));
 ---
 <SiteLayout title={digest.title} description={digest.description} active="industry">
-  <main id="main-content" tabindex="-1" class="container industry-page">
+  <main id="main-content" tabindex="-1" class="container industry-page" data-industry-filter-root>
     <header class="page-heading">
       <p class="eyebrow">EDITORIAL BRIEFING</p>
       <h1>{digest.title}<span class="accent-dot">。</span></h1>
@@ -15,17 +18,26 @@ const digest = await getIndustry();
       <a href={sitePath('sources/')}>查看官方信息源 <Icon name="arrow" size={14}/></a>
       <a href={sitePath('changelog/')}>本站更新日志 <Icon name="arrow" size={14}/></a>
     </nav>
+    <div class="industry-filter">
+      <label for="industry-topic-filter">按主题阅读</label>
+      <select id="industry-topic-filter" disabled>
+        <option value="all">全部主题（{items.length}）</option>
+        {topics.map(topic => <option value={topic.slug}>{topic.zhTitle}（{topicCounts.get(topic.slug) ?? 0}）</option>)}
+      </select>
+      <p data-industry-result-count role="status">共 {items.length} 条动态</p>
+      <button type="button" class="industry-reset" data-industry-reset hidden>查看全部主题</button>
+    </div>
     <nav class="industry-edition-index" aria-label="收录日期">
       <strong>按收录日期</strong>
-      {digest.editions.map(edition => <a href={`#${edition.id}`}>{edition.date} · {edition.items.length} 条</a>)}
+      {digest.editions.map(edition => <a href={`#${edition.id}`} data-industry-edition-link={edition.id}>{edition.date} · <span data-industry-edition-count>{edition.items.length}</span> 条</a>)}
     </nav>
     {digest.editions.map(edition => <section class="industry-edition" id={edition.id} aria-labelledby={`title-${edition.id}`}>
       <div class="edition-heading">
         <h2 id={`title-${edition.id}`}><time datetime={edition.date}>{edition.date}</time></h2>
-        <span>本站核验收录 · {edition.items.length} 条</span>
+        <span>本站核验收录 · <span data-industry-edition-count>{edition.items.length}</span> 条</span>
       </div>
       <div class="industry-items">
-        {edition.items.map(item => <article class="industry-item" id={item.id}>
+        {edition.items.map(item => <article class="industry-item" id={item.id} data-industry-topic={item.topic}>
           <div class="industry-item-meta">
             <a class="industry-topic" href={sitePath(`topics/${item.topic}/`)}>{item.topicLabel}</a>
             <span>原文发布 <time datetime={item.sourceDate}>{item.sourceDate}</time></span>
@@ -40,8 +52,15 @@ const digest = await getIndustry();
         </article>)}
       </div>
     </section>)}
+    <div class="empty-state industry-empty" data-industry-empty hidden>
+      <Icon name="book" size={30}/>
+      <h2>该主题暂无已收录动态</h2>
+      <p>可切换其他主题，或查看官方信息源与相关资源；此处仅展示已核验的内容。</p>
+      <button type="button" class="button outline" data-industry-reset>查看全部主题</button>
+    </div>
     <p class="industry-endnote">内容来自人工核对官方原文后的简要整理。<a href={`${repoUrl}/edit/main/INDUSTRY.md`} target="_blank" rel="noopener noreferrer">在 GitHub 补充或修正 <Icon name="external" size={12}/><span class="sr-only">（新窗口）</span></a></p>
   </main>
+  <script>import '../../scripts/industry-filter';</script>
 </SiteLayout>
 
 <style>
@@ -50,6 +69,13 @@ const digest = await getIndustry();
   .industry-navigation, .industry-edition-index { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; font-size: 12px; }
   .industry-navigation { color: var(--accent); margin-bottom: 24px; }
   .industry-navigation a, .industry-item-links a { display: inline-flex; align-items: center; gap: 6px; }
+  .industry-filter { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; margin-bottom: 16px; }
+  .industry-filter label { color: var(--text); font-size: 12px; font-weight: 600; }
+  .industry-filter select { background: var(--surface); color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; min-height: 40px; font: inherit; font-size: 13px; max-width: 100%; }
+  .industry-filter p { font-size: 12px; color: var(--muted); margin-inline-start: auto; }
+  .industry-reset { min-height: 40px; padding: 5px 8px; border: 0; background: none; color: var(--accent); font: inherit; font-size: 12px; cursor: pointer; }
+  .industry-reset:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .industry-empty { margin-top: 28px; }
   .industry-edition-index { padding: 15px 18px; background: var(--surface-alt); border: 1px solid var(--line); border-radius: 7px; color: var(--muted); }
   .industry-edition-index a { color: var(--accent); }
   .industry-edition { margin-top: 34px; scroll-margin-top: 135px; }
@@ -67,5 +93,5 @@ const digest = await getIndustry();
   .industry-page a:hover { text-decoration: underline; text-underline-offset: 3px; }
   .industry-endnote { color: var(--muted); font-size: 12px; line-height: 1.8; margin-top: 30px; }
   .industry-endnote a { display: inline-flex; align-items: center; gap: 5px; color: var(--accent); }
-  @media (max-width: 760px) { .industry-item { padding: 15px; } .edition-heading h2 { font-size: 18px; } }
+  @media (max-width: 760px) { .industry-filter select { font-size: 16px; min-height: 44px; width: 100%; } .industry-filter p { margin-inline-start: 0; } .industry-reset { min-height: 44px; } .industry-item { padding: 15px; } .edition-heading h2 { font-size: 18px; } }
 </style>
