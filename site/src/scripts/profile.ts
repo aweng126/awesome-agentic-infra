@@ -1,7 +1,10 @@
 import { parseReadingContext, readingContextKey } from '../lib/reading-context';
 
+import { initResourceFavorites } from './favorites';
+
 const profile = document.querySelector<HTMLElement>('[data-resource-profile]');
 if (profile) {
+  initResourceFavorites(profile);
   const libraryPath = profile.dataset.libraryPath!;
   let context = parseReadingContext(history.state?.resourceReturn, location.origin, libraryPath);
   try {

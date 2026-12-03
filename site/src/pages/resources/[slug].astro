@@ -2,6 +2,7 @@
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import Icon from '../../components/Icon.astro';
 import { getResourceProfiles, getResources, resourcePath, sitePath, repoUrl } from '../../lib/content';
+import FavoriteButton from '../../components/FavoriteButton.astro';
 import ResourceMeta from '../../components/ResourceMeta.astro';
 import { comparableGroups, crossTopicCapabilities } from '../../lib/resource-comparison';
 import { deliveryLabels, capabilityLabels } from '../../lib/resource-taxonomy';
@@ -51,6 +52,13 @@ const editUrl = `${repoUrl}/edit/main/${resource.sourcePath}`;
           <span>{typeLabels[resource.type]}</span>
           <a href={topicPath}>{resource.topicZhTitle}<Icon name="arrow" size={13}/></a>
         </div>
+        <div class="favorites-toolbar profile-favorites">
+          <FavoriteButton slug={resource.slug} name={resource.name}/>
+          <a class="favorites-link" href={sitePath('resources/?favorites=1')}>我的收藏 <Icon name="arrow" size={14}/></a>
+          <span class="favorites-note">仅保存在此浏览器，无需登录</span>
+        </div>
+        <p class="sr-only" data-favorites-status role="status"></p>
+        <p class="favorites-error" data-favorites-error role="alert" hidden></p>
         <nav class="official-links" aria-label="官方资料">
           {resource.links.map((link) => <a href={link.url} target="_blank" rel="noopener noreferrer">
             {link.label}<Icon name="external" size={14}/><span class="sr-only">（在新窗口打开）</span>

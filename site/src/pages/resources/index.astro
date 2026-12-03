@@ -2,6 +2,7 @@
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import Icon from '../../components/Icon.astro';
 import ResourceLinks from '../../components/ResourceLinks.astro';
+import FavoriteButton from '../../components/FavoriteButton.astro';
 import ResourceMeta from '../../components/ResourceMeta.astro';
 import { getTopics, getResources, groupTopics, resourcePath, sitePath } from '../../lib/content';
 import { roleLabels, deliveryLabels, capabilityLabels } from '../../lib/resource-taxonomy';
@@ -61,6 +62,12 @@ const deliveries = Object.entries(deliveryLabels).filter(([delivery]) => resourc
         </div>
       </aside>
       <section class="resource-results" aria-label="资源列表">
+        <div class="favorites-toolbar">
+          <button class="favorite-button" type="button" data-favorites-filter aria-pressed="false" disabled><Icon name="bookmark" size={16}/>我的收藏 <span data-favorites-count>—</span></button>
+          <span class="favorites-note">仅保存在此浏览器，无需登录</span>
+        </div>
+        <p class="sr-only" data-favorites-status role="status"></p>
+        <p class="favorites-error" data-favorites-error role="alert" hidden></p>
         <div class="type-filters" aria-label="按资料类型筛选">
           {types.map(type => <button type="button" data-type={type.id} aria-pressed={type.id === 'all' ? 'true' : 'false'}><span>{type.label}</span><span data-type-count>{type.id === 'all' ? resources.length : resources.filter((resource) => resource.type === type.id).length}</span></button>)}
         </div>
@@ -71,10 +78,10 @@ const deliveries = Object.entries(deliveryLabels).filter(([delivery]) => resourc
         </div>
         <div class="resource-list">
           {resources.map(resource => (
-              <article class="resource-card" id={resource.id} data-id={resource.id} data-title={resource.name} data-topic={resource.topicSlug} data-type={resource.type} data-role={resource.role} data-delivery={resource.delivery} data-capabilities={resource.capabilities.map(item => item.id).join(' ')} data-search={`${resource.name} ${resource.aliases.join(' ')} ${resource.keywords.join(' ')} ${resource.description} ${resource.topicTitle} ${resource.topicZhTitle} ${resource.maintainer ?? ''} ${resource.form ?? ''} ${resource.role ? roleLabels[resource.role] : ''} ${resource.delivery ? deliveryLabels[resource.delivery] : ''} ${resource.capabilities.map(item => capabilityLabels[item.id]).join(' ')}`}>
+              <article class="resource-card" id={resource.id} data-id={resource.id} data-resource-slug={resource.slug} data-title={resource.name} data-topic={resource.topicSlug} data-type={resource.type} data-role={resource.role} data-delivery={resource.delivery} data-capabilities={resource.capabilities.map(item => item.id).join(' ')} data-search={`${resource.name} ${resource.aliases.join(' ')} ${resource.keywords.join(' ')} ${resource.description} ${resource.topicTitle} ${resource.topicZhTitle} ${resource.maintainer ?? ''} ${resource.form ?? ''} ${resource.role ? roleLabels[resource.role] : ''} ${resource.delivery ? deliveryLabels[resource.delivery] : ''} ${resource.capabilities.map(item => capabilityLabels[item.id]).join(' ')}`}>
                 <div class="resource-card-heading">
                   <h2>{resource.hasProfile ? <a class="resource-profile-title" href={resourcePath(resource)} data-resource-profile-link>{resource.name}</a> : resource.name}</h2>
-                  <span class="resource-type">{typeLabel[resource.type]}</span>
+                  <div class="resource-card-actions"><span class="resource-type">{typeLabel[resource.type]}</span><FavoriteButton slug={resource.slug} name={resource.name}/></div>
                 </div>
                 <ResourceMeta resource={resource}/>
                 <p>{resource.description}</p>
@@ -96,13 +103,13 @@ const deliveries = Object.entries(deliveryLabels).filter(([delivery]) => resourc
         </div>
         <div id="no-results" class="empty-state" hidden>
           <Icon name="search" size={34}/>
-          <h2>还没有找到匹配的资源</h2>
-          <p>试试更短的关键词，或移除部分筛选条件。</p>
+          <h2 id="no-results-title">还没有找到匹配的资源</h2>
+          <p id="no-results-description">试试更短的关键词，或移除部分筛选条件。</p>
           <button class="button outline" type="button" data-reset-all>查看全部资源</button>
         </div>
       </section>
     </div>
-    <noscript><p class="noscript-note">所有资源已列在本页。启用 JavaScript 后可使用搜索与筛选；也可以使用浏览器的页面查找。</p></noscript>
+    <noscript><p class="noscript-note">所有资源已列在本页。启用 JavaScript 后可使用搜索、筛选与收藏；也可以使用浏览器的页面查找。</p></noscript>
   </main>
   <script>import '../../scripts/explorer';</script>
 </SiteLayout>

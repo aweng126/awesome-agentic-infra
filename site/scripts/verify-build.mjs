@@ -478,9 +478,27 @@ for (const [role, members] of comparableRoles) {
     assert.deepEqual([...row.querySelectorAll('.comparison-capabilities li')].map(item => [item.getAttribute('data-capability'), item.querySelector('a').getAttribute('href')]), (member.capabilities ?? []).map(item => [item.id, item.source]), 'Comparison exposes only recorded evidence');
   }
 }
+function verifyFavoriteButton(container, resource) {
+  const buttons = [...container.querySelectorAll('[data-favorite-toggle]')];
+  assert.equal(buttons.length, 1, `${resource.slug}: exactly one favorite control`);
+  const [button] = buttons;
+  assert.equal(button.getAttribute('data-favorite-slug'), resource.slug, 'Favorite identity matches the catalog slug');
+  assert.equal(button.getAttribute('data-favorite-name'), resource.name);
+  assert.equal(button.getAttribute('aria-label'), `收藏 ${resource.name}`);
+  assert.equal(button.getAttribute('aria-pressed'), 'false');
+  assert.equal(button.getAttribute('type'), 'button');
+  assert.ok(button.hasAttribute('disabled'), 'Favorite controls await local storage initialization');
+  assert.equal(button.querySelector('[data-favorite-label]')?.textContent, '收藏');
+}
+assert.equal(explorer.querySelectorAll('[data-favorites-filter]').length, 1);
+assert.ok(explorer.querySelector('[data-favorites-count]'));
+assert.ok(explorer.querySelector('[data-favorites-status][role="status"]'));
+assert.ok(explorer.querySelector('[data-favorites-error][role="alert"]'));
 for (const resource of catalog) {
   const card = explorer.getElementById(`${resource.topic}-${resource.anchor}`);
   assert.ok(card, `${resource.slug}: catalog record has a resource card`);
+  assert.equal(card.getAttribute('data-resource-slug'), resource.slug);
+  verifyFavoriteButton(card, resource);
   assert.deepEqual((card.getAttribute('data-capabilities') ?? '').split(/\s+/u).filter(Boolean), (resource.capabilities ?? []).map(item => item.id), `${resource.slug}: card capability IDs match the source`);
   const cardEvidence = card.querySelector('[data-capability-evidence]');
   assert.equal(Boolean(cardEvidence), Boolean(resource.capabilities?.length), `${resource.slug}: card evidence is only generated for recorded capabilities`);
@@ -509,6 +527,8 @@ for (const resource of catalog) {
   assert.ok(topic.getElementById(resource.anchor).querySelector(`a[href="${expectedPath}"]`), `${resource.slug}: existing topic entry links to its introduction`);
   const page = documents.get(path.join(root, 'resources', resource.slug, 'index.html'));
   assert.ok(page?.querySelector('main.resource-profile'), `${resource.slug}: detail page uses the resource layout`);
+  verifyFavoriteButton(page, resource);
+  assert.ok(page.querySelector(`.favorites-link[href="${base}resources/?favorites=1"]`));
   const schemaGraph = JSON.parse(page.querySelector('script[type="application/ld+json"]').textContent)['@graph'];
   const pageSchema = schemaGraph.find(node => node['@type'] === 'WebPage');
   assert.equal(pageSchema.lastReviewed, resource.reviewedAt, `${resource.slug}: only the recorded content review date appears in metadata`);
