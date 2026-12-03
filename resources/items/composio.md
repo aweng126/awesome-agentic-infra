@@ -23,6 +23,22 @@ maintainer: Composio 团队与社区
 form: 托管工具服务、开源 SDK 与框架适配器
 license: MIT（SDK 仓库）
 reviewedAt: '2026-12-03'
+capabilities:
+  - id: tool-discovery
+    scope: 以 Toolkit 组织应用工具，提供目录与按会话发现接口；只应向任务开放必要工具。
+    source: https://docs.composio.dev/docs/sessions
+  - id: account-connection
+    scope: 在会话中选择已授权的用户账户及认证配置；账户的实际权限由外部服务和应用共同约束。
+    source: https://docs.composio.dev/docs/sessions/connections
+  - id: tool-scope-control
+    scope: 按会话配置可用工具集与具体工具，应结合最小权限和实际业务授权。
+    source: https://docs.composio.dev/docs/sessions/tool-access
+  - id: human-review
+    scope: 工具审批设置当前为实验性功能，允许选定操作等待人工确认；审批与可用工具范围是不同控制。
+    source: https://docs.composio.dev/docs/sessions/tool-access
+  - id: mcp-tool-interface
+    scope: 提供会话级 MCP 接入方式，连接使用对应协议的客户端；使用方仍负责工具范围和授权管理。
+    source: https://docs.composio.dev/docs/sessions-via-mcp
 ---
 
 ## 背景与目标

@@ -23,6 +23,13 @@ maintainer: Microsoft Playwright 团队与社区
 form: 开源浏览器自动化 MCP 服务
 license: Apache-2.0
 reviewedAt: '2026-12-03'
+capabilities:
+  - id: mcp-tool-interface
+    scope: 将 Playwright 功能封装为 MCP 服务，可用于已授权的浏览器测试和辅助操作；协议不是安全边界。
+    source: https://github.com/microsoft/playwright-mcp
+  - id: browser-state-inspection
+    scope: 以结构化无障碍快照表达页面状态，用于已授权的 UI 检查与测试；不等同于权限验证。
+    source: https://github.com/microsoft/playwright-mcp
 ---
 
 ## 背景与目标

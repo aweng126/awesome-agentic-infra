@@ -2,6 +2,14 @@
 
 收录 Agent 工具接入、能力发现与跨 Agent 通信所需的接口协议、连接器和适配组件。
 
+**方案定位**
+
+- **协议规范**：[MCP](items/mcp.md) 定义 AI 应用与工具、资源等能力的通信接口；[A2A](items/a2a.md) 关注独立 Agent 系统之间的任务与消息交互。
+- **工具集成**：[Composio](items/composio.md) 提供应用工具目录、授权账户连接及会话范围管理等实现。
+- **专用工具服务**：[Playwright MCP](items/playwright-mcp.md) 将浏览器交互与页面状态读取封装为 MCP 接口，适用于获准的 UI 检查和测试。
+
+协议兼容不等于工具调用已获授权。应用仍需按实际用户和业务场景管理账号、工具范围、必要的人工确认及访问隔离。规范条目用于理解接口定义；结构化能力证据只记录在具体项目条目上。
+
 <!-- resources:start -->
 
 ## Projects & Platforms

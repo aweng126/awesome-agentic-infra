@@ -79,6 +79,11 @@ export const capabilityLabels = {
   'egress-policy': '出站访问控制',
   'browser-session-management': '浏览器会话管理',
   'browser-observability': '浏览器会话观测',
+  'tool-discovery': '工具发现与目录',
+  'account-connection': '授权账户连接',
+  'tool-scope-control': '工具范围控制',
+  'mcp-tool-interface': 'MCP 工具接入',
+  'browser-state-inspection': '浏览器页面状态读取',
 } as const;
 
 export type ResourceCapability = keyof typeof capabilityLabels;
@@ -88,6 +93,7 @@ export const capabilityGroups = [
   { label: '运行时与编排', ids: ['workflow-definition', 'workflow-recovery', 'human-review', 'execution-events', 'session-state', 'instance-state'] },
   { label: '沙箱与执行环境', ids: ['execution-isolation', 'environment-lifecycle', 'environment-template', 'execution-state-preservation', 'filesystem-persistence', 'resource-limits', 'egress-policy', 'browser-session-management', 'browser-observability'] },
   { label: '记忆与上下文', ids: ['memory-extraction', 'scoped-memory', 'context-retrieval', 'temporal-graph', 'versioned-memory', 'knowledge-indexing', 'index-persistence'] },
+  { label: '工具与协议', ids: ['tool-discovery', 'account-connection', 'tool-scope-control', 'mcp-tool-interface', 'browser-state-inspection'] },
   { label: '推理与模型服务', ids: ['prefill-decode-separation', 'kv-aware-routing', 'model-api-unification', 'model-endpoint-routing', 'model-usage-tracking', 'prefix-cache', 'structured-output'] },
   { label: '安全与治理', ids: ['policy-decision', 'policy-verification', 'decision-audit', 'interaction-guardrails', 'tool-call-validation', 'workload-attestation', 'workload-identity-issuance'] },
   { label: '可观测性与评估', ids: ['trace-analysis', 'dataset-experiments', 'evaluation-scoring', 'dependency-instrumentation', 'otel-export'] },

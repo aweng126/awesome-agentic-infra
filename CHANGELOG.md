@@ -4,6 +4,7 @@
 
 ## 2026-12-03
 
+- [工具与协议](resources/tools-and-protocols.md)两个项目新增 5 个能力维度并复用人工介入维度，形成 7 项官方证据，补充协议、工具集成与专用工具服务的职责边界。
 - [沙箱与执行环境](resources/sandbox-and-execution.md)全部 10 个项目新增 9 个能力维度、22 项一手证据，区分执行隔离、资源与出站控制、环境管理、文件持久化、执行状态与浏览器观测。
 - [资源库](https://blog.kingwen.cn/awesome-agentic-infra/resources/?capability=policy-decision)筛选已核验能力后，匹配资源卡片直接显示该能力的适用范围与官方依据；移除筛选后恢复紧凑列表。
 - [安全与治理](resources/security-and-governance.md)四个项目新增 7 个能力维度、9 项一手证据，区分工作负载身份、授权决策、策略验证、审计日志及交互和工具调用检查。
