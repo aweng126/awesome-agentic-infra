@@ -110,6 +110,25 @@ npm run resources:audit -- --out-dir /tmp/agentic-infra-audit
 
 资源详情页的信息栏展示最近内容核验日期；未建档的资源显示“尚未记录”。项目状态的核验日期仍随官方状态依据单独显示。
 
+### 官方信息源候选更新
+
+从 `site/` 运行以下命令：
+
+```sh
+# 校验已配置的订阅地址和相关资源标识，不请求网络
+npm run updates:discover -- --offline
+
+# 从官方 RSS / Atom 收集最近 14 天的候选
+npm run updates:discover
+
+# 只处理指定源，调整时间窗口
+npm run updates:discover -- --source qwen-code --days 7
+```
+
+配置在 [update-feeds.json](update-feeds.json)，每条必须对照 [信息源](../SOURCES.md) 中的已登记官网及现有资源 ID；没有可靠 RSS / Atom 的入口仍可人工阅读。仅请求已登记的公开 HTTPS 订阅 URL，不跟随重定向，不访问候选文章正文。限制网络超时与响应大小。仅解析标题、链接、发布时间（或更新时间）并拒绝不符合配置来源范围的记录。
+
+报告默认保存至 `reports/update-discovery/report.md`、`report.json`，可用 `--out-dir` 指定其他位置。按规范化 URL 去重，保留来源、明确配置的资源关联和已有资源引用；相同资源的线索合并统计。日期未提供的条目单独标记，超出窗口的记录不进入候选；源读取失败会显式进入报告。新链接只是未被现有资源引用的线索，既不代表新发布，也不代表适合收录。短期连续运行的时间窗口可能重叠，不能以候选条数计算本周期唯一行业事件。
+
 ### 维护更新日志
 
 导航中的“更新日志”指向 `/changelog/`，部署后完整路径为 `/awesome-agentic-infra/changelog/`。页面从根目录 [CHANGELOG.md](../CHANGELOG.md) 读取每日要点；首页展示最近三个日期，每天取前两条作为摘要，RSS 每天提供一项更新。

@@ -11,7 +11,8 @@
     "preview": "astro preview --host 127.0.0.1",
     "resources:sync": "tsx scripts/sync-resources.ts",
     "resources:check": "tsx scripts/sync-resources.ts --check",
-    "resources:audit": "tsx scripts/audit-resources.ts"
+    "resources:audit": "tsx scripts/audit-resources.ts",
+    "updates:discover": "tsx scripts/discover-updates.ts"
   },
   "engines": {
     "node": ">=22.12.0"

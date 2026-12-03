@@ -1,0 +1,51 @@
+[
+  {
+    "id": "langchain-blog",
+    "sourceUrl": "https://www.langchain.com/blog",
+    "feedUrl": "https://www.langchain.com/blog/rss.xml",
+    "entryPathPrefix": "/blog/",
+    "resourceSlugs": []
+  },
+  {
+    "id": "cloudflare-ai",
+    "sourceUrl": "https://blog.cloudflare.com/tag/ai/",
+    "feedUrl": "https://blog.cloudflare.com/tag/ai/rss/",
+    "entryPathPrefix": "/",
+    "resourceSlugs": []
+  },
+  {
+    "id": "aws-ai",
+    "sourceUrl": "https://aws.amazon.com/blogs/machine-learning/",
+    "feedUrl": "https://aws.amazon.com/blogs/machine-learning/feed/",
+    "entryPathPrefix": "/blogs/machine-learning/",
+    "resourceSlugs": []
+  },
+  {
+    "id": "claude-code",
+    "sourceUrl": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md",
+    "feedUrl": "https://github.com/anthropics/claude-code/releases.atom",
+    "entryPathPrefix": "/anthropics/claude-code/releases/tag/",
+    "resourceSlugs": []
+  },
+  {
+    "id": "qwen-code",
+    "sourceUrl": "https://github.com/QwenLM/qwen-code/releases",
+    "feedUrl": "https://github.com/QwenLM/qwen-code/releases.atom",
+    "entryPathPrefix": "/QwenLM/qwen-code/releases/tag/",
+    "resourceSlugs": ["qwen-code"]
+  },
+  {
+    "id": "kimi-code",
+    "sourceUrl": "https://github.com/MoonshotAI/kimi-code/releases",
+    "feedUrl": "https://github.com/MoonshotAI/kimi-code/releases.atom",
+    "entryPathPrefix": "/MoonshotAI/kimi-code/releases/tag/",
+    "resourceSlugs": ["kimi-code"]
+  },
+  {
+    "id": "mcp-blog",
+    "sourceUrl": "https://blog.modelcontextprotocol.io/",
+    "feedUrl": "https://blog.modelcontextprotocol.io/index.xml",
+    "entryPathPrefix": "/posts/",
+    "resourceSlugs": ["mcp"]
+  }
+]
