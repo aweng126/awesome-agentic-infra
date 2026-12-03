@@ -326,10 +326,18 @@ for (const resource of catalog) {
   for (const link of resource.links ?? []) {
     assert.ok([...page.querySelectorAll('.official-links a')].some((node) => node.getAttribute('href') === link.url), `${resource.slug}: official links expose ${link.label}`);
   }
+  const review = page.querySelector('.profile-review');
+  assert.ok(review, `${resource.slug}: detail displays content review information`);
+  if (resource.reviewedAt) {
+    assert.equal(review.querySelector('time')?.getAttribute('datetime'), resource.reviewedAt, `${resource.slug}: content review date uses the recorded date`);
+  } else {
+    assert.equal(review.querySelector('dd')?.textContent.trim(), '尚未记录', `${resource.slug}: missing content review date is explicit`);
+    assert.ok(!review.querySelector('time'), `${resource.slug}: missing dates are not inferred`);
+  }
   if (resource.status) {
     assert.ok(page.querySelector('.profile-facts').textContent.includes(resource.status.label), `${resource.slug}: detail displays its sourced status`);
     assert.ok(page.querySelector(`.profile-facts a[href="${resource.status.source}"]`), `${resource.slug}: status links to evidence`);
-    assert.equal(page.querySelector('.profile-facts time')?.getAttribute('datetime'), resource.status.checked, `${resource.slug}: status date stays beside the field`);
+    assert.equal(page.querySelector('.profile-status time')?.getAttribute('datetime'), resource.status.checked, `${resource.slug}: status date stays beside the field`);
   }
   assert.equal(page.querySelector(`.desktop-nav a[href="${base}resources/"]`)?.getAttribute('aria-current'), 'page', `${resource.slug}: resource navigation is active`);
 }

@@ -108,6 +108,8 @@ npm run resources:audit -- --out-dir /tmp/agentic-infra-audit
 
 `reviewedAt` 是人工核对整条介绍的日期，`status.checked` 只标记对应状态声明的核验日期。默认超过 90 天进入复核清单，可用 `--max-age-days` 调整周期。缺少 `reviewedAt` 的既有内容列为待建档，只有实际核验后才填写；巡检不会把链接可达当作事实更新，也不会回填日期。
 
+资源详情页的信息栏展示最近内容核验日期；未建档的资源显示“尚未记录”。项目状态的核验日期仍随官方状态依据单独显示。
+
 ### 维护更新日志
 
 导航中的“更新日志”指向 `/changelog/`，部署后完整路径为 `/awesome-agentic-infra/changelog/`。页面从根目录 [CHANGELOG.md](../CHANGELOG.md) 读取每日要点；首页展示最近三个日期，每天取前两条作为摘要，RSS 每天提供一项更新。

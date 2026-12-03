@@ -2,6 +2,10 @@
 
 按日期记录新增资源、内容更新与站点改进，最新记录在前。点击条目链接可直接阅读相关内容。
 
+## 2026-12-03
+
+- [资源详情](resources/items/codex.md)新增最近内容核验日期；未记录核验的介绍明确显示“尚未记录”，与项目状态的单独核验日期区分。
+
 ## 2026-09-30
 
 - 新增 [OpenAI Dots](resources/items/openai-dots.md) 与腾讯 [LightVela](resources/items/lightvela.md) 的完整介绍，与 Muse、Cue 一同归入“运行时与编排”的 Agent 产品分组，并补充到 [Runtime 全景](notes/agent-runtime-landscape.md#通用与个人-agent-产品)。

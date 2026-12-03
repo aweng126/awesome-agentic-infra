@@ -16,7 +16,6 @@ const typeLabels = { project: '项目与平台', paper: '论文', spec: '协议�
 const toc = resource.headings.filter((heading) => heading.depth <= 3);
 const topicPath = sitePath(`topics/${resource.topicSlug}/`);
 const editUrl = `${repoUrl}/edit/main/${resource.sourcePath}`;
-const hasFacts = Boolean(resource.maintainer || resource.form || resource.license || resource.status);
 ---
 
 <SiteLayout title={resource.name} description={resource.description} active="resources">
@@ -44,12 +43,16 @@ const hasFacts = Boolean(resource.maintainer || resource.form || resource.licens
         </nav>
       </header>
 
-      {hasFacts && <aside class="profile-facts" aria-labelledby="profile-facts-title">
+      <aside class="profile-facts" aria-labelledby="profile-facts-title">
         <h2 id="profile-facts-title">{resource.type === 'project' ? '项目信息' : '资料信息'}</h2>
         <dl>
           {resource.maintainer && <div><dt>维护方</dt><dd>{resource.maintainer}</dd></div>}
           {resource.form && <div><dt>产品形态</dt><dd>{resource.form}</dd></div>}
           {resource.license && <div><dt>许可证</dt><dd>{resource.license}</dd></div>}
+          <div class="profile-review">
+            <dt>最近内容核验</dt>
+            <dd>{resource.reviewedAt ? <time datetime={resource.reviewedAt}>{resource.reviewedAt}</time> : '尚未记录'}</dd>
+          </div>
           {resource.status && <div class="profile-status">
             <dt>项目状态</dt>
             <dd>
@@ -58,7 +61,7 @@ const hasFacts = Boolean(resource.maintainer || resource.form || resource.licens
             </dd>
           </div>}
         </dl>
-      </aside>}
+      </aside>
 
       <article class="profile-article" aria-labelledby="resource-title">
         {toc.length > 0 && <details class="mobile-toc">
