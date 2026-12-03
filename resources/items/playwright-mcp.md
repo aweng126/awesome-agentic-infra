@@ -22,6 +22,7 @@ links:
 maintainer: Microsoft Playwright 团队与社区
 form: 开源浏览器自动化 MCP 服务
 license: Apache-2.0
+reviewedAt: '2026-12-03'
 ---
 
 ## 背景与目标
@@ -42,6 +43,6 @@ MCP 客户端把工具请求交给服务，服务调用 Playwright 操作浏览�
 
 ## 使用场景与接入方式
 
-Playwright MCP 可以作为网页任务与浏览器验证的执行工具。常见接入方式是在 MCP 客户端中配置 `npx @playwright/mcp@latest`，由客户端启动服务；也可以按文档配置独立服务。部署时选择合适的浏览器配置目录或隔离模式，决定会话状态是否保留。[入门与配置](https://github.com/microsoft/playwright-mcp#getting-started)
+Playwright MCP 可以作为授权网页任务与浏览器验证的执行工具。官方还提供 Playwright CLI 与 Skills 接入方式，主要面向代码开发场景中的浏览器测试；MCP 更适合需要持续浏览器上下文和结构化页面状态的应用。[官方方式对比](https://github.com/microsoft/playwright-mcp#playwright-mcp-vs-playwright-cli)常见接入方式是在 MCP 客户端中配置 `npx @playwright/mcp@latest`，由客户端启动服务；也可以按文档配置独立服务。部署时选择合适的浏览器配置目录或隔离模式，决定会话状态是否保留。[入门与配置](https://github.com/microsoft/playwright-mcp#getting-started)
 
-这里的“隔离会话”主要用于分开浏览器状态，服务本身不构成安全沙箱。Agent 是否可以访问某个账户、执行某项操作，仍由上层应用的授权与运行环境控制。[官方安全边界](https://github.com/microsoft/playwright-mcp#security)
+这里的“隔离会话”主要用于分开浏览器状态，服务本身不构成安全沙箱。Agent 是否可以访问某个账户、执行某项操作，仍由上层应用的授权与运行环境控制；应对会话使用范围、工具权限及敏感操作设置独立的保护措施。[官方安全边界](https://github.com/microsoft/playwright-mcp#security)
