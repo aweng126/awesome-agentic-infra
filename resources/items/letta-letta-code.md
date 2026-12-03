@@ -1,6 +1,6 @@
 ---
 name: Letta / Letta Code
-summary: 支持持久记忆的 Agent 执行框架，允许 Agent 修改记忆块、检索历史对话并管理跨会话状态，另提供基于 Git 跟踪上下文的 MemFS。
+summary: 支持持久记忆的 Agent 执行系统，通过基于 Git 的 MemFS 管理长期上下文，支持 Agent 更新记忆、检索历史对话并延续跨会话状态。
 type: project
 topic: memory-and-context
 aliases: ["Letta", "Letta Code"]
@@ -22,6 +22,7 @@ links:
 maintainer: Letta 团队与社区
 form: 有状态 Agent 运行框架与配套云服务
 license: Apache-2.0（Letta Code）
+reviewedAt: '2026-12-03'
 ---
 
 ## 背景与目标
@@ -38,7 +39,7 @@ Letta 围绕能够跨会话保留记忆与身份的 Agent 展开。本条目以 
 
 Letta Code 是实际运行 Agent 的组件，Letta Cloud 则提供配套的云端状态与交互服务。运行程序可以位于本机或远程计算机；选择云端模式时，记忆、身份和对话由 Cloud 保存。代码仓库的 Apache-2.0 许可证适用于 Letta Code，云产品有独立的使用方式。[组件关系](https://github.com/letta-ai/letta-code#letta-cloud)
 
-MemFS 把长期记忆呈现为带版本历史的文件。`system/` 下的内容持续进入提示词，其余材料按需要读取；目录结构帮助 Agent 找到相关信息。记忆文件与对话历史是不同的数据来源，普通文件检索与历史消息检索也有各自的接口。[记忆组织方式](https://docs.letta.com/concepts/memfs)
+MemFS 把长期记忆呈现为带 Git 版本历史的文件。当前组织方式将记忆根目录的文件加载到每轮系统提示词，旧版 Agent 则使用 `system/` 目录；带有独立 `MEMORY.md` 索引的子目录通常按需读取。记忆文件与对话历史是不同的数据来源，普通文件检索与历史消息检索也有各自的接口。[记忆组织方式](https://docs.letta.com/concepts/memfs)
 
 ## 使用场景与接入方式
 

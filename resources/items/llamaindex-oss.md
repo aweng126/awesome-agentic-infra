@@ -25,7 +25,8 @@ license: MIT
 status:
   label: OSS 框架仍可用；团队重心转向文档处理产品
   source: https://github.com/run-llama/llama_index
-  checked: 2026-09-27
+  checked: '2026-12-03'
+reviewedAt: '2026-12-03'
 ---
 
 ## 背景与目标

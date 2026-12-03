@@ -20,6 +20,7 @@ links:
 maintainer: Zep 团队与社区
 form: 开源时序知识图谱框架
 license: Apache-2.0
+reviewedAt: '2026-12-03'
 ---
 
 ## 背景与目标
@@ -36,7 +37,7 @@ Graphiti 面向事实会随交互不断变化的 Agent 应用：用户偏好、�
 
 Episode 是原始信息的入口，可以是一段对话、一条事件或结构化记录。Entity 表示人物、产品等对象，关系边记录对象之间的事实；图中的事实可以关联回产生它的 Episode。开发者也可以定义领域实体和关系类型，约束图中使用的概念。[概念概览](https://help.getzep.com/graphiti/getting-started/overview)
 
-写入阶段借助模型处理新信息，检索阶段返回与问题相关的关系或节点，再由应用将它们组织到 Agent 上下文中。Graphiti 是可自行集成的框架；Zep 是围绕上下文管理提供的产品，两者的数据库、用户管理和运维边界并不相同。[框架与 Zep 的区别](https://github.com/getzep/graphiti#graphiti-and-zep)
+写入阶段借助模型处理新信息，检索阶段返回与问题相关的关系或节点，再由应用将它们组织到 Agent 上下文中。Graphiti 是可自行集成的框架；Zep 提供托管的数据接入、上下文检索与治理能力，使用 Graphiti 构建时序图谱，两者的部署和运维边界不同。[框架与 Zep 的区别](https://help.getzep.com/graphiti/getting-started/overview#graphiti-and-zep)
 
 ## 使用场景与接入方式
 

@@ -1,6 +1,6 @@
 ---
 name: Mem0
-summary: 面向 AI 应用的记忆层，支持记忆提取及按用户、会话和 Agent 组织信息，通过 API 写入与检索，为后续交互补充历史上下文。
+summary: 面向 AI 应用的记忆层，支持记忆提取及按用户、Agent 和运行等标识组织信息，通过 API 写入与检索，为后续交互补充历史上下文。
 type: project
 topic: memory-and-context
 aliases: ["Mem0 Memory"]
@@ -22,6 +22,7 @@ links:
 maintainer: Mem0 团队与社区
 form: 开源记忆组件与托管记忆服务
 license: Apache-2.0（开源仓库）
+reviewedAt: '2026-12-03'
 ---
 
 ## 背景与目标
@@ -31,7 +32,7 @@ Mem0 为 AI 应用提供独立的记忆层，面向多次交互中需要复用�
 ## 核心能力
 
 - **记忆提取**：从传入的对话中识别需要保存的事实，将一段交流拆成可独立使用的信息。[平台快速开始](https://docs.mem0.ai/platform/quickstart)
-- **范围划分**：通过用户、Agent 和运行等标识组织记忆，并在查询时限定相应范围。[平台快速开始](https://docs.mem0.ai/platform/quickstart)
+- **范围划分**：通过用户、Agent、应用和运行等标识组织记忆，并在查询时限定相应范围。[平台快速开始](https://docs.mem0.ai/platform/quickstart)
 - **检索与维护**：根据当前问题查询相关记忆，提供更新、删除等接口处理发生变化的信息。[项目与接口概览](https://github.com/mem0ai/mem0)
 - **部署选择**：既可以把开源库嵌入应用或自行部署服务，也可以使用托管平台。[开源版概览](https://docs.mem0.ai/open-source/overview)
 
@@ -39,7 +40,7 @@ Mem0 为 AI 应用提供独立的记忆层，面向多次交互中需要复用�
 
 应用通常先用当前问题搜索记忆，把相关结果加入模型上下文，完成交互后再提交需要保存的消息。记忆层负责信息保存与检索，主应用仍然负责模型对话、工具调用和业务流程。返回记录包含记忆内容及其关联标识，便于应用决定后续如何使用。[接入流程](https://docs.mem0.ai/platform/quickstart)
 
-开源版使用可配置的模型、嵌入和存储组件，库模式与自托管服务的默认部署配置有所不同。托管平台通过 API 提供记忆能力，使用 `MemoryClient`；在自己的应用中运行开源引擎则使用 `Memory`。两种方式的运行环境与数据管理责任不同。[开源部署说明](https://docs.mem0.ai/open-source/overview)
+开源版使用可配置的模型、嵌入和存储组件，库模式与自托管服务的默认部署配置有所不同；自托管服务提供管理界面、API 密钥及请求审计日志。托管平台通过 API 提供记忆能力，使用 `MemoryClient`；在自己的应用中运行开源引擎则使用 `Memory`。两种方式的运行环境与数据管理责任不同。[开源部署说明](https://docs.mem0.ai/open-source/overview)
 
 ## 使用场景与接入方式
 
