@@ -30,7 +30,7 @@
 
 ## Articles & Documentation
 
-- <a id="resource-build-a-tool-using-agent"></a> [Build a tool-using agent](https://docs.ray.io/en/latest/_collections/ray-overview/examples/langchain_agent_ray_serve/content/README.html) — Ray 官方教程，展示如何在 Anyscale 上将 Agent、模型和 MCP 工具分别部署为 Ray Serve 服务，涵盖 CPU 与 GPU 组件拆分、独立伸缩、服务间调用与 LangGraph 事件流；教程以天气查询 MCP 服务为例。
+- <a id="resource-build-a-tool-using-agent"></a> [Build a tool-using agent](https://docs.ray.io/en/latest/_collections/ray-overview/examples/langchain_agent_ray_serve/content/README.html) — Ray 官方教程，展示如何在 Anyscale 上将 Agent、模型和 MCP 工具分别部署为 Ray Serve 服务，涵盖 CPU 与 GPU 组件拆分、独立伸缩、服务间调用与 LangGraph 事件流；教程以天气查询 MCP 服务为例。 [资料导读](items/build-a-tool-using-agent.md)
 
 <!-- resources:end -->
 

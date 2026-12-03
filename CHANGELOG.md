@@ -4,6 +4,8 @@
 
 ## 2026-12-03
 
+- 资源库全部 76 条资料现有独立详情。新增 [MemGPT](resources/items/memgpt-towards-llms-as-operating-systems.md)、[PagedAttention](resources/items/pagedattention.md) 与 [DeltaBox](resources/items/deltabox.md) 论文导读，以及 [Ray 部署教程](resources/items/build-a-tool-using-agent.md)和 [OWASP 防护资料](resources/items/owasp-agentic-security-initiative.md)阅读指引。
+
 - [行业动态](https://blog.kingwen.cn/awesome-agentic-infra/industry/)增加主题筛选与关联数量，支持从主题页直接查看对应动态；收录日期目录随筛选更新，原有文章链接仍可直达。
 - [行业动态](INDUSTRY.md)补充 Cloudflare 站点检索、SageMaker HyperPod 全局推理网关和 AgentCore Harness 更新三条经原文核验的进展；在 [AgentCore Runtime](resources/items/amazon-bedrock-agentcore-runtime.md) 介绍中明确 Runtime 与托管 Harness 的职责区别。
 - [AgentBench](resources/items/agentbench.md) 与 [τ-bench](resources/items/tau-bench.md) 新增独立论文导读，比较跨环境任务能力、真实业务结果验证及重复运行可靠性，说明指标与评估边界；既有资源定位和标识不变。

@@ -118,7 +118,7 @@ test('Markdown routes respect the GitHub Pages base, source folder, query, and f
   assert.equal(rewriteMarkdownUrl('resources/runtime-and-orchestration.md#resource-langgraph', 'CHANGELOG.md'), sitePath('topics/runtime-and-orchestration/#resource-langgraph'));
   assert.equal(rewriteMarkdownUrl('items/langgraph.md?source=index#核心能力', 'resources/runtime-and-orchestration.md'), sitePath('resources/langgraph/?source=index#核心能力'));
   assert.equal(rewriteMarkdownUrl('../resources/items/autogen.md?source=guide', 'notes/overview.md'), sitePath('resources/autogen/?source=guide'));
-  assert.equal(rewriteMarkdownUrl('../resources/items/build-a-tool-using-agent.md?source=guide', 'notes/overview.md'), sitePath('topics/deployment-and-scheduling/?source=guide#resource-build-a-tool-using-agent'));
+  assert.equal(rewriteMarkdownUrl('../resources/items/build-a-tool-using-agent.md?source=guide', 'notes/overview.md'), sitePath('resources/build-a-tool-using-agent/?source=guide'));
   assert.throws(() => rewriteMarkdownUrl('resources/items/missing-project.md', 'CHANGELOG.md'), /Unknown resource document/);
   assert.equal(rewriteMarkdownUrl('LICENSE', 'CONTRIBUTING.md'), `${repoUrl}/blob/main/LICENSE`);
   assert.equal(rewriteMarkdownUrl('../../outside.md', 'notes/overview.md'), null);

@@ -19,7 +19,7 @@
 
 ## Papers
 
-- <a id="resource-deltabox"></a> [DeltaBox: Millisecond-Scale Sandbox Checkpoint and Rollback for Stateful AI Agents](https://arxiv.org/abs/2605.22781)（2026，ACM SIGOPS ATC（最佳论文奖））— 面向 Agent 树搜索与强化学习采样中的高频状态探索，通过 DeltaFS 管理文件状态、DeltaCR 从冻结的进程模板快速恢复，并由协调器保证文件系统与内存检查点的一致性。获得 [ATC 2026 最佳论文奖](https://atc.sigops.org/2026/accepted.html)。
+- <a id="resource-deltabox"></a> [DeltaBox: Millisecond-Scale Sandbox Checkpoint and Rollback for Stateful AI Agents](https://arxiv.org/abs/2605.22781)（2026，ACM SIGOPS ATC（最佳论文奖））— 面向 Agent 树搜索与强化学习采样中的高频状态探索，通过 DeltaFS 管理文件状态、DeltaCR 从冻结的进程模板快速恢复，并由协调器保证文件系统与内存检查点的一致性。获得 [ATC 2026 最佳论文奖](https://atc.sigops.org/2026/accepted.html)。 [论文导读](items/deltabox.md)
 
 <!-- resources:end -->
 

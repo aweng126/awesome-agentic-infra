@@ -22,7 +22,7 @@
 
 ## Articles & Documentation
 
-- <a id="resource-owasp-agentic-security-initiative"></a> [OWASP Agentic Security Initiative](https://genai.owasp.org/initiatives/agentic-security-initiative/) — 面向自主 Agent 和多步骤工作流的安全资料集合，包括 Agentic Top 10、Securing Agentic Applications V2、Agent Control Standard 与安全 MCP 服务开发指南，提供系统控制、风险管理和防护参考。
+- <a id="resource-owasp-agentic-security-initiative"></a> [OWASP Agentic Security Initiative](https://genai.owasp.org/initiatives/agentic-security-initiative/) — 面向自主 Agent 和多步骤工作流的安全资料集合，包括 Agentic Top 10、Securing Agentic Applications V2、Agent Control Standard 与安全 MCP 服务开发指南，提供系统控制、风险管理和防护参考。 [资料导读](items/owasp-agentic-security-initiative.md)
 
 <!-- resources:end -->
 
