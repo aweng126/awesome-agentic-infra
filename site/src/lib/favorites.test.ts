@@ -91,3 +91,14 @@ test('favorite controls reflect persisted state, external changes, and storage e
   assert.equal(error.hidden, false);
   assert.equal(updates, 4);
 });
+
+test('catalog cards with and without a detail link share favorite behavior', () => {
+  for (const profile of ['', '<a data-resource-profile-link href="/resource/">详情</a>']) {
+    const { document } = parseHTML(`<main><article class="resource-card">${profile}<button data-favorite-toggle data-favorite-slug="sample" data-favorite-name="Sample"><span data-favorite-label></span></button></article></main>`);
+    const storage = memoryStorage();
+    const browser = Object.assign(new EventTarget(), {localStorage: storage}) as unknown as Window;
+    initResourceFavorites(document, browser);
+    document.querySelector<HTMLButtonElement>('button')!.click();
+    assert.equal(createFavoritesStore(storage).has('sample'), true);
+  }
+});

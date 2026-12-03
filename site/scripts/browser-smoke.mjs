@@ -159,7 +159,8 @@ try {
     await evaluate('document.querySelectorAll(".resource-card[data-topic=memory-and-context][data-type=project]").length'));
   // Favorites persist across library, detail, reloads and filter resets in this isolated profile.
   const favoriteKey = 'agentic-infra-favorites:v1';
-  const mem = '[data-favorite-slug="mem0"]';
+  const firstSlug = await evaluate(`document.querySelector('.resource-card:not([hidden]) [data-resource-profile-link]').closest('.resource-card').dataset.resourceSlug`);
+  const mem = `[data-favorite-slug="${firstSlug}"]`;
   const pressed = selector => evaluate(`document.querySelector(${JSON.stringify(selector)}).getAttribute('aria-pressed')`);
   const click = selector => evaluate(`document.querySelector(${JSON.stringify(selector)}).click()`);
   const visibleSlugs = () => evaluate(`[...document.querySelectorAll('.resource-card:not([hidden])')].map(card=>card.dataset.resourceSlug)`);
@@ -168,11 +169,11 @@ try {
   assert.equal(await pressed(mem), 'true');
   assert.equal(await evaluate('document.querySelector("[data-favorites-count]").textContent'), '1');
   await click('[data-favorites-filter]');
-  assert.deepEqual(await visibleSlugs(), ['mem0']);
+  assert.deepEqual(await visibleSlugs(), [firstSlug]);
   assert.equal(await evaluate('new URLSearchParams(location.search).get("favorites")'), '1');
   assert.equal(await evaluate('new URLSearchParams(location.search).get("topic")'), 'memory-and-context');
   assert.equal(await evaluate('document.querySelector("button[data-topic=all] [data-topic-count]").textContent'), '1');
-  await navigate('resources/mem0/');
+  await navigate(`resources/${firstSlug}/`);
   await noOverflow('favorite resource profile');
   assert.equal(await pressed(mem), 'true');
   await click(mem);
@@ -180,22 +181,23 @@ try {
   await click(mem);
   assert.equal(await pressed(mem), 'true');
   await navigate('resources/?favorites=1');
-  assert.deepEqual(await visibleSlugs(), ['mem0']);
+  assert.deepEqual(await visibleSlugs(), [firstSlug]);
   await command('Page.reload');
   await waitFor(() => evaluate('document.readyState==="complete" && document.querySelector("[data-favorites-filter]")?.getAttribute("aria-pressed")==="true"'), 'favorite view restored after reload');
-  assert.deepEqual(await visibleSlugs(), ['mem0']);
+  assert.deepEqual(await visibleSlugs(), [firstSlug]);
   await click('#reset-filters');
   assert.equal(await pressed(mem), 'true', 'Resetting filters does not delete a favorite');
-  const metadataSlug = await evaluate(`[...document.querySelectorAll('.resource-card')].find(card=>!card.querySelector('[data-resource-profile-link]')).dataset.resourceSlug`);
-  const metadata = `[data-favorite-slug="${metadataSlug}"]`;
-  await click(metadata);
-  assert.equal(await pressed(metadata), 'true', 'Metadata-only resources can be saved');
+  const secondSlug = (await visibleSlugs()).find(slug => slug !== firstSlug);
+  assert.ok(secondSlug, 'Two different resources are available for the persistence check');
+  const second = `[data-favorite-slug="${secondSlug}"]`;
+  await click(second);
+  assert.equal(await pressed(second), 'true', 'A second catalog entry can be saved');
   await click('[data-favorites-filter]');
-  assert.deepEqual((await visibleSlugs()).sort(), ['mem0', metadataSlug].sort());
+  assert.deepEqual((await visibleSlugs()).sort(), [firstSlug, secondSlug].sort());
   await evaluate(`(() => {const b=document.querySelector(${JSON.stringify(mem)});b.focus();b.click();})()`);
-  assert.deepEqual(await visibleSlugs(), [metadataSlug]);
-  assert.equal(await evaluate('document.activeElement.dataset.favoriteSlug'), metadataSlug, 'Focus moves to a remaining favorite');
-  await evaluate(`(() => {const b=document.querySelector(${JSON.stringify(metadata)});b.focus();b.click();})()`);
+  assert.deepEqual(await visibleSlugs(), [secondSlug]);
+  assert.equal(await evaluate('document.activeElement.dataset.favoriteSlug'), secondSlug, 'Focus moves to a remaining favorite');
+  await evaluate(`(() => {const b=document.querySelector(${JSON.stringify(second)});b.focus();b.click();})()`);
   assert.deepEqual(await visibleSlugs(), []);
   assert.equal(await evaluate('document.querySelector("#no-results-title").textContent'), '还没有收藏资源');
   assert.equal(await evaluate('document.activeElement.hasAttribute("data-favorites-filter")'), true);
@@ -213,7 +215,7 @@ try {
       await command('Page.removeScriptToEvaluateOnNewDocument', {identifier});
     });
   await navigate('resources/?topic=memory-and-context&type=project');
-  report.push('private favorites across reload, detail, metadata-only cards, filters, focus and storage denial');
+  report.push('private favorites across reload, detail, multiple cards, filters, focus and storage denial');
   // Real native dialog and focus, plus an independently checked IME confirmation event.
   const countBefore = requests.filter(p => p.endsWith('/search-index.json')).length;
   if (!live) assert.equal(countBefore, 0, 'Search index is not requested before opening search');
