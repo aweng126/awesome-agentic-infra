@@ -33,6 +33,16 @@ status:
   source: https://e2b.dev/resources/introducing-e2b-embed
   checked: '2026-12-03'
 reviewedAt: '2026-12-03'
+capabilities:
+  - id: environment-lifecycle
+    scope: 提供 Linux 沙箱的创建、暂停、恢复和终止管理，运行与保留期限取决于平台配置。
+    source: https://docs.e2b.dev/sandbox
+  - id: environment-template
+    scope: 模板描述基础镜像与应用依赖，为新环境提供一致的初始状态。
+    source: https://docs.e2b.dev/template/quickstart
+  - id: execution-state-preservation
+    scope: 根据所选暂停模式保存环境状态，完整模式可保留内存和文件系统；外部操作状态须另行核对。
+    source: https://docs.e2b.dev/sandbox/persistence
 ---
 
 ## 背景与目标

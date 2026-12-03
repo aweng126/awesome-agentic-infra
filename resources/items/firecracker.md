@@ -27,6 +27,13 @@ maintainer: AWS Firecracker 团队与社区
 form: 开源微虚拟机监控器与隔离底座
 license: Apache-2.0
 reviewedAt: '2026-12-03'
+capabilities:
+  - id: execution-isolation
+    scope: 通过 KVM 微虚拟机提供独立客户机内核和受控执行边界；整套服务的权限、网络与数据治理由集成方负责。
+    source: https://github.com/firecracker-microvm/firecracker/blob/main/docs/design.md
+  - id: execution-state-preservation
+    scope: 提供微虚拟机内存与设备状态快照；磁盘、快照安全及兼容性由集成方管理。
+    source: https://github.com/firecracker-microvm/firecracker/blob/main/docs/snapshotting/snapshot-support.md
 ---
 
 ## 背景与目标

@@ -27,6 +27,13 @@ maintainer: Docker 与开源社区
 form: 开源容器引擎与执行环境管理组件
 license: Apache-2.0（Docker Engine）；Docker Desktop 使用独立产品条款
 reviewedAt: '2026-12-03'
+capabilities:
+  - id: execution-isolation
+    scope: Linux 容器使用命名空间隔离进程等资源视图，但共享宿主内核；不等同于硬件虚拟化隔离。
+    source: https://docs.docker.com/engine/security/
+  - id: resource-limits
+    scope: 使用 Linux 控制组计量并限制工作负载资源消耗；资源配额本身不代替访问控制。
+    source: https://docs.docker.com/engine/security/
 ---
 
 ## 背景与目标

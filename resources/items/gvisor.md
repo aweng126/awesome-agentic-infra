@@ -31,6 +31,13 @@ status:
   source: https://www.cncf.io/projects/gvisor/
   checked: '2026-12-03'
 reviewedAt: '2026-12-03'
+capabilities:
+  - id: execution-isolation
+    scope: 用户态应用内核隔离工作负载与宿主系统接口，与微虚拟机及普通共享内核容器机制不同。
+    source: https://gvisor.dev/docs/architecture_guide/intro/
+  - id: execution-state-preservation
+    scope: 支持容器进程检查点与恢复，具体兼容性、数据边界和运行时集成条件以文档为准。
+    source: https://gvisor.dev/docs/user_guide/checkpoint_restore/
 ---
 
 ## 背景与目标

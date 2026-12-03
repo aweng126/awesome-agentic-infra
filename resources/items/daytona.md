@@ -31,6 +31,13 @@ status:
   source: https://github.com/daytonaio/daytona
   checked: '2026-12-03'
 reviewedAt: '2026-12-03'
+capabilities:
+  - id: environment-lifecycle
+    scope: 平台提供虚拟机沙箱的生命周期管理，不同环境类型与资源选项以实际服务为准。
+    source: https://www.daytona.com/docs/sandboxes
+  - id: execution-state-preservation
+    scope: 快照可保存运行时的内存、进程与磁盘状态用于恢复；不同沙箱类型支持范围不同。
+    source: https://www.daytona.com/docs/snapshots
 ---
 
 ## 背景与目标

@@ -22,6 +22,13 @@ links:
 maintainer: Browserbase
 form: 托管浏览器与浏览器 Agent 平台
 reviewedAt: '2026-12-03'
+capabilities:
+  - id: browser-session-management
+    scope: 提供云端浏览器会话的创建、连接与管理接口；使用方负责确保访问已获授权。
+    source: https://docs.browserbase.com/welcome/introduction
+  - id: browser-observability
+    scope: 提供会话实时观察、回放与运行日志，供排查问题；采集与留存需符合数据权限。
+    source: https://docs.browserbase.com/platform/browser/observability/observability
 ---
 
 ## 背景与目标

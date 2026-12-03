@@ -29,6 +29,16 @@ maintainer: 腾讯云与社区
 form: 开源自部署沙箱服务
 license: Apache-2.0（第三方组件遵循各自许可证）
 reviewedAt: '2026-12-03'
+capabilities:
+  - id: execution-isolation
+    scope: 提供具有独立客户机内核的微虚拟机沙箱；应用授权及治理仍需要单独设计。
+    source: https://cubesandbox.com/architecture/overview
+  - id: filesystem-persistence
+    scope: 提供独立于虚拟机快照的卷存储，访问范围与数据归属需按实际工作负载管理。
+    source: https://cubesandbox.com/guide/volume
+  - id: egress-policy
+    scope: 提供出站访问策略与审计能力，部署方应按获准访问范围配置并验证规则。
+    source: https://cubesandbox.com/guide/security-proxy
 ---
 
 ## 背景与目标

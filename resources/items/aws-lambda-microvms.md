@@ -22,6 +22,13 @@ links:
 maintainer: Amazon Web Services
 form: 托管微虚拟机执行环境与计算服务
 reviewedAt: '2026-12-03'
+capabilities:
+  - id: execution-isolation
+    scope: Lambda MicroVMs 提供虚拟机级工作负载隔离；部署方仍负责身份、访问控制和数据治理。
+    source: https://docs.aws.amazon.com/lambda/latest/dg/lambda-microvms-guide.html
+  - id: execution-state-preservation
+    scope: 支持实例暂停及恢复并保存内存和磁盘状态；实例寿命和外部连接按服务定义及应用条件处理。
+    source: https://docs.aws.amazon.com/lambda/latest/dg/microvms-launching.html
 ---
 
 ## 背景与目标

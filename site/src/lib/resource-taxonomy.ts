@@ -70,6 +70,15 @@ export const capabilityLabels = {
   'tool-call-validation': '工具调用检查',
   'workload-attestation': '工作负载身份验证',
   'workload-identity-issuance': '工作负载身份证明签发',
+  'execution-isolation': '执行环境隔离',
+  'environment-lifecycle': '执行环境生命周期',
+  'environment-template': '执行环境模板',
+  'execution-state-preservation': '执行状态保存与恢复',
+  'filesystem-persistence': '文件状态持久化',
+  'resource-limits': '计算资源限制',
+  'egress-policy': '出站访问控制',
+  'browser-session-management': '浏览器会话管理',
+  'browser-observability': '浏览器会话观测',
 } as const;
 
 export type ResourceCapability = keyof typeof capabilityLabels;
@@ -77,6 +86,7 @@ export type ResourceCapability = keyof typeof capabilityLabels;
 /** Capability groups describe the nature of a capability, not a project's primary topic. */
 export const capabilityGroups = [
   { label: '运行时与编排', ids: ['workflow-definition', 'workflow-recovery', 'human-review', 'execution-events', 'session-state', 'instance-state'] },
+  { label: '沙箱与执行环境', ids: ['execution-isolation', 'environment-lifecycle', 'environment-template', 'execution-state-preservation', 'filesystem-persistence', 'resource-limits', 'egress-policy', 'browser-session-management', 'browser-observability'] },
   { label: '记忆与上下文', ids: ['memory-extraction', 'scoped-memory', 'context-retrieval', 'temporal-graph', 'versioned-memory', 'knowledge-indexing', 'index-persistence'] },
   { label: '推理与模型服务', ids: ['prefill-decode-separation', 'kv-aware-routing', 'model-api-unification', 'model-endpoint-routing', 'model-usage-tracking', 'prefix-cache', 'structured-output'] },
   { label: '安全与治理', ids: ['policy-decision', 'policy-verification', 'decision-audit', 'interaction-guardrails', 'tool-call-validation', 'workload-attestation', 'workload-identity-issuance'] },

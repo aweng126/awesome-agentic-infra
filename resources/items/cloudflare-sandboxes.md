@@ -29,6 +29,13 @@ status:
   source: https://developers.cloudflare.com/changelog/post/2026-09-30-sandbox-sdk-1-0/
   checked: '2026-12-03'
 reviewedAt: '2026-12-03'
+capabilities:
+  - id: environment-lifecycle
+    scope: Linux 容器实例与管理它的 Durable Object 生命周期不同；实例停止后需要单独处理保留状态。
+    source: https://developers.cloudflare.com/sandbox/concepts/lifetime/
+  - id: filesystem-persistence
+    scope: 支持文件系统快照（公开 Beta）与独立对象存储；容器快照不保存运行进程或内存。
+    source: https://developers.cloudflare.com/sandbox/concepts/lifetime/
 ---
 
 ## 背景与目标

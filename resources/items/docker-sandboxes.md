@@ -28,6 +28,13 @@ status:
   source: https://docs.docker.com/ai/sandboxes-api/
   checked: '2026-12-03'
 reviewedAt: '2026-12-03'
+capabilities:
+  - id: execution-isolation
+    scope: 本地沙箱使用微虚拟机提供执行边界；工作目录的挂载与访问权限仍需独立管理。
+    source: https://docs.docker.com/ai/sandboxes/architecture/
+  - id: egress-policy
+    scope: 本地架构提供出站策略检查，用于限制获准的外部访问；云端与本地配置分别核对。
+    source: https://docs.docker.com/ai/sandboxes/architecture/
 ---
 
 ## 背景与目标
