@@ -10,6 +10,7 @@
   - 2026-12-03：完成 5 条论文资源复核（MemGPT、PagedAttention、AgentBench、τ-bench、DeltaBox），核验记录覆盖 27/72 条。后续继续分主题处理缺失记录及到期记录。
   - 2026-12-03：完成记忆与上下文主题剩余 4 个项目的复核（Graphiti、Letta Code、LlamaIndex OSS、Mem0），该主题 5 条资源均有核验记录，全库覆盖 31/72 条。
 - [ ] 根据官方来源补充近期值得收录的新资源，并同步索引和更新日志。
+  - 2026-12-03：补充 OpenAI Agents API 与 Claude Managed Agents 两个托管 Harness 运行服务，后者含新近提供的完整服务自托管方式；资源总数 74，核验记录覆盖 33/74。
 
 ## 第二阶段：专题知识与选型
 

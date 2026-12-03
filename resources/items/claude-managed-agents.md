@@ -1,0 +1,48 @@
+---
+name: Claude Managed Agents
+summary: Anthropic 提供的预装配 Agent Harness 与运行服务，支持有状态会话、可配置工具及云端或自有沙箱；也提供需单独申请的完整服务自托管方式。
+type: project
+topic: deployment-and-scheduling
+role: hosted-runtime
+delivery: hybrid
+aliases: ["Claude Managed Agents", "Anthropic Managed Agents", "CMA"]
+keywords: ["托管 Agent", "Agent Runtime", "Agent Harness", "持久会话", "自托管", "沙箱", "事件流"]
+url: https://platform.claude.com/docs/en/managed-agents/overview
+anchor: resource-claude-managed-agents
+order: 14
+links:
+  - label: 产品概览
+    url: https://platform.claude.com/docs/en/managed-agents/overview
+  - label: 快速开始
+    url: https://platform.claude.com/docs/en/managed-agents/quickstart
+  - label: 完整服务自托管
+    url: https://platform.claude.com/docs/en/managed-agents/self-hosted
+  - label: 平台更新记录
+    url: https://platform.claude.com/docs/en/release-notes/overview
+maintainer: Anthropic
+form: Agent 托管运行服务与按申请提供的自托管服务端
+license: 自托管服务端遵循 Claude Managed Agents Server 软件许可协议
+status:
+  label: Beta
+  source: https://platform.claude.com/docs/en/managed-agents/overview
+  checked: '2026-12-03'
+reviewedAt: '2026-12-03'
+---
+
+## 背景与目标
+
+Claude Managed Agents 将 Agent 执行循环和运行环境包装成面向开发者的服务，用于较长时间的多步任务及异步业务应用。与 [Claude Agent SDK](claude-agent-sdk.md) 相比，开发者可以把会话与运行管理交给 Managed Agents，而不需要在应用进程中自行组织整个执行系统。[产品概览](https://platform.claude.com/docs/en/managed-agents/overview)
+
+## 核心能力
+
+- **会话管理**：持续保存交互历史和任务状态，支持提交后续指令、读取事件及中断任务。[产品概览](https://platform.claude.com/docs/en/managed-agents/overview)
+- **可配置的执行环境**：支持 Anthropic 云端沙箱与接入方管理的沙箱，工具和权限可按应用配置。[产品概览](https://platform.claude.com/docs/en/managed-agents/overview)
+- **不同托管边界**：官方在 2026 年 11 月推出完整服务自托管选项，除了工具执行环境，API、Agent 循环与状态存储也由接入方部署；该能力需要通过 Anthropic 客户团队申请。[自托管文档](https://platform.claude.com/docs/en/managed-agents/self-hosted)
+
+## 核心概念与工作方式
+
+Agent 定义模型、指令和扩展配置；Environment 定义任务环境；Session 引用相应配置开展工作；Events 用于表达输入、输出及状态变化。托管模式由服务管理执行及历史，自托管沙箱模式仅转移工具执行环境的管理责任。完整服务自托管则具有自己的服务端和数据库，模型请求仍由选定的推理提供方处理。[产品概览](https://platform.claude.com/docs/en/managed-agents/overview) · [自托管说明](https://platform.claude.com/docs/en/managed-agents/self-hosted)
+
+## 使用场景与接入方式
+
+适合持续的文档工作、业务助手和受控的自动化任务。可通过 API 或官方 SDK 与会话交互。除 Claude API 外，官方还记录了不同云平台上的接入方式；2026 年 12 月 1 日新增 Amazon Bedrock 的 Beta 支持，各平台具体能力可能不同。接入前应按所选部署方式核对权限、数据处理与服务可用范围。[快速开始](https://platform.claude.com/docs/en/managed-agents/quickstart) · [平台更新记录](https://platform.claude.com/docs/en/release-notes/overview)

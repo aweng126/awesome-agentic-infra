@@ -17,6 +17,8 @@
 - <a id="resource-ray-serve"></a> [Ray Serve](https://docs.ray.io/en/latest/serve/index.html) — 将 Python 逻辑和模型组合为在线服务，可分别部署 Agent、模型与工具组件，支持服务组合、副本伸缩、资源配置和跨机器调度。 [项目介绍](items/ray-serve.md)
 - <a id="resource-tencent-cloud-agent-runtime"></a> [腾讯云 Agent Runtime](https://cloud.tencent.com/document/product/1814/137850) — 通过弹性部署（Deployment）为自建 Agent 与工具服务提供稳定入口，支持会话亲和、并发容量配置，以及沙箱实例的调度、空闲释放或暂停保留状态。Deployment 当前为 Beta，官方建议用于测试与 PoC。 [项目介绍](items/tencent-cloud-agent-runtime.md)
 - <a id="resource-volcengine-agentkit-runtime"></a> [火山引擎 AgentKit Runtime](https://docs.volcengine.com/docs/agentkit/Agent_runtime_overview?lang=zh) — 托管 Agent 代码或镜像的 Serverless 运行环境，与 VeADK 集成并支持其他主流 Python Agent 框架，提供版本发布、实例伸缩、访问控制及会话与观测组件接入。 [项目介绍](items/volcengine-agentkit-runtime.md)
+- <a id="resource-openai-agents-api"></a> [OpenAI Agents API](https://developers.openai.com/api/docs/guides/agents-api/overview) — 基于 Codex Harness 的托管 Agent 执行服务，统一管理会话、编排、上下文压缩和恢复，应用可选择托管或自有执行环境，并通过事件接收任务进展。 [项目介绍](items/openai-agents-api.md)
+- <a id="resource-claude-managed-agents"></a> [Claude Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview) — Anthropic 提供的预装配 Agent Harness 与运行服务，支持有状态会话、可配置工具及云端或自有沙箱；也提供需单独申请的完整服务自托管方式。 [项目介绍](items/claude-managed-agents.md)
 
 ## Articles & Documentation
 

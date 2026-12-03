@@ -53,7 +53,7 @@ AX 当前接口为 `v1alpha1`，核心概念与规范仍在演进，见 [项目�
 
 ## 云厂商产品
 
-这一组按厂商列出与 Agent 运行相关的产品。其中既有专门的运行托管服务，也有覆盖构建、运行与治理的平台；“产品定位”用于说明各自的覆盖范围。
+这一组按云厂商和模型服务商列出与 Agent 运行相关的产品。其中既有专门的运行托管服务、托管 Harness，也有覆盖构建、运行与治理的平台；“产品定位”用于说明各自的覆盖范围。
 
 | 云厂商 | 产品 | 产品定位 | 主要能力 | 官方入口 |
 | --- | --- | --- | --- | --- |
@@ -65,11 +65,14 @@ AX 当前接口为 `v1alpha1`，核心概念与规范仍在演进，见 [项目�
 | Microsoft Azure | [Foundry Hosted Agents](../resources/items/microsoft-foundry-hosted-agents.md) | Foundry Agent Service 中的自定义代码托管服务 | 自带代码与框架部署、弹性运行、身份管理、工具与 Azure 服务集成 | [产品概述](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/hosted-agents) |
 | 腾讯云 | [Agent Runtime](../resources/items/tencent-cloud-agent-runtime.md) | Agent 运行基础设施平台 | 弹性部署、会话管理、沙箱；其中 Deployment 处于 Beta 阶段 | [平台概述](https://cloud.tencent.com/document/product/1814/129423) · [Deployment](https://cloud.tencent.com/document/product/1814/137850) |
 | Cloudflare | Workers（配合 Agents SDK） | 前述 Cloudflare Agents 的云端运行平台 | 托管运行、Durable Objects 状态服务、实时连接与任务调度 | [Agents 平台文档](https://developers.cloudflare.com/agents/) |
+| OpenAI | [Agents API](../resources/items/openai-agents-api.md) | 基于 Codex Harness 的托管执行服务 | 持久会话、上下文压缩、恢复；可选托管或自有沙箱 | [API 概览](https://developers.openai.com/api/docs/guides/agents-api/overview) |
+| Anthropic | [Claude Managed Agents](../resources/items/claude-managed-agents.md) | 预装配 Harness 与 Agent 运行服务 | 有状态会话、工具配置、云端或自有沙箱；完整服务自托管需申请 | [产品概览](https://platform.claude.com/docs/en/managed-agents/overview) |
 
 几个容易混淆的名称与对应关系：
 
 - **阿里云 AgentCore 与 AWS AgentCore** 是两家厂商各自的产品；阿里云的 AgentCore 与 AgentRun 也按各自定位分别列出。
 - **VeADK 与 AgentKit Runtime** 分别对应开发工具包和云端运行服务；Cloudflare Agents 与 Workers 也分别出现在开发工具和运行平台的位置。
+- **Codex 与 Agents API、Claude Agent SDK 与 Claude Managed Agents** 分别体现执行系统的程序化集成与托管服务两种路径。托管 Harness 与自有沙箱可以组合使用，不能仅凭沙箱所在位置判断整个 Agent 服务是否自托管。
 - **Google ADK、AX 与 Google Cloud Agent Runtime** 分别对应开发工具包、可自托管的开源运行平台和云端托管服务。Google Cloud Agent Runtime 的旧名称是 Vertex AI Agent Engine，查阅旧资料时可能仍会遇到该名称，见 [官方更名记录](https://docs.cloud.google.com/gemini-enterprise-agent-platform/release-notes)。
 
 ## 上层协作平台

@@ -4,6 +4,7 @@
 
 ## 2026-12-03
 
+- 新增 [OpenAI Agents API](resources/items/openai-agents-api.md) 与 [Claude Managed Agents](resources/items/claude-managed-agents.md) 的完整介绍，补充托管 Harness、会话、执行环境与服务自托管的差异，并同步 [Runtime 全景](notes/agent-runtime-landscape.md#云厂商产品)。
 - 复核五篇论文的官方来源，更新 [DeltaBox](resources/items/deltabox.md) 的正式论文题名及 ATC 2026 最佳论文奖信息，并将 [τ-bench](resources/items/tau-bench.md) 的发表信息更新为 ICLR 2025。
 - 完成[记忆与上下文](resources/memory-and-context.md)主题的资源复核，更新 [Letta Code](resources/items/letta-letta-code.md) 的 MemFS 记忆组织方式、[Graphiti](resources/items/graphiti.md) 与 Zep 的产品边界及 [Mem0](resources/items/mem0.md) 的自托管说明，重新核对 [LlamaIndex OSS](resources/items/llamaindex-oss.md) 的项目状态。
 - [资源详情](resources/items/codex.md)新增最近内容核验日期；未记录核验的介绍明确显示“尚未记录”，与项目状态的单独核验日期区分。
