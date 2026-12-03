@@ -77,7 +77,7 @@ const topicIcons: Record<string, string> = {
           <li><a class="profile-stat-link" href={sitePath('resources/?type=project')} data-stat="projects"><strong>{projectProfileCount}</strong> 篇项目介绍 <Icon name="arrow" size={13}/></a></li>
         </ul>
       </section>
-      <div class="hero-map"><InfrastructureMap /></div>
+      <div class="hero-map"><InfrastructureMap topics={topics}/></div>
     </div>
     <section class="topics-section container" id="topics" aria-labelledby="topics-title">
       <div class="section-heading">

@@ -1,19 +1,23 @@
 ---
-import { sitePath } from '../lib/content';
+import { sitePath, topicScopeLabels, type Topic } from '../lib/content';
+interface Props { topics: Topic[] }
+const { topics } = Astro.props;
 const to = (slug: string) => sitePath(`topics/${slug}/`);
+const filter = (slug: string) => sitePath(`resources/?topic=${slug}`);
+const initial = topics.find(topic => topic.slug === 'runtime-and-orchestration')!;
 ---
-<figure class="infra-map" aria-labelledby="infra-map-title" aria-describedby="infra-map-desc">
+<figure class="infra-map" aria-labelledby="infra-map-title" aria-describedby="infra-map-desc" data-infrastructure-map>
   <figcaption id="infra-map-title"><span class="live-dot" aria-hidden="true"></span>Agentic Infra 与模型基础设施的关系</figcaption>
-  <p class="sr-only" id="infra-map-desc">Agentic Infra 调用 LLM Serving Infra 并接收推理结果。LLM Training Infra 向 Serving 发布模型产物，这条箭头表示模型交付关系。部署、观测与安全是跨领域能力。图中链接可进入对应主题导读。</p>
+  <p class="sr-only" id="infra-map-desc">Agentic Infra 调用 LLM Serving Infra 并接收推理结果。LLM Training Infra 向 Serving 发布模型产物，这条箭头表示模型交付关系。部署、观测与安全是跨领域能力。图中链接可进入对应主题导读，也可通过主题速览了解资料数量与职责。</p>
   <div class="map-domains">
     <section class="map-domain agentic-domain" aria-labelledby="agentic-domain-title">
       <div class="domain-heading"><h2 id="agentic-domain-title">Agentic Infra</h2><span class="focus-label">本站重点</span></div>
       <p class="domain-description">让 Agent 持续、可靠地完成任务</p>
-      <a class="runtime-node" href={to('runtime-and-orchestration')}>运行时与编排 <span aria-hidden="true">→</span></a>
+      <a class="runtime-node" href={to('runtime-and-orchestration')} data-map-topic="runtime-and-orchestration" data-map-active="true">运行时与编排 <span aria-hidden="true">→</span></a>
       <div class="agent-capabilities">
-        <a href={to('memory-and-context')}>记忆与上下文</a>
-        <a href={to('tools-and-protocols')}>工具与协议</a>
-        <a href={to('sandbox-and-execution')} aria-label="沙箱与执行环境主题导读">沙箱与执行</a>
+        <a href={to('memory-and-context')} data-map-topic="memory-and-context">记忆与上下文</a>
+        <a href={to('tools-and-protocols')} data-map-topic="tools-and-protocols">工具与协议</a>
+        <a href={to('sandbox-and-execution')} data-map-topic="sandbox-and-execution" aria-label="沙箱与执行环境主题导读">沙箱与执行</a>
       </div>
     </section>
 
@@ -21,7 +25,7 @@ const to = (slug: string) => sitePath(`topics/${slug}/`);
       <span><b>↓</b> 模型请求</span><span><b>↑</b> 推理结果</span>
     </div>
 
-    <a class="map-domain serving-domain" href={to('inference-and-model-serving')}>
+    <a class="map-domain serving-domain" href={to('inference-and-model-serving')} data-map-topic="inference-and-model-serving">
       <div class="domain-heading"><h2>LLM Serving Infra</h2><span class="domain-link-arrow" aria-hidden="true">→</span></div>
       <div class="serving-details"><p class="domain-description">推理 · 批处理 · KV cache</p><p class="domain-detail">自建服务 / 托管 API</p></div>
     </a>
@@ -30,18 +34,40 @@ const to = (slug: string) => sitePath(`topics/${slug}/`);
 
     <section class="map-domain training-domain" aria-labelledby="training-domain-title">
       <h2 id="training-domain-title">LLM Training Infra</h2>
-      <p class="domain-description">数据 · 分布式训练 · 微调</p>
+      <p class="domain-description">数据 · 分布式训练 · 微调 <span>（背景领域）</span></p>
     </section>
   </div>
   <div class="shared-capabilities">
     <p><strong>跨领域能力</strong><span>本站聚焦 Agent 场景</span></p>
     <div>
-      <a href={to('deployment-and-scheduling')}>部署与调度</a>
-      <a href={to('observability-and-evaluation')}>观测与评估</a>
-      <a href={to('security-and-governance')}>安全与治理</a>
+      <a href={to('deployment-and-scheduling')} data-map-topic="deployment-and-scheduling">部署与调度</a>
+      <a href={to('observability-and-evaluation')} data-map-topic="observability-and-evaluation">观测与评估</a>
+      <a href={to('security-and-governance')} data-map-topic="security-and-governance">安全与治理</a>
     </div>
   </div>
+  <div class="map-preview">
+    <div class="map-preview-heading">
+      <label for="map-topic-preview">主题速览</label>
+      <select id="map-topic-preview" data-map-select disabled>
+        {topics.map(topic => <option value={topic.slug} selected={topic.slug === initial.slug}
+          data-title={topic.zhTitle} data-count={topic.entries.length} data-scope={topicScopeLabels[topic.scope]}
+          data-description={topic.description} data-topic-url={to(topic.slug)} data-filter-url={filter(topic.slug)}>{topic.zhTitle}</option>)}
+      </select>
+    </div>
+    <p class="map-preview-status" data-map-status role="status">{initial.zhTitle} · {initial.entries.length} 条资料 · {topicScopeLabels[initial.scope]}</p>
+    <p class="map-preview-description" data-map-description>{initial.description}</p>
+    <div class="map-preview-links">
+      <a href={to(initial.slug)} data-map-topic-link>阅读主题 →</a>
+      <a href={filter(initial.slug)} data-map-filter-link>查看该主题资源 →</a>
+    </div>
+    <noscript><p class="map-preview-description">可直接点击图中各主题链接浏览资料。</p></noscript>
+  </div>
 </figure>
+
+<script>
+  import { initMapPreview } from '../scripts/map-preview';
+  document.querySelectorAll<HTMLElement>('[data-infrastructure-map]').forEach(initMapPreview);
+</script>
 
 <style>
   .infra-map{min-width:0;border:1px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:var(--shadow);overflow:hidden}
@@ -79,6 +105,16 @@ const to = (slug: string) => sitePath(`topics/${slug}/`);
   .shared-capabilities strong{font-weight:550;color:var(--text)}
   .shared-capabilities>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
   .shared-capabilities a{display:block;padding:6px 3px;border:1px solid var(--line);border-radius:5px;font-size:11px;text-align:center;white-space:nowrap;background:var(--surface-alt)}
+  [data-map-topic][data-map-active="true"] { outline: 2px solid var(--accent); outline-offset: 2px; }
+  [data-map-topic]:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .map-preview { padding: 12px 20px 15px; border-top: 1px solid var(--line); background: var(--surface-alt); }
+  .map-preview-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .map-preview-heading label { font-size: 12px; font-weight: 600; white-space: nowrap; }
+  .map-preview-heading select { max-width: 70%; min-width: 0; min-height: 36px; padding: 6px 9px; border-radius: 5px; border: 1px solid var(--line); background: var(--surface); color: var(--text); font: inherit; font-size: 11px; }
+  .map-preview-status { color: var(--accent); font-size: 11px; font-weight: 600; line-height: 1.7; margin-top: 9px; }
+  .map-preview-description { color: var(--muted); font-size: 11px; line-height: 1.7; margin-top: 5px; }
+  .map-preview-links { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 9px; color: var(--accent); font-size: 11px; }
+  .map-preview-links a:hover { text-decoration: underline; text-underline-offset: 3px; }
   @media(max-width:760px){.infra-map{max-width:520px;width:100%;margin-inline:auto}}
-  @media(max-width:380px){figcaption{padding:14px 15px;font-size:13px}.map-domains{padding:15px 12px}.map-domain{padding:11px 10px}.agent-capabilities{gap:5px}.agent-capabilities::before{left:calc((100% - 10px)/6);right:calc((100% - 10px)/6)}.shared-capabilities{padding:12px}}
+  @media(max-width:380px){figcaption{padding:14px 15px;font-size:13px}.map-domains{padding:15px 12px}.map-domain{padding:11px 10px}.agent-capabilities{gap:5px}.agent-capabilities::before{left:calc((100% - 10px)/6);right:calc((100% - 10px)/6)}.shared-capabilities,.map-preview{padding:12px}}
 </style>

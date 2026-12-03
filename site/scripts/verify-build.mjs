@@ -158,6 +158,28 @@ runInNewContext(redirectScript, { location: { hash: '#resource-langgraph', searc
 assert.equal(preservedDestination, `${defaultTopicPath}?from=bookmark#resource-langgraph`, 'Compatibility navigation preserves query parameters and content anchors');
 const home = documents.get(path.join(root, 'index.html'));
 assert.ok(home, 'Homepage must be generated');
+const map = home.querySelector('[data-infrastructure-map]');
+assert.ok(map, 'Homepage provides the infrastructure relationship map');
+const mapTopics = resourceFiles.map(filename => filename.slice(0, -3));
+const mapNodes = [...map.querySelectorAll('[data-map-topic]')];
+assert.equal(mapNodes.length, mapTopics.length);
+assert.deepEqual(new Set(mapNodes.map(node => node.getAttribute('data-map-topic'))), new Set(mapTopics), 'Every topic has one direct map link');
+for (const node of mapNodes) {
+  assert.equal(node.getAttribute('href'), `${base}topics/${node.getAttribute('data-map-topic')}/`);
+}
+const mapOptions = [...map.querySelectorAll('[data-map-select] option')];
+assert.equal(mapOptions.length, mapTopics.length);
+assert.deepEqual(new Set(mapOptions.map(node => node.getAttribute('value'))), new Set(mapTopics));
+for (const option of mapOptions) {
+  const slug = option.getAttribute('value');
+  assert.equal(option.getAttribute('data-count'), String(catalog.filter(item => item.topic === slug).length), `${slug}: map preview uses real catalog count`);
+  assert.equal(option.getAttribute('data-topic-url'), `${base}topics/${slug}/`);
+  assert.equal(option.getAttribute('data-filter-url'), `${base}resources/?topic=${slug}`);
+  assert.ok(option.getAttribute('data-description') && option.getAttribute('data-scope'));
+}
+assert.deepEqual([...map.querySelectorAll('[data-map-active="true"]')].map(node => node.getAttribute('data-map-topic')), ['runtime-and-orchestration']);
+assert.equal(map.querySelector('[data-map-topic-link]')?.getAttribute('href'), defaultTopicPath, 'Map offers default topic navigation without JavaScript');
+assert.equal(map.querySelector('[data-map-filter-link]')?.getAttribute('href'), `${base}resources/?topic=runtime-and-orchestration`);
 const homeTopicCards = [...home.querySelectorAll('.topic-card')];
 assert.equal(homeTopicCards.length, 7, 'Homepage highlights seven primary topic cards');
 assert.deepEqual(new Set(homeTopicCards.map((card) => card.getAttribute('href'))), primaryTopicPaths, 'Homepage primary cards include all Agent topics and exclude Serving');
