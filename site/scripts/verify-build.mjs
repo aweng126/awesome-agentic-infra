@@ -270,7 +270,16 @@ for (const filename of resourceFiles) {
 }
 assert.equal(sourceCount, catalog.length, 'Generated topic indexes and the single resource catalog have the same count');
 assert.equal(explorer.querySelectorAll('.resource-card').length,sourceCount,'Every source resource must appear in the explorer');
-const searchItems = JSON.parse(home.getElementById('search-data').textContent);
+const searchIndexPath = `${base}search-index.json`;
+const searchItems = JSON.parse(await readFile(path.join(root, 'search-index.json'), 'utf8'));
+assert.ok(Array.isArray(searchItems) && searchItems.length > 0, 'Global search is generated as one asset');
+for (const [file, document] of documents) {
+  if (!document.querySelector('.site-header')) continue;
+  assert.ok(!document.getElementById('search-data'), `${file}: no duplicated inline search index`);
+  assert.equal(document.getElementById('search-dialog')?.getAttribute('data-search-index'), searchIndexPath, `${file}: lazy search index uses site base`);
+}
+await verifyLocalUrl(searchIndexPath, 'Global search index');
+for (const item of searchItems.filter(item => !item.external)) await verifyLocalUrl(item.url, `Search: ${item.title}`);
 const sourcesPage = documents.get(path.join(root, 'sources/index.html'));
 assert.ok(sourcesPage, 'The information-source directory is generated');
 const sourceGroups = [];
@@ -372,6 +381,12 @@ for (const resource of catalog) {
   assert.equal(matches.length, 1, `${resource.slug}: search includes one resource result`);
   const expectedPath = resource.hasProfile ? `${base}resources/${resource.slug}/` : `${base}topics/${resource.topic}/#${resource.anchor}`;
   assert.equal(matches[0].url, expectedPath, `${resource.slug}: search uses the detail page or existing topic anchor`);
+  assert.deepEqual(matches[0].aliases, resource.aliases ?? [], `${resource.slug}: search preserves official aliases as a separate rankable field`);
+  if (resource.hasProfile) {
+    assert.ok(resource.bodyHeadings.every(heading => matches[0].body?.includes(heading)), `${resource.slug}: search includes readable profile body text`);
+  } else {
+    assert.equal(matches[0].body, undefined, `${resource.slug}: metadata-only entries do not invent body text`);
+  }
   if (!resource.hasProfile) {
     assert.ok(!documents.has(path.join(root, 'resources', resource.slug, 'index.html')), `${resource.slug}: metadata-only entries do not create empty detail pages`);
     continue;
@@ -597,6 +612,7 @@ for (const href of notePaths) {
   const searchMatches = searchItems.filter(item => item.url === href);
   assert.equal(searchMatches.length, 1, `${href}: global search includes each guide once`);
   assert.equal(searchMatches[0].title, guide.querySelector('h1').textContent, `${href}: search title matches the article`);
+  assert.ok(searchMatches[0].body?.length > searchMatches[0].description.length, `${href}: search includes the article text`);
   const related = guideTopics.get(href);
   const expectedTarget = related?.size === 1 ? [...related][0] : `${base}resources/`;
   assert.deepEqual([...guide.querySelectorAll('.document-navigation a')].map(link => link.getAttribute('href')), [`${base}notes/`, expectedTarget], `${href}: footer links to the guide index and its unique associated topic or the resource library`);

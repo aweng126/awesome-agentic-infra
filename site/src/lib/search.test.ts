@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { matchesQuery, matchesResource, searchRank } from './search';
-import { getResources } from './content';
+import { matchesQuery, matchesResource, searchRank, searchItemsForQuery, searchResultExcerpt, createSearchIndexLoader, isSearchItem, type SearchItem } from './search';
+import { getResources, markdownSearchText } from './content';
+import { getSearchIndex } from './search-index';
 
 test('search supports Chinese, case-insensitive text, full-width and multiple terms', () => {
   assert.equal(matchesQuery('MCP 工具协议 Model Context Protocol', 'ｍｃｐ 工具'), true);
@@ -40,4 +41,50 @@ test('capability filter uses confirmed IDs only, not free-text mentions or missi
   assert.equal(matchesResource({ ...resource, capabilities: undefined }, filters), false);
   assert.equal(matchesResource(resource, { ...filters, topic: 'other' }), false);
   assert.equal(matchesResource(resource, { ...filters, capability: 'all' }), true);
+});
+
+test('global search ranks exact aliases before incidental mentions and supports terms spread between metadata and body', () => {
+  const common = { url: '/example/', category: '资料', description: '背景介绍', keywords: '' };
+  const exact: SearchItem = { ...common, title: 'MCP' };
+  const alias: SearchItem = { ...common, title: 'Model Context Protocol', aliases: ['MCP'] };
+  const mention: SearchItem = { ...common, title: '另一篇资料', body: '文档介绍 MCP 以及具体的上下文范围。' };
+  assert.deepEqual(searchItemsForQuery([mention, alias, exact], 'ｍｃｐ'), [exact, alias, mention]);
+  assert.equal(searchResultExcerpt(mention, 'MCP').bodyMatch, true);
+  assert.match(searchResultExcerpt(mention, 'MCP').text, /上下文范围/);
+  assert.equal(searchResultExcerpt(alias, 'MCP').bodyMatch, false);
+  assert.deepEqual(searchItemsForQuery([mention, alias, exact], '资料 上下文'), [mention]);
+  assert.deepEqual(searchItemsForQuery([mention, alias, exact], '没有匹配'), []);
+  assert.deepEqual(searchItemsForQuery([mention, alias, exact], ''), [mention, alias, exact]);
+});
+
+test('public search index exposes prose across guides and project profiles, excluding raw HTML and diagram source', async () => {
+  assert.equal(markdownSearchText('# 标题\n\n文字 [链接](https://example.org)\n\n```mermaid\nflowchart TD\n```\n\n<div>secret marker</div>\n\n| 左 | 右 |\n| --- | --- |\n| 中 | 文 |'), '标题 文字 链接 左 右 中 文');
+  const items = await getSearchIndex();
+  assert.ok(items.every(isSearchItem));
+  const guide = items.find(item => item.url.endsWith('/notes/agentic-infra-reference-architecture/'))!;
+  assert.ok(guide.body?.includes('人工交接方式'));
+  assert.ok(searchItemsForQuery(items, '人工交接方式').includes(guide));
+  assert.equal(searchResultExcerpt(guide, '人工交接方式').bodyMatch, true);
+  const project = items.find(item => item.url.endsWith('/resources/pi/'))!;
+  assert.ok(project.body?.includes('核心概念与工作方式'));
+  assert.ok(items.filter(item => item.external).every(item => !item.body));
+  assert.equal(isSearchItem({ ...project, aliases: [3] }), false);
+});
+
+test('lazy index loader shares an in-flight request and permits retry after a failure', async () => {
+  let calls = 0;
+  const loader = createSearchIndexLoader(async () => {
+    calls++;
+    if (calls === 1) throw new Error('offline');
+    return [];
+  });
+  assert.equal(calls, 0);
+  const first = loader();
+  assert.equal(first, loader());
+  await assert.rejects(first, /offline/);
+  const second = loader();
+  assert.equal(second, loader());
+  await second;
+  await loader();
+  assert.equal(calls, 2);
 });
