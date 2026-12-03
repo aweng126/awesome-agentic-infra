@@ -21,9 +21,12 @@ links:
     url: https://github.com/firecracker-microvm/firecracker/blob/main/docs/getting-started.md
   - label: 发布记录
     url: https://github.com/firecracker-microvm/firecracker/releases
+  - label: 快照与恢复
+    url: https://github.com/firecracker-microvm/firecracker/blob/main/docs/snapshotting/snapshot-support.md
 maintainer: AWS Firecracker 团队与社区
 form: 开源微虚拟机监控器与隔离底座
 license: Apache-2.0
+reviewedAt: '2026-12-03'
 ---
 
 ## 背景与目标
@@ -35,6 +38,7 @@ Firecracker 起源于 AWS 对多租户函数和容器工作负载的需求，目
 - **微虚拟机执行**：使用 Linux KVM 运行带有独立客户机内核的轻量虚拟机，并提供必要的虚拟设备。[设计文档](https://github.com/firecracker-microvm/firecracker/blob/main/docs/design.md)
 - **程序化配置**：通过 API 指定 vCPU、内存、磁盘、网络接口和启动参数，控制单个 microVM 的运行。[API 与能力](https://github.com/firecracker-microvm/firecracker#features--capabilities)
 - **宿主侧权限限制**：配套 Jailer 设置命名空间、资源控制与运行身份，再启动 Firecracker 进程。[Jailer](https://github.com/firecracker-microvm/firecracker/blob/main/docs/jailer.md)
+- **状态快照**：支持保存并恢复 microVM 的内存及设备状态；磁盘后备文件需由使用方单独管理，恢复还受宿主和虚拟机版本兼容条件限制。[快照支持](https://github.com/firecracker-microvm/firecracker/blob/main/docs/snapshotting/snapshot-support.md) · [版本兼容性](https://github.com/firecracker-microvm/firecracker/blob/main/docs/snapshotting/versioning.md)
 
 ## 核心概念与工作方式
 

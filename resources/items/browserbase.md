@@ -21,11 +21,12 @@ links:
     url: https://docs.browserbase.com/reference/introduction
 maintainer: Browserbase
 form: 托管浏览器与浏览器 Agent 平台
+reviewedAt: '2026-12-03'
 ---
 
 ## 背景与目标
 
-Browserbase 面向需要访问真实网页、填写表单和提取信息的应用，将浏览器运行环境以云服务方式提供给开发者。Agent 可以通过已有自动化代码连接远程浏览器，让网页操作成为任务流程中的一个执行步骤。平台还提供网页搜索、内容获取及浏览器 Agent 等入口；这里重点介绍其浏览器执行能力。[平台概览](https://docs.browserbase.com/welcome/introduction)
+Browserbase 面向需要访问网页、填写表单和提取信息的应用，将浏览器运行环境以云服务方式提供给开发者。Agent 可以通过已有自动化代码连接远程浏览器，让网页操作成为经授权的任务流程中的一个执行步骤。平台还提供网页搜索、内容获取、部署浏览器 Agent 的 Functions 等入口；这里重点介绍其浏览器执行能力。[平台概览](https://docs.browserbase.com/welcome/introduction)
 
 ## 核心能力
 
@@ -37,7 +38,7 @@ Browserbase 面向需要访问真实网页、填写表单和提取信息的应�
 
 Session 是一次实际运行的浏览器会话。应用创建 Session 后，可以使用返回的连接地址控制网页，并以会话标识查询状态与日志。Browserbase 负责提供浏览器实例，页面点击、填写和信息读取则由连接它的代码或 Agent 驱动。[连接流程](https://docs.browserbase.com/welcome/quickstarts/playwright)
 
-Context 独立于单次 Session，用于保存浏览器用户数据。创建新会话时指定 Context 标识即可恢复相关数据；需要把本次操作产生的变化保存下来时，还要启用持久化选项。网站自身仍可让登录凭据失效，应用需要识别重新认证的情况。[数据持久化](https://docs.browserbase.com/platform/browser/core-features/contexts)
+Context 独立于单次 Session，用于保存浏览器用户数据。应用应按授权与数据管理要求使用持久化环境；官方说明 Context 不包含 HTTP 缓存或 `sessionStorage`，且保存的信息可能涉及敏感数据。网站自身仍可让登录凭据失效，应用需要识别重新认证的情况。[数据持久化](https://docs.browserbase.com/platform/browser/core-features/contexts)
 
 ## 使用场景与接入方式
 

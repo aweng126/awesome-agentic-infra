@@ -14,27 +14,37 @@ links:
   - label: 官网
     url: https://gvisor.dev/
   - label: 代码仓库
-    url: https://github.com/google/gvisor
+    url: https://github.com/gvisor/gvisor
   - label: 文档
     url: https://gvisor.dev/docs/
   - label: Docker 快速开始
     url: https://gvisor.dev/docs/user_guide/quick_start/docker/
   - label: 兼容性说明
     url: https://gvisor.dev/docs/user_guide/compatibility/
-maintainer: Google gVisor 团队与社区
+  - label: CNCF 项目页
+    url: https://www.cncf.io/projects/gvisor/
+maintainer: gVisor 项目维护者与社区（CNCF）
 form: 开源应用内核与 OCI 容器运行时
 license: Apache-2.0
+status:
+  label: CNCF Sandbox 项目
+  source: https://www.cncf.io/projects/gvisor/
+  checked: '2026-12-03'
+reviewedAt: '2026-12-03'
 ---
 
 ## 背景与目标
 
 gVisor 在应用与宿主操作系统之间提供额外隔离层，面向需要运行不可信代码或多租户容器的环境。它以用户态应用内核实现 Linux 系统接口，并通过 OCI 运行时 `runsc` 接入现有容器工具链。Agent 平台可以用它承载模型生成的代码及其依赖。[项目概览](https://gvisor.dev/docs/)
 
+Google 于 2018 年开源 gVisor；2026 年 9 月 28 日 CNCF 接收该项目为 Sandbox 成熟度级别，项目逐步转向社区维护者治理，代码仓库也已迁到独立的 `gvisor` GitHub 组织。[捐赠公告](https://gvisor.dev/blog/2026/10/02/gvisor-cncf/) · [CNCF 项目页](https://www.cncf.io/projects/gvisor/)
+
 ## 核心能力
 
 - **系统接口隔离**：应用的系统调用由 gVisor 内核处理，宿主访问限制在实现这些功能所需的受控操作中。[安全架构](https://gvisor.dev/docs/architecture_guide/intro/)
 - **容器工具兼容**：通过 `runsc` 运行 OCI 容器，可以接入 [Docker Engine](docker-engine.md)、containerd 与 Kubernetes。[文档入口](https://gvisor.dev/docs/)
 - **环境访问控制**：在容器配置指定的文件系统、网络和资源范围内运行工作负载，结合宿主的命名空间与权限限制形成执行边界。[运行方式](https://gvisor.dev/docs/architecture_guide/intro/)
+- **检查点与恢复**：支持保存应用进程状态并在新容器恢复；具体限制及运行时集成方式见官方文档。[Checkpoint/Restore](https://gvisor.dev/docs/user_guide/checkpoint_restore/)
 
 ## 核心概念与工作方式
 

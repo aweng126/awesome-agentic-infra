@@ -24,10 +24,10 @@ links:
 maintainer: Docker
 form: 本地 Agent 沙箱工具与云端托管沙箱服务
 status:
-  label: 云端 API 与 SDK 标记为实验性
+  label: 云端 API 与 SDK 支持订阅接入
   source: https://docs.docker.com/ai/sandboxes-api/
-  checked: '2026-09-27'
-reviewedAt: '2026-09-27'
+  checked: '2026-12-03'
+reviewedAt: '2026-12-03'
 ---
 
 ## 背景与目标
@@ -37,7 +37,7 @@ Docker Sandboxes 为 AI 编码 Agent 提供专用执行环境，让 Agent 在其
 ## 核心能力
 
 - **本地 microVM 执行**：每个本地沙箱拥有独立的 Docker daemon、文件系统与网络环境，Agent 可以在其中构建镜像和运行容器。[本地快速开始](https://docs.docker.com/ai/sandboxes/get-started/)
-- **项目文件接入**：本地环境支持直接挂载工作目录，或使用私有 Git 克隆开展任务。直接挂载时，Agent 的修改会反映到宿主项目文件中。[工作目录与存储](https://docs.docker.com/ai/sandboxes/architecture/)
+- **项目文件接入**：本地环境支持直接挂载工作目录、使用私有 Git 克隆，也可在不挂载宿主工作目录的独立环境中执行任务。直接挂载时，Agent 的修改会反映到宿主项目文件中。[工作目录与存储](https://docs.docker.com/ai/sandboxes/architecture/)
 - **网络与凭证管理**：本地沙箱的出站 TCP 流量经过宿主侧代理执行网络策略，HTTP／HTTPS 代理还可在请求离开沙箱后注入凭证。[网络架构](https://docs.docker.com/ai/sandboxes/architecture/)
 - **云端程序化接入**：REST API 和 TypeScript SDK 提供环境创建、命令执行、文件传输，以及镜像、快照和卷等资源的管理接口。[API 与 SDK](https://docs.docker.com/ai/sandboxes-api/)
 
@@ -51,4 +51,4 @@ Docker Sandboxes 为 AI 编码 Agent 提供专用执行环境，让 Agent 在其
 
 本地模式适合编码 Agent 修改项目、运行测试或构建容器；安装 `sbx`、登录 Docker 并配置 Agent 的认证方式后即可创建环境。CLI 可独立安装，使用它不要求预先安装 Docker Desktop 或 Docker Engine；运行本地沙箱需满足操作系统和虚拟化要求。[安装指南](https://docs.docker.com/ai/sandboxes/install/)
 
-需要远程执行任务时，可开通 Docker Agentic Platform 的云端访问，再通过 `sbx --cloud`、REST API 或 TypeScript SDK 接入。官方将 CLI 云模式及云端 API／SDK 标记为实验性，具体可用接口与本地能力分别维护。[云端入门](https://docs.docker.com/ai/sandboxes/cloud/) · [API 与 SDK](https://docs.docker.com/ai/sandboxes-api/)
+需要远程执行任务时，可开通 Docker Agentic Platform 的云端访问，再通过 `sbx --cloud`、REST API 或 TypeScript SDK 接入。云端计算单独计费，接口、权限与本地能力分别维护。[云端入门](https://docs.docker.com/ai/sandboxes/cloud/) · [API 与 SDK](https://docs.docker.com/ai/sandboxes-api/)

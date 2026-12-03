@@ -26,7 +26,7 @@ links:
 maintainer: Docker 与开源社区
 form: 开源容器引擎与执行环境管理组件
 license: Apache-2.0（Docker Engine）；Docker Desktop 使用独立产品条款
-reviewedAt: '2026-09-27'
+reviewedAt: '2026-12-03'
 ---
 
 ## 背景与目标
