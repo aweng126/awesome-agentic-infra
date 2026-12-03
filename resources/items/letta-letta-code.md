@@ -23,6 +23,13 @@ maintainer: Letta 团队与社区
 form: 有状态 Agent 运行框架与配套云服务
 license: Apache-2.0（Letta Code）
 reviewedAt: '2026-12-03'
+capabilities:
+  - id: versioned-memory
+    scope: MemFS 将长期记忆组织成 Git 管理的 Markdown 文件，保存修改历史；本地与云端模式的保存位置不同。
+    source: https://docs.letta.com/concepts/memfs
+  - id: context-retrieval
+    scope: 通过文件检索与按需读取记忆；语义或混合搜索需要额外组件，不是 MemFS 默认能力。
+    source: https://docs.letta.com/concepts/memfs
 ---
 
 ## 背景与目标

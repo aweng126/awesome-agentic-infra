@@ -42,6 +42,13 @@ export const capabilityLabels = {
   'evaluation-scoring': '任务结果评分',
   'dependency-instrumentation': '依赖调用插桩',
   'otel-export': 'OpenTelemetry 数据导出',
+  'memory-extraction': '记忆提取',
+  'scoped-memory': '记忆范围划分',
+  'context-retrieval': '上下文检索',
+  'temporal-graph': '时序上下文图',
+  'versioned-memory': '记忆版本管理',
+  'knowledge-indexing': '知识数据索引',
+  'index-persistence': '索引持久化',
 } as const;
 
 export type ResourceCapability = keyof typeof capabilityLabels;

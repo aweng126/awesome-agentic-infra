@@ -320,6 +320,12 @@ for (const resource of catalog.filter(item => item.type === 'project' && item.ro
 const comparableRoles = new Map([...roles].filter(([, members]) => members.length >= 2));
 const capabilityIds = new Set(catalog.flatMap(item => (item.capabilities ?? []).map(capability => capability.id)));
 assert.deepEqual(new Set([...explorer.querySelectorAll('#resource-capability option')].map(option => option.getAttribute('value'))), new Set(['all', ...capabilityIds]), 'Capability filter only lists evidenced IDs');
+const projectRecords = catalog.filter(item => item.type === 'project');
+const capabilityRecords = projectRecords.filter(item => item.capabilities?.length);
+assert.equal(explorer.querySelector('[data-capability-topics]')?.textContent, String(new Set(capabilityRecords.map(item => item.topic)).size), 'Capability coverage counts recorded topics');
+assert.equal(explorer.querySelector('[data-capability-projects]')?.textContent, `${capabilityRecords.length}/${projectRecords.length}`, 'Capability coverage counts recorded versus all projects');
+const comparableRecords = [...comparableRoles.values()].flat();
+assert.equal(compare.querySelector('[data-comparison-capability-projects]')?.textContent, `${comparableRecords.filter(item => item.capabilities?.length).length}/${comparableRecords.length}`, 'Comparison coverage counts only comparable projects');
 const expectedGroupIds = new Set([...comparableRoles.keys()].map(role => `role-${role}`));
 assert.deepEqual(new Set([...compare.querySelectorAll('.comparison-group')].map(group => group.id)), expectedGroupIds, 'Only roles with multiple projects are compared');
 assert.deepEqual(new Set([...compare.querySelectorAll('.comparison-index a')].map(link => link.getAttribute('href').slice(1))), expectedGroupIds, 'Comparison index covers each group');

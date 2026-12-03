@@ -23,6 +23,16 @@ maintainer: Mem0 团队与社区
 form: 开源记忆组件与托管记忆服务
 license: Apache-2.0（开源仓库）
 reviewedAt: '2026-12-03'
+capabilities:
+  - id: memory-extraction
+    scope: 从对话识别需要保留的信息；当前官方算法强调追加式提取而非自动覆盖历史记忆。
+    source: https://github.com/mem0ai/mem0
+  - id: scoped-memory
+    scope: 托管 API 支持按用户标识写入和查询记忆；范围标识不等同于业务权限。
+    source: https://docs.mem0.ai/platform/quickstart
+  - id: context-retrieval
+    scope: 通过搜索接口取得已保存的相关记忆，准备后续请求的上下文；开源版和平台版配置存在差异。
+    source: https://docs.mem0.ai/platform/quickstart
 ---
 
 ## 背景与目标

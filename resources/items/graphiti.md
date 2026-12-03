@@ -21,6 +21,13 @@ maintainer: Zep 团队与社区
 form: 开源时序知识图谱框架
 license: Apache-2.0
 reviewedAt: '2026-12-03'
+capabilities:
+  - id: temporal-graph
+    scope: 通过增量写入 Episode 建立实体和关系，记录事实有效时间与历史变化。
+    source: https://github.com/getzep/graphiti
+  - id: context-retrieval
+    scope: 结合语义、关键词与图关系检索上下文，结果范围和访问约束由应用管理。
+    source: https://github.com/getzep/graphiti
 ---
 
 ## 背景与目标

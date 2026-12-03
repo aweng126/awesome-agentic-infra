@@ -5,7 +5,10 @@ import { getResources, resourcePath, sitePath } from '../../lib/content';
 import { comparableGroups } from '../../lib/resource-comparison';
 import { deliveryLabels, capabilityLabels } from '../../lib/resource-taxonomy';
 
-const groups = comparableGroups(await getResources());
+import { capabilityCoverage } from '../../lib/capability-coverage';
+const resources = await getResources();
+const groups = comparableGroups(resources);
+const coverage = capabilityCoverage(groups.flatMap(group => group.resources));
 const count = groups.reduce((sum, group) => sum + group.resources.length, 0);
 ---
 <SiteLayout title="同类方案对比" description="按资源主要角色比较 Agent 基础设施方案的功能定位、交付形态、许可证与最近核验日期。" active="resources">
@@ -15,7 +18,7 @@ const count = groups.reduce((sum, group) => sum + group.resources.length, 0);
       <h1>同类方案对比<span class="accent-dot">。</span></h1>
       <p>按资源主要角色浏览 {groups.length} 类、{count} 个项目，比较定位、交付方式和许可；每项连接原始资源介绍。</p>
     </header>
-    <p class="comparison-intro">同组表示主要职责相同，不代表功能等价、兼容或质量排名。表格按资源目录顺序展示；未记录的字段显示为“尚未记录”。能力标签目前仅覆盖可观测性项目，未列出不表示不支持。产品的实际版本、许可条款与地区可用性请以官方资料及具体部署方式为准。<a href={sitePath('resources/')}>返回资源库 <Icon name="arrow" size={14}/></a></p>
+    <p class="comparison-intro">同组表示主要职责相同，不代表功能等价、兼容或质量排名。表格按资源目录顺序展示；未记录的字段显示为“尚未记录”。对比表中已有 <strong data-comparison-capability-projects>{coverage.recordedCount}/{count}</strong> 个项目具有结构化能力记录，未列出不表示不支持。产品的实际版本、许可条款与地区可用性请以官方资料及具体部署方式为准。<a href={sitePath('resources/')}>返回资源库 <Icon name="arrow" size={14}/></a></p>
     <nav class="comparison-index" aria-labelledby="comparison-index-title" id="comparison-index">
       <h2 id="comparison-index-title">选择资源角色</h2>
       <ul>{groups.map(group => <li><a href={`#role-${group.role}`}>{group.label}<span>{group.resources.length}</span></a></li>)}</ul>

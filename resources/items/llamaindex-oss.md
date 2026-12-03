@@ -27,6 +27,16 @@ status:
   source: https://github.com/run-llama/llama_index
   checked: '2026-12-03'
 reviewedAt: '2026-12-03'
+capabilities:
+  - id: knowledge-indexing
+    scope: 将外部数据组织成可检索的索引，数据接入和模型集成由应用配置。
+    source: https://developers.llamaindex.ai/python/framework/getting_started/concepts/
+  - id: context-retrieval
+    scope: 查询时从索引获取与问题相关的数据片段，作为模型输入的一部分。
+    source: https://developers.llamaindex.ai/python/framework/getting_started/concepts/
+  - id: index-persistence
+    scope: 保存和重载索引，可使用本地文件或受支持的外部存储；不等同于任务状态恢复。
+    source: https://developers.llamaindex.ai/python/framework/module_guides/storing/save_load/
 ---
 
 ## 背景与目标
