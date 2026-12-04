@@ -2,6 +2,11 @@
 
 按日期记录新增资源、内容更新与站点改进，最新记录在前。点击条目链接可直接阅读相关内容。
 
+## 2026-12-04
+
+- [Qwen Code](resources/items/qwen-code.md) 补充 Hosted Harness 升级时的调度变化及 SDK 与 CLI 的版本对应关系。[Kimi Code CLI](resources/items/kimi-code.md) 增加从 Web 界面和本地 API 为并行会话创建 Git 工作树的说明。
+- [本期行业动态](INDUSTRY.md#industry-2026-12-04) 收录上述两项发布，以及 LangSmith Engine Goals 用实际发布结果发现多轮编辑问题的案例。
+
 ## 2026-12-03
 
 - [运行时与编排](resources/runtime-and-orchestration.md)和[部署与调度](resources/deployment-and-scheduling.md)在小屏上提供分组目录，组尾可以返回目录。从资源详情页页尾可以回到主题清单里刚读过的那一条。

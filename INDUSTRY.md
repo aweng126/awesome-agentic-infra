@@ -2,6 +2,14 @@
 
 从官方项目、工程博客与研究资料中筛选值得关注的 Agent 基础设施进展。日期分为原文发布日期和本站核验收录日期；文章中的产品声明与观点不等同于本站的独立测评。候选信息源的更新日期不直接作为原文发布日期。
 
+## 2026-12-04
+
+- [Qwen Code 0.29.4 将 Hosted Harness 调度统一为工作进程拉取任务](https://github.com/QwenLM/qwen-code/releases/tag/v0.29.4) · 2026-12-04 · [运行时与编排](resources/runtime-and-orchestration.md) — 升级托管部署前，应检查工作进程是否仍依赖控制面推送任务或通过 HTTP 直连。该版本移除了这两条旧路径，由工作进程主动领取任务。Managed Agent 的 ACP v1 请求也可由不同副本处理，负载均衡器无需将同一会话固定到一个副本。
+  - [Qwen Code](resources/items/qwen-code.md)
+- [Kimi Code CLI 2.9.0 支持为会话创建独立 Git 工作树](https://github.com/MoonshotAI/kimi-code/releases/tag/%40moonshot-ai%2Fkimi-code%402.9.0) · 2026-12-03 · [运行时与编排](resources/runtime-and-orchestration.md) — 在同一个 Git 项目中并行安排两项改动时，可以从 Web 界面为新会话选择工作树，让各会话在各自的目录编辑文件。通过本地服务创建会话的客户端也可以请求工作树。组织管理员还能统一配置工具和插件限制，恢复已有会话时也会应用组织策略。
+  - [Kimi Code CLI](resources/items/kimi-code.md)
+- [LangSmith Engine Goals 将业务结果关联到 Agent 的执行记录](https://www.langchain.com/blog/goal-oriented-agent-improvement-langsmith-engine) · 2026-12-03 · [可观测性与评估](resources/observability-and-evaluation.md) — 团队可以用自然语言设定目标，Engine 会检查执行记录里是否已有相应指标，并据此筛选改进建议。LangChain 在内部视频编辑工具中把成品是否发布写回执行记录，由此发现一次局部修改可能重做整段视频。团队把这些会话加入回归集，同时检查用户要求的改动和此前已获认可的片段。
+
 ## 2026-12-03
 
 - [Cloudflare 推出 Search for Agents：站点内容索引与可发现检索入口](https://blog.cloudflare.com/search-for-agents/) · 2026-11-25 · [记忆与上下文](resources/memory-and-context.md) — Cloudflare 介绍站点所有者可启用由 AI Search 支持的索引服务，在自身域名提供可发现的检索入口，并返回 Markdown 形式的相关内容，而非生成的问答结果。该进展体现检索与模型推理的职责分离；可访问范围、内容更新频率及索引质量仍需按站点配置核对。
