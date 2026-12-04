@@ -4,6 +4,9 @@
 
 ## 2026-12-04
 
+- [Claude Code 2.1.336 支持单独延长 SDK 后台命令的超时](https://github.com/anthropics/claude-code/releases/tag/v2.1.336) · 2026-12-03 · [运行时与编排](resources/runtime-and-orchestration.md) — 在 Agent SDK 或云端会话中运行耗时的后台 Shell 命令，可以单独调长它的默认时限，前台命令沿用原有设置。这个版本还修复了后台会话重启后重复执行某些已停止或已主动结束的回合的问题。
+  - [Claude Agent SDK（Claude Code）](resources/items/claude-agent-sdk.md)
+- [LangChain 用文档助手的生产记录检验模型微调效果](https://www.langchain.com/blog/fine-tuning-an-open-model-on-our-docs-agents-traces) · 2026-12-02 · [可观测性与评估](resources/observability-and-evaluation.md) — 团队从实际提问中留出 128 道题，每题运行 8 次。GLM 5.3 Flash 在这套题上的平均得分从微调前的 0.679 升至 0.735。接入线上流量后，微调模型最初有 18.7% 的请求耗时超过 30 秒。团队加入简洁作答的提示，随后六天这一比例降至 5.9%。
 - [Qwen Code 0.29.4 将 Hosted Harness 调度统一为工作进程拉取任务](https://github.com/QwenLM/qwen-code/releases/tag/v0.29.4) · 2026-12-04 · [运行时与编排](resources/runtime-and-orchestration.md) — 升级托管部署前，应检查工作进程是否仍依赖控制面推送任务或通过 HTTP 直连。该版本移除了这两条旧路径，由工作进程主动领取任务。Managed Agent 的 ACP v1 请求也可由不同副本处理，负载均衡器无需将同一会话固定到一个副本。
   - [Qwen Code](resources/items/qwen-code.md)
 - [Kimi Code CLI 2.9.0 支持为会话创建独立 Git 工作树](https://github.com/MoonshotAI/kimi-code/releases/tag/%40moonshot-ai%2Fkimi-code%402.9.0) · 2026-12-03 · [运行时与编排](resources/runtime-and-orchestration.md) — 在同一个 Git 项目中并行安排两项改动时，可以从 Web 界面为新会话选择工作树，让各会话在各自的目录编辑文件。通过本地服务创建会话的客户端也可以请求工作树。组织管理员还能统一配置工具和插件限制，恢复已有会话时也会应用组织策略。
