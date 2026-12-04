@@ -14,7 +14,13 @@
   {
     "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.29.3",
     "fingerprint": "3eb1669e9f4698fc1f4866d18777b0279f6a75de133cd312f78f084edaa380bc",
-    "status": "follow",
-    "reason": "核对稳定版更新对现有 Qwen Code 导读的影响。"
+    "status": "skip",
+    "reason": "工作进程池的扩展包变化已并入 Qwen Code 资源页，与 0.29.4 的调度迁移一起说明。"
+  },
+  {
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/sdk-typescript-v0.1.44",
+    "fingerprint": "480b92a7e69476e0a22eda1a39a54fa4a4e21fb093d3c71598d17d1792e2ee81",
+    "status": "skip",
+    "reason": "该记录确认 SDK 0.1.44 内置 CLI 0.29.3，版本对应关系已并入 Qwen Code 资源页。"
   }
 ]
