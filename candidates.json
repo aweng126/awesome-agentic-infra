@@ -434,6 +434,20 @@
     "fingerprint": "6701c5804788d44b915669ac040876c77dcc0dc3f3931a352c01a48a87567a59"
   },
   {
+    "title": "v2.1.336",
+    "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.336",
+    "date": "2026-12-03T20:16:11.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "claude-code"
+    ],
+    "resourceHints": [],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-04T02:08:06.015Z",
+    "changedAt": "2026-12-04T02:08:06.015Z",
+    "fingerprint": "837292571d3da4430e9ff708262598fdbe84b769a4ae5438eb1475ed6834a061"
+  },
+  {
     "title": "Kimi Code CLI 2.9.0",
     "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/%40moonshot-ai%2Fkimi-code%402.9.0",
     "date": "2026-12-03T12:21:53.000Z",
@@ -754,6 +768,22 @@
     "fingerprint": "3eb1669e9f4698fc1f4866d18777b0279f6a75de133cd312f78f084edaa380bc"
   },
   {
+    "title": "Release v0.29.4",
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.29.4",
+    "date": "2026-12-04T01:21:36.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "qwen-code"
+    ],
+    "resourceHints": [
+      "qwen-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-04T02:08:06.015Z",
+    "changedAt": "2026-12-04T02:08:06.015Z",
+    "fingerprint": "e11bf88cc2bc14b0ac5978776205e84b4ee1243726f9ad152c4fab4d51d98f89"
+  },
+  {
     "title": "Why agent governance starts with observability",
     "url": "https://www.langchain.com/blog/agent-governance-observability",
     "date": "2026-11-20T13:25:09.000Z",
@@ -808,6 +838,20 @@
     "firstSeenAt": "2026-12-03T14:43:24.819Z",
     "changedAt": "2026-12-03T14:43:24.819Z",
     "fingerprint": "ce435147a02b6b2e76e8f1a3187932a052300e8e794323072d09fa5c22bdce0c"
+  },
+  {
+    "title": "Toward goal-oriented agent improvement with LangSmith Engine",
+    "url": "https://www.langchain.com/blog/goal-oriented-agent-improvement-langsmith-engine",
+    "date": "2026-12-03T19:11:41.000Z",
+    "dateKind": "published",
+    "sources": [
+      "langchain-blog"
+    ],
+    "resourceHints": [],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-04T02:08:06.015Z",
+    "changedAt": "2026-12-04T02:08:06.015Z",
+    "fingerprint": "fb5ddde4effd95a2afe73b26587d25fe3fbf3217ba37c00fe565cbeb1c9d984c"
   },
   {
     "title": "How to build a knowledge factory for AI agents",
