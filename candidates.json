@@ -85,9 +85,11 @@
     ],
     "resourceHints": [],
     "referencedBy": [],
+    "publishedEdition": "2026-12-04",
     "firstSeenAt": "2026-12-03T14:43:24.819Z",
     "changedAt": "2026-12-03T14:43:24.819Z",
-    "fingerprint": "4a0f0a81536a231fbc9699d7cc731ed002cfe2e38aca0315891fdcd193993f6d"
+    "fingerprint": "4a0f0a81536a231fbc9699d7cc731ed002cfe2e38aca0315891fdcd193993f6d",
+    "publishedFingerprint": "4a0f0a81536a231fbc9699d7cc731ed002cfe2e38aca0315891fdcd193993f6d"
   },
   {
     "title": "Enable AI agents to pay for AWS Marketplace x402 products with Amazon Bedrock AgentCore payments",
@@ -442,10 +444,14 @@
       "claude-code"
     ],
     "resourceHints": [],
-    "referencedBy": [],
+    "referencedBy": [
+      "claude-agent-sdk"
+    ],
+    "publishedEdition": "2026-12-04",
     "firstSeenAt": "2026-12-04T02:08:06.015Z",
     "changedAt": "2026-12-04T02:08:06.015Z",
-    "fingerprint": "837292571d3da4430e9ff708262598fdbe84b769a4ae5438eb1475ed6834a061"
+    "fingerprint": "837292571d3da4430e9ff708262598fdbe84b769a4ae5438eb1475ed6834a061",
+    "publishedFingerprint": "837292571d3da4430e9ff708262598fdbe84b769a4ae5438eb1475ed6834a061"
   },
   {
     "title": "Kimi Code CLI 2.9.0",
@@ -458,10 +464,30 @@
     "resourceHints": [
       "kimi-code"
     ],
-    "referencedBy": [],
+    "referencedBy": [
+      "kimi-code"
+    ],
+    "publishedEdition": "2026-12-04",
     "firstSeenAt": "2026-12-03T14:43:24.819Z",
     "changedAt": "2026-12-03T14:43:24.819Z",
-    "fingerprint": "3bade62e93a726a8345598fafc120208b231722dc68f02e6820f3291c1ab5824"
+    "fingerprint": "3bade62e93a726a8345598fafc120208b231722dc68f02e6820f3291c1ab5824",
+    "publishedFingerprint": "3bade62e93a726a8345598fafc120208b231722dc68f02e6820f3291c1ab5824"
+  },
+  {
+    "title": "Kimi Code CLI 2.9.1-canary.20261204020453-af18509",
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/%40moonshot-ai%2Fkimi-code%402.9.1-canary.20261204020453-af18509",
+    "date": "2026-12-04T02:24:53.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "kimi-code"
+    ],
+    "resourceHints": [
+      "kimi-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-04T13:32:46.261Z",
+    "changedAt": "2026-12-04T13:32:46.261Z",
+    "fingerprint": "3583f3593f2eaf61858f83d30d7ab1ddd109dae9c0e286dd6da311ff8a412513"
   },
   {
     "title": "Kimi Code Desktop 1.6.0",
@@ -474,7 +500,9 @@
     "resourceHints": [
       "kimi-code"
     ],
-    "referencedBy": [],
+    "referencedBy": [
+      "kimi-code"
+    ],
     "firstSeenAt": "2026-12-03T14:43:24.819Z",
     "changedAt": "2026-12-03T14:43:24.819Z",
     "fingerprint": "10cd2ea4090d1e56bc79fdbbb585576f10602382aa58745f49ec22e7fb29e49b"
@@ -608,6 +636,22 @@
     "fingerprint": "0cebc89151fa6da5eac962fcb0ea842bd1b216c4455760e09432bb5aba70f510"
   },
   {
+    "title": "Kimi Code Desktop 1.6.1-canary.20261204032434-3f47582",
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.6.1-canary.20261204032434-3f47582",
+    "date": "2026-12-04T03:47:43.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "kimi-code"
+    ],
+    "resourceHints": [
+      "kimi-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-04T13:32:46.261Z",
+    "changedAt": "2026-12-04T13:32:46.261Z",
+    "fingerprint": "79f77cc6594124302c0a50d81d681164114d620f5193f64470b70d5e267ac1f7"
+  },
+  {
     "title": "SDK TypeScript Release v0.1.43",
     "url": "https://github.com/QwenLM/qwen-code/releases/tag/sdk-typescript-v0.1.43",
     "date": "2026-12-02T08:13:35.000Z",
@@ -634,10 +678,28 @@
     "resourceHints": [
       "qwen-code"
     ],
-    "referencedBy": [],
+    "referencedBy": [
+      "qwen-code"
+    ],
     "firstSeenAt": "2026-12-03T14:43:24.819Z",
     "changedAt": "2026-12-03T14:43:24.819Z",
     "fingerprint": "480b92a7e69476e0a22eda1a39a54fa4a4e21fb093d3c71598d17d1792e2ee81"
+  },
+  {
+    "title": "SDK TypeScript Release v0.1.45",
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/sdk-typescript-v0.1.45",
+    "date": "2026-12-04T02:19:42.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "qwen-code"
+    ],
+    "resourceHints": [
+      "qwen-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-04T13:32:46.261Z",
+    "changedAt": "2026-12-04T13:32:46.261Z",
+    "fingerprint": "a09149f3775a283663ebe7540d793324e3c30abec3fcad30ecc64b44ed046032"
   },
   {
     "title": "Release v0.29.0-nightly.20261129.d038c00f",
@@ -762,7 +824,9 @@
     "resourceHints": [
       "qwen-code"
     ],
-    "referencedBy": [],
+    "referencedBy": [
+      "qwen-code"
+    ],
     "firstSeenAt": "2026-12-03T14:43:24.819Z",
     "changedAt": "2026-12-03T14:43:24.819Z",
     "fingerprint": "3eb1669e9f4698fc1f4866d18777b0279f6a75de133cd312f78f084edaa380bc"
@@ -778,10 +842,30 @@
     "resourceHints": [
       "qwen-code"
     ],
-    "referencedBy": [],
+    "referencedBy": [
+      "qwen-code"
+    ],
+    "publishedEdition": "2026-12-04",
     "firstSeenAt": "2026-12-04T02:08:06.015Z",
     "changedAt": "2026-12-04T02:08:06.015Z",
-    "fingerprint": "e11bf88cc2bc14b0ac5978776205e84b4ee1243726f9ad152c4fab4d51d98f89"
+    "fingerprint": "e11bf88cc2bc14b0ac5978776205e84b4ee1243726f9ad152c4fab4d51d98f89",
+    "publishedFingerprint": "e11bf88cc2bc14b0ac5978776205e84b4ee1243726f9ad152c4fab4d51d98f89"
+  },
+  {
+    "title": "Release v0.29.4-nightly.20261204.dc0f3308",
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.29.4-nightly.20261204.dc0f3308",
+    "date": "2026-12-04T08:51:13.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "qwen-code"
+    ],
+    "resourceHints": [
+      "qwen-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-04T13:32:46.261Z",
+    "changedAt": "2026-12-04T13:32:46.261Z",
+    "fingerprint": "1fc03eff0174b33fde0f580d0a7705ff997ac4e5308ffeb1e8b94f4ff13c56b3"
   },
   {
     "title": "Why agent governance starts with observability",
@@ -814,7 +898,7 @@
   {
     "title": "Evaluating OpenWiki with WikiBench",
     "url": "https://www.langchain.com/blog/evaluating-openwiki-with-wikibench",
-    "date": "2026-12-02T20:32:23.000Z",
+    "date": "2026-12-03T16:34:26.000Z",
     "dateKind": "published",
     "sources": [
       "langchain-blog"
@@ -822,36 +906,40 @@
     "resourceHints": [],
     "referencedBy": [],
     "firstSeenAt": "2026-12-03T14:43:24.819Z",
-    "changedAt": "2026-12-03T14:43:24.819Z",
-    "fingerprint": "42dad66bc6243c7a89fc9955aa669a626c846c8c73577b93b1c98fbcbec125b2"
+    "changedAt": "2026-12-04T13:32:46.261Z",
+    "fingerprint": "f1d09aebfee2e155e020fb9b9d29869d0d50f0d6a31a46da17f0af4790808f61"
   },
   {
     "title": "Fine-tuning an open model on our docs agent's traces",
     "url": "https://www.langchain.com/blog/fine-tuning-an-open-model-on-our-docs-agents-traces",
-    "date": "2026-12-02T20:31:18.000Z",
+    "date": "2026-12-03T16:34:26.000Z",
     "dateKind": "published",
     "sources": [
       "langchain-blog"
     ],
     "resourceHints": [],
     "referencedBy": [],
+    "publishedEdition": "2026-12-04",
     "firstSeenAt": "2026-12-03T14:43:24.819Z",
-    "changedAt": "2026-12-03T14:43:24.819Z",
-    "fingerprint": "ce435147a02b6b2e76e8f1a3187932a052300e8e794323072d09fa5c22bdce0c"
+    "changedAt": "2026-12-04T13:32:46.261Z",
+    "fingerprint": "b4ee1355f2d5cfeee21f1b741fce1939b033a1a5e55ecbb169f08901bfc1081c",
+    "publishedFingerprint": "ce435147a02b6b2e76e8f1a3187932a052300e8e794323072d09fa5c22bdce0c"
   },
   {
     "title": "Toward goal-oriented agent improvement with LangSmith Engine",
     "url": "https://www.langchain.com/blog/goal-oriented-agent-improvement-langsmith-engine",
-    "date": "2026-12-03T19:11:41.000Z",
+    "date": "2026-12-04T02:38:29.000Z",
     "dateKind": "published",
     "sources": [
       "langchain-blog"
     ],
     "resourceHints": [],
     "referencedBy": [],
+    "publishedEdition": "2026-12-04",
     "firstSeenAt": "2026-12-04T02:08:06.015Z",
-    "changedAt": "2026-12-04T02:08:06.015Z",
-    "fingerprint": "fb5ddde4effd95a2afe73b26587d25fe3fbf3217ba37c00fe565cbeb1c9d984c"
+    "changedAt": "2026-12-04T13:32:46.261Z",
+    "fingerprint": "8135ea7d8e92658d4421ecb5272d31397f8b41987b2e9f78568c511dcacd0021",
+    "publishedFingerprint": "fb5ddde4effd95a2afe73b26587d25fe3fbf3217ba37c00fe565cbeb1c9d984c"
   },
   {
     "title": "How to build a knowledge factory for AI agents",
@@ -863,9 +951,11 @@
     ],
     "resourceHints": [],
     "referencedBy": [],
+    "publishedEdition": "2026-12-04",
     "firstSeenAt": "2026-12-03T14:43:24.819Z",
     "changedAt": "2026-12-03T14:43:24.819Z",
-    "fingerprint": "385fa0a4d095ee7b7f53305cae6477c67ab8e01041c696f90a617c6f8dc58e50"
+    "fingerprint": "385fa0a4d095ee7b7f53305cae6477c67ab8e01041c696f90a617c6f8dc58e50",
+    "publishedFingerprint": "385fa0a4d095ee7b7f53305cae6477c67ab8e01041c696f90a617c6f8dc58e50"
   },
   {
     "title": "LangSmith Tool Gateway: Secure, governed tool use for agents",
