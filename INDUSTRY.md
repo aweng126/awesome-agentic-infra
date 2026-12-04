@@ -4,6 +4,10 @@
 
 ## 2026-12-04
 
+- [LangChain 分享企业 Agent 的知识维护闭环](https://www.langchain.com/blog/knowledge-factory) · 2026-11-21 · [记忆与上下文](resources/memory-and-context.md) — 将工作步骤、相对稳定的业务知识和实时数据的访问指引分别维护。执行任务的 Agent 可以上报知识缺口，再由负责整理知识的 Agent 结合原始资料与运行记录提出修订。这是 LangChain 分享的工程方法，可用于设计知识纠错流程。
+- [AWS 发布面向自托管模型的分布式 KV 缓存 Skill 实践](https://aws.amazon.com/blogs/machine-learning/cut-self-hosted-llm-cost-and-latency-with-the-distributed-kv-caching-agent-skill/) · 2026-11-20 · [推理与模型服务](resources/inference-and-model-serving.md) — AWS 介绍通过 LMCache 将 vLLM 或 SGLang 与共享缓存层集成，并以实际流量估计缓存复用收益。短输入的缓存读取可能慢于重新计算，选型需要结合重复前缀比例、首 Token 延迟和缓存成本，接入后还应验证模型输出。
+  - [vLLM](resources/items/vllm.md)
+  - [SGLang](resources/items/sglang.md)
 - [Claude Code 2.1.336 支持单独延长 SDK 后台命令的超时](https://github.com/anthropics/claude-code/releases/tag/v2.1.336) · 2026-12-03 · [运行时与编排](resources/runtime-and-orchestration.md) — 在 Agent SDK 或云端会话中运行耗时的后台 Shell 命令，可以单独调长它的默认时限，前台命令沿用原有设置。这个版本还修复了后台会话重启后重复执行某些已停止或已主动结束的回合的问题。
   - [Claude Agent SDK（Claude Code）](resources/items/claude-agent-sdk.md)
 - [LangChain 用文档助手的生产记录检验模型微调效果](https://www.langchain.com/blog/fine-tuning-an-open-model-on-our-docs-agents-traces) · 2026-12-02 · [可观测性与评估](resources/observability-and-evaluation.md) — 团队从实际提问中留出 128 道题，每题运行 8 次。GLM 5.3 Flash 在这套题上的平均得分从微调前的 0.679 升至 0.735。接入线上流量后，微调模型最初有 18.7% 的请求耗时超过 30 秒。团队加入简洁作答的提示，随后六天这一比例降至 5.9%。

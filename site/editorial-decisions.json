@@ -22,5 +22,89 @@
     "fingerprint": "480b92a7e69476e0a22eda1a39a54fa4a4e21fb093d3c71598d17d1792e2ee81",
     "status": "skip",
     "reason": "该记录确认 SDK 0.1.44 内置 CLI 0.29.3，版本对应关系已并入 Qwen Code 资源页。"
+  },
+  {
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.6.0",
+    "fingerprint": "10cd2ea4090d1e56bc79fdbbb585576f10602382aa58745f49ec22e7fb29e49b",
+    "status": "skip",
+    "reason": "稳定版确认 Desktop 会话工作树支持，已补入 Kimi Code 资源详情，与现有 CLI 2.9.0 动态一起阅读。"
+  },
+  {
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.6.0-canary.20261203040104-7daab30",
+    "fingerprint": "710944136d42040aa45690783b2bbb6d96219c3939271485c008d9713493c9ae",
+    "status": "skip",
+    "reason": "同日 1.6.0 稳定版已发布，本期优先核对正式版本，暂不单独收录预览构建。"
+  },
+  {
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.6.0-canary.20261203040230-3afd496",
+    "fingerprint": "6dbf98ab0eb035a6069b4131afbda14f8d8d68baa774925206b3faa3fc7ae5d5",
+    "status": "skip",
+    "reason": "同日 1.6.0 稳定版已发布，本期优先核对正式版本，暂不单独收录预览构建。"
+  },
+  {
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.6.0-canary.20261203052423-d63bb98",
+    "fingerprint": "54ea85d0a59d99735b0a1333e1d9ba71791a92c9a5fe2d2899550e89aafe9516",
+    "status": "skip",
+    "reason": "同日 1.6.0 稳定版已发布，本期优先核对正式版本，暂不单独收录预览构建。"
+  },
+  {
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.6.0-canary.20261203073138-3ac2bc9",
+    "fingerprint": "4fdf902072e0115e1a3c989cc9fc71e43622013fec4bdeb43669ae8127160799",
+    "status": "skip",
+    "reason": "同日 1.6.0 稳定版已发布，本期优先核对正式版本，暂不单独收录预览构建。"
+  },
+  {
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.6.0-canary.20261203074616-7b9763a",
+    "fingerprint": "3e19ec7dcbeb4c843014d7cc346f07b0c3191d8498cb993aa3f88d56fa9fa188",
+    "status": "skip",
+    "reason": "同日 1.6.0 稳定版已发布，本期优先核对正式版本，暂不单独收录预览构建。"
+  },
+  {
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.6.0-canary.20261203113423-04ea11d",
+    "fingerprint": "48c1c79c8c5a8529198c0f7963aa45d7868f5454f0526be9716d97d02b72d2a1",
+    "status": "skip",
+    "reason": "同日 1.6.0 稳定版已发布，本期优先核对正式版本，暂不单独收录预览构建。"
+  },
+  {
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.6.0-canary.20261203115358-2fff701",
+    "fingerprint": "57a4431e268c782783305725829d03fb850fef32ac179f27f4e5551c7246a30a",
+    "status": "skip",
+    "reason": "同日 1.6.0 稳定版已发布，本期优先核对正式版本，暂不单独收录预览构建。"
+  },
+  {
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.6.0-canary.20261203115636-914549f",
+    "fingerprint": "0cebc89151fa6da5eac962fcb0ea842bd1b216c4455760e09432bb5aba70f510",
+    "status": "skip",
+    "reason": "同日 1.6.0 稳定版已发布，本期优先核对正式版本，暂不单独收录预览构建。"
+  },
+  {
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.29.0-nightly.20261129.d038c00f",
+    "fingerprint": "13ab068221631e237e235621da115a7d621eb6c230431a300e443c0eae391761",
+    "status": "skip",
+    "reason": "已收录 0.29.4 稳定版的调度变化，本期优先核对正式版本，暂不单独收录此前的预览构建。"
+  },
+  {
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.29.1-nightly.20261201.1948bd1f",
+    "fingerprint": "0473142ae319e5f643635416690fda524ec3f337d1fdafee115bf947ed4dae4f",
+    "status": "skip",
+    "reason": "已收录 0.29.4 稳定版的调度变化，本期优先核对正式版本，暂不单独收录此前的预览构建。"
+  },
+  {
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.29.1-nightly.20261201.f074366e",
+    "fingerprint": "eebc19abbea47d7b0498cf2a75e56a44b805504144065173e5cc4d7215557557",
+    "status": "skip",
+    "reason": "已收录 0.29.4 稳定版的调度变化，本期优先核对正式版本，暂不单独收录此前的预览构建。"
+  },
+  {
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.29.2-nightly.20261202.6a8017e8",
+    "fingerprint": "1086b9a40e2af331b37891a23c90927d0f173c233be59a1d417f09c00a14cafd",
+    "status": "skip",
+    "reason": "已收录 0.29.4 稳定版的调度变化，本期优先核对正式版本，暂不单独收录此前的预览构建。"
+  },
+  {
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.29.2-preview.0",
+    "fingerprint": "53c7a84e04541525b9610dd387e9722a48be4809c8ec325e760e1eeb17003a75",
+    "status": "skip",
+    "reason": "已收录 0.29.4 稳定版的调度变化，本期优先核对正式版本，暂不单独收录此前的预览构建。"
   }
 ]
