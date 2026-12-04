@@ -148,14 +148,7 @@ npm run updates:discover -- --source qwen-code --days 7
 
 #### 每日采集与按需编辑
 
-在项目里说“更新一下网站”时，从仓库根目录读取最新候选。命令使用当前工作目录的行业动态和编辑记录过滤积压，开始前应核对本地内容与远端主分支的进度。
-
-```sh
-git fetch origin refs/heads/discovery-data:refs/remotes/origin/discovery-data
-npm --prefix site run --silent updates:inbox
-```
-
-逐项核对官方正文、发布日期、适用版本和已有资源。值得收录的变化写入 `INDUSTRY.md`，确实影响资源介绍时同步修改 `resources/items/`，按贡献指南运行同步、测试和构建。已收录原文会从待办中消失。对略过或需继续跟进的候选，将其 URL、指纹、理由和决定记录到 `site/editorial-decisions.json`。已收录原文出现修订时，核对完可记录当前指纹和 `skip` 决定，说明已处理该修订。后续同一链接发生变化会再次提示复核。GitHub 采集独立于 Mac 和模型，网站内容由编辑更新后经既有 Pages 流程发布。
+在项目里说“更新一下网站”，当前会话会核对积压候选和受影响的页面，将日常改动集中到一份 PR，检查通过后合并并验收正式页面。想先审稿时说“先给我看”。切换模型或新开会话后沿用同一份手册。[日常网站更新手册](../docs/website-updates.md)
 
 ### 行业动态
 
