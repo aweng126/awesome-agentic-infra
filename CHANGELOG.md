@@ -4,6 +4,7 @@
 
 ## 2026-12-04
 
+- [Claude Agent SDK](resources/items/claude-agent-sdk.md) 补充后台 Shell 命令的超时设置与适用版本。[观测与评估导览](notes/observability-evaluation-landscape.md#持续改进的落地顺序) 用文档助手案例说明如何选取离线难题，以及如何在线上检查慢请求。
 - [Qwen Code](resources/items/qwen-code.md) 补充 Hosted Harness 升级时的调度变化及 SDK 与 CLI 的版本对应关系。[Kimi Code CLI](resources/items/kimi-code.md) 增加从 Web 界面和本地 API 为并行会话创建 Git 工作树的说明。
 - [本期行业动态](INDUSTRY.md#industry-2026-12-04) 收录上述两项发布，以及 LangSmith Engine Goals 用实际发布结果发现多轮编辑问题的案例。
 - [贡献指南](CONTRIBUTING.md#submitting-changes) 补充了收录行业进展时如何核对相关页面，以及何时同步修订导览与选型建议。

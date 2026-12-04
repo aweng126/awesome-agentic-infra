@@ -51,3 +51,5 @@ Python SDK 仓库源码采用 MIT；TypeScript SDK 仓库注明使用受 Anthrop
 ## 使用场景与接入方式
 
 可用于代码维护、文件处理和业务任务自动化。在自有应用中安装对应 SDK，配置模型访问凭证、工作目录和工具权限，再接收执行消息。Agent SDK 是程序化接入入口；终端交互使用 Claude Code CLI，官方托管执行则属于另一项 Managed Agents 服务。[接入与产品边界](https://code.claude.com/docs/en/agent-sdk/overview)
+
+如果应用要在后台运行耗时的构建命令，先核对 SDK 实际使用的 Claude Code 执行程序版本。Claude Code 2.1.336 为 Agent SDK 和云端会话加入了 `BASH_DEFAULT_BACKGROUND_TIMEOUT_MS`，可按毫秒延长后台 Shell 命令的默认时限。前台命令仍使用原有的超时设置。[Claude Code 2.1.336 发布说明](https://github.com/anthropics/claude-code/releases/tag/v2.1.336)
