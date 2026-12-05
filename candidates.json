@@ -220,6 +220,20 @@
     "fingerprint": "a7318f2419de4dfa5cd5b4b53788ca601a23bb4d1cacafecd22a3d8b84fc73bf"
   },
   {
+    "title": "Monitor AWS Quick and Kiro usage and adoption across your organization",
+    "url": "https://aws.amazon.com/blogs/machine-learning/monitor-aws-quick-and-kiro-usage-and-adoption-across-your-organization/",
+    "date": "2026-12-04T15:47:36.000Z",
+    "dateKind": "published",
+    "sources": [
+      "aws-ai"
+    ],
+    "resourceHints": [],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-05T08:59:54.861Z",
+    "changedAt": "2026-12-05T08:59:54.861Z",
+    "fingerprint": "bf242857ea9b69d6ccacf791f18fc23c557161c7745d6c2149303280c05d7e4e"
+  },
+  {
     "title": "Navigating EU AI Act requirements for LLM fine-tuning on Amazon SageMaker AI",
     "url": "https://aws.amazon.com/blogs/machine-learning/navigating-eu-ai-act-requirements-for-llm-fine-tuning-on-amazon-sagemaker-ai/",
     "date": "2026-11-30T18:55:54.000Z",
@@ -452,6 +466,20 @@
     "changedAt": "2026-12-04T02:08:06.015Z",
     "fingerprint": "837292571d3da4430e9ff708262598fdbe84b769a4ae5438eb1475ed6834a061",
     "publishedFingerprint": "837292571d3da4430e9ff708262598fdbe84b769a4ae5438eb1475ed6834a061"
+  },
+  {
+    "title": "v2.1.337",
+    "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.337",
+    "date": "2026-12-04T19:25:32.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "claude-code"
+    ],
+    "resourceHints": [],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-05T08:59:54.861Z",
+    "changedAt": "2026-12-05T08:59:54.861Z",
+    "fingerprint": "38de8b754bd7c4f879929298255b588c03049900bd6ca402072a9d2aafc99897"
   },
   {
     "title": "Kimi Code CLI 2.9.0",
