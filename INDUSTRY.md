@@ -2,6 +2,12 @@
 
 从官方项目、工程博客与研究资料中筛选值得关注的 Agent 基础设施进展。日期分为原文发布日期和本站核验收录日期；文章中的产品声明与观点不等同于本站的独立测评。候选信息源的更新日期不直接作为原文发布日期。
 
+## 2026-12-06
+
+- [Claude Code 2.1.337 修复会话分支与恢复中的重复执行问题](https://github.com/anthropics/claude-code/releases/tag/v2.1.337) · 2026-12-04 · [运行时与编排](resources/runtime-and-orchestration.md) — 在仍处于打开状态的会话上创建分支后，仅作用于该会话的周期任务可能执行两次，本版修复了这一问题。云端和自托管会话也修复了重启后误报工作流丢失的情况，已完成的子 Agent 无需因此重新运行。
+  - [Claude Agent SDK（Claude Code）](resources/items/claude-agent-sdk.md)
+- [AWS 分享 Quick 与 Kiro 的组织级使用量观测方案](https://aws.amazon.com/blogs/machine-learning/monitor-aws-quick-and-kiro-usage-and-adoption-across-your-organization/) · 2026-12-04 · [可观测性与评估](resources/observability-and-evaluation.md) — Quick 的聊天、Agent 使用时长、反馈和索引用量记录可以进入企业自有 S3 存储并形成统计数据集，结合 Kiro 使用报告与部门信息开展用量分析。应明确统计周期、用户去重口径及个人活动记录的访问权限，也需要另行评价任务质量。
+
 ## 2026-12-04
 
 - [LangChain 分享企业 Agent 的知识维护闭环](https://www.langchain.com/blog/knowledge-factory) · 2026-11-21 · [记忆与上下文](resources/memory-and-context.md) — 将工作步骤、相对稳定的业务知识和实时数据的访问指引分别维护。执行任务的 Agent 可以上报知识缺口，再由负责整理知识的 Agent 结合原始资料与运行记录提出修订。这是 LangChain 分享的工程方法，可用于设计知识纠错流程。
