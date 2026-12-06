@@ -229,9 +229,11 @@
     ],
     "resourceHints": [],
     "referencedBy": [],
+    "publishedEdition": "2026-12-06",
     "firstSeenAt": "2026-12-05T08:59:54.861Z",
     "changedAt": "2026-12-05T08:59:54.861Z",
-    "fingerprint": "bf242857ea9b69d6ccacf791f18fc23c557161c7745d6c2149303280c05d7e4e"
+    "fingerprint": "bf242857ea9b69d6ccacf791f18fc23c557161c7745d6c2149303280c05d7e4e",
+    "publishedFingerprint": "bf242857ea9b69d6ccacf791f18fc23c557161c7745d6c2149303280c05d7e4e"
   },
   {
     "title": "Navigating EU AI Act requirements for LLM fine-tuning on Amazon SageMaker AI",
@@ -476,10 +478,14 @@
       "claude-code"
     ],
     "resourceHints": [],
-    "referencedBy": [],
+    "referencedBy": [
+      "claude-agent-sdk"
+    ],
+    "publishedEdition": "2026-12-06",
     "firstSeenAt": "2026-12-05T08:59:54.861Z",
     "changedAt": "2026-12-05T08:59:54.861Z",
-    "fingerprint": "38de8b754bd7c4f879929298255b588c03049900bd6ca402072a9d2aafc99897"
+    "fingerprint": "38de8b754bd7c4f879929298255b588c03049900bd6ca402072a9d2aafc99897",
+    "publishedFingerprint": "38de8b754bd7c4f879929298255b588c03049900bd6ca402072a9d2aafc99897"
   },
   {
     "title": "Kimi Code CLI 2.9.0",
@@ -910,6 +916,22 @@
     "firstSeenAt": "2026-12-04T13:32:46.261Z",
     "changedAt": "2026-12-04T13:32:46.261Z",
     "fingerprint": "1fc03eff0174b33fde0f580d0a7705ff997ac4e5308ffeb1e8b94f4ff13c56b3"
+  },
+  {
+    "title": "Release v0.29.4-nightly.20261206.4ef193f0",
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.29.4-nightly.20261206.4ef193f0",
+    "date": "2026-12-06T07:27:45.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "qwen-code"
+    ],
+    "resourceHints": [
+      "qwen-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-06T08:50:46.849Z",
+    "changedAt": "2026-12-06T08:50:46.849Z",
+    "fingerprint": "c12fde9edf768e00600a4916a284f23147381e9729651998cb87b42503ed10fa"
   },
   {
     "title": "Why agent governance starts with observability",
