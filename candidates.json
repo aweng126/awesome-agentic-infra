@@ -680,6 +680,22 @@
     "fingerprint": "79f77cc6594124302c0a50d81d681164114d620f5193f64470b70d5e267ac1f7"
   },
   {
+    "title": "Kimi Code Desktop 1.7.0-canary.20261206032536-c2dcfe7",
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.7.0-canary.20261206032536-c2dcfe7",
+    "date": "2026-12-06T03:42:48.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "kimi-code"
+    ],
+    "resourceHints": [
+      "kimi-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-06T05:27:41.873Z",
+    "changedAt": "2026-12-06T05:27:41.873Z",
+    "fingerprint": "4e93e28dbb1e8451b470fb2aa48b4f56cf9c5a7d6dc448c8df52b3bf0efbd106"
+  },
+  {
     "title": "SDK TypeScript Release v0.1.43",
     "url": "https://github.com/QwenLM/qwen-code/releases/tag/sdk-typescript-v0.1.43",
     "date": "2026-12-02T08:13:35.000Z",
