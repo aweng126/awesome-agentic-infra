@@ -2,6 +2,11 @@
 
 按日期记录新增资源、内容更新与站点改进，最新记录在前。点击条目链接可直接阅读相关内容。
 
+## 2026-12-06
+
+- [Claude Agent SDK](resources/items/claude-agent-sdk.md) 补充 Claude Code 2.1.337 的会话分支与重启恢复修复，提示检查实际执行版本。
+- [观测与评估导览](notes/observability-evaluation-landscape.md#任务评估不仅看最终文本) 增加 AWS Quick 与 Kiro 的企业用量统计案例，区分用户采用情况和任务质量。[本期行业动态](INDUSTRY.md#industry-2026-12-06) 收录两篇官方进展。
+
 ## 2026-12-04
 
 - [记忆与上下文导览](notes/memory-context-landscape.md#记忆生命周期保存读取更新删除) 补充企业知识与实时数据的维护方式。[推理与模型服务](resources/inference-and-model-serving.md) 增加共享 KV 缓存的选型要点，行业动态关联 vLLM 与 SGLang。

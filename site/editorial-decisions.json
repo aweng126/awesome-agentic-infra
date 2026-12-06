@@ -1,9 +1,9 @@
 [
   {
     "url": "https://www.langchain.com/blog/evaluating-openwiki-with-wikibench",
-    "fingerprint": "42dad66bc6243c7a89fc9955aa669a626c846c8c73577b93b1c98fbcbec125b2",
+    "fingerprint": "f1d09aebfee2e155e020fb9b9d29869d0d50f0d6a31a46da17f0af4790808f61",
     "status": "skip",
-    "reason": "原文发布于 2026-08-26，本期订阅再次出现。"
+    "reason": "原文仍发布于 2026-08-26，订阅元数据再次变动，未作为近期行业动态收录。"
   },
   {
     "url": "https://www.langchain.com/blog/langsmith-alerts",
@@ -106,5 +106,23 @@
     "fingerprint": "53c7a84e04541525b9610dd387e9722a48be4809c8ec325e760e1eeb17003a75",
     "status": "skip",
     "reason": "已收录 0.29.4 稳定版的调度变化，本期优先核对正式版本，暂不单独收录此前的预览构建。"
+  },
+  {
+    "url": "https://www.langchain.com/blog/goal-oriented-agent-improvement-langsmith-engine",
+    "fingerprint": "8135ea7d8e92658d4421ecb5272d31397f8b41987b2e9f78568c511dcacd0021",
+    "status": "skip",
+    "reason": "复核原文仍发布于 2026-12-03，Goals、发布结果反馈及视频修改回归案例与已收录摘要一致，保持原条目。"
+  },
+  {
+    "url": "https://www.langchain.com/blog/fine-tuning-an-open-model-on-our-docs-agents-traces",
+    "fingerprint": "b4ee1355f2d5cfeee21f1b741fce1939b033a1a5e55ecbb169f08901bfc1081c",
+    "status": "skip",
+    "reason": "原文仍发布于 2026-12-02，留出题、模型得分及线上慢请求数据与已收录内容一致。"
+  },
+  {
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/sdk-typescript-v0.1.45",
+    "fingerprint": "a09149f3775a283663ebe7540d793324e3c30abec3fcad30ecc64b44ed046032",
+    "status": "follow",
+    "reason": "官方发布记录同时列出内置 CLI 0.29.4 与 0.29.3 两种说法，待核对实际发布包版本后再更新对应关系。"
   }
 ]
