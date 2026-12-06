@@ -122,7 +122,37 @@
   {
     "url": "https://github.com/QwenLM/qwen-code/releases/tag/sdk-typescript-v0.1.45",
     "fingerprint": "a09149f3775a283663ebe7540d793324e3c30abec3fcad30ecc64b44ed046032",
+    "status": "skip",
+    "reason": "GitHub 说明混有 CLI 0.29.3 的旧段落；核对 npm 官方 0.1.45 发布包的 SHA-512 完整性、package.json 与 dist/BUNDLED_CLI_VERSION，实际随包 CLI 为 0.29.4，已补入 Qwen Code 资源详情。"
+  },
+  {
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.29.4-nightly.20261206.4ef193f0",
+    "fingerprint": "c12fde9edf768e00600a4916a284f23147381e9729651998cb87b42503ed10fa",
     "status": "follow",
-    "reason": "官方发布记录同时列出内置 CLI 0.29.4 与 0.29.3 两种说法，待核对实际发布包版本后再更新对应关系。"
+    "reason": "已核对官方预发布说明，涉及 Hosted Harness 调度可靠性及会话相关变化；待稳定版发布后确认最终行为与适用版本。"
+  },
+  {
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.7.0-canary.20261206032536-c2dcfe7",
+    "fingerprint": "4e93e28dbb1e8451b470fb2aa48b4f56cf9c5a7d6dc448c8df52b3bf0efbd106",
+    "status": "skip",
+    "reason": "官方标为 Desktop 1.7.0 canary，发布说明仅提供目标版本及构建来源，暂不单独收录。"
+  },
+  {
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.29.4-nightly.20261204.dc0f3308",
+    "fingerprint": "1fc03eff0174b33fde0f580d0a7705ff997ac4e5308ffeb1e8b94f4ff13c56b3",
+    "status": "skip",
+    "reason": "官方标为 0.29.4 nightly，已有 12 月 6 日更新的同线预发布版本待跟进，优先核验后续稳定版。"
+  },
+  {
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.6.1-canary.20261204032434-3f47582",
+    "fingerprint": "79f77cc6594124302c0a50d81d681164114d620f5193f64470b70d5e267ac1f7",
+    "status": "skip",
+    "reason": "官方标为 Desktop 1.6.1 canary，发布说明仅提供目标版本及构建来源，暂不单独收录。"
+  },
+  {
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/%40moonshot-ai%2Fkimi-code%402.9.1-canary.20261204020453-af18509",
+    "fingerprint": "3583f3593f2eaf61858f83d30d7ab1ddd109dae9c0e286dd6da311ff8a412513",
+    "status": "follow",
+    "reason": "已核对官方 CLI 2.9.1 canary 说明，包含退出时停止后台命令和 MCP 服务等生命周期变化；待稳定版确认最终行为及适用范围。"
   }
 ]

@@ -2,6 +2,12 @@
 
 从官方项目、工程博客与研究资料中筛选值得关注的 Agent 基础设施进展。日期分为原文发布日期和本站核验收录日期；文章中的产品声明与观点不等同于本站的独立测评。候选信息源的更新日期不直接作为原文发布日期。
 
+## 2026-12-07
+
+- [LangSmith Tool Gateway 进入公开 Beta](https://www.langchain.com/blog/langsmith-tool-gateway) · 2026-11-19 · [工具与协议](resources/tools-and-protocols.md) — 在 Agent 和 MCP 服务之间增加统一的工具接入层，集中管理账号、调用权限及工具调用记录。官方文档区分供 Agent 发现的工具集合与实际调用的授权策略，并支持敏感操作的人工确认；工具调用追踪需要启用，组织审计日志另有套餐要求。
+- [Kimi Code CLI 2.7.0 新增原生 Amazon Bedrock 模型接入](https://aws.amazon.com/blogs/machine-learning/use-kimi-code-cli-with-models-on-amazon-bedrock/) · 2026-11-19 · [运行时与编排](resources/runtime-and-orchestration.md) — AWS 介绍新版 CLI 可以复用已有 AWS 身份与短期凭证，而不必另行管理 Bedrock API Key。实际调用仍取决于 IAM 授权、地域、模型与网络可用性；这是本地 Harness 接入托管模型服务的方案，并非将执行环境迁移到云端。
+  - [Kimi Code CLI](resources/items/kimi-code.md)
+
 ## 2026-12-06
 
 - [Claude Code 2.1.337 修复会话分支与恢复中的重复执行问题](https://github.com/anthropics/claude-code/releases/tag/v2.1.337) · 2026-12-04 · [运行时与编排](resources/runtime-and-orchestration.md) — 在仍处于打开状态的会话上创建分支后，仅作用于该会话的周期任务可能执行两次，本版修复了这一问题。云端和自托管会话也修复了重启后误报工作流丢失的情况，已完成的子 Agent 无需因此重新运行。
