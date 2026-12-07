@@ -10,6 +10,8 @@
 
 协议兼容不等于工具调用已获授权。应用仍需按实际用户和业务场景管理账号、工具范围、必要的人工确认及访问隔离。规范条目用于理解接口定义；结构化能力证据只记录在具体项目条目上。
 
+例如 [LangSmith Tool Gateway](https://docs.langchain.com/langsmith/tool-gateway)（Beta）将多个 MCP 服务的工具组合成供 Agent 发现的集合，并在网关层管理身份、授权策略和人工确认。工具集合决定客户端可见的范围，但授权仍需检查调用者权限与策略。选型时应区分这类工具治理层、MCP 协议本身及[模型访问层](inference-and-model-serving.md)，并核对预览功能的套餐和部署条件。
+
 <!-- resources:start -->
 
 ## Projects & Platforms

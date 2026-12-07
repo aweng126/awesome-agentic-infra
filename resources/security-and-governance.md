@@ -11,6 +11,8 @@
 
 安全设计需要结合多层控制，特别是最小权限、敏感操作人工审批、身份验证、隔离执行与审计；不能只依赖模型自行判断是否有权执行一项操作。
 
+托管工具接入层的实践例子见 [LangSmith Tool Gateway](https://docs.langchain.com/langsmith/tool-gateway)：工具可见范围、身份与每次请求的授权需要分别管理；调用记录可辅助复核，但观测不等同于允许或拒绝的控制。网关只负责其承接的调用，服务端依然需要执行自身的访问控制。
+
 <!-- resources:start -->
 
 ## Projects & Platforms

@@ -2,6 +2,11 @@
 
 按日期记录新增资源、内容更新与站点改进，最新记录在前。点击条目链接可直接阅读相关内容。
 
+## 2026-12-07
+
+- [Qwen Code](resources/items/qwen-code.md) 核对 TypeScript SDK 0.1.45 的 npm 发布包，确认内置 CLI 0.29.4；[Kimi Code CLI](resources/items/kimi-code.md) 补充原生 Bedrock 模型接入的版本与适用边界。
+- [工具与协议](resources/tools-and-protocols.md)与[安全与治理](resources/security-and-governance.md)增加 LangSmith Tool Gateway Beta 案例，区分工具发现、调用授权与观测；[本期行业动态](INDUSTRY.md#industry-2026-12-07)收录两条官方进展。
+
 ## 2026-12-06
 
 - [Claude Agent SDK](resources/items/claude-agent-sdk.md) 补充 Claude Code 2.1.337 的会话分支与重启恢复修复，提示检查实际执行版本。
