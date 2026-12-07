@@ -303,7 +303,9 @@
     "referencedBy": [],
     "firstSeenAt": "2026-12-03T14:43:24.819Z",
     "changedAt": "2026-12-03T14:43:24.819Z",
-    "fingerprint": "bf704ed2c6bb4d31246ba8a63c2b44a63685d703aa78fc5e8e9e9090b6d953d5"
+    "fingerprint": "bf704ed2c6bb4d31246ba8a63c2b44a63685d703aa78fc5e8e9e9090b6d953d5",
+    "publishedEdition": "2026-12-07",
+    "publishedFingerprint": "bf704ed2c6bb4d31246ba8a63c2b44a63685d703aa78fc5e8e9e9090b6d953d5"
   },
   {
     "title": "Post-quantum cryptography is still safe",
@@ -486,6 +488,22 @@
     "changedAt": "2026-12-05T08:59:54.861Z",
     "fingerprint": "38de8b754bd7c4f879929298255b588c03049900bd6ca402072a9d2aafc99897",
     "publishedFingerprint": "38de8b754bd7c4f879929298255b588c03049900bd6ca402072a9d2aafc99897"
+  },
+  {
+    "title": "Kimi Code CLI 2.10.0-canary.20261207020301-c2dcfe7",
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/%40moonshot-ai%2Fkimi-code%402.10.0-canary.20261207020301-c2dcfe7",
+    "date": "2026-12-07T02:19:19.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "kimi-code"
+    ],
+    "resourceHints": [
+      "kimi-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-07T09:47:43.681Z",
+    "changedAt": "2026-12-07T09:47:43.681Z",
+    "fingerprint": "c5e04b6a872b98c9fd4bd8361514ba327f5570b195ce97958c4999a95c0a9dfe"
   },
   {
     "title": "Kimi Code CLI 2.9.0",
@@ -702,6 +720,54 @@
     "fingerprint": "4e93e28dbb1e8451b470fb2aa48b4f56cf9c5a7d6dc448c8df52b3bf0efbd106"
   },
   {
+    "title": "Kimi Code Desktop 1.7.0-canary.20261207032403-c2dcfe7",
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.7.0-canary.20261207032403-c2dcfe7",
+    "date": "2026-12-07T03:41:46.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "kimi-code"
+    ],
+    "resourceHints": [
+      "kimi-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-07T09:47:43.681Z",
+    "changedAt": "2026-12-07T09:47:43.681Z",
+    "fingerprint": "a5dac68a2029b38cd1683b1effb05c33044ca4ea8663a5879970a5869edce29c"
+  },
+  {
+    "title": "Kimi Code Desktop 1.7.0-canary.20261207071641-c2f038c",
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.7.0-canary.20261207071641-c2f038c",
+    "date": "2026-12-07T07:39:54.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "kimi-code"
+    ],
+    "resourceHints": [
+      "kimi-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-07T09:47:43.681Z",
+    "changedAt": "2026-12-07T09:47:43.681Z",
+    "fingerprint": "374866e1f0b0ddcf91b2c7dbe2358f272099f48bd167a81d6ed0d27589e93ade"
+  },
+  {
+    "title": "Qwen Code Desktop v0.29.5",
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/desktop-v0.29.5",
+    "date": "2026-12-06T15:40:03.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "qwen-code"
+    ],
+    "resourceHints": [
+      "qwen-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-07T09:47:43.681Z",
+    "changedAt": "2026-12-07T09:47:43.681Z",
+    "fingerprint": "510f65c36462642698b0dcd7e6b56cb5a3471e3cc56867327636336f06aca399"
+  },
+  {
     "title": "SDK TypeScript Release v0.1.43",
     "url": "https://github.com/QwenLM/qwen-code/releases/tag/sdk-typescript-v0.1.43",
     "date": "2026-12-02T08:13:35.000Z",
@@ -746,10 +812,28 @@
     "resourceHints": [
       "qwen-code"
     ],
-    "referencedBy": [],
+    "referencedBy": [
+      "qwen-code"
+    ],
     "firstSeenAt": "2026-12-04T13:32:46.261Z",
     "changedAt": "2026-12-04T13:32:46.261Z",
     "fingerprint": "a09149f3775a283663ebe7540d793324e3c30abec3fcad30ecc64b44ed046032"
+  },
+  {
+    "title": "SDK TypeScript Release v0.1.46",
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/sdk-typescript-v0.1.46",
+    "date": "2026-12-06T15:36:43.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "qwen-code"
+    ],
+    "resourceHints": [
+      "qwen-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-07T09:47:43.681Z",
+    "changedAt": "2026-12-07T09:47:43.681Z",
+    "fingerprint": "ea5d8ba5e75705085eb4751008c3a967be8c02c7a43ea32395c1c81135256644"
   },
   {
     "title": "Release v0.29.0-nightly.20261129.d038c00f",
@@ -934,6 +1018,38 @@
     "fingerprint": "c12fde9edf768e00600a4916a284f23147381e9729651998cb87b42503ed10fa"
   },
   {
+    "title": "Release v0.29.5",
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.29.5",
+    "date": "2026-12-06T15:14:00.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "qwen-code"
+    ],
+    "resourceHints": [
+      "qwen-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-07T09:47:43.681Z",
+    "changedAt": "2026-12-07T09:47:43.681Z",
+    "fingerprint": "2b5aacec4f70d18e2581183e14f9a8fa90fbb254efbfb42cdf715c81ebebf661"
+  },
+  {
+    "title": "Release v0.29.5-nightly.20261206.ca374af9",
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.29.5-nightly.20261206.ca374af9",
+    "date": "2026-12-07T02:50:38.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "qwen-code"
+    ],
+    "resourceHints": [
+      "qwen-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-07T09:47:43.681Z",
+    "changedAt": "2026-12-07T09:47:43.681Z",
+    "fingerprint": "c99aa402b4c06c8232382df0a5730a8464dd895b3e292e99bc7c8bc96c58b1fd"
+  },
+  {
     "title": "Why agent governance starts with observability",
     "url": "https://www.langchain.com/blog/agent-governance-observability",
     "date": "2026-11-20T13:25:09.000Z",
@@ -1035,7 +1151,9 @@
     "referencedBy": [],
     "firstSeenAt": "2026-12-03T14:43:24.819Z",
     "changedAt": "2026-12-03T14:43:24.819Z",
-    "fingerprint": "07a0f62e76c4caa1f7633d9de9d9377a6d620471aa70e5793508854e1f070a77"
+    "fingerprint": "07a0f62e76c4caa1f7633d9de9d9377a6d620471aa70e5793508854e1f070a77",
+    "publishedEdition": "2026-12-07",
+    "publishedFingerprint": "07a0f62e76c4caa1f7633d9de9d9377a6d620471aa70e5793508854e1f070a77"
   },
   {
     "title": "LangChain Raises $300M Series C at $3B Valuation",
@@ -1066,5 +1184,19 @@
     "changedAt": "2026-12-03T14:43:24.819Z",
     "fingerprint": "e8cc1e49ddf38de72f059155583e7058871816ed7a34157ffd3806d7b4241b1a",
     "publishedFingerprint": "e8cc1e49ddf38de72f059155583e7058871816ed7a34157ffd3806d7b4241b1a"
+  },
+  {
+    "title": "The unreasonable effectiveness of ticketing systems for agents",
+    "url": "https://www.langchain.com/blog/unreasonable-effectiveness-of-ticketing-systems-for-agents",
+    "date": "2026-12-06T22:21:11.000Z",
+    "dateKind": "published",
+    "sources": [
+      "langchain-blog"
+    ],
+    "resourceHints": [],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-07T09:47:43.681Z",
+    "changedAt": "2026-12-07T09:47:43.681Z",
+    "fingerprint": "d067a31a6b8645520be377519ba231b36b8e13a7cf18f61c1f7ddd17d20596c1"
   }
 ]
