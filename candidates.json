@@ -1,5 +1,19 @@
 [
   {
+    "title": "Agentic OS: How AWS Quick runs and coordinates agents",
+    "url": "https://aws.amazon.com/blogs/machine-learning/agentic-os-how-aws-quick-runs-and-coordinates-agents/",
+    "date": "2026-12-07T16:13:29.000Z",
+    "dateKind": "published",
+    "sources": [
+      "aws-ai"
+    ],
+    "resourceHints": [],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-08T11:51:24.658Z",
+    "changedAt": "2026-12-08T11:51:24.658Z",
+    "fingerprint": "1778681a87f18c425f5c8fbd63754f5e75234e04618af1f9705c44588ca59528"
+  },
+  {
     "title": "Amazon Bedrock AgentCore harness adds Strands harness defaults, built-in tools, and lifecycle hooks",
     "url": "https://aws.amazon.com/blogs/machine-learning/amazon-bedrock-agentcore-harness-adds-strands-harness-defaults-built-in-tools-and-lifecycle-hooks/",
     "date": "2026-11-19T20:01:06.000Z",
@@ -76,6 +90,62 @@
     "fingerprint": "4fc97ddfbe0a9023b8f0018d472aafb1c783b76d0bdfb5c53b230aaf13ca8b7f"
   },
   {
+    "title": "Best practices for reducing image summarization costs with prompt engineering strategies",
+    "url": "https://aws.amazon.com/blogs/machine-learning/best-practices-for-reducing-image-summarization-costs-with-prompt-engineering-strategies/",
+    "date": "2026-12-07T16:20:50.000Z",
+    "dateKind": "published",
+    "sources": [
+      "aws-ai"
+    ],
+    "resourceHints": [],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-08T11:51:24.658Z",
+    "changedAt": "2026-12-08T11:51:24.658Z",
+    "fingerprint": "d717c67b04e52fdff072a16e1f44a28b2604f91efaf1c498d352ee162ac16b08"
+  },
+  {
+    "title": "Bring dashboards, datasets, and agents into one AWS Quick conversation",
+    "url": "https://aws.amazon.com/blogs/machine-learning/bring-dashboards-datasets-and-agents-into-one-aws-quick-conversation/",
+    "date": "2026-12-07T16:24:34.000Z",
+    "dateKind": "published",
+    "sources": [
+      "aws-ai"
+    ],
+    "resourceHints": [],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-08T11:51:24.658Z",
+    "changedAt": "2026-12-08T11:51:24.658Z",
+    "fingerprint": "d2497574541a5ba1c2efb43153145e6cc252a8d523591f779b87ec6073a56977"
+  },
+  {
+    "title": "Build a governed generative AI inference solution on Amazon Bedrock",
+    "url": "https://aws.amazon.com/blogs/machine-learning/build-a-governed-generative-ai-inference-solution-on-amazon-bedrock/",
+    "date": "2026-12-07T16:10:22.000Z",
+    "dateKind": "published",
+    "sources": [
+      "aws-ai"
+    ],
+    "resourceHints": [],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-08T11:51:24.658Z",
+    "changedAt": "2026-12-08T11:51:24.658Z",
+    "fingerprint": "7f1b7dbc2c38fd77b3df3b92e2c86718821891d450563a3414c7c06cb71bd396"
+  },
+  {
+    "title": "Cross-agent semantic memory with Amazon Bedrock AgentCore",
+    "url": "https://aws.amazon.com/blogs/machine-learning/cross-agent-semantic-memory-with-amazon-bedrock-agentcore/",
+    "date": "2026-12-07T16:01:53.000Z",
+    "dateKind": "published",
+    "sources": [
+      "aws-ai"
+    ],
+    "resourceHints": [],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-08T11:51:24.658Z",
+    "changedAt": "2026-12-08T11:51:24.658Z",
+    "fingerprint": "7a71d0aad5b7c493206120a4d86e8227b12fb38671e0d628d9475cdd193ef2d3"
+  },
+  {
     "title": "Cut self-hosted LLM cost and latency with the distributed KV caching agent skill",
     "url": "https://aws.amazon.com/blogs/machine-learning/cut-self-hosted-llm-cost-and-latency-with-the-distributed-kv-caching-agent-skill/",
     "date": "2026-11-21T00:14:26.000Z",
@@ -106,6 +176,104 @@
     "fingerprint": "60492d1b3edb24082454306292aa10106197ab9eb35ae78afcb6497f1abeeb32"
   },
   {
+    "title": "Enforce content safety with guardrails with Policy in Amazon Bedrock AgentCore",
+    "url": "https://aws.amazon.com/blogs/machine-learning/enforce-content-safety-with-guardrails-with-policy-in-amazon-bedrock-agentcore/",
+    "date": "2026-12-07T16:22:10.000Z",
+    "dateKind": "published",
+    "sources": [
+      "aws-ai"
+    ],
+    "resourceHints": [],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-08T11:51:24.658Z",
+    "changedAt": "2026-12-08T11:51:24.658Z",
+    "fingerprint": "ef8d20a747cb1fd7b6c33fd28600d4ad9d0182b1255ebd3867e8c8283c308e62"
+  },
+  {
+    "title": "Foundation first: an agentic approach to foundation model development",
+    "url": "https://aws.amazon.com/blogs/machine-learning/foundation-first-an-agentic-approach-to-foundation-model-development/",
+    "date": "2026-12-07T16:12:16.000Z",
+    "dateKind": "published",
+    "sources": [
+      "aws-ai"
+    ],
+    "resourceHints": [],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-08T11:51:24.658Z",
+    "changedAt": "2026-12-08T11:51:24.658Z",
+    "fingerprint": "4ec43c823d3bb9946127e6eec5f7973683a6a22e707ea5ca1638ece8d1bc455e"
+  },
+  {
+    "title": "Governed AI access to file data with Nasuni and Amazon Bedrock AgentCore",
+    "url": "https://aws.amazon.com/blogs/machine-learning/governed-ai-access-to-file-data-with-nasuni-and-amazon-bedrock-agentcore/",
+    "date": "2026-12-07T16:16:39.000Z",
+    "dateKind": "published",
+    "sources": [
+      "aws-ai"
+    ],
+    "resourceHints": [],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-08T11:51:24.658Z",
+    "changedAt": "2026-12-08T11:51:24.658Z",
+    "fingerprint": "d2998a336e1060b7e1c136c71e799c9d3912db94e5bf22bc3f601e8fe4e87ce5"
+  },
+  {
+    "title": "Governed AI at scale: How CNX built Dwight on Amazon Bedrock",
+    "url": "https://aws.amazon.com/blogs/machine-learning/governed-ai-at-scale-how-cnx-built-dwight-on-amazon-bedrock/",
+    "date": "2026-12-07T16:20:15.000Z",
+    "dateKind": "published",
+    "sources": [
+      "aws-ai"
+    ],
+    "resourceHints": [],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-08T11:51:24.658Z",
+    "changedAt": "2026-12-08T11:51:24.658Z",
+    "fingerprint": "06293b14cf249f39f11c51b59b3b246967c33a647f67b6146257cd49f49bded1"
+  },
+  {
+    "title": "High-performance document and image search using a multi-tiered cache with Amazon Bedrock AgentCore and Amazon ElastiCache",
+    "url": "https://aws.amazon.com/blogs/machine-learning/high-performance-document-and-image-search-using-a-multi-tiered-cache-with-amazon-bedrock-agentcore-and-amazon-elasticache/",
+    "date": "2026-12-07T17:08:31.000Z",
+    "dateKind": "published",
+    "sources": [
+      "aws-ai"
+    ],
+    "resourceHints": [],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-08T11:51:24.658Z",
+    "changedAt": "2026-12-08T11:51:24.658Z",
+    "fingerprint": "491d104dee750c5699ab026d4f2fcab7faae28b190b39a301974a4193822a4f5"
+  },
+  {
+    "title": "How Carbon Arc builds data pipelines in hours with Amazon Bedrock AgentCore",
+    "url": "https://aws.amazon.com/blogs/machine-learning/how-carbon-arc-builds-data-pipelines-in-hours-with-amazon-bedrock-agentcore/",
+    "date": "2026-12-07T16:03:32.000Z",
+    "dateKind": "published",
+    "sources": [
+      "aws-ai"
+    ],
+    "resourceHints": [],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-08T11:51:24.658Z",
+    "changedAt": "2026-12-08T11:51:24.658Z",
+    "fingerprint": "e7feaa7e581c6ca2706bf922b93a4b0928158b9f048f50281933926c022b4a5e"
+  },
+  {
+    "title": "How Commonwealth Bank of Australia built agentic data lineage",
+    "url": "https://aws.amazon.com/blogs/machine-learning/how-commonwealth-bank-of-australia-built-agentic-data-lineage/",
+    "date": "2026-12-07T16:45:13.000Z",
+    "dateKind": "published",
+    "sources": [
+      "aws-ai"
+    ],
+    "resourceHints": [],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-08T11:51:24.658Z",
+    "changedAt": "2026-12-08T11:51:24.658Z",
+    "fingerprint": "3e05568794a1ffe973b77cbf2e60e1677a02cc146eb8f473380b3f2ada8dbac1"
+  },
+  {
     "title": "How Standard Bank Group automates AI risk assessment for generative AI",
     "url": "https://aws.amazon.com/blogs/machine-learning/how-standard-bank-group-automates-ai-risk-assessment-for-generative-ai/",
     "date": "2026-11-20T20:37:31.000Z",
@@ -120,6 +288,20 @@
     "fingerprint": "02a2913b40385619dc69f5d30e33176706d9ca0ff8330ff957d11c7809ab5c29"
   },
   {
+    "title": "How Telia scales team-owned AI agents on Amazon Bedrock AgentCore",
+    "url": "https://aws.amazon.com/blogs/machine-learning/how-telia-scales-team-owned-ai-agents-on-amazon-bedrock-agentcore/",
+    "date": "2026-12-07T16:04:49.000Z",
+    "dateKind": "published",
+    "sources": [
+      "aws-ai"
+    ],
+    "resourceHints": [],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-08T11:51:24.658Z",
+    "changedAt": "2026-12-08T11:51:24.658Z",
+    "fingerprint": "ed4d6535a2ee03b5eb8ecc5ff58701bf1e5f87385b264d034feb52d668de9ef9"
+  },
+  {
     "title": "How the BMW Group governs hundreds of agents across thousands of developers",
     "url": "https://aws.amazon.com/blogs/machine-learning/how-the-bmw-group-governs-hundreds-of-agents-across-thousands-of-developers/",
     "date": "2026-11-19T22:20:23.000Z",
@@ -132,6 +314,20 @@
     "firstSeenAt": "2026-12-03T14:43:24.819Z",
     "changedAt": "2026-12-03T14:43:24.819Z",
     "fingerprint": "7944fde49f7885b0dffba37b894dfc5768f427b00574989e07ca9bcd6ae575ef"
+  },
+  {
+    "title": "How to use prompt caching for LLMs on Amazon SageMaker AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/how-to-use-prompt-caching-for-llms-on-amazon-sagemaker-ai/",
+    "date": "2026-12-07T16:19:03.000Z",
+    "dateKind": "published",
+    "sources": [
+      "aws-ai"
+    ],
+    "resourceHints": [],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-08T11:51:24.658Z",
+    "changedAt": "2026-12-08T11:51:24.658Z",
+    "fingerprint": "030b973ed32fc5375d90658d76b2f424f46dbd3594eeb294850d5aedc167382a"
   },
   {
     "title": "Inside Amazon Connect Talent: The science of structured AI interviews",
@@ -206,6 +402,20 @@
     "fingerprint": "5edb92d86144792df9c088c4c474f456dfb00ee4a3c2956fa8104b9820071e6f"
   },
   {
+    "title": "Introducing training, model deployment, and observability capabilities for SageMaker HyperPod EKS in SageMaker Studio",
+    "url": "https://aws.amazon.com/blogs/machine-learning/introducing-training-model-deployment-and-observability-capabilities-for-sagemaker-hyperpod-eks-in-sagemaker-studio/",
+    "date": "2026-12-07T21:20:42.000Z",
+    "dateKind": "published",
+    "sources": [
+      "aws-ai"
+    ],
+    "resourceHints": [],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-08T11:51:24.658Z",
+    "changedAt": "2026-12-08T11:51:24.658Z",
+    "fingerprint": "4ec627e69fcbd89f8d15a7661747b347998a2802c7851609c1ef2e77071367d2"
+  },
+  {
     "title": "Meta ads is now available in AWS Quick",
     "url": "https://aws.amazon.com/blogs/machine-learning/meta-ads-is-now-available-in-aws-quick/",
     "date": "2026-11-22T01:59:13.000Z",
@@ -218,6 +428,20 @@
     "firstSeenAt": "2026-12-03T14:43:24.819Z",
     "changedAt": "2026-12-03T14:43:24.819Z",
     "fingerprint": "a7318f2419de4dfa5cd5b4b53788ca601a23bb4d1cacafecd22a3d8b84fc73bf"
+  },
+  {
+    "title": "Migrate your Microsoft Copilot agents to AWS Quick",
+    "url": "https://aws.amazon.com/blogs/machine-learning/migrate-your-microsoft-copilot-agents-to-aws-quick/",
+    "date": "2026-12-07T16:24:27.000Z",
+    "dateKind": "published",
+    "sources": [
+      "aws-ai"
+    ],
+    "resourceHints": [],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-08T11:51:24.658Z",
+    "changedAt": "2026-12-08T11:51:24.658Z",
+    "fingerprint": "e6b705da5e0a1bb4bf688ce9e5a858965f40fba13cd8a293ebef3995c2faaa32"
   },
   {
     "title": "Monitor AWS Quick and Kiro usage and adoption across your organization",
@@ -278,6 +502,34 @@
     "fingerprint": "d0652edb71c0728b0cb517695f6d6a9c7799132f5fc1c8a64a6841b682a8d7e9"
   },
   {
+    "title": "Optimize biomedical database agents on AgentCore with reinforcement learning",
+    "url": "https://aws.amazon.com/blogs/machine-learning/optimize-biomedical-database-agents-on-agentcore-with-reinforcement-learning/",
+    "date": "2026-12-07T16:15:32.000Z",
+    "dateKind": "published",
+    "sources": [
+      "aws-ai"
+    ],
+    "resourceHints": [],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-08T11:51:24.658Z",
+    "changedAt": "2026-12-08T11:51:24.658Z",
+    "fingerprint": "4f0237b76cbe1743d7609bd8cdb67252372b91a1f7d1aebea7007857fcd6b9f9"
+  },
+  {
+    "title": "Phoenix AWS Quick User Group gets hands-on with agentic AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/phoenix-aws-quick-user-group-gets-hands-on-with-agentic-ai/",
+    "date": "2026-12-07T16:25:10.000Z",
+    "dateKind": "published",
+    "sources": [
+      "aws-ai"
+    ],
+    "resourceHints": [],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-08T11:51:24.658Z",
+    "changedAt": "2026-12-08T11:51:24.658Z",
+    "fingerprint": "9a64dbe45f64e6f33959f3ad173cd8a44acc5fe21116c2c646f9a0ac63399800"
+  },
+  {
     "title": "Run your whole selling business in AWS Quick",
     "url": "https://aws.amazon.com/blogs/machine-learning/run-your-whole-selling-business-in-aws-quick/",
     "date": "2026-11-19T22:16:22.000Z",
@@ -290,6 +542,34 @@
     "firstSeenAt": "2026-12-03T14:43:24.819Z",
     "changedAt": "2026-12-03T14:43:24.819Z",
     "fingerprint": "be27f5de0b7fe125426b505383ec91291dcb3e888ff0cedcb2ed8c5be18401cc"
+  },
+  {
+    "title": "Scale your existing agent CLI with AWS Batch and Amazon Bedrock",
+    "url": "https://aws.amazon.com/blogs/machine-learning/scale-your-existing-agent-cli-with-aws-batch-and-amazon-bedrock/",
+    "date": "2026-12-07T16:07:56.000Z",
+    "dateKind": "published",
+    "sources": [
+      "aws-ai"
+    ],
+    "resourceHints": [],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-08T11:51:24.658Z",
+    "changedAt": "2026-12-08T11:51:24.658Z",
+    "fingerprint": "1f9ba8a405f124b7f3546bd797a84adcb7c55b64a52bd6a1d797a78244571e3d"
+  },
+  {
+    "title": "Unify multi-service authentication for AI agents with AgentCore Gateway",
+    "url": "https://aws.amazon.com/blogs/machine-learning/unify-multi-service-authentication-for-ai-agents-with-agentcore-gateway/",
+    "date": "2026-12-07T16:54:18.000Z",
+    "dateKind": "published",
+    "sources": [
+      "aws-ai"
+    ],
+    "resourceHints": [],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-08T11:51:24.658Z",
+    "changedAt": "2026-12-08T11:51:24.658Z",
+    "fingerprint": "f6e023add3efe49f7fb53e7b65cddcd015a30028e1ba2a866d97c2aabb4da679"
   },
   {
     "title": "Use Kimi Code CLI with models on Amazon Bedrock",
@@ -490,6 +770,20 @@
     "publishedFingerprint": "38de8b754bd7c4f879929298255b588c03049900bd6ca402072a9d2aafc99897"
   },
   {
+    "title": "v2.1.339",
+    "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.339",
+    "date": "2026-12-07T21:23:46.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "claude-code"
+    ],
+    "resourceHints": [],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-08T11:51:24.658Z",
+    "changedAt": "2026-12-08T11:51:24.658Z",
+    "fingerprint": "ff729b40fc944d709b8cdcb0f6dd4ba080a2bce7b9084c881aebcff186655bc0"
+  },
+  {
     "title": "Kimi Code CLI 2.10.0-canary.20261207020301-c2dcfe7",
     "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/%40moonshot-ai%2Fkimi-code%402.10.0-canary.20261207020301-c2dcfe7",
     "date": "2026-12-07T02:19:19.000Z",
@@ -504,6 +798,22 @@
     "firstSeenAt": "2026-12-07T09:47:43.681Z",
     "changedAt": "2026-12-07T09:47:43.681Z",
     "fingerprint": "c5e04b6a872b98c9fd4bd8361514ba327f5570b195ce97958c4999a95c0a9dfe"
+  },
+  {
+    "title": "Kimi Code CLI 2.10.0-canary.20261208020426-ea66aaf",
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/%40moonshot-ai%2Fkimi-code%402.10.0-canary.20261208020426-ea66aaf",
+    "date": "2026-12-08T02:23:18.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "kimi-code"
+    ],
+    "resourceHints": [
+      "kimi-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-08T11:51:24.658Z",
+    "changedAt": "2026-12-08T11:51:24.658Z",
+    "fingerprint": "1956dc3b7499e48235429b2fa441f61f58e71cb14894952c7339195fbc90c622"
   },
   {
     "title": "Kimi Code CLI 2.9.0",
@@ -524,6 +834,22 @@
     "changedAt": "2026-12-03T14:43:24.819Z",
     "fingerprint": "3bade62e93a726a8345598fafc120208b231722dc68f02e6820f3291c1ab5824",
     "publishedFingerprint": "3bade62e93a726a8345598fafc120208b231722dc68f02e6820f3291c1ab5824"
+  },
+  {
+    "title": "Kimi Code CLI 2.9.1",
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/%40moonshot-ai%2Fkimi-code%402.9.1",
+    "date": "2026-12-07T12:56:23.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "kimi-code"
+    ],
+    "resourceHints": [
+      "kimi-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-08T11:51:24.658Z",
+    "changedAt": "2026-12-08T11:51:24.658Z",
+    "fingerprint": "ca2ad46ded1cb7cd781ab4f7e0c6d971f1ea5fcbf33bbc323dd01c83ac5001a0"
   },
   {
     "title": "Kimi Code CLI 2.9.1-canary.20261204020453-af18509",
@@ -688,6 +1014,22 @@
     "fingerprint": "0cebc89151fa6da5eac962fcb0ea842bd1b216c4455760e09432bb5aba70f510"
   },
   {
+    "title": "Kimi Code Desktop 1.6.1",
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.6.1",
+    "date": "2026-12-07T13:01:56.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "kimi-code"
+    ],
+    "resourceHints": [
+      "kimi-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-08T11:51:24.658Z",
+    "changedAt": "2026-12-08T11:51:24.658Z",
+    "fingerprint": "1356f444ddd4e78781e6205d7f861fee484b15d900ef3d6db30d66d18b521382"
+  },
+  {
     "title": "Kimi Code Desktop 1.6.1-canary.20261204032434-3f47582",
     "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.6.1-canary.20261204032434-3f47582",
     "date": "2026-12-04T03:47:43.000Z",
@@ -752,6 +1094,22 @@
     "fingerprint": "374866e1f0b0ddcf91b2c7dbe2358f272099f48bd167a81d6ed0d27589e93ade"
   },
   {
+    "title": "Kimi Code Desktop 1.7.0-canary.20261208032407-e449759",
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.7.0-canary.20261208032407-e449759",
+    "date": "2026-12-08T03:42:14.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "kimi-code"
+    ],
+    "resourceHints": [
+      "kimi-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-08T11:51:24.658Z",
+    "changedAt": "2026-12-08T11:51:24.658Z",
+    "fingerprint": "1ec61b75f04c0d15fa7910be523039a4a4fec460c6af6c59c69cc9f40602f108"
+  },
+  {
     "title": "Qwen Code Desktop v0.29.5",
     "url": "https://github.com/QwenLM/qwen-code/releases/tag/desktop-v0.29.5",
     "date": "2026-12-06T15:40:03.000Z",
@@ -766,6 +1124,22 @@
     "firstSeenAt": "2026-12-07T09:47:43.681Z",
     "changedAt": "2026-12-07T09:47:43.681Z",
     "fingerprint": "510f65c36462642698b0dcd7e6b56cb5a3471e3cc56867327636336f06aca399"
+  },
+  {
+    "title": "Qwen Code Desktop v0.29.6",
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/desktop-v0.29.6",
+    "date": "2026-12-07T16:51:43.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "qwen-code"
+    ],
+    "resourceHints": [
+      "qwen-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-08T11:51:24.658Z",
+    "changedAt": "2026-12-08T11:51:24.658Z",
+    "fingerprint": "36d471c39359554fe94a343a7032af306505c3cf11b96511f76b94eb5e3f201c"
   },
   {
     "title": "SDK TypeScript Release v0.1.43",
@@ -834,6 +1208,22 @@
     "firstSeenAt": "2026-12-07T09:47:43.681Z",
     "changedAt": "2026-12-07T09:47:43.681Z",
     "fingerprint": "ea5d8ba5e75705085eb4751008c3a967be8c02c7a43ea32395c1c81135256644"
+  },
+  {
+    "title": "SDK TypeScript Release v0.1.47",
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/sdk-typescript-v0.1.47",
+    "date": "2026-12-07T16:47:03.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "qwen-code"
+    ],
+    "resourceHints": [
+      "qwen-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-08T11:51:24.658Z",
+    "changedAt": "2026-12-08T11:51:24.658Z",
+    "fingerprint": "bf5e4e02179484e270a7c329419957639a1a414eaf851ee2f25dad8ccc554a78"
   },
   {
     "title": "Release v0.29.0-nightly.20261129.d038c00f",
@@ -1050,6 +1440,38 @@
     "fingerprint": "c99aa402b4c06c8232382df0a5730a8464dd895b3e292e99bc7c8bc96c58b1fd"
   },
   {
+    "title": "Release v0.29.6",
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.29.6",
+    "date": "2026-12-07T16:15:07.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "qwen-code"
+    ],
+    "resourceHints": [
+      "qwen-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-08T11:51:24.658Z",
+    "changedAt": "2026-12-08T11:51:24.658Z",
+    "fingerprint": "e1cc578f09f3c99429505d890c5ccd2ad65cacc3cfb431971154c1c374c1a140"
+  },
+  {
+    "title": "Release v0.29.6-nightly.20261207.38f7c8bf",
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.29.6-nightly.20261207.38f7c8bf",
+    "date": "2026-12-07T22:30:41.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "qwen-code"
+    ],
+    "resourceHints": [
+      "qwen-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-08T11:51:24.658Z",
+    "changedAt": "2026-12-08T11:51:24.658Z",
+    "fingerprint": "09233f94d66a6312d36f1892efe25ddad1a3f4e8b8ff672ccc302afd42899ede"
+  },
+  {
     "title": "Why agent governance starts with observability",
     "url": "https://www.langchain.com/blog/agent-governance-observability",
     "date": "2026-11-20T13:25:09.000Z",
@@ -1188,7 +1610,7 @@
   {
     "title": "The unreasonable effectiveness of ticketing systems for agents",
     "url": "https://www.langchain.com/blog/unreasonable-effectiveness-of-ticketing-systems-for-agents",
-    "date": "2026-12-06T22:21:11.000Z",
+    "date": "2026-12-07T12:25:44.000Z",
     "dateKind": "published",
     "sources": [
       "langchain-blog"
@@ -1196,7 +1618,7 @@
     "resourceHints": [],
     "referencedBy": [],
     "firstSeenAt": "2026-12-07T09:47:43.681Z",
-    "changedAt": "2026-12-07T09:47:43.681Z",
-    "fingerprint": "d067a31a6b8645520be377519ba231b36b8e13a7cf18f61c1f7ddd17d20596c1"
+    "changedAt": "2026-12-08T11:51:24.658Z",
+    "fingerprint": "f84d811b278192016d786c2a89cb1c2c37c9adf47eb3778dd2a33971cbb54496"
   }
 ]
