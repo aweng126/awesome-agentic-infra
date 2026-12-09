@@ -162,6 +162,20 @@
     "publishedFingerprint": "4a0f0a81536a231fbc9699d7cc731ed002cfe2e38aca0315891fdcd193993f6d"
   },
   {
+    "title": "Deploy AI agents with layered, policy-governed isolation using Strands Box on Amazon Bedrock AgentCore runtime",
+    "url": "https://aws.amazon.com/blogs/machine-learning/deploy-ai-agents-with-layered-policy-governed-isolation-using-strands-box-on-amazon-bedrock-agentcore-runtime/",
+    "date": "2026-12-08T19:17:05.000Z",
+    "dateKind": "published",
+    "sources": [
+      "aws-ai"
+    ],
+    "resourceHints": [],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-09T12:43:55.607Z",
+    "changedAt": "2026-12-09T12:43:55.607Z",
+    "fingerprint": "56ab0ba058c69aba089081246aea79cdea43daadc015c3ecf7067f9587978853"
+  },
+  {
     "title": "Enable AI agents to pay for AWS Marketplace x402 products with Amazon Bedrock AgentCore payments",
     "url": "https://aws.amazon.com/blogs/machine-learning/enable-ai-agents-to-pay-for-aws-marketplace-x402-products-with-amazon-bedrock-agentcore-payments/",
     "date": "2026-11-19T23:02:16.000Z",
@@ -202,6 +216,20 @@
     "firstSeenAt": "2026-12-08T11:51:24.658Z",
     "changedAt": "2026-12-08T11:51:24.658Z",
     "fingerprint": "4ec43c823d3bb9946127e6eec5f7973683a6a22e707ea5ca1638ece8d1bc455e"
+  },
+  {
+    "title": "Get transcripts in seconds with the new Amazon Transcribe synchronous API",
+    "url": "https://aws.amazon.com/blogs/machine-learning/get-transcripts-in-seconds-with-the-new-amazon-transcribe-synchronous-api/",
+    "date": "2026-12-08T21:31:51.000Z",
+    "dateKind": "published",
+    "sources": [
+      "aws-ai"
+    ],
+    "resourceHints": [],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-09T12:43:55.607Z",
+    "changedAt": "2026-12-09T12:43:55.607Z",
+    "fingerprint": "41a73303d5d6b633d289a5b8adb00031eee205e8ac378221775c60e0b0f596c7"
   },
   {
     "title": "Governed AI access to file data with Nasuni and Amazon Bedrock AgentCore",
@@ -258,6 +286,20 @@
     "firstSeenAt": "2026-12-08T11:51:24.658Z",
     "changedAt": "2026-12-08T11:51:24.658Z",
     "fingerprint": "e7feaa7e581c6ca2706bf922b93a4b0928158b9f048f50281933926c022b4a5e"
+  },
+  {
+    "title": "How CentralSquare builds and tests software with AI-driven development",
+    "url": "https://aws.amazon.com/blogs/machine-learning/how-centralsquare-builds-and-tests-software-with-ai-driven-development/",
+    "date": "2026-12-08T19:52:51.000Z",
+    "dateKind": "published",
+    "sources": [
+      "aws-ai"
+    ],
+    "resourceHints": [],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-09T12:43:55.607Z",
+    "changedAt": "2026-12-09T12:43:55.607Z",
+    "fingerprint": "bd6ba9b6cec797106985b126316d2a209c026d88216c3e6a5f8e8ff6db54306d"
   },
   {
     "title": "How Commonwealth Bank of Australia built agentic data lineage",
@@ -488,6 +530,20 @@
     "fingerprint": "fc49cb1028f0cec159c92f97c6979dc005dcd4ac6de42cb1e748b9f4768cc821"
   },
   {
+    "title": "Odyssey’s path to real-time world model inference on Amazon EC2 P6-B200",
+    "url": "https://aws.amazon.com/blogs/machine-learning/odysseys-path-to-real-time-world-model-inference-on-amazon-ec2-p6-b200/",
+    "date": "2026-12-08T21:36:23.000Z",
+    "dateKind": "published",
+    "sources": [
+      "aws-ai"
+    ],
+    "resourceHints": [],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-09T12:43:55.607Z",
+    "changedAt": "2026-12-09T12:43:55.607Z",
+    "fingerprint": "1b8ebb4e6eff9ce487e81013c2f615c052ee7ec6946f917fbbb1a294beea8469"
+  },
+  {
     "title": "Optimize AI economics on Amazon Bedrock with Accenture’s sequenced approach",
     "url": "https://aws.amazon.com/blogs/machine-learning/optimize-ai-economics-on-amazon-bedrock-with-accentures-sequenced-approach/",
     "date": "2026-11-19T18:48:55.000Z",
@@ -586,6 +642,20 @@
     "fingerprint": "bf704ed2c6bb4d31246ba8a63c2b44a63685d703aa78fc5e8e9e9090b6d953d5",
     "publishedEdition": "2026-12-07",
     "publishedFingerprint": "bf704ed2c6bb4d31246ba8a63c2b44a63685d703aa78fc5e8e9e9090b6d953d5"
+  },
+  {
+    "title": "Making sites using Cloudflare easier to find",
+    "url": "https://blog.cloudflare.com/ai-discovery/",
+    "date": "2026-12-08T19:06:08.000Z",
+    "dateKind": "published",
+    "sources": [
+      "cloudflare-ai"
+    ],
+    "resourceHints": [],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-09T12:43:55.607Z",
+    "changedAt": "2026-12-09T12:43:55.607Z",
+    "fingerprint": "f766f61554426b4dce5fd44df7493c5bb2e19087e295add3e9bdc7d8e824d74e"
   },
   {
     "title": "Post-quantum cryptography is still safe",
@@ -784,6 +854,20 @@
     "fingerprint": "ff729b40fc944d709b8cdcb0f6dd4ba080a2bce7b9084c881aebcff186655bc0"
   },
   {
+    "title": "v2.1.340",
+    "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.340",
+    "date": "2026-12-08T22:05:51.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "claude-code"
+    ],
+    "resourceHints": [],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-09T12:43:55.607Z",
+    "changedAt": "2026-12-09T12:43:55.607Z",
+    "fingerprint": "adfc595cfbf1b939c98320ab90277e1b243605feb14db4407a003f5aceaa9fca"
+  },
+  {
     "title": "Kimi Code CLI 2.10.0-canary.20261207020301-c2dcfe7",
     "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/%40moonshot-ai%2Fkimi-code%402.10.0-canary.20261207020301-c2dcfe7",
     "date": "2026-12-07T02:19:19.000Z",
@@ -814,6 +898,22 @@
     "firstSeenAt": "2026-12-08T11:51:24.658Z",
     "changedAt": "2026-12-08T11:51:24.658Z",
     "fingerprint": "1956dc3b7499e48235429b2fa441f61f58e71cb14894952c7339195fbc90c622"
+  },
+  {
+    "title": "Kimi Code CLI 2.10.0-canary.20261209020254-06b2ad6",
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/%40moonshot-ai%2Fkimi-code%402.10.0-canary.20261209020254-06b2ad6",
+    "date": "2026-12-09T02:18:51.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "kimi-code"
+    ],
+    "resourceHints": [
+      "kimi-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-09T12:43:55.607Z",
+    "changedAt": "2026-12-09T12:43:55.607Z",
+    "fingerprint": "af608419d6aab82d3902b857b969c5489d603040d7de44ac5e486eb83ef7e2cb"
   },
   {
     "title": "Kimi Code CLI 2.9.0",
@@ -1110,6 +1210,150 @@
     "fingerprint": "1ec61b75f04c0d15fa7910be523039a4a4fec460c6af6c59c69cc9f40602f108"
   },
   {
+    "title": "Kimi Code Desktop 1.7.0-canary.20261209041024-33eaa67",
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.7.0-canary.20261209041024-33eaa67",
+    "date": "2026-12-09T04:29:48.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "kimi-code"
+    ],
+    "resourceHints": [
+      "kimi-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-09T12:43:55.607Z",
+    "changedAt": "2026-12-09T12:43:55.607Z",
+    "fingerprint": "647230b76ecf466262ba347d0eb4d2973e20c5f852cdb8b666634057ae05e8a7"
+  },
+  {
+    "title": "Kimi Code Desktop 1.7.0-canary.20261209053221-01c673b",
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.7.0-canary.20261209053221-01c673b",
+    "date": "2026-12-09T05:55:05.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "kimi-code"
+    ],
+    "resourceHints": [
+      "kimi-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-09T12:43:55.607Z",
+    "changedAt": "2026-12-09T12:43:55.607Z",
+    "fingerprint": "8c6408d4b487f5051d5a599a98c5636747cfc4a7a92a6ec322373bbca06f55eb"
+  },
+  {
+    "title": "Kimi Code Desktop 1.7.0-canary.20261209053441-22052ec",
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.7.0-canary.20261209053441-22052ec",
+    "date": "2026-12-09T05:54:28.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "kimi-code"
+    ],
+    "resourceHints": [
+      "kimi-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-09T12:43:55.607Z",
+    "changedAt": "2026-12-09T12:43:55.607Z",
+    "fingerprint": "1d03157ab855562277dbb509ab4bf3b82c7f3db84b7516023f8ee2aec93c55fc"
+  },
+  {
+    "title": "Kimi Code Desktop 1.7.0-canary.20261209060000-6a0e400",
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.7.0-canary.20261209060000-6a0e400",
+    "date": "2026-12-09T06:20:25.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "kimi-code"
+    ],
+    "resourceHints": [
+      "kimi-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-09T12:43:55.607Z",
+    "changedAt": "2026-12-09T12:43:55.607Z",
+    "fingerprint": "6a818681d2a03d4d9355a8ac93d1d83137a2b8795f116cb7c858dce77fec8a41"
+  },
+  {
+    "title": "Kimi Code Desktop 1.7.0-canary.20261209090000-6a0e400",
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.7.0-canary.20261209090000-6a0e400",
+    "date": "2026-12-09T09:20:39.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "kimi-code"
+    ],
+    "resourceHints": [
+      "kimi-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-09T12:43:55.607Z",
+    "changedAt": "2026-12-09T12:43:55.607Z",
+    "fingerprint": "f7ce341027c4c90dff43ae8b3bc7d77c976d27b4f4f5aed1c79fabf1fe071c1e"
+  },
+  {
+    "title": "Kimi Code Desktop 1.7.0-canary.20261209090341-e0ffd17",
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.7.0-canary.20261209090341-e0ffd17",
+    "date": "2026-12-09T09:24:05.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "kimi-code"
+    ],
+    "resourceHints": [
+      "kimi-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-09T12:43:55.607Z",
+    "changedAt": "2026-12-09T12:43:55.607Z",
+    "fingerprint": "fcc6323e55df02006e469863bc8c77bbd7a22562034deae83127e0ddad14fc0d"
+  },
+  {
+    "title": "Kimi Code Desktop 1.7.0-canary.20261209092054-54e69f1",
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.7.0-canary.20261209092054-54e69f1",
+    "date": "2026-12-09T09:39:59.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "kimi-code"
+    ],
+    "resourceHints": [
+      "kimi-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-09T12:43:55.607Z",
+    "changedAt": "2026-12-09T12:43:55.607Z",
+    "fingerprint": "8a69682a41370dc70c72b9375d04f7f2d03fbaf2d08ec06d048b353558b9d695"
+  },
+  {
+    "title": "Kimi Code Desktop 1.7.0-canary.20261209095648-5113da7",
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.7.0-canary.20261209095648-5113da7",
+    "date": "2026-12-09T10:16:52.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "kimi-code"
+    ],
+    "resourceHints": [
+      "kimi-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-09T12:43:55.607Z",
+    "changedAt": "2026-12-09T12:43:55.607Z",
+    "fingerprint": "e35d4d24021824d1329d40584f7223f6dac0ecb2cff82a62e6d80d9b60eea84a"
+  },
+  {
+    "title": "Kimi Code Desktop 1.7.0-canary.20261209112601-d22f542",
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.7.0-canary.20261209112601-d22f542",
+    "date": "2026-12-09T11:44:54.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "kimi-code"
+    ],
+    "resourceHints": [
+      "kimi-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-09T12:43:55.607Z",
+    "changedAt": "2026-12-09T12:43:55.607Z",
+    "fingerprint": "dcea7ba07ba9639e65aa65e014f1fa405fc6995abb75d021c8624d2f6b625843"
+  },
+  {
     "title": "Qwen Code Desktop v0.29.5",
     "url": "https://github.com/QwenLM/qwen-code/releases/tag/desktop-v0.29.5",
     "date": "2026-12-06T15:40:03.000Z",
@@ -1224,6 +1468,22 @@
     "firstSeenAt": "2026-12-08T11:51:24.658Z",
     "changedAt": "2026-12-08T11:51:24.658Z",
     "fingerprint": "bf5e4e02179484e270a7c329419957639a1a414eaf851ee2f25dad8ccc554a78"
+  },
+  {
+    "title": "SDK TypeScript Release v0.1.48",
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/sdk-typescript-v0.1.48",
+    "date": "2026-12-08T17:29:27.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "qwen-code"
+    ],
+    "resourceHints": [
+      "qwen-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-09T12:43:55.607Z",
+    "changedAt": "2026-12-09T12:43:55.607Z",
+    "fingerprint": "e9b2dd0cb523b9ec1ddcb381ecd45a2d01f690baedfbc14da0d55f33c4051465"
   },
   {
     "title": "Release v0.29.0-nightly.20261129.d038c00f",
@@ -1472,6 +1732,54 @@
     "fingerprint": "09233f94d66a6312d36f1892efe25ddad1a3f4e8b8ff672ccc302afd42899ede"
   },
   {
+    "title": "Release v0.29.6-nightly.20261208.833e2a4b",
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.29.6-nightly.20261208.833e2a4b",
+    "date": "2026-12-08T22:29:58.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "qwen-code"
+    ],
+    "resourceHints": [
+      "qwen-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-09T12:43:55.607Z",
+    "changedAt": "2026-12-09T12:43:55.607Z",
+    "fingerprint": "4a123cfae0e2f94345fc5cf2aee2a9983bc27f0cce6ef48202c4265d4bdae575"
+  },
+  {
+    "title": "Release v0.29.7",
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.29.7",
+    "date": "2026-12-08T16:53:02.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "qwen-code"
+    ],
+    "resourceHints": [
+      "qwen-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-09T12:43:55.607Z",
+    "changedAt": "2026-12-09T12:43:55.607Z",
+    "fingerprint": "ac9c98b1169deb97c1f5ed265c28c6494f73f5bf98cd276db2a0d85ca03ff4fd"
+  },
+  {
+    "title": "Release v0.29.7-preview.0",
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.29.7-preview.0",
+    "date": "2026-12-08T18:27:13.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "qwen-code"
+    ],
+    "resourceHints": [
+      "qwen-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-09T12:43:55.607Z",
+    "changedAt": "2026-12-09T12:43:55.607Z",
+    "fingerprint": "7c46bc3fb7593c5e8c90959a9a2ed5bf2ca435f3b7bc89ef51500305c504d8e0"
+  },
+  {
     "title": "Why agent governance starts with observability",
     "url": "https://www.langchain.com/blog/agent-governance-observability",
     "date": "2026-11-20T13:25:09.000Z",
@@ -1498,6 +1806,34 @@
     "firstSeenAt": "2026-12-03T14:43:24.819Z",
     "changedAt": "2026-12-03T14:43:24.819Z",
     "fingerprint": "cdb5dd2b620e1b29b191a9a12f8d7ccd22e9c7d1f837b080b4da702e8327efac"
+  },
+  {
+    "title": "Building Persistent Agents",
+    "url": "https://www.langchain.com/blog/building-persistent-agents",
+    "date": "2026-12-08T19:24:53.000Z",
+    "dateKind": "published",
+    "sources": [
+      "langchain-blog"
+    ],
+    "resourceHints": [],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-09T12:43:55.607Z",
+    "changedAt": "2026-12-09T12:43:55.607Z",
+    "fingerprint": "57dadcdca9d67ff924e17068be76e6a18e8aaa9da67c537581904185d30dbe3e"
+  },
+  {
+    "title": "The Citizen Evaluator: the missing half of the Citizen Developer",
+    "url": "https://www.langchain.com/blog/citizen-evaluator-developer",
+    "date": "2026-12-09T05:04:01.000Z",
+    "dateKind": "published",
+    "sources": [
+      "langchain-blog"
+    ],
+    "resourceHints": [],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-09T12:43:55.607Z",
+    "changedAt": "2026-12-09T12:43:55.607Z",
+    "fingerprint": "4faa684321bda271c31b6147847ad3485de9f357ac3ae1710a3e9a09c4a8851b"
   },
   {
     "title": "Evaluating OpenWiki with WikiBench",
@@ -1532,7 +1868,7 @@
   {
     "title": "Toward goal-oriented agent improvement with LangSmith Engine",
     "url": "https://www.langchain.com/blog/goal-oriented-agent-improvement-langsmith-engine",
-    "date": "2026-12-04T02:38:29.000Z",
+    "date": "2026-12-08T18:51:20.000Z",
     "dateKind": "published",
     "sources": [
       "langchain-blog"
@@ -1541,8 +1877,8 @@
     "referencedBy": [],
     "publishedEdition": "2026-12-04",
     "firstSeenAt": "2026-12-04T02:08:06.015Z",
-    "changedAt": "2026-12-04T13:32:46.261Z",
-    "fingerprint": "8135ea7d8e92658d4421ecb5272d31397f8b41987b2e9f78568c511dcacd0021",
+    "changedAt": "2026-12-09T12:43:55.607Z",
+    "fingerprint": "6fda45befe914246726de846819e13f5a56638f74e7f53cd0a275e02b175b973",
     "publishedFingerprint": "fb5ddde4effd95a2afe73b26587d25fe3fbf3217ba37c00fe565cbeb1c9d984c"
   },
   {
@@ -1564,17 +1900,17 @@
   {
     "title": "LangSmith Tool Gateway: Secure, governed tool use for agents",
     "url": "https://www.langchain.com/blog/langsmith-tool-gateway",
-    "date": "2026-11-20T18:12:50.000Z",
+    "date": "2026-12-08T18:13:03.000Z",
     "dateKind": "published",
     "sources": [
       "langchain-blog"
     ],
     "resourceHints": [],
     "referencedBy": [],
-    "firstSeenAt": "2026-12-03T14:43:24.819Z",
-    "changedAt": "2026-12-03T14:43:24.819Z",
-    "fingerprint": "07a0f62e76c4caa1f7633d9de9d9377a6d620471aa70e5793508854e1f070a77",
     "publishedEdition": "2026-12-07",
+    "firstSeenAt": "2026-12-03T14:43:24.819Z",
+    "changedAt": "2026-12-09T12:43:55.607Z",
+    "fingerprint": "556b1a7f9bd236520d180bdf4a468054cbbf605b9da3d316e6d7b6a35568c211",
     "publishedFingerprint": "07a0f62e76c4caa1f7633d9de9d9377a6d620471aa70e5793508854e1f070a77"
   },
   {
