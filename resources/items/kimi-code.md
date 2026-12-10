@@ -47,6 +47,8 @@ Kimi Code CLI 在本地仓库中读取和修改代码、执行 Shell 命令，�
 
 会话保存任务上下文，执行循环选择工具、接收结果并继续推理。`kimi web` 启动本地服务，同时提供 REST API 和 WebSocket 事件流，外部程序可以创建或驱动会话；这些接口仍属实验性，应以实际运行版本的 OpenAPI、AsyncAPI 定义为准。[Server API](https://moonshotai.github.io/kimi-code/en/reference/server-api.html)
 
+CLI 2.10.0 移除了全局全文搜索接口 `/api/v1/search` 及相关配置项，并将会话索引改为 Node.js 内置 SQLite 实现；索引不可用时回退至直接读取会话文件。已有客户端若依赖被移除的接口，升级前需核对兼容性。该版本也修复了进程退出后部分 MCP 服务和后台命令未结束的问题。[CLI 2.10.0 发布说明](https://github.com/MoonshotAI/kimi-code/releases/tag/%40moonshot-ai%2Fkimi-code%402.10.0)
+
 ## 使用场景与接入方式
 
 适合本地研发、脚本中的代码分析，以及通过 ACP 将同一执行引擎接入不同编辑器。安装后配置模型凭证，再选择交互、非交互或本地服务入口。旧用户可用 `kimi migrate` 迁移配置、MCP 设置和会话历史，但登录授权需重新完成；模型订阅与 CLI 项目分别管理。[迁移指南](https://moonshotai.github.io/kimi-code/en/guides/migration.html)

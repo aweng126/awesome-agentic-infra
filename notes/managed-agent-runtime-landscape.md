@@ -56,6 +56,7 @@ flowchart TB
 | [OpenAI Agents API](../resources/items/openai-agents-api.md) | OpenAI 托管 Codex Harness；应用提供工具和任务定义 | 可选择托管、自有或无沙箱模式；自有沙箱并不意味着 Harness 服务自托管；[架构说明](https://developers.openai.com/api/docs/guides/agents-api/architecture) |
 | [Claude Managed Agents](../resources/items/claude-managed-agents.md) | Anthropic 提供 Agent 执行系统 | 托管或自有沙箱；另有需要申请的完整服务自托管模式，包含 API、循环和状态；[部署边界](https://platform.claude.com/docs/en/managed-agents/self-hosted) |
 | [阿里云 AgentCore](../resources/items/alibaba-cloud-agentcore.md) | 可配置托管 Harness，也支持高代码与已有 Agent 纳管 | Workspace 管理资源、模型、技能、工具、团队与身份；不同接入方式的职责需分别确认 |
+| [LangSmith Managed Agents](https://www.langchain.com/blog/langsmith-managed-agents) | 组合 Deep Agents Harness 与 LangSmith Agent Server | 官方提供 LangSmith Cloud、BYOC 与自托管方案，内置持久线程、触发器及记忆；需按部署方式核对职责与数据位置 |
 
 **自有执行环境不等于自托管 Agent 服务。** 例如，模型与工具循环和会话存储可以仍在托管服务端，只有文件处理或命令执行发生在使用方控制的沙箱。要确认实际数据边界，需要分别审查 Agent loop、模型请求、工具调用、记忆存储、事件与日志、文件产物的处理位置。
 
@@ -72,6 +73,8 @@ flowchart TB
 | 长期记忆 | 保存跨任务需要复用的信息 | 谁能读取、如何更新、删除和迁移？ |
 
 托管会话通常只是这些能力的一部分。以 AWS AgentCore Runtime 为例，V2 平台启动快照与应用版本、会话持久化卷分别管理；Foundry Hosted Agents 的 State Store 需要应用或框架显式保存状态，而不是自动代替 Conversation。详见 [AWS 平台版本](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-how-it-works.html) 和 [Foundry 状态存储](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/agent-state-store)。
+
+LangChain 在 [Building Persistent Agents](https://www.langchain.com/blog/building-persistent-agents) 中将跨多次运行的目标、事件唤醒、反馈改进与跨端协作归纳为持续型 Agent 的特征。针对这类系统，验收需覆盖等待期间的状态、恢复后的责任归属、人工交接和权限约束，并明确目标达成的可测量条件。该分类来自厂商的工程观点，可作为评估维度。
 
 ## 上线选型与验收问题
 

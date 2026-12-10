@@ -190,5 +190,107 @@
     "fingerprint": "ea5d8ba5e75705085eb4751008c3a967be8c02c7a43ea32395c1c81135256644",
     "status": "skip",
     "reason": "GitHub 说明同时列出 CLI 0.29.5、0.29.4、0.29.3；核对 npm 官方 0.1.46 包的 SHA-512 完整性、package.json 和 dist/BUNDLED_CLI_VERSION，确认内置 CLI 为 0.29.5，已补入资源详情。"
+  },
+  {
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/%40moonshot-ai%2Fkimi-code%402.10.0-canary.20261208020426-ea66aaf",
+    "fingerprint": "1956dc3b7499e48235429b2fa441f61f58e71cb14894952c7339195fbc90c622",
+    "status": "skip",
+    "reason": "对应 Desktop 1.7.0 或 CLI 2.10.0 稳定版已发布，本批优先核对稳定版本，不单独收录此前的预览构建。"
+  },
+  {
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/%40moonshot-ai%2Fkimi-code%402.10.0-canary.20261209020254-06b2ad6",
+    "fingerprint": "af608419d6aab82d3902b857b969c5489d603040d7de44ac5e486eb83ef7e2cb",
+    "status": "skip",
+    "reason": "对应 Desktop 1.7.0 或 CLI 2.10.0 稳定版已发布，本批优先核对稳定版本，不单独收录此前的预览构建。"
+  },
+  {
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/%40moonshot-ai%2Fkimi-code%402.10.0-canary.20261210020118-25a619c",
+    "fingerprint": "490b038833aeb2032949375bf4ab008bdef625425b5ba398ac0b0914d60304e7",
+    "status": "skip",
+    "reason": "对应 Desktop 1.7.0 或 CLI 2.10.0 稳定版已发布，本批优先核对稳定版本，不单独收录此前的预览构建。"
+  },
+  {
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.7.0-canary.20261208032407-e449759",
+    "fingerprint": "1ec61b75f04c0d15fa7910be523039a4a4fec460c6af6c59c69cc9f40602f108",
+    "status": "skip",
+    "reason": "对应 Desktop 1.7.0 或 CLI 2.10.0 稳定版已发布，本批优先核对稳定版本，不单独收录此前的预览构建。"
+  },
+  {
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.7.0-canary.20261209041024-33eaa67",
+    "fingerprint": "647230b76ecf466262ba347d0eb4d2973e20c5f852cdb8b666634057ae05e8a7",
+    "status": "skip",
+    "reason": "对应 Desktop 1.7.0 或 CLI 2.10.0 稳定版已发布，本批优先核对稳定版本，不单独收录此前的预览构建。"
+  },
+  {
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.7.0-canary.20261209053221-01c673b",
+    "fingerprint": "8c6408d4b487f5051d5a599a98c5636747cfc4a7a92a6ec322373bbca06f55eb",
+    "status": "skip",
+    "reason": "对应 Desktop 1.7.0 或 CLI 2.10.0 稳定版已发布，本批优先核对稳定版本，不单独收录此前的预览构建。"
+  },
+  {
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.7.0-canary.20261209053441-22052ec",
+    "fingerprint": "1d03157ab855562277dbb509ab4bf3b82c7f3db84b7516023f8ee2aec93c55fc",
+    "status": "skip",
+    "reason": "对应 Desktop 1.7.0 或 CLI 2.10.0 稳定版已发布，本批优先核对稳定版本，不单独收录此前的预览构建。"
+  },
+  {
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.7.0-canary.20261209060000-6a0e400",
+    "fingerprint": "6a818681d2a03d4d9355a8ac93d1d83137a2b8795f116cb7c858dce77fec8a41",
+    "status": "skip",
+    "reason": "对应 Desktop 1.7.0 或 CLI 2.10.0 稳定版已发布，本批优先核对稳定版本，不单独收录此前的预览构建。"
+  },
+  {
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.7.0-canary.20261209090000-6a0e400",
+    "fingerprint": "f7ce341027c4c90dff43ae8b3bc7d77c976d27b4f4f5aed1c79fabf1fe071c1e",
+    "status": "skip",
+    "reason": "对应 Desktop 1.7.0 或 CLI 2.10.0 稳定版已发布，本批优先核对稳定版本，不单独收录此前的预览构建。"
+  },
+  {
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.7.0-canary.20261209090341-e0ffd17",
+    "fingerprint": "fcc6323e55df02006e469863bc8c77bbd7a22562034deae83127e0ddad14fc0d",
+    "status": "skip",
+    "reason": "对应 Desktop 1.7.0 或 CLI 2.10.0 稳定版已发布，本批优先核对稳定版本，不单独收录此前的预览构建。"
+  },
+  {
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.7.0-canary.20261209092054-54e69f1",
+    "fingerprint": "8a69682a41370dc70c72b9375d04f7f2d03fbaf2d08ec06d048b353558b9d695",
+    "status": "skip",
+    "reason": "对应 Desktop 1.7.0 或 CLI 2.10.0 稳定版已发布，本批优先核对稳定版本，不单独收录此前的预览构建。"
+  },
+  {
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.7.0-canary.20261209095648-5113da7",
+    "fingerprint": "e35d4d24021824d1329d40584f7223f6dac0ecb2cff82a62e6d80d9b60eea84a",
+    "status": "skip",
+    "reason": "对应 Desktop 1.7.0 或 CLI 2.10.0 稳定版已发布，本批优先核对稳定版本，不单独收录此前的预览构建。"
+  },
+  {
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.7.0-canary.20261209112601-d22f542",
+    "fingerprint": "dcea7ba07ba9639e65aa65e014f1fa405fc6995abb75d021c8624d2f6b625843",
+    "status": "skip",
+    "reason": "对应 Desktop 1.7.0 或 CLI 2.10.0 稳定版已发布，本批优先核对稳定版本，不单独收录此前的预览构建。"
+  },
+  {
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.7.0-canary.20261210065038-5e82490",
+    "fingerprint": "ca7d999b1ad96e7a63b498fbe8e8c5e3b7e12f681ff0a0e4423cf9fd870d210f",
+    "status": "skip",
+    "reason": "对应 Desktop 1.7.0 或 CLI 2.10.0 稳定版已发布，本批优先核对稳定版本，不单独收录此前的预览构建。"
+  },
+  {
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.7.0-canary.20261210074638-1597e9c",
+    "fingerprint": "ac3419f9b2721bc19ab1b60167412cd80d96d657d25b88a3581f08591e4afa39",
+    "status": "skip",
+    "reason": "对应 Desktop 1.7.0 或 CLI 2.10.0 稳定版已发布，本批优先核对稳定版本，不单独收录此前的预览构建。"
+  },
+  {
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.29.7",
+    "fingerprint": "ac9c98b1169deb97c1f5ed265c28c6494f73f5bf98cd276db2a0d85ca03ff4fd",
+    "status": "skip",
+    "reason": "Managed Agent ACP 标准会话能力与统一错误响应已补入 Qwen Code 详情，与 0.29.8 一起说明。"
+  },
+  {
+    "url": "https://www.langchain.com/blog/building-persistent-agents",
+    "fingerprint": "382be8680975011cfa7bc3c3d1188d4ebe7263a74dbc7a6d4786ba8276293b3f",
+    "status": "skip",
+    "reason": "原文提出的持续型 Agent 特征与验收维度已合并进托管运行时导览，与 12 月 9 日 Managed Agents 发布互相补充。"
   }
 ]
