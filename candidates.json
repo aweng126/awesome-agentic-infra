@@ -934,10 +934,14 @@
     "resourceHints": [
       "kimi-code"
     ],
-    "referencedBy": [],
+    "referencedBy": [
+      "kimi-code"
+    ],
+    "publishedEdition": "2026-12-10",
     "firstSeenAt": "2026-12-10T13:02:03.971Z",
     "changedAt": "2026-12-10T13:02:03.971Z",
-    "fingerprint": "302847bc70aeab08f5af305663542759b0798e83488c25e8b94f7dad19de97ea"
+    "fingerprint": "302847bc70aeab08f5af305663542759b0798e83488c25e8b94f7dad19de97ea",
+    "publishedFingerprint": "302847bc70aeab08f5af305663542759b0798e83488c25e8b94f7dad19de97ea"
   },
   {
     "title": "Kimi Code CLI 2.10.0-canary.20261207020301-c2dcfe7",
@@ -1492,6 +1496,22 @@
     "fingerprint": "ac3419f9b2721bc19ab1b60167412cd80d96d657d25b88a3581f08591e4afa39"
   },
   {
+    "title": "Kimi Code Desktop 1.7.1-canary.20261210130838-b90ad00",
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.7.1-canary.20261210130838-b90ad00",
+    "date": "2026-12-10T13:28:25.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "kimi-code"
+    ],
+    "resourceHints": [
+      "kimi-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-10T15:21:44.278Z",
+    "changedAt": "2026-12-10T15:21:44.278Z",
+    "fingerprint": "661dbfbeb0149c9c44dc7dadf8f3ad95243217c454d215fa86dcb28c3af3d334"
+  },
+  {
     "title": "Qwen Code Desktop v0.29.5",
     "url": "https://github.com/QwenLM/qwen-code/releases/tag/desktop-v0.29.5",
     "date": "2026-12-06T15:40:03.000Z",
@@ -1914,7 +1934,9 @@
     "resourceHints": [
       "qwen-code"
     ],
-    "referencedBy": [],
+    "referencedBy": [
+      "qwen-code"
+    ],
     "firstSeenAt": "2026-12-09T12:43:55.607Z",
     "changedAt": "2026-12-09T12:43:55.607Z",
     "fingerprint": "ac9c98b1169deb97c1f5ed265c28c6494f73f5bf98cd276db2a0d85ca03ff4fd"
@@ -1962,10 +1984,14 @@
     "resourceHints": [
       "qwen-code"
     ],
-    "referencedBy": [],
+    "referencedBy": [
+      "qwen-code"
+    ],
+    "publishedEdition": "2026-12-10",
     "firstSeenAt": "2026-12-10T13:02:03.971Z",
     "changedAt": "2026-12-10T13:02:03.971Z",
-    "fingerprint": "5f275aad4502d003475c1c75483e44097ebfb98dbda078e0635f5f0a61987763"
+    "fingerprint": "5f275aad4502d003475c1c75483e44097ebfb98dbda078e0635f5f0a61987763",
+    "publishedFingerprint": "5f275aad4502d003475c1c75483e44097ebfb98dbda078e0635f5f0a61987763"
   },
   {
     "title": "Why agent governance starts with observability",
@@ -2095,9 +2121,11 @@
     ],
     "resourceHints": [],
     "referencedBy": [],
+    "publishedEdition": "2026-12-10",
     "firstSeenAt": "2026-12-10T13:02:03.971Z",
     "changedAt": "2026-12-10T13:02:03.971Z",
-    "fingerprint": "5073070acaf91978fb7ffe2eb4d109c5c7cbb6d76e6c0bbf61b1d772b44451e7"
+    "fingerprint": "5073070acaf91978fb7ffe2eb4d109c5c7cbb6d76e6c0bbf61b1d772b44451e7",
+    "publishedFingerprint": "5073070acaf91978fb7ffe2eb4d109c5c7cbb6d76e6c0bbf61b1d772b44451e7"
   },
   {
     "title": "LangSmith Tool Gateway: Secure, governed tool use for agents",
