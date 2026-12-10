@@ -2,6 +2,11 @@
 
 按日期记录新增资源、内容更新与站点改进，最新记录在前。点击条目链接可直接阅读相关内容。
 
+## 2026-12-10
+
+- [Managed Agent Runtime 导览](notes/managed-agent-runtime-landscape.md#托管-harness-与综合构建平台) 增加 LangSmith Managed Agents 的交付方式、Harness 与运行平台关系，并补充持续型任务的验收要点。
+- [Kimi Code CLI](resources/items/kimi-code.md) 补充 2.10.0 搜索接口移除与索引调整，[Qwen Code](resources/items/qwen-code.md) 增加 0.29.7 ACP 兼容和 0.29.8 可选遥测能力说明。[本期行业动态](INDUSTRY.md#industry-2026-12-10) 收录三条官方进展。
+
 ## 2026-12-07
 
 - [Qwen Code](resources/items/qwen-code.md) 核对 TypeScript SDK 0.1.45 / 0.1.46 的 npm 发布包，确认分别内置 CLI 0.29.4 / 0.29.5，并补充 0.29.5 托管执行修复与可选受限 Shell 的适用范围；[Kimi Code CLI](resources/items/kimi-code.md) 补充原生 Bedrock 模型接入边界，以及 CLI 2.9.1 与 Desktop 1.6.1 的工具错误处理变化。
