@@ -77,6 +77,8 @@ flowchart TB
 
 对于包含用户数据的应用，应由服务端确定读取和写入范围，不把模型生成内容当作身份或授权依据。外部文档与历史记录可能包含不准确或不可信的内容，因此检索到信息也不代表可以将其直接作为操作指令。
 
+AWS 的 [AgentCore Memory 跨 Agent 示例](https://aws.amazon.com/blogs/machine-learning/cross-agent-semantic-memory-with-amazon-bedrock-agentcore/) 使用统一的用户标识区分不同会话，并以命名空间组织跨 Agent 共享的事实、偏好与摘要。记忆从事件中异步提取，接入时应测试新增事实何时可检索，以及用户更正、删除或权限变化是否反映在所有读取方；命名空间的逻辑组织不代替服务端授权。该案例是独立的托管 Memory 能力，不等同于 Runtime 会话存储。
+
 企业知识的更新也有独立的生命周期。LangChain 分享的知识维护实践将工作流程、稳定的业务定义与获取实时数据的指引分别维护。以收入报表为例，计算口径适合存入知识库，具体数值则应从当前的权威数据源读取。执行任务时发现字段变化或旧规则可上报待核验的修订建议，经核对一手资料、权限和版本后再更新共享知识。[LangChain 知识维护实践](https://www.langchain.com/blog/knowledge-factory)
 
 ## 如何构建上下文评估清单
