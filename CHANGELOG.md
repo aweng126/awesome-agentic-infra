@@ -4,8 +4,8 @@
 
 ## 2026-12-07
 
-- [Qwen Code](resources/items/qwen-code.md) 核对 TypeScript SDK 0.1.45 的 npm 发布包，确认内置 CLI 0.29.4；[Kimi Code CLI](resources/items/kimi-code.md) 补充原生 Bedrock 模型接入的版本与适用边界。
-- [工具与协议](resources/tools-and-protocols.md)与[安全与治理](resources/security-and-governance.md)增加 LangSmith Tool Gateway Beta 案例，区分工具发现、调用授权与观测；[本期行业动态](INDUSTRY.md#industry-2026-12-07)收录两条官方进展。
+- [Qwen Code](resources/items/qwen-code.md) 核对 TypeScript SDK 0.1.45 / 0.1.46 的 npm 发布包，确认分别内置 CLI 0.29.4 / 0.29.5，并补充 0.29.5 托管执行修复与可选受限 Shell 的适用范围；[Kimi Code CLI](resources/items/kimi-code.md) 补充原生 Bedrock 模型接入边界，以及 CLI 2.9.1 与 Desktop 1.6.1 的工具错误处理变化。
+- [工具与协议](resources/tools-and-protocols.md)与[安全与治理](resources/security-and-governance.md)增加 LangSmith Tool Gateway Beta 案例，区分工具发现、调用授权与观测；[参考架构](notes/agentic-infra-reference-architecture.md#场景三需要跨时间运行的业务任务) 补充工单协作与任务验收的边界。[本期行业动态](INDUSTRY.md#industry-2026-12-07) 收录五条官方进展。
 
 ## 2026-12-06
 

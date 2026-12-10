@@ -128,8 +128,8 @@
   {
     "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.29.4-nightly.20261206.4ef193f0",
     "fingerprint": "c12fde9edf768e00600a4916a284f23147381e9729651998cb87b42503ed10fa",
-    "status": "follow",
-    "reason": "已核对官方预发布说明，涉及 Hosted Harness 调度可靠性及会话相关变化；待稳定版发布后确认最终行为与适用版本。"
+    "status": "skip",
+    "reason": "0.29.5 稳定版发布说明明确包括工作领取停滞时停止续租、丢失接受响应后的任务恢复等修复，已收录稳定版并更新 Qwen Code 详情。"
   },
   {
     "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.7.0-canary.20261206032536-c2dcfe7",
@@ -153,6 +153,42 @@
     "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/%40moonshot-ai%2Fkimi-code%402.9.1-canary.20261204020453-af18509",
     "fingerprint": "3583f3593f2eaf61858f83d30d7ab1ddd109dae9c0e286dd6da311ff8a412513",
     "status": "follow",
-    "reason": "已核对官方 CLI 2.9.1 canary 说明，包含退出时停止后台命令和 MCP 服务等生命周期变化；待稳定版确认最终行为及适用范围。"
+    "reason": "12 月 7 日 CLI 2.9.1 与 Desktop 1.6.1 稳定版发布说明只列工具参数与模型请求修复；退出清理相关 PR 5834、5850 的合并提交和稳定版 tag 历史分叉，尚不能认定已进入正式版，待核对正式生命周期行为。"
+  },
+  {
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.7.0-canary.20261207071641-c2f038c",
+    "fingerprint": "374866e1f0b0ddcf91b2c7dbe2358f272099f48bd167a81d6ed0d27589e93ade",
+    "status": "skip",
+    "reason": "官方仅列 Desktop 1.7.0 目标版本与构建来源，属于 canary；待正式版本再核对独立产品变化。"
+  },
+  {
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.7.0-canary.20261207032403-c2dcfe7",
+    "fingerprint": "a5dac68a2029b38cd1683b1effb05c33044ca4ea8663a5879970a5869edce29c",
+    "status": "skip",
+    "reason": "官方仅列 Desktop 1.7.0 目标版本与构建来源，属于 canary；待正式版本再核对独立产品变化。"
+  },
+  {
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.29.5-nightly.20261206.ca374af9",
+    "fingerprint": "c99aa402b4c06c8232382df0a5730a8464dd895b3e292e99bc7c8bc96c58b1fd",
+    "status": "follow",
+    "reason": "官方 nightly 发布晚于 0.29.5 稳定版，含 Hosted Harness 任务容量与队列恢复相关改动；待后续稳定版确认适用范围。"
+  },
+  {
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/%40moonshot-ai%2Fkimi-code%402.10.0-canary.20261207020301-c2dcfe7",
+    "fingerprint": "c5e04b6a872b98c9fd4bd8361514ba327f5570b195ce97958c4999a95c0a9dfe",
+    "status": "follow",
+    "reason": "官方 2.10.0 canary 涉及核心事件、取消与子 Agent 生命周期调整；待正式发布确认客户端可见行为。"
+  },
+  {
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/desktop-v0.29.5",
+    "fingerprint": "510f65c36462642698b0dcd7e6b56cb5a3471e3cc56867327636336f06aca399",
+    "status": "skip",
+    "reason": "官方稳定版说明为从 desktop-v0.29.1 起汇总的跨组件变更；本期以 CLI 0.29.5 的明确 Hosted Harness 行为为准，不据此推断 Desktop 独有能力。"
+  },
+  {
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/sdk-typescript-v0.1.46",
+    "fingerprint": "ea5d8ba5e75705085eb4751008c3a967be8c02c7a43ea32395c1c81135256644",
+    "status": "skip",
+    "reason": "GitHub 说明同时列出 CLI 0.29.5、0.29.4、0.29.3；核对 npm 官方 0.1.46 包的 SHA-512 完整性、package.json 和 dist/BUNDLED_CLI_VERSION，确认内置 CLI 为 0.29.5，已补入资源详情。"
   }
 ]

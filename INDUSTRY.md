@@ -4,6 +4,12 @@
 
 ## 2026-12-07
 
+- [Kimi Code CLI 2.9.1 修订工具调用失败的处理方式](https://github.com/MoonshotAI/kimi-code/releases/tag/%40moonshot-ai%2Fkimi-code%402.9.1) · 2026-12-07 · [运行时与编排](resources/runtime-and-orchestration.md) — 不合法的工具参数现在以失败的工具结果返回，让 Agent 有机会修正请求，而不再由后台隐式重试。失败调用、此前的助手文本和 Token 用量仍保留在会话中；同版本还修复了部分 OpenAI 兼容服务及空参数 schema 的请求错误，Desktop 1.6.1 发布说明列出同样的修复。
+  - [Kimi Code CLI](resources/items/kimi-code.md)
+- [Qwen Code 0.29.5 改善 Hosted Harness 的任务恢复与调度可靠性](https://github.com/QwenLM/qwen-code/releases/tag/v0.29.5) · 2026-12-06 · [运行时与编排](resources/runtime-and-orchestration.md) — 此版修复任务领取停滞时仍续租、接受任务的响应丢失后状态无法及时收敛等问题，并将 Harness 回复期限从请求送达开始计算，而不是从排队开始计算。升级后仍需用实际任务核验中断恢复、重复副作用与会话状态。
+  - [Qwen Code](resources/items/qwen-code.md)
+- [LangChain 分享以工单协调人和 Agent 的设计思路](https://www.langchain.com/blog/unreasonable-effectiveness-of-ticketing-systems-for-agents) · 2026-12-06 · [运行时与编排](resources/runtime-and-orchestration.md) — 作者区分人向 Agent 委派可独立验收的任务、Agent 向人请求异步审批，以及 Agent 之间拆分和跟踪长任务三类情形。工单可显式记录目标、阻塞和交付结果，帮助协调工作；这是工程经验而非统一协议，也不能替代实际权限检查与任务完成验证。
+
 - [LangSmith Tool Gateway 进入公开 Beta](https://www.langchain.com/blog/langsmith-tool-gateway) · 2026-11-19 · [工具与协议](resources/tools-and-protocols.md) — 在 Agent 和 MCP 服务之间增加统一的工具接入层，集中管理账号、调用权限及工具调用记录。官方文档区分供 Agent 发现的工具集合与实际调用的授权策略，并支持敏感操作的人工确认；工具调用追踪需要启用，组织审计日志另有套餐要求。
 - [Kimi Code CLI 2.7.0 新增原生 Amazon Bedrock 模型接入](https://aws.amazon.com/blogs/machine-learning/use-kimi-code-cli-with-models-on-amazon-bedrock/) · 2026-11-19 · [运行时与编排](resources/runtime-and-orchestration.md) — AWS 介绍新版 CLI 可以复用已有 AWS 身份与短期凭证，而不必另行管理 Bedrock API Key。实际调用仍取决于 IAM 授权、地域、模型与网络可用性；这是本地 Harness 接入托管模型服务的方案，并非将执行环境迁移到云端。
   - [Kimi Code CLI](resources/items/kimi-code.md)
