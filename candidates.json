@@ -1,5 +1,19 @@
 [
   {
+    "title": "AgentCore payments now supports agentic commerce, with Stripe, PayPal and Amazon Pay",
+    "url": "https://aws.amazon.com/blogs/machine-learning/agentcore-payments-now-supports-agentic-commerce-with-stripe-paypal-and-amazon-pay/",
+    "date": "2026-12-09T17:59:36.000Z",
+    "dateKind": "published",
+    "sources": [
+      "aws-ai"
+    ],
+    "resourceHints": [],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-10T13:02:03.971Z",
+    "changedAt": "2026-12-10T13:02:03.971Z",
+    "fingerprint": "7daa629531d0cbffa22da97e27389983913e2d5a1cdcd900004fd8ea3063a301"
+  },
+  {
     "title": "Agentic OS: How AWS Quick runs and coordinates agents",
     "url": "https://aws.amazon.com/blogs/machine-learning/agentic-os-how-aws-quick-runs-and-coordinates-agents/",
     "date": "2026-12-07T16:13:29.000Z",
@@ -188,6 +202,20 @@
     "firstSeenAt": "2026-12-03T14:43:24.819Z",
     "changedAt": "2026-12-03T14:43:24.819Z",
     "fingerprint": "60492d1b3edb24082454306292aa10106197ab9eb35ae78afcb6497f1abeeb32"
+  },
+  {
+    "title": "Enable safe agentic payments through your agent with AgentCore payments",
+    "url": "https://aws.amazon.com/blogs/machine-learning/enable-safe-agentic-payments-through-your-agent-with-agentcore-payments/",
+    "date": "2026-12-09T17:59:42.000Z",
+    "dateKind": "published",
+    "sources": [
+      "aws-ai"
+    ],
+    "resourceHints": [],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-10T13:02:03.971Z",
+    "changedAt": "2026-12-10T13:02:03.971Z",
+    "fingerprint": "d88391e8e3e421970528ad6aedd97bf8e72ced4ff82eed292bf935ae7b0a6470"
   },
   {
     "title": "Enforce content safety with guardrails with Policy in Amazon Bedrock AgentCore",
@@ -658,6 +686,20 @@
     "fingerprint": "f766f61554426b4dce5fd44df7493c5bb2e19087e295add3e9bdc7d8e824d74e"
   },
   {
+    "title": "Open-sourcing the new security-audit skill: Built from the bugs we found and the ones we missed",
+    "url": "https://blog.cloudflare.com/new-security-audit-skill/",
+    "date": "2026-12-09T20:27:24.000Z",
+    "dateKind": "published",
+    "sources": [
+      "cloudflare-ai"
+    ],
+    "resourceHints": [],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-10T13:02:03.971Z",
+    "changedAt": "2026-12-10T13:02:03.971Z",
+    "fingerprint": "7d506f45de96e54a12c7626e05918e832501cf30362a167d9edc3c779afa79fc"
+  },
+  {
     "title": "Post-quantum cryptography is still safe",
     "url": "https://blog.cloudflare.com/pq-is-still-safe/",
     "date": "2026-12-01T01:04:14.000Z",
@@ -868,6 +910,36 @@
     "fingerprint": "adfc595cfbf1b939c98320ab90277e1b243605feb14db4407a003f5aceaa9fca"
   },
   {
+    "title": "v2.1.341",
+    "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.341",
+    "date": "2026-12-09T20:25:55.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "claude-code"
+    ],
+    "resourceHints": [],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-10T13:02:03.971Z",
+    "changedAt": "2026-12-10T13:02:03.971Z",
+    "fingerprint": "9f124dc07a2d56d01d4ea3c4f511b68823006530612099bf9d53e601aa03275d"
+  },
+  {
+    "title": "Kimi Code CLI 2.10.0",
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/%40moonshot-ai%2Fkimi-code%402.10.0",
+    "date": "2026-12-10T08:40:17.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "kimi-code"
+    ],
+    "resourceHints": [
+      "kimi-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-10T13:02:03.971Z",
+    "changedAt": "2026-12-10T13:02:03.971Z",
+    "fingerprint": "302847bc70aeab08f5af305663542759b0798e83488c25e8b94f7dad19de97ea"
+  },
+  {
     "title": "Kimi Code CLI 2.10.0-canary.20261207020301-c2dcfe7",
     "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/%40moonshot-ai%2Fkimi-code%402.10.0-canary.20261207020301-c2dcfe7",
     "date": "2026-12-07T02:19:19.000Z",
@@ -916,6 +988,22 @@
     "fingerprint": "af608419d6aab82d3902b857b969c5489d603040d7de44ac5e486eb83ef7e2cb"
   },
   {
+    "title": "Kimi Code CLI 2.10.0-canary.20261210020118-25a619c",
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/%40moonshot-ai%2Fkimi-code%402.10.0-canary.20261210020118-25a619c",
+    "date": "2026-12-10T02:17:39.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "kimi-code"
+    ],
+    "resourceHints": [
+      "kimi-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-10T13:02:03.971Z",
+    "changedAt": "2026-12-10T13:02:03.971Z",
+    "fingerprint": "490b038833aeb2032949375bf4ab008bdef625425b5ba398ac0b0914d60304e7"
+  },
+  {
     "title": "Kimi Code CLI 2.9.0",
     "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/%40moonshot-ai%2Fkimi-code%402.9.0",
     "date": "2026-12-03T12:21:53.000Z",
@@ -949,7 +1037,9 @@
     "referencedBy": [],
     "firstSeenAt": "2026-12-08T11:51:24.658Z",
     "changedAt": "2026-12-08T11:51:24.658Z",
-    "fingerprint": "ca2ad46ded1cb7cd781ab4f7e0c6d971f1ea5fcbf33bbc323dd01c83ac5001a0"
+    "fingerprint": "ca2ad46ded1cb7cd781ab4f7e0c6d971f1ea5fcbf33bbc323dd01c83ac5001a0",
+    "publishedEdition": "2026-12-07",
+    "publishedFingerprint": "ca2ad46ded1cb7cd781ab4f7e0c6d971f1ea5fcbf33bbc323dd01c83ac5001a0"
   },
   {
     "title": "Kimi Code CLI 2.9.1-canary.20261204020453-af18509",
@@ -1144,6 +1234,22 @@
     "firstSeenAt": "2026-12-04T13:32:46.261Z",
     "changedAt": "2026-12-04T13:32:46.261Z",
     "fingerprint": "79f77cc6594124302c0a50d81d681164114d620f5193f64470b70d5e267ac1f7"
+  },
+  {
+    "title": "Kimi Code Desktop 1.7.0",
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.7.0",
+    "date": "2026-12-10T08:49:59.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "kimi-code"
+    ],
+    "resourceHints": [
+      "kimi-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-10T13:02:03.971Z",
+    "changedAt": "2026-12-10T13:02:03.971Z",
+    "fingerprint": "9688fa5e35aaee88c97f305a4beea7a1e08da85e76c0893f372490a33bbef01a"
   },
   {
     "title": "Kimi Code Desktop 1.7.0-canary.20261206032536-c2dcfe7",
@@ -1354,6 +1460,38 @@
     "fingerprint": "dcea7ba07ba9639e65aa65e014f1fa405fc6995abb75d021c8624d2f6b625843"
   },
   {
+    "title": "Kimi Code Desktop 1.7.0-canary.20261210065038-5e82490",
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.7.0-canary.20261210065038-5e82490",
+    "date": "2026-12-10T07:09:31.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "kimi-code"
+    ],
+    "resourceHints": [
+      "kimi-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-10T13:02:03.971Z",
+    "changedAt": "2026-12-10T13:02:03.971Z",
+    "fingerprint": "ca7d999b1ad96e7a63b498fbe8e8c5e3b7e12f681ff0a0e4423cf9fd870d210f"
+  },
+  {
+    "title": "Kimi Code Desktop 1.7.0-canary.20261210074638-1597e9c",
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.7.0-canary.20261210074638-1597e9c",
+    "date": "2026-12-10T08:05:54.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "kimi-code"
+    ],
+    "resourceHints": [
+      "kimi-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-10T13:02:03.971Z",
+    "changedAt": "2026-12-10T13:02:03.971Z",
+    "fingerprint": "ac3419f9b2721bc19ab1b60167412cd80d96d657d25b88a3581f08591e4afa39"
+  },
+  {
     "title": "Qwen Code Desktop v0.29.5",
     "url": "https://github.com/QwenLM/qwen-code/releases/tag/desktop-v0.29.5",
     "date": "2026-12-06T15:40:03.000Z",
@@ -1484,6 +1622,22 @@
     "firstSeenAt": "2026-12-09T12:43:55.607Z",
     "changedAt": "2026-12-09T12:43:55.607Z",
     "fingerprint": "e9b2dd0cb523b9ec1ddcb381ecd45a2d01f690baedfbc14da0d55f33c4051465"
+  },
+  {
+    "title": "SDK TypeScript Release v0.1.49",
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/sdk-typescript-v0.1.49",
+    "date": "2026-12-09T17:45:50.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "qwen-code"
+    ],
+    "resourceHints": [
+      "qwen-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-10T13:02:03.971Z",
+    "changedAt": "2026-12-10T13:02:03.971Z",
+    "fingerprint": "7c496931fca52057524e2ab7a3588b8db232d9166b67ecb7a789380b2235ec94"
   },
   {
     "title": "Release v0.29.0-nightly.20261129.d038c00f",
@@ -1681,7 +1835,9 @@
     "referencedBy": [],
     "firstSeenAt": "2026-12-07T09:47:43.681Z",
     "changedAt": "2026-12-07T09:47:43.681Z",
-    "fingerprint": "2b5aacec4f70d18e2581183e14f9a8fa90fbb254efbfb42cdf715c81ebebf661"
+    "fingerprint": "2b5aacec4f70d18e2581183e14f9a8fa90fbb254efbfb42cdf715c81ebebf661",
+    "publishedEdition": "2026-12-07",
+    "publishedFingerprint": "2b5aacec4f70d18e2581183e14f9a8fa90fbb254efbfb42cdf715c81ebebf661"
   },
   {
     "title": "Release v0.29.5-nightly.20261206.ca374af9",
@@ -1764,6 +1920,22 @@
     "fingerprint": "ac9c98b1169deb97c1f5ed265c28c6494f73f5bf98cd276db2a0d85ca03ff4fd"
   },
   {
+    "title": "Release v0.29.7-nightly.20261209.76d8fe5d",
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.29.7-nightly.20261209.76d8fe5d",
+    "date": "2026-12-09T22:01:28.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "qwen-code"
+    ],
+    "resourceHints": [
+      "qwen-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-10T13:02:03.971Z",
+    "changedAt": "2026-12-10T13:02:03.971Z",
+    "fingerprint": "1ab0b2b8ed6cd79722d873e6cc4c681e2daa5f6f16ac87d7dbafbe4ff6f50e99"
+  },
+  {
     "title": "Release v0.29.7-preview.0",
     "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.29.7-preview.0",
     "date": "2026-12-08T18:27:13.000Z",
@@ -1778,6 +1950,22 @@
     "firstSeenAt": "2026-12-09T12:43:55.607Z",
     "changedAt": "2026-12-09T12:43:55.607Z",
     "fingerprint": "7c46bc3fb7593c5e8c90959a9a2ed5bf2ca435f3b7bc89ef51500305c504d8e0"
+  },
+  {
+    "title": "Release v0.29.8",
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.29.8",
+    "date": "2026-12-09T17:13:51.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "qwen-code"
+    ],
+    "resourceHints": [
+      "qwen-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-10T13:02:03.971Z",
+    "changedAt": "2026-12-10T13:02:03.971Z",
+    "fingerprint": "5f275aad4502d003475c1c75483e44097ebfb98dbda078e0635f5f0a61987763"
   },
   {
     "title": "Why agent governance starts with observability",
@@ -1810,7 +1998,7 @@
   {
     "title": "Building Persistent Agents",
     "url": "https://www.langchain.com/blog/building-persistent-agents",
-    "date": "2026-12-08T19:24:53.000Z",
+    "date": "2026-12-09T11:33:07.000Z",
     "dateKind": "published",
     "sources": [
       "langchain-blog"
@@ -1818,13 +2006,13 @@
     "resourceHints": [],
     "referencedBy": [],
     "firstSeenAt": "2026-12-09T12:43:55.607Z",
-    "changedAt": "2026-12-09T12:43:55.607Z",
-    "fingerprint": "57dadcdca9d67ff924e17068be76e6a18e8aaa9da67c537581904185d30dbe3e"
+    "changedAt": "2026-12-10T13:02:03.971Z",
+    "fingerprint": "382be8680975011cfa7bc3c3d1188d4ebe7263a74dbc7a6d4786ba8276293b3f"
   },
   {
     "title": "The Citizen Evaluator: the missing half of the Citizen Developer",
     "url": "https://www.langchain.com/blog/citizen-evaluator-developer",
-    "date": "2026-12-09T05:04:01.000Z",
+    "date": "2026-12-09T11:33:07.000Z",
     "dateKind": "published",
     "sources": [
       "langchain-blog"
@@ -1832,8 +2020,8 @@
     "resourceHints": [],
     "referencedBy": [],
     "firstSeenAt": "2026-12-09T12:43:55.607Z",
-    "changedAt": "2026-12-09T12:43:55.607Z",
-    "fingerprint": "4faa684321bda271c31b6147847ad3485de9f357ac3ae1710a3e9a09c4a8851b"
+    "changedAt": "2026-12-10T13:02:03.971Z",
+    "fingerprint": "88f7a45f0d48e5db77d17aafcff1b561380bdb7bd0b73497a0e3836215dda893"
   },
   {
     "title": "Evaluating OpenWiki with WikiBench",
@@ -1868,7 +2056,7 @@
   {
     "title": "Toward goal-oriented agent improvement with LangSmith Engine",
     "url": "https://www.langchain.com/blog/goal-oriented-agent-improvement-langsmith-engine",
-    "date": "2026-12-08T18:51:20.000Z",
+    "date": "2026-12-09T11:33:07.000Z",
     "dateKind": "published",
     "sources": [
       "langchain-blog"
@@ -1877,8 +2065,8 @@
     "referencedBy": [],
     "publishedEdition": "2026-12-04",
     "firstSeenAt": "2026-12-04T02:08:06.015Z",
-    "changedAt": "2026-12-09T12:43:55.607Z",
-    "fingerprint": "6fda45befe914246726de846819e13f5a56638f74e7f53cd0a275e02b175b973",
+    "changedAt": "2026-12-10T13:02:03.971Z",
+    "fingerprint": "015b6682b6ff1c7fdc4059106a46140eeb048838c32d4b21258f0f049c436593",
     "publishedFingerprint": "fb5ddde4effd95a2afe73b26587d25fe3fbf3217ba37c00fe565cbeb1c9d984c"
   },
   {
@@ -1898,9 +2086,23 @@
     "publishedFingerprint": "385fa0a4d095ee7b7f53305cae6477c67ab8e01041c696f90a617c6f8dc58e50"
   },
   {
+    "title": "Build persistent agents with LangSmith Managed Agents",
+    "url": "https://www.langchain.com/blog/langsmith-managed-agents",
+    "date": "2026-12-09T19:28:39.000Z",
+    "dateKind": "published",
+    "sources": [
+      "langchain-blog"
+    ],
+    "resourceHints": [],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-10T13:02:03.971Z",
+    "changedAt": "2026-12-10T13:02:03.971Z",
+    "fingerprint": "5073070acaf91978fb7ffe2eb4d109c5c7cbb6d76e6c0bbf61b1d772b44451e7"
+  },
+  {
     "title": "LangSmith Tool Gateway: Secure, governed tool use for agents",
     "url": "https://www.langchain.com/blog/langsmith-tool-gateway",
-    "date": "2026-12-08T18:13:03.000Z",
+    "date": "2026-12-09T11:33:07.000Z",
     "dateKind": "published",
     "sources": [
       "langchain-blog"
@@ -1909,8 +2111,8 @@
     "referencedBy": [],
     "publishedEdition": "2026-12-07",
     "firstSeenAt": "2026-12-03T14:43:24.819Z",
-    "changedAt": "2026-12-09T12:43:55.607Z",
-    "fingerprint": "556b1a7f9bd236520d180bdf4a468054cbbf605b9da3d316e6d7b6a35568c211",
+    "changedAt": "2026-12-10T13:02:03.971Z",
+    "fingerprint": "5201c99858bcf1218f8fc4c4723409c75810444f58b6dc0f2a0568063f9bf4e9",
     "publishedFingerprint": "07a0f62e76c4caa1f7633d9de9d9377a6d620471aa70e5793508854e1f070a77"
   },
   {
@@ -1953,8 +2155,10 @@
     ],
     "resourceHints": [],
     "referencedBy": [],
+    "publishedEdition": "2026-12-07",
     "firstSeenAt": "2026-12-07T09:47:43.681Z",
     "changedAt": "2026-12-08T11:51:24.658Z",
-    "fingerprint": "f84d811b278192016d786c2a89cb1c2c37c9adf47eb3778dd2a33971cbb54496"
+    "fingerprint": "f84d811b278192016d786c2a89cb1c2c37c9adf47eb3778dd2a33971cbb54496",
+    "publishedFingerprint": "f84d811b278192016d786c2a89cb1c2c37c9adf47eb3778dd2a33971cbb54496"
   }
 ]
