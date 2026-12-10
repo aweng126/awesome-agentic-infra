@@ -5,7 +5,9 @@
 ## 2026-12-10
 
 - [Managed Agent Runtime 导览](notes/managed-agent-runtime-landscape.md#托管-harness-与综合构建平台) 增加 LangSmith Managed Agents 的交付方式、Harness 与运行平台关系，并补充持续型任务的验收要点。
-- [Kimi Code CLI](resources/items/kimi-code.md) 补充 2.10.0 搜索接口移除与索引调整，[Qwen Code](resources/items/qwen-code.md) 增加 0.29.7 ACP 兼容和 0.29.8 可选遥测能力说明。[本期行业动态](INDUSTRY.md#industry-2026-12-10) 收录三条官方进展。
+- [Kimi Code CLI](resources/items/kimi-code.md) 补充 2.10.0 搜索接口移除、索引调整及 Desktop 1.7.0 会话与退出清理；[Qwen Code](resources/items/qwen-code.md) 增加 0.29.6 容量与任务恢复、0.29.7 ACP 兼容、0.29.8 可选遥测及三个 SDK 内置 CLI 版本说明。
+- [Claude Agent SDK](resources/items/claude-agent-sdk.md) 补充 2.1.339–2.1.341 的会话、工作树与后台任务恢复修复。[Amazon Bedrock AgentCore Runtime](resources/items/amazon-bedrock-agentcore-runtime.md) 与[沙箱导览](notes/sandbox-execution-landscape.md) 补充分层隔离部署的职责和适用范围。
+- [安全与治理](resources/security-and-governance.md)、[记忆与上下文导览](notes/memory-context-landscape.md)和[观测与评估导览](notes/observability-evaluation-landscape.md)新增支付审批、共享语义记忆、领域专家参与评估案例。[本期行业动态](INDUSTRY.md#industry-2026-12-10) 收录九条官方进展。
 
 ## 2026-12-07
 

@@ -68,6 +68,8 @@ flowchart TB
 
 对于有明确业务状态的任务，优先使用可验证的状态或产物作为评价依据。语言模型评估器适合辅助判断摘要质量等开放式结果，但仍需对评分偏差、漏判和误判进行人工校验。测试集应既包含正常流程，也包含空结果、缺少信息、工具暂不可用等合法业务边界。
 
+领域知识不一定掌握在 Agent 的工程团队手里。LangChain 的 [Citizen Evaluator 实践](https://www.langchain.com/blog/citizen-evaluator-developer) 介绍金融助手团队如何由合规和法律专家定义业务边界并标注测试样例，由工程师把这些定义转化为数据集与评价流程。评价结果仍需要定期校准，业务专家的反馈、自动评分和独立的结果核验各有职责。
+
 企业还需要观察 Agent 的实际采用情况。AWS 分享的 Quick 与 Kiro 使用量分析将活动日志、时长、反馈及组织信息汇总，用于统计使用规模和内部分摊成本。计算月活跃用户时，应按统计周期去重，而非把按日、客户端生成的记录数量直接当作人数。采用率和使用时长需要结合任务验收指标解读；涉及个人活动的报表应限定用途和查看范围。[AWS 使用量观测案例](https://aws.amazon.com/blogs/machine-learning/monitor-aws-quick-and-kiro-usage-and-adoption-across-your-organization/)
 
 ## 如何阅读研究基准
