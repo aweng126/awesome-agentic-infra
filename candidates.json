@@ -1,5 +1,19 @@
 [
   {
+    "title": "Accelerate data preparation with the Amazon SageMaker AI optimizer",
+    "url": "https://aws.amazon.com/blogs/machine-learning/accelerate-data-preparation-with-the-amazon-sagemaker-ai-optimizer/",
+    "date": "2026-12-10T17:09:29.000Z",
+    "dateKind": "published",
+    "sources": [
+      "aws-ai"
+    ],
+    "resourceHints": [],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-11T16:21:46.991Z",
+    "changedAt": "2026-12-11T16:21:46.991Z",
+    "fingerprint": "97b41131c28b7c0a285220765546ab184463c309ac2ab37cc95aef91ba31c5c8"
+  },
+  {
     "title": "AgentCore payments now supports agentic commerce, with Stripe, PayPal and Amazon Pay",
     "url": "https://aws.amazon.com/blogs/machine-learning/agentcore-payments-now-supports-agentic-commerce-with-stripe-paypal-and-amazon-pay/",
     "date": "2026-12-09T17:59:36.000Z",
@@ -58,6 +72,20 @@
     "firstSeenAt": "2026-12-03T14:43:24.819Z",
     "changedAt": "2026-12-03T14:43:24.819Z",
     "fingerprint": "1a89d1d1bd61d8ba45d0b89640d2f908313e60fd412b3f312c5f3c3aee4620ad"
+  },
+  {
+    "title": "Amazon SageMaker AI now announces integration with AWS Glue Data Catalog and AWS Context",
+    "url": "https://aws.amazon.com/blogs/machine-learning/amazon-sagemaker-ai-now-announces-integration-with-aws-glue-data-catalog-and-aws-context/",
+    "date": "2026-12-10T18:52:09.000Z",
+    "dateKind": "published",
+    "sources": [
+      "aws-ai"
+    ],
+    "resourceHints": [],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-11T16:21:46.991Z",
+    "changedAt": "2026-12-11T16:21:46.991Z",
+    "fingerprint": "59d78d0fa7fdf249cf5433af2b4fa929c6422fb61f46744274641b1af15dc8fc"
   },
   {
     "title": "Amazon SageMaker AI now detects latency drift, idle GPUs, and missed optimizations on your inference endpoints",
@@ -144,6 +172,20 @@
     "firstSeenAt": "2026-12-08T11:51:24.658Z",
     "changedAt": "2026-12-08T11:51:24.658Z",
     "fingerprint": "7f1b7dbc2c38fd77b3df3b92e2c86718821891d450563a3414c7c06cb71bd396"
+  },
+  {
+    "title": "Build conversational voice agents on WebRTC with Amazon IVS",
+    "url": "https://aws.amazon.com/blogs/machine-learning/build-conversational-voice-agents-on-webrtc-with-amazon-ivs/",
+    "date": "2026-12-10T21:29:28.000Z",
+    "dateKind": "published",
+    "sources": [
+      "aws-ai"
+    ],
+    "resourceHints": [],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-11T16:21:46.991Z",
+    "changedAt": "2026-12-11T16:21:46.991Z",
+    "fingerprint": "340efdf5409e975caa91d67375e27dc4fd1bfa8639cbe91e06c5734a23c0a86b"
   },
   {
     "title": "Cross-agent semantic memory with Amazon Bedrock AgentCore",
@@ -246,6 +288,20 @@
     "fingerprint": "4ec43c823d3bb9946127e6eec5f7973683a6a22e707ea5ca1638ece8d1bc455e"
   },
   {
+    "title": "From approval to enforcement: How Hyland and AWS built AI agent governance with AgentCore",
+    "url": "https://aws.amazon.com/blogs/machine-learning/from-approval-to-enforcement-how-hyland-and-aws-built-ai-agent-governance-with-agentcore/",
+    "date": "2026-12-10T17:02:23.000Z",
+    "dateKind": "published",
+    "sources": [
+      "aws-ai"
+    ],
+    "resourceHints": [],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-11T16:21:46.991Z",
+    "changedAt": "2026-12-11T16:21:46.991Z",
+    "fingerprint": "0a1b6c207050cd6d9ce721952ec98704ba76f665d5417dbc28580a05d5a74e00"
+  },
+  {
     "title": "Get transcripts in seconds with the new Amazon Transcribe synchronous API",
     "url": "https://aws.amazon.com/blogs/machine-learning/get-transcripts-in-seconds-with-the-new-amazon-transcribe-synchronous-api/",
     "date": "2026-12-08T21:31:51.000Z",
@@ -344,6 +400,48 @@
     "fingerprint": "3e05568794a1ffe973b77cbf2e60e1677a02cc146eb8f473380b3f2ada8dbac1"
   },
   {
+    "title": "How Databox built personalization into Genie with Amazon Bedrock AgentCore Memory",
+    "url": "https://aws.amazon.com/blogs/machine-learning/how-databox-built-personalization-into-genie-with-amazon-bedrock-agentcore-memory/",
+    "date": "2026-12-10T20:12:17.000Z",
+    "dateKind": "published",
+    "sources": [
+      "aws-ai"
+    ],
+    "resourceHints": [],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-11T16:21:46.991Z",
+    "changedAt": "2026-12-11T16:21:46.991Z",
+    "fingerprint": "4a716a6d8ee1743d671e45f4701eb40bc5161d79274dea3581ca2205be398eec"
+  },
+  {
+    "title": "How GUESS builds shoppable looks with Amazon Bedrock",
+    "url": "https://aws.amazon.com/blogs/machine-learning/how-guess-builds-shoppable-looks-with-amazon-bedrock/",
+    "date": "2026-12-10T16:52:43.000Z",
+    "dateKind": "published",
+    "sources": [
+      "aws-ai"
+    ],
+    "resourceHints": [],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-11T16:21:46.991Z",
+    "changedAt": "2026-12-11T16:21:46.991Z",
+    "fingerprint": "a30151e17a99a766c27fd9a6004c582da0f85f9c9b828c4b0b8a4f983c159f38"
+  },
+  {
+    "title": "How Jamf built an agentic AI assistant with Amazon Bedrock AgentCore",
+    "url": "https://aws.amazon.com/blogs/machine-learning/how-jamf-built-an-agentic-ai-assistant-with-amazon-bedrock-agentcore/",
+    "date": "2026-12-10T22:29:27.000Z",
+    "dateKind": "published",
+    "sources": [
+      "aws-ai"
+    ],
+    "resourceHints": [],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-11T16:21:46.991Z",
+    "changedAt": "2026-12-11T16:21:46.991Z",
+    "fingerprint": "67ec47b51389f37135f351b2d09a2c48bcf66d49d50443887327e507f6b88514"
+  },
+  {
     "title": "How Standard Bank Group automates AI risk assessment for generative AI",
     "url": "https://aws.amazon.com/blogs/machine-learning/how-standard-bank-group-automates-ai-risk-assessment-for-generative-ai/",
     "date": "2026-11-20T20:37:31.000Z",
@@ -428,6 +526,20 @@
     "changedAt": "2026-12-03T14:43:24.819Z",
     "fingerprint": "e3fd1207784351a49e2a5160294bb4c08d755357c1e7c2c4f1c7722e76c87a1e",
     "publishedFingerprint": "e3fd1207784351a49e2a5160294bb4c08d755357c1e7c2c4f1c7722e76c87a1e"
+  },
+  {
+    "title": "Introducing Claude Managed Agents for Amazon Bedrock (preview)",
+    "url": "https://aws.amazon.com/blogs/machine-learning/introducing-claude-managed-agents-for-amazon-bedrock-preview/",
+    "date": "2026-12-11T16:12:47.000Z",
+    "dateKind": "published",
+    "sources": [
+      "aws-ai"
+    ],
+    "resourceHints": [],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-11T16:21:46.991Z",
+    "changedAt": "2026-12-11T16:21:46.991Z",
+    "fingerprint": "6ff330d173395befc080463e601842a4b2169045b8ecd30c18ee03f4f7b0e551"
   },
   {
     "title": "Introducing enhanced infrastructure observability in Amazon SageMaker HyperPod",
@@ -642,6 +754,20 @@
     "fingerprint": "1f9ba8a405f124b7f3546bd797a84adcb7c55b64a52bd6a1d797a78244571e3d"
   },
   {
+    "title": "Track agent failures with continuous insights in Amazon Bedrock AgentCore",
+    "url": "https://aws.amazon.com/blogs/machine-learning/track-agent-failures-with-continuous-insights-in-amazon-bedrock-agentcore/",
+    "date": "2026-12-10T19:11:01.000Z",
+    "dateKind": "published",
+    "sources": [
+      "aws-ai"
+    ],
+    "resourceHints": [],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-11T16:21:46.991Z",
+    "changedAt": "2026-12-11T16:21:46.991Z",
+    "fingerprint": "6d3cee683a83f86e6cfabc727bb73a65b049d7121587244a2dfafcf84a2cef6b"
+  },
+  {
     "title": "Unify multi-service authentication for AI agents with AgentCore Gateway",
     "url": "https://aws.amazon.com/blogs/machine-learning/unify-multi-service-authentication-for-ai-agents-with-agentcore-gateway/",
     "date": "2026-12-07T16:54:18.000Z",
@@ -698,6 +824,20 @@
     "firstSeenAt": "2026-12-10T13:02:03.971Z",
     "changedAt": "2026-12-10T13:02:03.971Z",
     "fingerprint": "7d506f45de96e54a12c7626e05918e832501cf30362a167d9edc3c779afa79fc"
+  },
+  {
+    "title": "Open-sourcing Infire: Lessons from building an inference engine in Rust",
+    "url": "https://blog.cloudflare.com/open-sourcing-infire/",
+    "date": "2026-12-11T14:00:00.000Z",
+    "dateKind": "published",
+    "sources": [
+      "cloudflare-ai"
+    ],
+    "resourceHints": [],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-11T16:21:46.991Z",
+    "changedAt": "2026-12-11T16:21:46.991Z",
+    "fingerprint": "c1f7056b8d25be3b66b40fcf9414814f65075e7512b0b7c0425e7db330cebe39"
   },
   {
     "title": "Post-quantum cryptography is still safe",
@@ -924,6 +1064,20 @@
     "fingerprint": "9f124dc07a2d56d01d4ea3c4f511b68823006530612099bf9d53e601aa03275d"
   },
   {
+    "title": "v2.1.345",
+    "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.345",
+    "date": "2026-12-10T22:04:55.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "claude-code"
+    ],
+    "resourceHints": [],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-11T16:21:46.991Z",
+    "changedAt": "2026-12-11T16:21:46.991Z",
+    "fingerprint": "eb05873459b8fdf781842e6eb7800332dda0b8dddf8f68ff546190cd6288b046"
+  },
+  {
     "title": "Kimi Code CLI 2.10.0",
     "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/%40moonshot-ai%2Fkimi-code%402.10.0",
     "date": "2026-12-10T08:40:17.000Z",
@@ -1006,6 +1160,22 @@
     "firstSeenAt": "2026-12-10T13:02:03.971Z",
     "changedAt": "2026-12-10T13:02:03.971Z",
     "fingerprint": "490b038833aeb2032949375bf4ab008bdef625425b5ba398ac0b0914d60304e7"
+  },
+  {
+    "title": "Kimi Code CLI 2.11.0-canary.20261211020145-b2bed32",
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/%40moonshot-ai%2Fkimi-code%402.11.0-canary.20261211020145-b2bed32",
+    "date": "2026-12-11T02:19:10.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "kimi-code"
+    ],
+    "resourceHints": [
+      "kimi-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-11T16:21:46.991Z",
+    "changedAt": "2026-12-11T16:21:46.991Z",
+    "fingerprint": "b4ec9f45f415fba30deef5804800899e4c1a5f64e91002873ab2353ffae6ecff"
   },
   {
     "title": "Kimi Code CLI 2.9.0",
@@ -1512,6 +1682,22 @@
     "fingerprint": "661dbfbeb0149c9c44dc7dadf8f3ad95243217c454d215fa86dcb28c3af3d334"
   },
   {
+    "title": "Kimi Code Desktop 1.7.1-canary.20261211032504-482a458",
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.7.1-canary.20261211032504-482a458",
+    "date": "2026-12-11T03:42:59.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "kimi-code"
+    ],
+    "resourceHints": [
+      "kimi-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-11T16:21:46.991Z",
+    "changedAt": "2026-12-11T16:21:46.991Z",
+    "fingerprint": "128ca765f8da9346111b411a92c65487e67e3ff97d3c9139bdfbcad452061961"
+  },
+  {
     "title": "Qwen Code Desktop v0.29.5",
     "url": "https://github.com/QwenLM/qwen-code/releases/tag/desktop-v0.29.5",
     "date": "2026-12-06T15:40:03.000Z",
@@ -1542,6 +1728,22 @@
     "firstSeenAt": "2026-12-08T11:51:24.658Z",
     "changedAt": "2026-12-08T11:51:24.658Z",
     "fingerprint": "36d471c39359554fe94a343a7032af306505c3cf11b96511f76b94eb5e3f201c"
+  },
+  {
+    "title": "Qwen Code Desktop v0.29.9",
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/desktop-v0.29.9",
+    "date": "2026-12-10T18:26:42.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "qwen-code"
+    ],
+    "resourceHints": [
+      "qwen-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-11T16:21:46.991Z",
+    "changedAt": "2026-12-11T16:21:46.991Z",
+    "fingerprint": "25c24dc0779dace692e51db579022675da3d367a78bf257640d89ba1cd7995c8"
   },
   {
     "title": "SDK TypeScript Release v0.1.43",
@@ -1658,6 +1860,22 @@
     "firstSeenAt": "2026-12-10T13:02:03.971Z",
     "changedAt": "2026-12-10T13:02:03.971Z",
     "fingerprint": "7c496931fca52057524e2ab7a3588b8db232d9166b67ecb7a789380b2235ec94"
+  },
+  {
+    "title": "SDK TypeScript Release v0.1.50",
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/sdk-typescript-v0.1.50",
+    "date": "2026-12-10T18:31:35.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "qwen-code"
+    ],
+    "resourceHints": [
+      "qwen-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-11T16:21:46.991Z",
+    "changedAt": "2026-12-11T16:21:46.991Z",
+    "fingerprint": "6eebdea1691f03debb1e694fdfb4eb2d2c8af181681096055cd9be666f6b9f36"
   },
   {
     "title": "Release v0.29.0-nightly.20261129.d038c00f",
@@ -1992,6 +2210,22 @@
     "changedAt": "2026-12-10T13:02:03.971Z",
     "fingerprint": "5f275aad4502d003475c1c75483e44097ebfb98dbda078e0635f5f0a61987763",
     "publishedFingerprint": "5f275aad4502d003475c1c75483e44097ebfb98dbda078e0635f5f0a61987763"
+  },
+  {
+    "title": "Release v0.29.9",
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.29.9",
+    "date": "2026-12-10T17:57:19.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "qwen-code"
+    ],
+    "resourceHints": [
+      "qwen-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-11T16:21:46.991Z",
+    "changedAt": "2026-12-11T16:21:46.991Z",
+    "fingerprint": "a78cfa552b167999f8f0c0f6c01ad1e146888a2c3437fa594ec970c1f3df9d35"
   },
   {
     "title": "Why agent governance starts with observability",
