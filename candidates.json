@@ -1078,6 +1078,20 @@
     "fingerprint": "eb05873459b8fdf781842e6eb7800332dda0b8dddf8f68ff546190cd6288b046"
   },
   {
+    "title": "v2.1.346",
+    "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.346",
+    "date": "2026-12-11T19:54:56.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "claude-code"
+    ],
+    "resourceHints": [],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-12T15:34:41.654Z",
+    "changedAt": "2026-12-12T15:34:41.654Z",
+    "fingerprint": "47bc73b5f44d80a064ce5d645caf8f48081cd6fb845e55b90feb20b4200693b3"
+  },
+  {
     "title": "Kimi Code CLI 2.10.0",
     "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/%40moonshot-ai%2Fkimi-code%402.10.0",
     "date": "2026-12-10T08:40:17.000Z",
@@ -1698,6 +1712,38 @@
     "fingerprint": "128ca765f8da9346111b411a92c65487e67e3ff97d3c9139bdfbcad452061961"
   },
   {
+    "title": "Kimi Code Desktop 1.7.1-canary.20261212062741-2c23a7c",
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.7.1-canary.20261212062741-2c23a7c",
+    "date": "2026-12-12T06:48:04.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "kimi-code"
+    ],
+    "resourceHints": [
+      "kimi-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-12T15:34:41.654Z",
+    "changedAt": "2026-12-12T15:34:41.654Z",
+    "fingerprint": "5a2fb0adcb34f3e8fafc3afc894139d2f9ba56ede63b5c70bf59ca7714aa0881"
+  },
+  {
+    "title": "Qwen Code Desktop v0.29.10",
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/desktop-v0.29.10",
+    "date": "2026-12-12T06:09:45.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "qwen-code"
+    ],
+    "resourceHints": [
+      "qwen-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-12T15:34:41.654Z",
+    "changedAt": "2026-12-12T15:34:41.654Z",
+    "fingerprint": "1698a6e790083d847c97ca1516731869c39e9e6279af7cbf95f1f09b543c84ff"
+  },
+  {
     "title": "Qwen Code Desktop v0.29.5",
     "url": "https://github.com/QwenLM/qwen-code/releases/tag/desktop-v0.29.5",
     "date": "2026-12-06T15:40:03.000Z",
@@ -1878,6 +1924,22 @@
     "fingerprint": "6eebdea1691f03debb1e694fdfb4eb2d2c8af181681096055cd9be666f6b9f36"
   },
   {
+    "title": "SDK TypeScript Release v0.1.51",
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/sdk-typescript-v0.1.51",
+    "date": "2026-12-12T05:56:50.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "qwen-code"
+    ],
+    "resourceHints": [
+      "qwen-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-12T15:34:41.654Z",
+    "changedAt": "2026-12-12T15:34:41.654Z",
+    "fingerprint": "189ab8c880517ec806daa6255e000ddf16504084b4e985f5baf94af46d3a05ea"
+  },
+  {
     "title": "Release v0.29.0-nightly.20261129.d038c00f",
     "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.29.0-nightly.20261129.d038c00f",
     "date": "2026-11-29T22:46:19.000Z",
@@ -1940,6 +2002,22 @@
     "firstSeenAt": "2026-12-03T14:43:24.819Z",
     "changedAt": "2026-12-03T14:43:24.819Z",
     "fingerprint": "eebc19abbea47d7b0498cf2a75e56a44b805504144065173e5cc4d7215557557"
+  },
+  {
+    "title": "Release v0.29.10",
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.29.10",
+    "date": "2026-12-12T05:20:49.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "qwen-code"
+    ],
+    "resourceHints": [
+      "qwen-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-12T15:34:41.654Z",
+    "changedAt": "2026-12-12T15:34:41.654Z",
+    "fingerprint": "254c61a1c1c8d3855bf80e5fcddd7bae8eda39c905cece2b9f4f5e2a0121d09a"
   },
   {
     "title": "Release v0.29.2",
@@ -2284,6 +2362,20 @@
     "fingerprint": "88f7a45f0d48e5db77d17aafcff1b561380bdb7bd0b73497a0e3836215dda893"
   },
   {
+    "title": "December 2026 LangChain Newsletter: State of Agent Engineering findings and new releases",
+    "url": "https://www.langchain.com/blog/december-2026-langchain-newsletter",
+    "date": "2026-12-12T00:51:39.000Z",
+    "dateKind": "published",
+    "sources": [
+      "langchain-blog"
+    ],
+    "resourceHints": [],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-12T15:34:41.654Z",
+    "changedAt": "2026-12-12T15:34:41.654Z",
+    "fingerprint": "528428d42e52545330356dc47948c511b57f0561ca2ccc2896eed3498a3cd8fe"
+  },
+  {
     "title": "Evaluating OpenWiki with WikiBench",
     "url": "https://www.langchain.com/blog/evaluating-openwiki-with-wikibench",
     "date": "2026-12-03T16:34:26.000Z",
@@ -2376,6 +2468,20 @@
     "changedAt": "2026-12-10T13:02:03.971Z",
     "fingerprint": "5201c99858bcf1218f8fc4c4723409c75810444f58b6dc0f2a0568063f9bf4e9",
     "publishedFingerprint": "07a0f62e76c4caa1f7633d9de9d9377a6d620471aa70e5793508854e1f070a77"
+  },
+  {
+    "title": "November 2026 LangChain Newsletter: Our $300M Series C and what's next for agents",
+    "url": "https://www.langchain.com/blog/november-2026-langchain-newsletter",
+    "date": "2026-12-12T00:42:46.000Z",
+    "dateKind": "published",
+    "sources": [
+      "langchain-blog"
+    ],
+    "resourceHints": [],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-12T15:34:41.654Z",
+    "changedAt": "2026-12-12T15:34:41.654Z",
+    "fingerprint": "b93a17ec82ab9c8fc6d6552db3d4a7a8d56a23bf5055343073b03c647ca0a961"
   },
   {
     "title": "LangChain Raises $300M Series C at $3B Valuation",
