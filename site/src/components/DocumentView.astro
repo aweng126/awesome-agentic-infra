@@ -1,4 +1,5 @@
 ---
+import ReadingMenu from './ReadingMenu.astro';
 import { guideLevel } from '../lib/guide-exercises';
 import { topics, getNotes, groupTopics, resourceGuideLabel, sitePath, repoUrl } from '../lib/content';
 
@@ -155,6 +156,7 @@ const editUrl = `${repoUrl}/edit/main/${sourcePath}`;
     </div>
   </aside>
 </main>
+{toc.length > 0 && <ReadingMenu />}
 
 <script>
   import '../scripts/reading-toc';

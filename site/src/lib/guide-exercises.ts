@@ -11,6 +11,12 @@ export const exercises = [
     description: '调节检索和生成耗时，找出最慢的一步。',
     keywords: '延迟 推理耗时 TTFT 端到端',
   },
+  {
+    slug: 'observability-evaluation-landscape',
+    title: '四次里成功三次，够可靠吗？',
+    description: '改变试验结果，对照至少一次和每次都成功。',
+    keywords: 'τ-bench tau-bench pass^k pass@k 可靠性 重复运行 一致性 组合',
+  },
 ] as const;
 
 export function guideLevel(slug: string) {
@@ -18,3 +24,42 @@ export function guideLevel(slug: string) {
   if (['inference-serving', 'durable-execution', 'managed-agent-runtime-landscape'].includes(slug)) return '进阶';
   return '实践';
 }
+
+/** Publication gate: each destination must still be a real section containing runnable code. */
+export const localExercises = [
+  {
+    slug: 'tau-bench', section: '用四次试验算一遍', name: 'τ-bench',
+    tool: 'Python 标准库', title: '计算重复运行的成功率',
+    result: '枚举六种组合，复核交互演练里的 50% 和 100%。',
+  },
+  {
+    slug: 'phoenix', section: '先做一个可以独立检验的评估器', name: 'Phoenix 导读',
+    tool: 'Python 标准库', title: '让评分器识别错误金额',
+    result: '用五组输入检查分与元的转换，区分空值和零。',
+  },
+  {
+    slug: 'google-adk', section: '不调用模型检查一个会话的作用范围', name: 'Google ADK',
+    tool: 'Python + google-adk', title: '换一个用户还能读到会话吗？',
+    result: '分别更换用户和内存服务，比较三个查询结果。',
+  },
+  {
+    slug: 'langgraph', section: '实验在另一个进程里继续审批', name: 'LangGraph',
+    tool: 'Python + SQLite', title: '重启进程后继续审批',
+    result: '分三次运行，观察暂停、恢复与最终状态。',
+  },
+  {
+    slug: 'llamaindex-oss', section: '动手做一次索引重载', name: 'LlamaIndex',
+    tool: 'Python + llama-index-core', title: '把索引写入磁盘再读回来',
+    result: '对比重载前后返回的文档标识和退货条款。',
+  },
+  {
+    slug: 'cedar', section: '用同一张单据解释两种拒绝', name: 'Cedar',
+    tool: 'Node.js + Cedar WASM', title: '查清同一张单据被拒的原因',
+    result: '对照未命中允许规则与命中禁止规则的结果。',
+  },
+  {
+    slug: 'open-policy-agent-opa', section: '用四个测试保护一条复核规则', name: 'Open Policy Agent',
+    tool: 'OPA + Rego', title: '用测试固定复核规则',
+    result: '沿用 Cedar 案例，加入字段缺失，运行四个测试。',
+  },
+] as const;

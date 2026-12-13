@@ -1,0 +1,63 @@
+---
+import Icon from './Icon.astro';
+---
+<button type="button" class="reader-open" hidden aria-haspopup="dialog" aria-controls="reader-menu">
+  目录 <span data-reader-position></span><Icon name="chevron" size={16} />
+</button>
+<dialog id="reader-menu" aria-labelledby="reader-title">
+  <div class="reader-titlebar">
+    <strong id="reader-title">本页目录</strong>
+    <button type="button" data-reader-close aria-label="关闭目录"><Icon name="close" size={20}/></button>
+  </div>
+  <nav aria-label="跳至小节"></nav>
+  <a href="#main-content" class="reader-top">回到顶部 ↑</a>
+</dialog>
+<style>
+  .reader-open {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 0 8px;
+    border: 0;
+    border-radius: 8px;
+    color: var(--accent);
+    font-size: 15px;
+    white-space: nowrap;
+    background: var(--surface-alt);
+  }
+  .reader-open span { font: 12px var(--font-mono); color: var(--muted); }
+  @media (max-width: 900px) {
+    :global(.header-inner:has(.reader-open:not([hidden])) .brand > :last-child),
+    :global(body:has(.reader-open:not([hidden])) .top-return) { display: none; }
+  }
+  @media (max-width: 360px) {
+    .reader-open { font-size: 14px; gap: 4px; padding-inline: 6px; }
+  }
+  :global(html:has(#reader-menu[open])) { overflow: hidden; }
+  #reader-menu {
+    margin: auto auto 0;
+    width: min(100%, 620px);
+    max-width: 100%;
+    max-height: min(78vh, 640px);
+    max-height: min(78dvh, 640px);
+    padding: 0 0 env(safe-area-inset-bottom);
+    border: 1px solid var(--line);
+    border-radius: 18px 18px 0 0;
+    background: var(--surface);
+    color: var(--text);
+    overflow: hidden;
+  }
+  #reader-menu[open] { display: flex; flex-direction: column; }
+  #reader-menu::backdrop { background: #10221980; }
+  .reader-titlebar, .reader-top { display: flex; align-items: center; min-height: 54px; padding: 0 20px; }
+  .reader-titlebar { justify-content: space-between; border-bottom: 1px solid var(--line); }
+  .reader-titlebar button { display: grid; place-items: center; width: 44px; height: 44px; background: transparent; color: inherit; border: 0; margin-right: -10px; }
+  .reader-top { border-top: 1px solid var(--line); color: var(--accent); justify-content: center; font-size: 14px; }
+  nav { overflow-y: auto; overscroll-behavior-y: contain; padding: 8px 12px; }
+  nav :global(ul) { list-style: none; padding: 0; margin: 0; }
+  nav :global(a) { display: flex; align-items: center; min-height: 44px; padding: 8px 12px; border-radius: 7px; font-size: 15px; line-height: 1.6; overflow-wrap: anywhere; }
+  nav :global(.toc-child a) { color: var(--muted); font-size: 14px; padding-left: 30px; }
+  nav :global(a[aria-current="location"]) { color: var(--accent); background: var(--accent-soft); font-weight: 650; }
+  nav :global(a:focus-visible) { outline-offset: -2px; }
+</style>

@@ -62,6 +62,8 @@ links:
 
 ### 用四次试验算一遍
 
+如果手边没有 Python 环境，先[打开交互演练](https://blog.kingwen.cn/awesome-agentic-infra/notes/observability-evaluation-landscape/#exercise)。先改为四次一组，观察两列分数的差距。再把失败的 C 改为通过，看看两列何时重新相等。
+
 设某项任务在四次独立重置的试验中通过三次。从已有四次里任选两次，共有六种组合。两次都成功的组合只有三种，至少一次成功的组合有六种。下面用 Python 3.10 以上的标准库直接枚举，保存为 `reliability.py` 后运行 `python3 reliability.py`。
 
 ```python

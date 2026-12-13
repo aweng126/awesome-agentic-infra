@@ -94,7 +94,9 @@ test('topic prose, guide sections and common engineering expressions are discove
   assert.ok(searchItemsForQuery(items,'Infire').some(i=>i.url.endsWith('/topics/inference-and-model-serving/')));
   assert.equal(searchItemsForQuery(items,'记忆与上下文')[0].category,'技术主题');
   assert.ok(searchItemsForQuery(items,'核心概念速查')[0].url.includes('/#'));
-  assert.equal(searchItemsForQuery(items,'交互演练').filter(i=>i.url.endsWith('/#exercise')).length, 2);
+  assert.equal(searchItemsForQuery(items,'交互演练').filter(i=>i.url.endsWith('/#exercise')).length, 3);
+  assert.ok(searchItemsForQuery(items,'交互演练 可靠性')[0].url.endsWith('observability-evaluation-landscape/#exercise'));
+  assert.ok(searchItemsForQuery(items,'本地实验 Python')[0].url.endsWith('notes/#local-examples'));
   assert.ok(matchesQuery('持久工作流引擎','长任务'));
   assert.ok(matchesQuery('执行环境隔离','沙箱隔离'));
   assert.ok(matchesQuery('Checkpoint','任务恢复'));

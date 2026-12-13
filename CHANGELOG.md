@@ -4,6 +4,8 @@
 
 ## 2026-12-14
 
+- 从[本地实验](https://blog.kingwen.cn/awesome-agentic-infra/notes/#local-examples)直达七段可运行的代码。新增[重复试验演练](https://blog.kingwen.cn/awesome-agentic-infra/notes/observability-evaluation-landscape/#exercise)，对照每次成功与至少一次成功的差别。手机阅读长文时可从页眉打开目录，跳到当前小节、其他章节或页首。
+
 - [行业动态](INDUSTRY.md)为覆盖八个主题的 16 条进展补充影响范围与复测建议。可[只看有复测建议的动态](https://blog.kingwen.cn/awesome-agentic-infra/industry/?practice=1)，或从搜索结果直达对应条目。
 
 - [同类方案](https://blog.kingwen.cn/awesome-agentic-infra/compare/)的 11 类角色增加验证场景。支持从项目详情或搜索进入，按步骤核对官方资料，切换角色、筛选有记录的项目并保留当前维度。手机端可以直接选择角色。

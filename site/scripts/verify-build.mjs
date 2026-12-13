@@ -223,7 +223,12 @@ const scenarios = [...architecture.querySelectorAll('.document-body h2')].filter
 assert.ok(scenarios.length >= 4, 'All four published reference architectures remain available');
 assert.deepEqual(new Set([...home.querySelectorAll('.scenarios a')].map(a => a.getAttribute('href'))),
   new Set(scenarios.map(h => `${base}notes/agentic-infra-reference-architecture/#${h.id}`)), 'Each architecture scenario has an entry');
-assert.equal(home.querySelectorAll('.practice a[href$="#exercise"]').length, 2);
+const searchItems = JSON.parse(await readFile(path.join(root, 'search-index.json'), 'utf8'));
+const practiceLinks = [...home.querySelectorAll('.practice a[href$="#exercise"]')].map(link => link.getAttribute('href'));
+assert.equal(new Set(practiceLinks).size, 3);
+for (const href of practiceLinks) {
+  assert.ok(searchItems.some(entry => entry.url === href && entry.category === '专题章节'), href + ' is searchable');
+}
 assert.ok(home.getElementById('scope'), 'Homepage keeps the existing scope anchor');
 assert.ok(home.querySelector(`#related-infrastructure a[href="${servingPath}"]`), 'Homepage retains a Serving entry under related infrastructure');
 
@@ -322,7 +327,6 @@ for (const filename of resourceFiles) {
 assert.equal(sourceCount, catalog.length, 'Generated topic indexes and the single resource catalog have the same count');
 assert.equal(explorer.querySelectorAll('.resource-card').length,sourceCount,'Every source resource must appear in the explorer');
 const searchIndexPath = `${base}search-index.json`;
-const searchItems = JSON.parse(await readFile(path.join(root, 'search-index.json'), 'utf8'));
 assert.ok(Array.isArray(searchItems) && searchItems.length > 0, 'Global search is generated as one asset');
 for (const [file, document] of documents) {
   if (!document.querySelector('.site-header')) continue;
@@ -791,6 +795,18 @@ assert.ok(imageEnd && compressedImage.length, 'PNG contains image data and its t
 assert.ok(inflateSync(Buffer.concat(compressedImage)).length > 0, 'PNG image data can be decompressed');
 const guideIndex = documents.get(path.join(root, 'notes/index.html'));
 assert.ok(guideIndex?.querySelector('h1')?.textContent.includes('知识导览'), 'The existing notes address remains the resource-guide index');
+const exercisePaths = [...guideIndex.querySelectorAll('[data-local-example]')].map(link => link.getAttribute('href'));
+assert.ok(exercisePaths.length >= 7 && exercisePaths.length === new Set(exercisePaths).size);
+assert.ok(searchItems.some(item => item.url === base + 'notes/#local-examples'));
+for (const href of exercisePaths) {
+  const [route, id] = href.split('#');
+  const page = documents.get(path.join(root, route.slice(base.length), 'index.html'));
+  const heading = page?.getElementById(decodeURIComponent(id));
+  assert.ok(heading?.matches('.prose h2, .prose h3'), href + ' must point at a section');
+  let sibling = heading.nextElementSibling;
+  while (sibling && !sibling.matches('h2, h3, pre')) sibling = sibling.nextElementSibling;
+  assert.ok(sibling?.matches('pre') && sibling.querySelector('code'), href + ' must still contain sample code');
+}
 const noteFiles = (await readdir('../notes')).filter(file => file.endsWith('.md') && file.toLowerCase() !== 'readme.md');
 const notePaths = new Set(noteFiles.map(file => `${base}notes/${file.slice(0, -3)}/`));
 const guideIndexLinks = [...guideIndex.querySelectorAll('.guide-list h2 a')].map(link => link.getAttribute('href'));
