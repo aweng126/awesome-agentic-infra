@@ -205,6 +205,9 @@ html:has(main[data-reading-page], main.topic-shell) { scroll-behavior: auto; }
 @media (max-width:900px) {
   html:has(main[data-reading-page], main.topic-shell) { scroll-padding-top: 134px; }
 }
+/* Focus inside the sticky header is already visible. Reserving its height a
+   second time makes keyboard focus scroll the underlying article backwards. */
+html:has(.site-header:focus-within) { scroll-padding-top: 0; }
 .code-tools span { margin-right:auto }
 .prose pre[data-wrap] code { white-space:pre-wrap; overflow-wrap:anywhere; }
 main[data-reading-page] .prose, main.topic-shell .topic-intro .prose { font-size: 16px; line-height: 1.95; }
