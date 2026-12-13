@@ -13,17 +13,25 @@ export function initIndustryFilter(root: HTMLElement, browser: Window = window) 
   const query = root.querySelector<HTMLInputElement>('#industry-query');
   const kind = root.querySelector<HTMLSelectElement>('#industry-kind');
   const month = root.querySelector<HTMLSelectElement>('#industry-month');
+  const practice = root.querySelector<HTMLInputElement>('#industry-practice');
+  const toggle = root.querySelector<HTMLButtonElement>('[data-filter-toggle]');
+  const activeCount = root.querySelector<HTMLElement>('[data-filter-active]');
   const controls = {q:query,kind,month};
   const searchable=new Map([...root.querySelectorAll<HTMLElement>('[data-industry-topic]')].map(item=>[
     item, (item.textContent+' '+(item.dataset.host??'')).normalize('NFKC').toLowerCase(),
   ]));
   function render(topic: string) {
     const terms=(query?.value??'').normalize('NFKC').trim().toLowerCase().split(/\s+/u);
+    const filtered = topic !== 'all' || !!query?.value || !!practice?.checked ||
+      (!!month && month.value !== 'all') || (!!kind && kind.value !== 'all');
     let count = 0;
     for (const section of sections) {
       let editionCount = 0;
       for (const item of section.querySelectorAll<HTMLElement>('[data-industry-topic]')) {
-        item.hidden = (topic !== 'all' && item.dataset.industryTopic !== topic)
+        const advice = item.querySelector<HTMLDetailsElement>('[data-industry-practice]');
+        if (advice) advice.open = !!practice?.checked || !!query?.value.trim();
+        item.hidden = (!!practice?.checked && !advice)
+          || (topic !== 'all' && item.dataset.industryTopic !== topic)
           || (!!kind && kind.value!=='all' && item.dataset.kind!==kind.value)
           || (!!month && month.value!=='all' && item.dataset.month!==month.value)
           || !terms.every(term=>searchable.get(item)!.includes(term));
@@ -31,8 +39,7 @@ export function initIndustryFilter(root: HTMLElement, browser: Window = window) 
       }
       section.hidden = editionCount === 0;
       const archive=section.querySelector('details');
-      if(archive) archive.open=section===sections[0] || topic!=='all' || !!query?.value ||
-        (!!month && month.value!=='all') || (!!kind && kind.value!=='all');
+      if (archive) archive.open = section === sections[0] || filtered;
       const link = links.find(link => link.dataset.industryEditionLink === section.id);
       if (link) link.hidden = section.hidden;
       for (const counter of [section, link]) {
@@ -42,10 +49,14 @@ export function initIndustryFilter(root: HTMLElement, browser: Window = window) 
       count += editionCount;
     }
     select!.value = topic;
+    if (activeCount) {
+      const selected = [select, kind, month].filter(control => control && control.value !== 'all').length;
+      activeCount.textContent = selected ? String(selected) : '';
+    }
     if (total) total.textContent = `共 ${count} 条动态`;
     if (index) index.hidden = count === 0;
     if (empty) empty.hidden = count !== 0;
-    for (const reset of resets) reset.hidden = topic === 'all' && !query?.value && (!kind || kind.value==='all') && (!month || month.value==='all');
+    for (const reset of resets) reset.hidden = !filtered;
   }
 
   function replace(topic: string, clearHash = false) {
@@ -56,12 +67,15 @@ export function initIndustryFilter(root: HTMLElement, browser: Window = window) 
       if(control.value && (key==='q' || control.value!=='all')) url.searchParams.set(key,control.value);
       else url.searchParams.delete(key);
     }
+    if (practice?.checked) url.searchParams.set('practice', '1');
+    else url.searchParams.delete('practice');
     if (clearHash) url.hash = '';
     if (url.href !== browser.location.href) browser.history.replaceState(browser.history.state, '', url);
   }
 
   function readLocation() {
     const url = new URL(browser.location.href);
+    if (practice) practice.checked = url.searchParams.get('practice') === '1';
     if(query) query.value=url.searchParams.get('q')??'';
     for(const [key,control] of [['month',month],['kind',kind]] as const){
       const value=url.searchParams.get(key);
@@ -87,11 +101,27 @@ export function initIndustryFilter(root: HTMLElement, browser: Window = window) 
     }
     const archive=targetSection?.querySelector('details');
     if(archive) archive.open=true;
+    const advice = target?.closest('[data-industry-topic]')?.querySelector<HTMLDetailsElement>('[data-industry-practice]');
+    if (advice) advice.open = true;
     replace(topic);
     if ((wasHidden || archive) && target && !target.closest('[hidden]')) target.scrollIntoView({ block: 'start' });
   }
 
+  if (toggle) {
+    toggle.hidden = false;
+    toggle.addEventListener('click', () => {
+      toggle.setAttribute('aria-expanded', String(toggle.getAttribute('aria-expanded') !== 'true'));
+    });
+  }
+  if (practice) {
+    practice.disabled = false;
+    practice.addEventListener('change', () => {
+      render(select.value);
+      replace(select.value, true);
+    });
+  }
   function clearExtra(){
+    if (practice) practice.checked = false;
     if(query) query.value='';
     if(kind) kind.value='all';
     if(month) month.value='all';
@@ -115,6 +145,7 @@ export function initIndustryFilter(root: HTMLElement, browser: Window = window) 
     clearExtra();
     render('all');
     replace('all', true);
+    if (toggle && !select.clientWidth) toggle.setAttribute('aria-expanded', 'true');
     select.focus();
   });
   browser.addEventListener('hashchange', readLocation);
