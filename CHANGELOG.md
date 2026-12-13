@@ -4,6 +4,8 @@
 
 ## 2026-12-14
 
+- 25 张图随正文一起显示，附读图说明和可展开的源码。打开[执行循环](notes/agent-harness.md#五个组件如何分工)或[回执丢失示意图](notes/durable-execution.md#请求成功了为什么还会重做)，点击图示可放大、缩小或适应窗口，关闭后回到阅读位置。
+
 - 首页和项目详情可直达[本地代码实验](https://blog.kingwen.cn/awesome-agentic-infra/notes/#local-examples)。按 [Python](https://blog.kingwen.cn/awesome-agentic-infra/notes/?tool=python#local-examples)、[Node.js](https://blog.kingwen.cn/awesome-agentic-infra/notes/?tool=node#local-examples) 或其他工具筛选，返回列表保留选择。站内搜索可直接定位每一段实验代码。
 
 - 修复 [Cube Sandbox](resources/items/cube-sandbox.md) 和 [AgentRun](resources/items/alibaba-cloud-agentrun.md) 的资料入口，更新七个项目的官方链接。补充[阿里云沙箱迁移对照](resources/items/alibaba-cloud-agentrun.md#旧沙箱接入该查哪份迁移指南)，分别核对 SDK、接入点与模板。

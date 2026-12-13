@@ -14,6 +14,7 @@ import { topics } from './topic-metadata';
 import siteConfig from '../../site.config.json';
 import changelogLegacy from './changelog-legacy.json';
 import { parseIndustry } from './industry';
+import { renderDiagrams } from './diagram-renderer';
 import type { ResourceRole, ResourceDelivery } from './resource-taxonomy';
 export { resourceIntroLabel } from './resource-taxonomy';
 import { loadResourceCatalog, parseResourceDocument, syncTopicMarkdown, type CatalogResource, type ResourceLink, type ResourceStatus, type CapabilityEvidence } from './resource-catalog';
@@ -36,6 +37,16 @@ function findRepositoryRoot(): string {
 }
 const repositoryRoot = findRepositoryRoot();
 const basePath = siteConfig.base;
+
+// Pages, sitemap and search read the same content during a static build. Share
+// in-flight reads too, but keep dev requests and standalone scripts uncached.
+function forBuild<T>(load: () => Promise<T>) {
+  if (!import.meta.env?.PROD) return load;
+  let current: Promise<T> | undefined;
+  return () => current ??= load();
+}
+
+const getCatalog = forBuild(() => loadResourceCatalog(repositoryRoot));
 
 export function sitePath(path = ''): string {
   return `${basePath}${path.replace(/^\/+/, '')}`;
@@ -320,6 +331,7 @@ export async function renderMarkdown(
           if (!src || !isSafeUrl(src)) delete node.properties.src;
         }
       });
+      renderDiagrams(tree, sourcePath);
       // Keep native table semantics and make horizontal overflow keyboard reachable.
       let tableNumber = 0;
       visit(tree, 'element', (node, index, parent) => {
@@ -438,15 +450,15 @@ function catalogResource(item: CatalogResource): Resource {
   };
 }
 
-export async function getResourceProfiles(): Promise<ResourceProfile[]> {
-  const catalog = await loadResourceCatalog(repositoryRoot);
+export const getResourceProfiles = forBuild(async (): Promise<ResourceProfile[]> => {
+  const catalog = await getCatalog();
   return Promise.all(catalog.filter(item => item.hasProfile).map(async item => ({
     ...catalogResource(item),
     ...(await renderMarkdown(item.body, item.sourcePath)),
     readingMinutes: estimateMinutes(item.body),
     sourcePath: item.sourcePath,
   })));
-}
+});
 
 export async function parseChangelog(markdown: string): Promise<ChangelogEntry[]> {
   const sections = parse(markdown).children.filter(node => node.type === 'heading' && node.depth === 2);
@@ -491,9 +503,9 @@ export async function parseChangelog(markdown: string): Promise<ChangelogEntry[]
   return entries.sort((a, b) => b.date.localeCompare(a.date));
 }
 
-export async function getChangelog(): Promise<ChangelogEntry[]> {
+export const getChangelog = forBuild(async (): Promise<ChangelogEntry[]> => {
   return parseChangelog(await readFile(`${repositoryRoot}/CHANGELOG.md`, 'utf8'));
-}
+});
 
 // These headings also serve as GitHub Markdown anchors. Keep the same IDs on
 // the site so links such as SOURCES.md#常读 continue to reach their section.
@@ -558,14 +570,14 @@ export function parseSources(markdown: string): SourceDirectory {
   return { title: readableText(heading), description: readableText(introduction), groups };
 }
 
-export async function getSources(): Promise<SourceDirectory> {
+export const getSources = forBuild(async (): Promise<SourceDirectory> => {
   return parseSources(await readFile(`${repositoryRoot}/SOURCES.md`, 'utf8'));
-}
+});
 
-export async function getIndustry() {
+export const getIndustry = forBuild(async () => {
   const [markdown, sources] = await Promise.all([readFile(`${repositoryRoot}/INDUSTRY.md`, 'utf8'), getSources()]);
   return parseIndustry(markdown, sources.groups.flatMap(group => group.entries));
-}
+});
 
 function noteDescription(tree: MarkdownRoot): string {
   for (const node of tree.children) {
@@ -599,8 +611,8 @@ async function loadNote(sourcePath: string, slug: string, titleOverride?: string
   };
 }
 
-export async function getTopics(): Promise<Topic[]> {
-  const [notes, catalog] = await Promise.all([getNotes(), loadResourceCatalog(repositoryRoot)]);
+export const getTopics = forBuild(async (): Promise<Topic[]> => {
+  const [notes, catalog] = await Promise.all([getNotes(), getCatalog()]);
   return Promise.all(topics.map(async (topic) => {
     const sourcePath = `resources/${topic.slug}.md`;
     const entries = catalog.filter(item => item.topic === topic.slug);
@@ -613,7 +625,7 @@ export async function getTopics(): Promise<Topic[]> {
       sourcePath,
     };
   }));
-}
+});
 
 /** Derive a topic's introduction, resource list and solution overviews from one Markdown source. */
 export async function getTopicSections(markdown: string, sourcePath: string, notes: Note[]) {
@@ -644,16 +656,16 @@ export async function getTopicSections(markdown: string, sourcePath: string, not
   return { introHtml: introduction.html, introHeadings: introduction.headings, resourceHtml: references.html, learningNotes };
 }
 
-export async function getResources(): Promise<Resource[]> {
-  return (await loadResourceCatalog(repositoryRoot)).map(catalogResource);
-}
+export const getResources = forBuild(async (): Promise<Resource[]> => {
+  return (await getCatalog()).map(catalogResource);
+});
 
-export async function getNotes(): Promise<Note[]> {
+export const getNotes = forBuild(async (): Promise<Note[]> => {
   const filenames = (await readdir(`${repositoryRoot}/notes`))
     .filter((filename) => filename.endsWith('.md') && filename.toLowerCase() !== 'readme.md')
     .sort();
   return Promise.all(filenames.map((filename) => loadNote(`notes/${filename}`, filename.slice(0, -3))));
-}
+});
 
 export function getGuide(): Promise<Note> {
   return loadNote('CONTRIBUTING.md', 'contributing', '贡献指南');

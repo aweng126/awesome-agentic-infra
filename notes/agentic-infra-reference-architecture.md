@@ -56,7 +56,7 @@ flowchart TB
 目标是在经授权的输入文件上生成结构化结果，由人工检查并下载，而非直接修改外部业务数据。
 
 ```mermaid
-flowchart LR
+flowchart TD
     accTitle: 受控文档处理场景
     accDescr: 用户提供获准处理的数据，应用确认范围，受限处理环境生成结果，独立检查后供用户审阅，不自动提交外部业务变更。
     I[授权输入文件] --> A[范围与格式确认]
@@ -104,6 +104,7 @@ flowchart LR
 ```mermaid
 sequenceDiagram
   accTitle: 修复程序在工作区运行测试，并交由外部系统验证交付
+  accDescr: 作业系统把失败用例交给执行循环。工作区返回补丁后，作业系统在干净副本中重新验证，再提交给评审系统并保留编号。
   participant C as 作业系统
   participant H as 执行循环
   participant W as 临时工作区

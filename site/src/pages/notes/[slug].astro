@@ -1,4 +1,5 @@
 ---
+import DiagramViewer from '../../components/DiagramViewer.astro';
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import { exercises } from '../../lib/guide-exercises';
 import ReliabilityLab from '../../components/ReliabilityLab.astro';
@@ -44,4 +45,5 @@ const resourceLink = relatedTopic
   >
     {Lab && <Lab/>}
   </DocumentView>
+  {note.html.includes('class="article-diagram"') && <DiagramViewer/>}
 </SiteLayout>

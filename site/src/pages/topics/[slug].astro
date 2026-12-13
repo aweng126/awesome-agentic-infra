@@ -1,4 +1,5 @@
 ---
+import DiagramViewer from '../../components/DiagramViewer.astro';
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import Icon from '../../components/Icon.astro';
 import ResourceLinks from '../../components/ResourceLinks.astro';
@@ -127,9 +128,13 @@ const resourceGroups = resourceTypes.map((kind) => {
       <footer class="topic-footer"><a href={editUrl} target="_blank" rel="noopener noreferrer">在 GitHub 改进本页 <Icon name="external" size={14} /></a></footer>
     </div>
   </main>
+  {topic.introHtml.includes('class="article-diagram"') && <DiagramViewer/>}
 </SiteLayout>
 
 <script>
+  import { initCodeSamples } from '../../scripts/code-samples';
+  const intro = document.querySelector<HTMLElement>('.topic-intro');
+  if (intro) initCodeSamples(intro);
   const menu = document.querySelector<HTMLDetailsElement>('.topic-menu');
   const desktop = window.matchMedia('(min-width: 960px)');
   const syncMenu = () => { if (menu) menu.open = desktop.matches; };

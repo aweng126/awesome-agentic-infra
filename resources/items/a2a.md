@@ -44,6 +44,7 @@ A2A 为独立的 Agent 系统提供发现、通信与协作接口。调用方可
 ```mermaid
 sequenceDiagram
   accTitle: 同一会话有两项调查，补充信息送回等待中的退款任务
+  accDescr: 会话 C7 中，退款调查 T2 等待补充信息，手续费调查 T3 可以同时推进。补充日期口径时指定 T2，退款报告也归回 T2。
   participant S as 销售助手
   participant F as 财务助手
   S->>F: 核对上周退款

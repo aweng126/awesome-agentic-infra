@@ -38,6 +38,7 @@ AWS 的 [AgentCore Gateway 多服务认证案例](https://aws.amazon.com/blogs/m
 ```mermaid
 flowchart TD
   accTitle: 将身份、授权、确认与实际结果分别核对
+  accDescr: 先确认用户、应用、资源和当前授权。范围不清时停止。允许的操作按需确认目标版本，服务端最终复核并保留回执。
   A[确认用户与应用身份] --> B[读取当前资源和授权]
   B --> C{是否在允许范围内}
   C -->|否或信息不足| D[停止并记录原因]
