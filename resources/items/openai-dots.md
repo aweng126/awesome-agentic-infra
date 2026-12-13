@@ -25,6 +25,7 @@ status:
   label: 向符合条件的账户逐步开放
   source: https://learn.chatgpt.com/docs/dots#access
   checked: '2026-09-30'
+updatedAt: '2026-12-14'
 reviewedAt: '2026-09-30'
 capabilities:
   - id: persistent-personal-memory
@@ -59,3 +60,14 @@ dot 是持续的任务交互入口，在 ChatGPT、Slack 或 Teams 中联系的�
 适用于持续资料整理、项目跟进及需要多次补充信息的个人工作。在 ChatGPT 桌面应用或桌面浏览器中创建 dot，再连接所需应用和联系渠道；本地电脑连接是可选项。[开始使用](https://learn.chatgpt.com/docs/dots/getting-started)
 
 Dots 通过 ChatGPT 提供产品入口，并按账户条件逐步开放。工作区还可能需要管理员启用，具体计划、地区与客户端要求见[开放范围](https://learn.chatgpt.com/docs/dots#access)。
+
+### 两项工作并行时，只改其中一项
+
+假设你同时在整理两份虚构材料。给同一个 dot 两个明确命名的任务，要求只生成草稿，在完成前先列出提纲。等两项都有初稿，再给出一次只涉及其中一项的变更。可在[任务与记忆说明](https://learn.chatgpt.com/docs/dots/tasks-and-memory)中了解后台任务的处理方式。
+
+| 任务 | 初始约定 | 中途补充 | 最后应检查 |
+| --- | --- | --- | --- |
+| 甲组简报 | 从三条公告各取一句 | 第二条已撤回，改用更正稿 | 能追溯到更正稿，旧数字消失 |
+| 乙组议程 | 按原公告顺序列出三个讨论题 | 无 | 三题顺序和原有出处不变 |
+
+打开 [Activity](https://learn.chatgpt.com/docs/dots/controls)，分别核对两个任务的进展、待回答问题和实际产物。若乙组也被改动，先看补充指令是否说清了任务名和作用范围。再将一句“以后都改用更正稿”改成“仅替换甲组简报中的第二条”，比较两份结果。这个练习只检查委派范围，无需连接真实工作区或发送简报。

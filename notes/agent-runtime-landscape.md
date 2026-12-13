@@ -129,6 +129,15 @@ Paperclip 也可通过 [Sandbox Provider 插件](https://docs.paperclip.ing/refe
 
 这些产品提供完整的任务使用入口，底层执行组件各有分工：Muse 内置 Secure VM；Cue 与 Manus 共用基础设施，Manus 将 Cascade 称为内部 Harness；Dots 可委派 Work 或 Codex；LightVela 托管 Hermes Agent。各产品介绍分别说明运行方式、使用入口和公开的扩展方式。
 
+### 第一次试用时怎样检查改动范围
+
+先保留一份初稿，再只改动一个条件。根据想观察的行为选取下面的练习，全部使用虚构资料，不需要真实发送、预订或付款。
+
+- **两个任务互不影响**。给 [Dots 的一份简报](../resources/items/openai-dots.md#两项工作并行时只改其中一项)补一条更正，另一份议程应保持原样。
+- **多个交付物同步更新**。提高 [Cue 的场地报价](../resources/items/manus-cue.md#改过报价后演示稿还在推荐原来的场地吗)，看筛选表和演示稿能否一起改对。
+- **临时要求到期**。将 [LightVela 的周报顺序](../resources/items/lightvela.md#一次临时要求会变成下周的默认偏好吗)只改一次，下周从另一个通道再试。
+- **收件人变了**。在 [Muse 的草稿](../resources/items/meta-muse.md#改了收件人后怎样复核待发送的内容)里核对称呼、预算和拟附材料，再取消其中一项。
+
 ## 参考清单与延伸阅读
 
 以下两个社区清单可用于继续发现 Agent 基础设施与 Runtime 相关项目：
