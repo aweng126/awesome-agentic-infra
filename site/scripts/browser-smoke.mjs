@@ -179,7 +179,7 @@ try {
     await waitFor(() => evaluate(`(() => { const {top} = document.querySelector(':target').getBoundingClientRect(); return top >= 0 && top < innerHeight; })()`), 'resource visible after return');
   }
   report.push('mobile topic index, role groups and return to the same resource');
-  await navigate('changelog/');
+  await navigate('industry/');
   await noOverflow('changelog');
   const nav = await evaluate(`(() => { const nav=document.querySelector('.mobile-nav'), a=nav.querySelector('[aria-current=page]'); const n=nav.getBoundingClientRect(),r=a.getBoundingClientRect();return {visible:r.left>=n.left-1&&r.right<=n.right+1,scroll:nav.scrollLeft,max:nav.scrollWidth-nav.clientWidth}; })()`);
   assert.ok(nav.visible, 'Current mobile navigation link is visible');

@@ -5,7 +5,7 @@ export const topics = [
     zhTitle: '运行时与编排',
     scope: 'core',
     description: '让 Agent 任务持续推进，在协作、中断与失败之后恢复执行。',
-    icon: 'workflow',
+    icon: 'runtime',
   },
   {
     slug: 'sandbox-and-execution',
@@ -29,7 +29,7 @@ export const topics = [
     zhTitle: '工具与协议',
     scope: 'core',
     description: '连接外部工具与独立 Agent，统一能力发现、调用和通信接口。',
-    icon: 'plug',
+    icon: 'tools',
   },
   {
     slug: 'inference-and-model-serving',
@@ -37,7 +37,7 @@ export const topics = [
     zhTitle: '推理与模型服务',
     scope: 'serving',
     description: '为 Agent 提供模型服务，处理多轮请求、批处理与推理缓存。',
-    icon: 'model',
+    icon: 'inference',
   },
   {
     slug: 'deployment-and-scheduling',
@@ -45,7 +45,7 @@ export const topics = [
     zhTitle: '部署与调度',
     scope: 'crossCutting',
     description: '围绕 Agent 工作负载，管理工作节点、执行环境与弹性伸缩。',
-    icon: 'server',
+    icon: 'deployment',
   },
   {
     slug: 'observability-and-evaluation',
@@ -53,7 +53,7 @@ export const topics = [
     zhTitle: '可观测性与评估',
     scope: 'crossCutting',
     description: '追踪任务执行过程，衡量质量、可靠性、延迟与资源消耗。',
-    icon: 'activity',
+    icon: 'observability',
   },
   {
     slug: 'security-and-governance',
@@ -61,7 +61,7 @@ export const topics = [
     zhTitle: '安全与治理',
     scope: 'crossCutting',
     description: '确认操作主体与权限，让身份、策略与审计贯穿执行过程。',
-    icon: 'shield',
+    icon: 'security',
   },
 ] as const;
 

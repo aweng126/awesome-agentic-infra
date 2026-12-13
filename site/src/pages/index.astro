@@ -41,14 +41,14 @@ const topicIcons: Record<string, string> = {
         <h1 id="hero-title">理解 Agent 背后的<br/><span>基础设施。</span></h1>
         <p class="hero-description">从领域划分与方案全景，认识 Agent 基础设施。<br/>按主题发现项目、云平台与参考资料，<br class="desktop-break"/>通过中文介绍了解定位、能力与接入方式。</p>
         <div class="hero-buttons">
-          <a class="button primary" href={sitePath('notes/')}>浏览资源导览 <Icon name="book" size={18}/></a>
+          <a class="button primary" href={sitePath('notes/')}>浏览知识导览 <Icon name="book" size={18}/></a>
           <a class="button outline" href={sitePath('resources/')}>探索资源库 <Icon name="arrow" size={18}/></a>
         </div>
         <p class="hero-small">开源共建 <span>·</span> 中文导读 <span>·</span> 一手来源</p>
       </section>
       <section class="home-guides" id="guides" aria-labelledby="guides-title">
         <div class="section-heading">
-          <div><p class="eyebrow">RESOURCE GUIDES / 资源导览</p><h2 id="guides-title">先了解全貌，再探索具体方案<span class="accent-dot">。</span></h2></div>
+          <div><p class="eyebrow">RESOURCE GUIDES / 知识导览</p><h2 id="guides-title">先了解全貌，再探索具体方案<span class="accent-dot">。</span></h2></div>
           <a class="inline-link" href={sitePath('notes/')}>查看全部导览 <Icon name="arrow" size={17}/></a>
         </div>
         <p class="guides-description" id="scope">了解领域组成与方案分布，再按七个主题查找资源；模型服务单列为关联基础设施。</p>
@@ -72,7 +72,7 @@ const topicIcons: Record<string, string> = {
           </div>
         )}
         <ul class="resource-stats" aria-label="资源收录概况">
-          <li><a href={sitePath('topics/runtime-and-orchestration/')} data-stat="topics"><strong>{primaryTopics.length}</strong> 个主要主题</a></li>
+          <li><a href={sitePath('topics/')} data-stat="topics"><strong>{primaryTopics.length}</strong> 个主要主题</a></li>
           <li><a href={sitePath('resources/')} data-stat="resources"><strong>{resources.length}</strong> 条精选资源</a></li>
           <li><a class="profile-stat-link" href={sitePath('resources/?type=project')} data-stat="projects"><strong>{projectProfileCount}</strong> 篇项目介绍 <Icon name="arrow" size={13}/></a></li>
         </ul>
@@ -82,7 +82,7 @@ const topicIcons: Record<string, string> = {
     <section class="topics-section container" id="topics" aria-labelledby="topics-title">
       <div class="section-heading">
         <div><p class="eyebrow">BROWSE BY TOPIC</p><h2 id="topics-title">按主题探索资源<span class="accent-dot">。</span></h2><p class="topics-description">从核心执行能力，到围绕 Agent 任务展开的部署、观测与治理。</p></div>
-        <a class="inline-link" href={sitePath('topics/runtime-and-orchestration/')}>按主题浏览 <Icon name="arrow" size={17}/></a>
+        <a class="inline-link" href={sitePath('topics/')}>按主题浏览 <Icon name="arrow" size={17}/></a>
       </div>
       <div class="topic-grid">
         {primaryTopics.map((topic, i) => (

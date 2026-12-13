@@ -138,6 +138,7 @@ export interface Topic {
   headings: Heading[];
   entries: Resource[];
   introHtml: string;
+  introText: string;
   resourceHtml: string;
   learningNotes: Note[];
   sourcePath: string;
@@ -631,7 +632,7 @@ export async function getTopicSections(markdown: string, sourcePath: string, not
     renderMarkdown(intro, sourcePath),
     renderMarkdown(resourceSections.join('\n'), sourcePath, '', 1),
   ]);
-  return { introHtml: introduction.html, resourceHtml: references.html, learningNotes };
+  return { introText: markdownSearchText(intro), introHtml: introduction.html, resourceHtml: references.html, learningNotes };
 }
 
 export async function getResources(): Promise<Resource[]> {

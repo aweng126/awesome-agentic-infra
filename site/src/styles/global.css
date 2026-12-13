@@ -175,3 +175,10 @@
   .favorite-button, .favorites-link { min-height: 44px; }
   .resource-card-actions { margin-inline-start: 0; }
 }
+
+.search-scopes{display:flex;gap:6px;padding:0 16px 12px;overflow:auto;flex-shrink:0}
+.search-scopes button{white-space:nowrap;background:transparent;border:1px solid var(--line);border-radius:7px;padding:7px 10px;font-size:12px}
+.search-scopes button[aria-pressed=true]{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.search-result p,.search-dialog-meta,.search-result-category{font-size:12px}
+.footer-links{flex-wrap:wrap}
+@media(max-width:360px){.header-inner{padding-inline:12px}.brand{font-size:16px;gap:6px}.brand small{letter-spacing:1px}.header-actions{gap:0}}
