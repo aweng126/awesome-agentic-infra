@@ -14,6 +14,7 @@ import { topics } from './topic-metadata';
 import siteConfig from '../../site.config.json';
 import changelogLegacy from './changelog-legacy.json';
 import { parseIndustry } from './industry';
+import { renderDiagrams } from './diagram-renderer';
 import type { ResourceRole, ResourceDelivery } from './resource-taxonomy';
 export { resourceIntroLabel } from './resource-taxonomy';
 import { loadResourceCatalog, parseResourceDocument, syncTopicMarkdown, type CatalogResource, type ResourceLink, type ResourceStatus, type CapabilityEvidence } from './resource-catalog';
@@ -330,6 +331,7 @@ export async function renderMarkdown(
           if (!src || !isSafeUrl(src)) delete node.properties.src;
         }
       });
+      renderDiagrams(tree, sourcePath);
       // Keep native table semantics and make horizontal overflow keyboard reachable.
       let tableNumber = 0;
       visit(tree, 'element', (node, index, parent) => {

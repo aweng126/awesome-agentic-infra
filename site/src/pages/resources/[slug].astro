@@ -1,4 +1,5 @@
 ---
+import DiagramViewer from '../../components/DiagramViewer.astro';
 import { localExercises } from '../../lib/guide-exercises';
 import ReadingMenu from '../../components/ReadingMenu.astro';
 import SiteLayout from '../../layouts/SiteLayout.astro';
@@ -175,6 +176,7 @@ const editUrl = `${repoUrl}/edit/main/${resource.sourcePath}`;
   </main>
   {toc.length > 0 && <ReadingMenu />}
   <script>import '../../scripts/profile'; import '../../scripts/reading-toc';</script>
+  {resource.html.includes('class="article-diagram"') && <DiagramViewer/>}
 </SiteLayout>
 
 <style>

@@ -170,7 +170,7 @@ export function initGlobalSearch(document: Document, fetchIndex: typeof fetch = 
     if (!composing && !composingKey(event) && (event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
       event.preventDefault();
       if (dialog.open) dialog.close();
-      else openSearch();
+      else if (!document.querySelector('dialog[open]')) openSearch();
     }
   });
 }

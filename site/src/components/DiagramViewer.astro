@@ -1,0 +1,44 @@
+---
+import Icon from './Icon.astro';
+---
+
+<dialog id="diagram-viewer" aria-labelledby="diagram-title">
+  <div class="viewer-head">
+    <strong id="diagram-title"></strong>
+    <div class="viewer-scale" role="group" aria-label="缩放图示">
+      <button type="button" data-smaller aria-label="缩小" title="缩小 (−)">−</button>
+      <output aria-label="当前缩放比例"></output>
+      <button type="button" data-larger aria-label="放大" title="放大 (+)">+</button>
+      <button type="button" data-fit aria-pressed="false" title="适应窗口 (0)">适应窗口</button>
+    </div>
+    <button type="button" data-dismiss aria-label="关闭图示" title="关闭 (Esc)"><Icon name="close" size={20}/></button>
+  </div>
+  <div class="viewer-canvas" tabindex="0" role="region" aria-label="图示内容，可滑动或用方向键查看"></div>
+</dialog>
+
+<script>
+  import { initDiagramViewer } from '../scripts/diagram-viewer';
+  initDiagramViewer(document);
+</script>
+
+<style>
+  :global(html:has(#diagram-viewer[open])) { overflow: hidden; }
+  dialog { width: min(1360px, 96vw); max-width: none; height: 92vh; height: 92dvh; max-height: none; padding: 0; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--text); }
+  dialog[open] { display: grid; grid-template-rows: auto minmax(0,1fr); }
+  dialog::backdrop { background: rgb(10 26 19 / 65%); }
+  .viewer-head { display: grid; grid-template-columns: 1fr auto auto; gap: 0 18px; align-items: center; padding: 10px 16px; border-bottom: 1px solid var(--line); }
+  strong { font-size: 15px; line-height: 1.55; overflow-wrap: anywhere; }
+  .viewer-scale { display: flex; align-items: center; gap: 2px; }
+  output { min-width: 5ch; text-align: center; font: 14px var(--font-mono); }
+  button { background: transparent; color: var(--accent); min-width: 44px; min-height: 44px; padding: 4px 10px; border: 0; border-radius: 7px; font: 22px/1 var(--font-mono); display: grid; place-items: center; }
+  button[disabled] { opacity: .4; cursor: default; }
+  button:hover:not([disabled]), button[aria-pressed=true] { background: var(--accent-soft); }
+  [data-fit] { font: inherit; font-size: 14px; }
+  .viewer-canvas { display: flex; min-height: 0; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; outline-offset: -3px; }
+  .viewer-canvas :global(svg) { flex: none; display: block; max-width: none; height: auto; align-self: flex-start; margin: auto; }
+  @media(max-width: 690px) {
+    dialog { width: 100%; height: 100vh; height: 100dvh; border: none; border-radius: 0; }
+    .viewer-head { grid-template-columns: 1fr auto; padding: max(6px,env(safe-area-inset-top)) 12px 6px; }
+    .viewer-scale { grid-area: 2 / 1 / 3 / -1; justify-content: center; }
+  }
+</style>

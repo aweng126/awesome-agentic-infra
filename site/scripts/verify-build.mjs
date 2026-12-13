@@ -52,6 +52,32 @@ for(const [file,document] of documents){
   if(!document.querySelector('main#main-content'))problems.push(`${relative}: missing main target`);
   assert.equal(document.querySelector('main#main-content')?.getAttribute('tabindex'), '-1', `${relative}: skip target can receive focus`);
   assert.equal(document.querySelector('.skip-link')?.getAttribute('href'), '#main-content');
+  const charts = [...document.querySelectorAll('figure.article-diagram')];
+  assert.equal(charts.length, document.querySelectorAll('code.language-mermaid').length, relative + ' has a static rendering for every diagram');
+  assert.equal(document.querySelectorAll('#diagram-viewer').length, Number(charts.length > 0));
+  for (const chart of charts) {
+    const source = chart.querySelector('.diagram-source code.language-mermaid')?.textContent;
+    const svg = chart.querySelector('.mermaid-diagram svg');
+    assert.ok(source && svg?.querySelector('text') && svg.querySelector('title'), relative + ' missing diagram content');
+    assert.ok(chart.querySelector('button.diagram-zoom[hidden]'), relative + ' zoom is progressively enhanced');
+    const description = svg.querySelector('desc')?.textContent;
+    assert.ok(description && description === chart.querySelector('.diagram-caption')?.textContent);
+    assert.equal(svg.getAttribute('aria-label'), chart.querySelector('figcaption span')?.textContent);
+    assert.equal(svg.querySelector('script, style, foreignObject, [href], [style]'), null, relative + ' embeds only static shapes');
+    for (const label of source.replace(/^\s*acc(?:Descr|Title):.*$/gmu, '').match(/\p{Script=Han}+/gu) ?? []) {
+      assert.ok([...svg.querySelectorAll('text')].some(node => node.textContent.includes(label)), relative + ' is missing ' + label);
+    }
+    for (const ref of svg.querySelectorAll('[marker-start], [marker-end]')) {
+      for (const key of ['marker-start', 'marker-end']) {
+        const value = ref.getAttribute(key);
+        if (value) assert.equal(svg.querySelector(value.slice(4,-1))?.localName, 'marker', relative + ' missing marker in diagram');
+      }
+    }
+    if (source.trimStart().startsWith('flowchart')) {
+      const arrows = source.match(/-->|-\.->/gu) ?? [];
+      assert.equal(svg.querySelectorAll('[data-part=edge]').length, arrows.length, relative + ' flowchart connections');
+    }
+  }
   for (const table of document.querySelectorAll('.prose table')) {
     const wrapper = table.parentElement;
     assert.ok(wrapper.classList.contains('prose-table-scroll'), `${relative}: prose table has its own scroll region`);

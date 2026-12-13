@@ -14,8 +14,8 @@ export function indexedProse(html: string) {
   let body = '';
   let offset = 0;
   for (const block of document.querySelectorAll('article > *')) {
-    if (block.localName === 'pre') continue;
-    block.querySelectorAll('pre').forEach(el => el.remove());
+    if (block.localName === 'pre' || block.classList.contains('article-diagram')) continue;
+    block.querySelectorAll('pre, .article-diagram').forEach(el => el.remove());
     const text = (block.textContent ?? '').replace(/\s+/gu, ' ').trim();
     if (!text) continue;
     if (body) { body += ' '; offset++; }

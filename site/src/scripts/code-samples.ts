@@ -1,6 +1,6 @@
 /** Enhance rendered samples without changing Markdown or the text copied. */
 export function initCodeSamples(root: HTMLElement) {
-  for (const code of root.querySelectorAll<HTMLElement>('.prose pre > code:not(.language-mermaid)')) {
+  for (const code of root.querySelectorAll<HTMLElement>('.prose pre > code')) {
     const pre = code.parentElement!;
     const lang = code.className.match(/language-([\w+-]+)/)?.[1] ?? 'text';
     const label = document.createElement('span');
