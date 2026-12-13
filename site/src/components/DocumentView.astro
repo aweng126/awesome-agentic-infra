@@ -16,6 +16,7 @@ interface Props {
   headings: { depth: number; id: string; text: string }[];
   sourcePath: string;
   readingMinutes?: number;
+  exercise?: string;
   itemCount?: number;
   previous?: ReadingLink;
   next?: ReadingLink;
@@ -23,11 +24,12 @@ interface Props {
 
 const {
   title, subtitle, kind, slug, html, headings,
-  sourcePath, itemCount, previous, next,
+  sourcePath, itemCount, previous, next, readingMinutes, exercise,
 } = Astro.props;
 const notes = [...await getNotes()].sort((left, right) => Number(right.slug === 'agentic-infra-overview') - Number(left.slug === 'agentic-infra-overview'));
 const topicGroups = groupTopics(topics);
 const toc = headings.filter((heading) => heading.depth <= 3);
+if (exercise) toc.push({ depth: 2, id: 'exercise', text: exercise });
 const section = kind === 'topic' ? '技术主题' : kind === 'note' ? '知识导览' : '参与共建';
 const sectionPath = kind === 'note' ? 'notes/' : 'contributing/';
 const editUrl = `${repoUrl}/edit/main/${sourcePath}`;
@@ -102,6 +104,8 @@ const editUrl = `${repoUrl}/edit/main/${sourcePath}`;
         <h1>{title}</h1>
         {subtitle && <p class="document-subtitle">{subtitle}</p>}
         <div class="document-meta">
+          {readingMinutes && <span>约 {readingMinutes} 分钟</span>}
+          {exercise && <a class="exercise-link" href="#exercise">{exercise} ↓</a>}
           {typeof itemCount === 'number' && <span>{itemCount} 条资源</span>}
           <a href={editUrl} target="_blank" rel="noopener noreferrer">编辑此页 <span aria-hidden="true">↗</span></a>
         </div>
@@ -115,6 +119,11 @@ const editUrl = `${repoUrl}/edit/main/${sourcePath}`;
         </nav>
       </details>}
       <div class="prose document-body" set:html={html} />
+      {exercise && <section id="exercise" class="exercise" aria-labelledby="exercise-heading">
+        <p class="eyebrow">动手试一试</p>
+        <h2 id="exercise-heading">{exercise}</h2>
+        <slot />
+      </section>}
     </article>
 
     {(previous || next) && <nav class="document-navigation" aria-label="资源导航">
@@ -184,6 +193,10 @@ const editUrl = `${repoUrl}/edit/main/${sourcePath}`;
   .document-subtitle { margin: 10px 0 0; font-size: 17px; color: var(--muted); line-height: 1.6; letter-spacing: -.015em; }
   .document-meta { display: flex; gap: 16px; flex-wrap: wrap; font-size: 10px; line-height: 1.7; color: var(--muted); margin-top: 23px; }
   .document-meta a { margin-left: auto; color: var(--muted); text-decoration: none; }
+  .document-meta {font-size: 13px}
+  .document-meta .exercise-link {margin-left: 0; color: var(--accent); font-weight: 600}
+  .exercise {border: 1px solid var(--line); background: var(--surface); border-radius: 12px; padding: clamp(16px, 4vw, 30px); margin-top: 36px}
+  .exercise h2 {font-size: 22px; margin: 10px 0 15px}
   .document-meta a:hover { color: var(--accent); }
   .mobile-toc { display: none; }
   .mobile-toc-return { display: none; }

@@ -1,5 +1,6 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
+import RecoveryLab from '../../components/RecoveryLab.astro';
 import DocumentView from '../../components/DocumentView.astro';
 import { getNotes, getTopics, sitePath } from '../../lib/content';
 
@@ -30,7 +31,11 @@ const resourceLink = relatedTopic
     html={note.html}
     headings={note.headings}
     sourcePath={note.sourcePath}
+    readingMinutes={note.readingMinutes}
+    exercise={note.slug === 'durable-execution' ? '模拟工单回执丢失' : undefined}
     previous={{ href: sitePath('notes/'), title: '知识导览', label: '返回导览' }}
     next={resourceLink}
-  />
+  >
+    {note.slug === 'durable-execution' && <RecoveryLab/>}
+  </DocumentView>
 </SiteLayout>

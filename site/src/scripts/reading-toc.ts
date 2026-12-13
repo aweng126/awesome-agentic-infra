@@ -1,7 +1,9 @@
+import { initCodeSamples } from './code-samples';
 import { activeReadingSection, markReadingSection, tocFragment } from '../lib/reading-toc';
 
 const root = document.querySelector<HTMLElement>('[data-reading-page]');
 if (root) {
+  initCodeSamples(root);
   // Mobile and desktop contents share the same ordered anchors. Resolve each target once.
   const ids = [...new Set([...root.querySelectorAll<HTMLAnchorElement>('[data-reading-toc] a[href^="#"]')]
     .map(link => tocFragment(link.getAttribute('href'))).filter((id): id is string => Boolean(id)))];
@@ -20,6 +22,16 @@ if (root) {
     if (active !== current) {
       current = active;
       markReadingSection(root, active);
+      // Keep the active link visible without scrolling the article or stealing focus.
+      const link = root.querySelector<HTMLElement>('.toc-sticky [aria-current="location"]');
+      const sidebar = link?.closest<HTMLElement>('.toc-sticky');
+      if (link && sidebar && sidebar.clientHeight) {
+        const pos = link.getBoundingClientRect();
+        const box = sidebar.getBoundingClientRect();
+        if (pos.top < box.top || pos.bottom > box.bottom) {
+          sidebar.scrollTop += pos.top - box.top - box.height / 2;
+        }
+      }
     }
   }
   function schedule() {
@@ -32,5 +44,6 @@ if (root) {
   window.addEventListener('resize', schedule);
   window.addEventListener('hashchange', schedule);
   window.addEventListener('load', schedule);
+  if (typeof ResizeObserver === 'function') new ResizeObserver(schedule).observe(root);
   schedule();
 }

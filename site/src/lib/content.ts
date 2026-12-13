@@ -74,6 +74,7 @@ export interface Resource {
 }
 
 export interface ResourceProfile extends Resource {
+  readingMinutes: number;
   html: string;
   headings: Heading[];
   sourcePath: string;
@@ -139,6 +140,7 @@ export interface Topic {
   headings: Heading[];
   entries: Resource[];
   introHtml: string;
+  introHeadings: Heading[];
   introText: string;
   resourceHtml: string;
   learningNotes: Note[];
@@ -442,6 +444,7 @@ export async function getResourceProfiles(): Promise<ResourceProfile[]> {
   return Promise.all(catalog.filter(item => item.hasProfile).map(async item => ({
     ...catalogResource(item),
     ...(await renderMarkdown(item.body, item.sourcePath)),
+    readingMinutes: estimateMinutes(item.body),
     sourcePath: item.sourcePath,
   })));
 }
@@ -575,20 +578,25 @@ function noteDescription(tree: MarkdownRoot): string {
   return '';
 }
 
+/** Estimate prose reading time consistently, omitting diagram source and code. */
+export function estimateMinutes(markdown: string) {
+  const text = markdownSearchText(markdown);
+  const han = (text.match(/\p{Script=Han}/gu) ?? []).length;
+  const words = (text.replace(/\p{Script=Han}/gu, ' ').match(/[\p{Letter}\p{Number}]+/gu) ?? []).length;
+  return Math.max(1, Math.ceil(han / 350 + words / 220));
+}
+
 async function loadNote(sourcePath: string, slug: string, titleOverride?: string): Promise<Note> {
   const markdown = await readFile(`${repositoryRoot}/${sourcePath}`, 'utf8');
   const tree = parse(markdown);
   const h1 = tree.children.find((node) => node.type === 'heading' && node.depth === 1);
-  const text = readableText(tree);
-  const cjkCharacters = (text.match(/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/gu) ?? []).length;
-  const otherWords = text.replace(/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/gu, ' ').split(/\s+/u).filter(Boolean).length;
   return {
     slug,
     title: titleOverride ?? (h1 ? readableText(h1) : slug),
     description: noteDescription(tree),
     ...(await renderMarkdown(markdown, sourcePath)),
     sourcePath,
-    readingMinutes: Math.max(1, Math.ceil(cjkCharacters / 350 + otherWords / 220)),
+    readingMinutes: estimateMinutes(markdown),
   };
 }
 
@@ -634,7 +642,7 @@ export async function getTopicSections(markdown: string, sourcePath: string, not
     renderMarkdown(intro, sourcePath),
     renderMarkdown(resourceSections.join('\n'), sourcePath, '', 1),
   ]);
-  return { introText: markdownSearchText(intro), introHtml: introduction.html, resourceHtml: references.html, learningNotes };
+  return { introText: markdownSearchText(intro), introHtml: introduction.html, introHeadings: introduction.headings, resourceHtml: references.html, learningNotes };
 }
 
 export async function getResources(): Promise<Resource[]> {

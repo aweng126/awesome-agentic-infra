@@ -53,6 +53,8 @@ export function initLazyDiagrams(document: Document, options: {
         output.tabIndex = 0;
         output.setAttribute('role', 'region');
         output.innerHTML = svg;
+        const width = Number(output.querySelector('svg')?.getAttribute('viewBox')?.split(/\s+/u)[2]);
+        output.style.setProperty('--chart-width', Math.max(880, width || 0) + 'px');
         const title = output.querySelector('svg > title')?.textContent || '文中示意图';
         output.setAttribute('aria-label', `${title}（可横向滚动）`);
         if (!block.output) {
@@ -61,7 +63,21 @@ export function initLazyDiagrams(document: Document, options: {
           const summary = document.createElement('summary');
           summary.textContent = '查看图示源码';
           details.append(summary);
-          block.pre.before(output, details);
+          const bar = document.createElement('div');
+          bar.className = 'diagram-tools';
+          const zoom = document.createElement('button');
+          zoom.type = 'button';
+          zoom.className = 'diagram-zoom';
+          zoom.textContent = '放大图示';
+          zoom.addEventListener('click', () => {
+            const full = output.toggleAttribute('data-full');
+            zoom.textContent = full ? '适应宽度' : '放大图示';
+            output.scrollLeft = 0;
+            // An enlarged portrait chart can push the control far below the fold.
+            if (output.getBoundingClientRect().top < 0) output.scrollIntoView({ block: 'start' });
+          });
+          bar.append(zoom, details);
+          block.pre.before(output, bar);
           details.append(block.pre);
           block.output = output;
         }

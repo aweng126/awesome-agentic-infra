@@ -57,6 +57,7 @@ const editUrl = `${repoUrl}/edit/main/${resource.sourcePath}`;
         <ResourceMeta resource={resource}/>
         <div class="profile-tags">
           <span>{typeLabels[resource.type]}</span>
+          <span>正文约 {resource.readingMinutes} 分钟</span>
           <a href={topicPath}>{resource.topicZhTitle}<Icon name="arrow" size={13}/></a>
         </div>
         <div class="favorites-toolbar profile-favorites">

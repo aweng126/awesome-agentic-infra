@@ -281,7 +281,22 @@ try {
   await evaluate('document.querySelector(".theme-toggle").click()');
   await waitFor(() => evaluate(`document.querySelector(".mermaid-diagram svg").id !== ${JSON.stringify(oldDiagram)}`), 'already viewed diagram follows theme');
   assert.equal(await evaluate('document.querySelectorAll(".diagram-source").length'),1);
-  report.push('diagram import deferred until viewport');
+  await evaluate('document.querySelector(".diagram-zoom").click()');
+  assert.ok(await evaluate('document.querySelector(".mermaid-diagram").scrollWidth > document.querySelector(".mermaid-diagram").clientWidth'));
+  await noOverflow('expanded diagram');
+  await evaluate('document.querySelector(".diagram-zoom").click()');
+  assert.equal(await evaluate('document.querySelector(".mermaid-diagram").hasAttribute("data-full")'), false);
+  report.push('diagram import deferred until viewport and zoom stays inside article');
+
+  await navigate('notes/durable-execution/');
+  await noOverflow('recovery exercise');
+  await waitFor(() => evaluate('!!document.querySelector("[data-recovery]:not([hidden])")'), 'interactive recovery scenario');
+  assert.match(await evaluate('document.querySelector("[data-count]").textContent'), /2 张工单/);
+  await evaluate(`(() => { const s=document.querySelector('[name=strategy]'); s.value="reconcile"; s.dispatchEvent(new Event("change",{bubbles:true})); })()`);
+  assert.match(await evaluate('document.querySelector("[data-count]").textContent'), /1 张工单/);
+  await evaluate('document.querySelector(".exercise-link").click()');
+  await waitFor(() => evaluate('document.querySelector("#exercise").getBoundingClientRect().top < innerHeight'), 'exercise anchor');
+  report.push('lost receipt and idempotent recovery');
   await viewport(375, 720);
   await navigate('notes/agentic-infra-reference-architecture/');
   await noOverflow('reference architecture');

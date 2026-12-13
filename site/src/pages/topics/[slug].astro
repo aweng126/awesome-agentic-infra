@@ -74,6 +74,7 @@ const resourceGroups = resourceTypes.map((kind) => {
         <p class="topic-subtitle">{topic.title}</p>
         {industryCount > 0 && <a class="topic-industry-link" data-topic-industry-count={industryCount} href={sitePath(`industry/?topic=${topic.slug}`)}>阅读相关行业动态 · {industryCount} 条 <Icon name="arrow" size={14}/></a>}
         <div class="topic-paths">
+          <a href="#reference-materials">直达资源清单 · {topic.entries.length} 条 ↓</a>
           {topic.learningNotes.map(note => <a href={sitePath(`notes/${note.slug}/`)}>读专题 · {note.title.split('：')[0]} →</a>)}
           <a href={sitePath(`resources/?topic=${topic.slug}`)}>筛选本主题资源 →</a>
         </div>
@@ -88,6 +89,9 @@ const resourceGroups = resourceTypes.map((kind) => {
 
       <section class="topic-section topic-intro" aria-labelledby="topic-guide">
         <h2 id="topic-guide">{isRelated ? '关联范围' : '主题范围'}</h2>
+        {topic.introHeadings.length > 1 && <nav class="topic-paths intro-paths" aria-label="主题导读目录">
+          {topic.introHeadings.map(h => <a href={`#${h.id}`}>{h.text}</a>)}
+        </nav>}
         <div class="prose" set:html={topic.introHtml} />
       </section>
 
@@ -135,6 +139,7 @@ const resourceGroups = resourceTypes.map((kind) => {
 
 <style>
   .topic-paths {display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:10px;font-size:14px;color:var(--accent)}
+  .intro-paths {margin: 0 0 20px; padding-block: 12px; border-block: 1px solid var(--line)}
   .topic-shell { display: grid; grid-template-columns: 220px minmax(0, 820px); gap: 66px; max-width: 1210px; margin: 0 auto; padding: 42px 36px 80px; align-items: start; }
   .topic-sidebar { min-width: 0; position: sticky; top: 110px; }
   .topic-menu summary { display: none; }
