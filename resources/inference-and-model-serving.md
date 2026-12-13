@@ -12,6 +12,8 @@
 
 多实例模型服务还可以评估共享 KV 缓存层。AWS 的 [ElastiCache 与 LMCache 集成案例](https://aws.amazon.com/blogs/machine-learning/cut-self-hosted-llm-cost-and-latency-with-the-distributed-kv-caching-agent-skill/) 以 vLLM 或 SGLang 为执行引擎，讨论如何用代表性流量比较缓存读取与重复计算的开销。除了首 Token 延迟、缓存命中与容量费用，还需验证模型输出和租户数据隔离。实际支持的硬件、组件版本和配置以对应文档为准。
 
+Cloudflare 将 Infire 定位为研究用参考实现，可用于阅读多 GPU 上的批处理、KV 缓存组织以及独立 Prefill 和 Decode 工作进程的设计。评估这些设计对多轮 Agent 的价值时，除了测量模型吞吐，还应使用合适的请求分布和并发规模验证首 Token 延迟及端到端任务耗时。[Infire 开源说明](https://blog.cloudflare.com/open-sourcing-infire/)
+
 <!-- resources:start -->
 
 ## Projects & Platforms

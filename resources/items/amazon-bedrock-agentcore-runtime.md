@@ -62,6 +62,8 @@ Runtime 提供两种计算类型。microVM 为会话提供隔离环境，由服�
 
 ## 使用场景与接入方式
 
+在 Claude Managed Agents for Amazon Bedrock 预览中，AgentCore Runtime 可承载接入方账户内的工具执行容器。Agent 循环与会话历史由 Bedrock 托管服务负责，部署时可分别核对两处的角色、网络和数据留存。[AWS 预览架构](https://aws.amazon.com/blogs/machine-learning/introducing-claude-managed-agents-for-amazon-bedrock-preview/)
+
 Runtime 可承载交互式助手、长任务 Agent，以及需要通过 MCP 或 A2A 对外提供能力的服务。开发者需要准备 AWS 账户、执行权限和符合 Runtime 接口约定的应用，再选择代码部署或容器等接入路径。[入门路径](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-getting-started.html)
 
 AgentCore CLI 可以辅助创建项目、准备部署资源并发布应用。完成部署后，通过 Runtime 的调用接口访问 Agent，再按业务需要配置身份、网络和观测能力。[CLI 快速开始](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-get-started-cli.html)
