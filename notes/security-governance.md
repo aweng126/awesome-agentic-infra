@@ -59,6 +59,8 @@ flowchart TD
 
 [OPA 的官方说明](https://www.openpolicyagent.org/docs)区分了策略决策与执行。工程验收时，除了核对策略输出，还要在目标系统查询最终产生的审批单。选型时可对照 [Cedar](../resources/items/cedar.md) 和 [Open Policy Agent](../resources/items/open-policy-agent-opa.md) 的策略表示、集成接口和测试方式。
 
+可以先用同一张测试单据跑两个本地实验。看 [Cedar 的两种拒绝](../resources/items/cedar.md#用同一张单据解释两种拒绝)如何解释“版本变了”和“单据已关闭”，再用 [OPA 的四个测试](../resources/items/open-policy-agent-opa.md#用四个测试保护一条复核规则)检查缺失字段是否会改变决定。
+
 ### 同一条规则在哪些位置生效
 
 举一个简化的组织约定。只有本组报表的指定提交人可以将已确认版本发给当前审批人。在入口检查请求发起者和任务范围，在生成阶段限制资料读取，在提交服务再次核对报告当前版本、收件人与可执行动作。核心依据应来自权威的业务状态，不能仅凭自然语言中的团队名称做决定。

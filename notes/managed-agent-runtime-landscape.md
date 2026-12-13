@@ -88,6 +88,8 @@ LangChain 在 [Building Persistent Agents](https://www.langchain.com/blog/buildi
 | 乙 | 外部工具已收到请求 | 旧执行器退出后，谁负责接收或核对结果 |
 | 丙 | 只有新请求标识 | 新路径是否按预期启动并记录版本 |
 
+先用 [ADK 会话脚本](../resources/items/google-adk.md#不调用模型检查一个会话的作用范围)确认同一标识在不同存储实例里的结果，再按[新旧修订版矩阵](../resources/items/google-cloud-agent-runtime.md#灰度发布为什么要保留一条旧会话)验证状态兼容。涉及工作区时，另测[周报暂停后的四项标记](../resources/items/amazon-bedrock-agentcore-runtime.md#暂停一份尚未完成的周报)。
+
 ### 三种接管办法
 
 1. **让旧任务自然结束**。新请求进新版，旧执行器暂时保留。需要能区分任务所属版本，并给等待过久的任务安排移交方式。成本取决于两版共存的时间。
