@@ -1,4 +1,5 @@
 ---
+import { guideLevel } from '../../lib/guide-exercises';
 import Scenarios from '../../components/Scenarios.astro';
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import { getNotes, resourceGuideLabel, sitePath } from '../../lib/content';
@@ -24,7 +25,7 @@ const paths=[
       <p class="path">{name}</p>
       <ul class="guide-list">
         {guides.map((guide) => <li>
-          <p class="guide-role">{resourceGuideLabel(guide.slug)} · 约 {guide.readingMinutes} 分钟</p>
+          <p class="guide-role">{resourceGuideLabel(guide.slug)} · {guideLevel(guide.slug)} · 约 {guide.readingMinutes} 分钟</p>
           <h2><a href={sitePath(`notes/${guide.slug}/`)}>{guide.title}<span aria-hidden="true">→</span></a></h2>
           <p class="guide-description">{guide.description}</p>
         </li>)}

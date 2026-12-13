@@ -1,5 +1,6 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
+import { exercises } from '../../lib/guide-exercises';
 import LatencyLab from '../../components/LatencyLab.astro';
 import RecoveryLab from '../../components/RecoveryLab.astro';
 import DocumentView from '../../components/DocumentView.astro';
@@ -17,11 +18,9 @@ export async function getStaticPaths() {
 }
 
 const { note, relatedTopics } = Astro.props;
-const exercise = {
-  'durable-execution': { title: '模拟工单回执丢失', component: RecoveryLab },
-  'inference-serving': { title: '将一次任务缩短到 5 秒', component: LatencyLab },
-}[note.slug as string];
-const Lab = exercise?.component;
+const exercise = exercises.find(entry => entry.slug === note.slug);
+const labs = { 'durable-execution': RecoveryLab, 'inference-serving': LatencyLab };
+const Lab = exercise && labs[exercise.slug];
 const relatedTopic = relatedTopics.length === 1 ? relatedTopics[0] : undefined;
 const resourceLink = relatedTopic
   ? { href: sitePath(`topics/${relatedTopic.slug}/`), title: relatedTopic.zhTitle, label: '查看相关主题' }

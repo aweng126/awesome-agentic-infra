@@ -1,10 +1,12 @@
 ---
 import { sitePath } from '../lib/content';
+import { exercises } from '../lib/guide-exercises';
 import Icon from './Icon.astro';
 const scenarios=[
-  ['book','做一个能标注出处的问答助手','检索范围、用户权限与引用校验','场景一有出处的文档问答'],
-  ['sandbox','让 Agent 处理上传的表格','执行环境、文件权限与产物交付','场景二受控表格整理与文件产物'],
+  ['book','让问答助手标注出处','检索范围、用户权限与引用校验','场景一有出处的文档问答'],
+  ['sandbox','让 Agent 处理表格','执行环境、文件权限与产物交付','场景二受控表格整理与文件产物'],
   ['runtime','让长任务在中断后继续','进度保存、重复执行与人工审批','场景三需要跨时间运行的业务任务'],
+  ['tools','从失败测试到代码评审','补丁交接、独立验证与提交回执','场景四从失败测试到代码评审'],
 ];
 ---
 <div class="scenarios">
@@ -13,12 +15,29 @@ const scenarios=[
       <Icon name={icon}/><strong>{title}</strong><span>{summary}</span><b>查看参考架构 →</b>
     </a>)}
 </div>
+<div class="practice">
+  <span class="title">交互演练</span>
+  {exercises.map(({slug,title,description}) =>
+    <a href={sitePath(`notes/${slug}/#exercise`)}>
+      <strong>{title} →</strong>
+      <span>{description}</span>
+    </a>
+  )}
+</div>
 <style>
-  .scenarios{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .scenarios{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
   a{display:grid;gap:6px;padding:24px;background:var(--surface-alt);border-radius:12px;color:var(--accent)}
   a:hover{background:var(--accent-soft)}
   strong{font-size:17px;margin-top:10px;color:var(--text)}
   span,b{font-size:13px;color:var(--muted)}
   b{color:var(--accent);margin-top:12px;font-weight:550}
+  .practice {display:grid;grid-template-columns:auto 1fr 1fr;align-items:center;gap:16px;margin-top:14px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+  .practice .title {font-size:14px;font-weight:600;color:var(--accent);padding:0 20px 0 12px}
+  .practice a {padding:10px 12px;background:transparent;grid-template-columns:1fr;gap:3px}
+  .practice a:hover {background:var(--accent-soft)}
+  .practice strong {margin:0;font-size:15px;color:var(--accent)}
+  .practice span {grid-column:auto}
+  @media(max-width:1050px){.scenarios{grid-template-columns:1fr 1fr}}
+  @media(max-width:760px){.practice{grid-template-columns:1fr;gap:2px;padding:12px 8px}.practice .title{padding:4px 12px;color:var(--muted);font-size:12px}}
   @media(max-width:760px){.scenarios{grid-template-columns:1fr;gap:8px}a{grid-template-columns:auto 1fr;gap:2px 14px;padding:16px}strong{margin:0;font-size:15px}span{grid-column:2}b{display:none}}
 </style>

@@ -141,7 +141,6 @@ export interface Topic {
   entries: Resource[];
   introHtml: string;
   introHeadings: Heading[];
-  introText: string;
   resourceHtml: string;
   learningNotes: Note[];
   sourcePath: string;
@@ -642,22 +641,11 @@ export async function getTopicSections(markdown: string, sourcePath: string, not
     renderMarkdown(intro, sourcePath),
     renderMarkdown(resourceSections.join('\n'), sourcePath, '', 1),
   ]);
-  return { introText: markdownSearchText(intro), introHtml: introduction.html, introHeadings: introduction.headings, resourceHtml: references.html, learningNotes };
+  return { introHtml: introduction.html, introHeadings: introduction.headings, resourceHtml: references.html, learningNotes };
 }
 
 export async function getResources(): Promise<Resource[]> {
   return (await loadResourceCatalog(repositoryRoot)).map(catalogResource);
-}
-
-/** Only public profile bodies and repository guides participate in the global text index. */
-export async function getPublicSearchText(notes: readonly Note[]): Promise<Map<string, string>> {
-  const catalog = await loadResourceCatalog(repositoryRoot);
-  const entries: [string, string][] = catalog.filter(item => item.hasProfile)
-    .map(item => [resourcePath(catalogResource(item)), markdownSearchText(item.body)]);
-  for (const note of notes) {
-    entries.push([sitePath(`notes/${note.slug}/`), markdownSearchText(await readFile(`${repositoryRoot}/${note.sourcePath}`, 'utf8'))]);
-  }
-  return new Map(entries);
 }
 
 export async function getNotes(): Promise<Note[]> {

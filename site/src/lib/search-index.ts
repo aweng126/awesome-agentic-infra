@@ -1,11 +1,35 @@
-import { getTopics, getResources, getNotes, getSources, getIndustry, getPublicSearchText, sitePath, resourcePath, resourceGuideLabel } from './content';
+import { getTopics, getResources, getNotes, getSources, getIndustry, getResourceProfiles, sitePath, resourcePath, resourceGuideLabel } from './content';
 import { roleLabels, deliveryLabels, capabilityLabels } from './resource-taxonomy';
+import { parseHTML } from 'linkedom';
+import { exercises } from './guide-exercises';
 import type { SearchItem } from './search';
+
+// Keep one record per page. Link excerpts to rendered headings, including
+// repeated titles and non-ASCII anchors, without shipping the body twice.
+export function indexedProse(html: string) {
+  const { document } = parseHTML('<article>' + html + '</article>');
+  const sections: [number, string][] = [];
+  let body = '';
+  let offset = 0;
+  for (const block of document.querySelectorAll('article > *')) {
+    if (block.localName === 'pre') continue;
+    block.querySelectorAll('pre').forEach(el => el.remove());
+    const text = (block.textContent ?? '').replace(/\s+/gu, ' ').trim();
+    if (!text) continue;
+    if (body) { body += ' '; offset++; }
+    if (block.id && /^h[23]$/u.test(block.localName)) sections.push([offset, block.id]);
+    offset += text.normalize('NFKC').toLocaleLowerCase().length;
+    body += text;
+  }
+  return { body, sections };
+}
 
 /** Generate once as a static JSON asset rather than embedding it in every page. */
 export async function getSearchIndex(): Promise<SearchItem[]> {
-  const [resources, notes, sources, industry, topics] = await Promise.all([getResources(), getNotes(), getSources(), getIndustry(), getTopics()]);
-  const bodies = await getPublicSearchText(notes);
+  const [resources, notes, sources, industry, topics, profiles] = await Promise.all([
+    getResources(), getNotes(), getSources(), getIndustry(), getTopics(), getResourceProfiles(),
+  ]);
+  const bodies = new Map(profiles.map(r => [r.slug, indexedProse(r.html)]));
   return [
     {title:'知识导览', description:'从领域划分了解基础设施，通过方案全景浏览开发框架、Agent Harness、运行平台与 Agent 产品。', category:'站点导航', url:sitePath('notes/'), keywords:'领域 概览 全景 方案 总览 导览 guides landscape'},
     {title:'同类方案对比', description:'按资源角色对照项目定位、交付形态、许可与最近核验日期。', category:'站点导航', url:sitePath('compare/'), keywords:'选型 对比 比较 同类 交付 compare'},
@@ -14,9 +38,13 @@ export async function getSearchIndex(): Promise<SearchItem[]> {
     {title:'信息源', description:sources.description, category:'站点导航', url:sitePath('sources/'), keywords:'博客 常读 关注 来源 动态 研究 releases blog sources'},
     {title:'行业动态', description:industry.description, category:'站点导航', url:sitePath('industry/'), keywords:'行业动态 技术进展 原文 核验 industry'},
     {title:'更新日志', description:'查看最近新增的资源、内容更新与站点改进。', category:'站点导航', url:sitePath('changelog/'), keywords:'更新 最近更新 新增 changelog updates'},
+    ...exercises.map(({slug,title,description,keywords}) => ({
+      title, description, category: '专题章节', keywords: '交互演练 动手实验 ' + keywords,
+      url: sitePath(`notes/${slug}/#exercise`),
+    })),
     ...topics.map(t => ({
       title:t.zhTitle, description:t.description, category:'技术主题', url:sitePath(`topics/${t.slug}/`),
-      aliases:[t.title], keywords:t.learningNotes.map(n=>n.title).join(' '), body:t.introText,
+      aliases:[t.title], keywords:t.learningNotes.map(n=>n.title).join(' '), ...indexedProse(t.introHtml),
     })),
     ...notes.flatMap(n => n.headings.filter(h=>h.depth===2).map(h=>({
       title:h.text, category:'专题章节', description:n.title, keywords:'',
@@ -27,12 +55,12 @@ export async function getSearchIndex(): Promise<SearchItem[]> {
       keywords:[r.topicTitle, r.type, r.maintainer, r.form, ...r.keywords,
         ...r.capabilities.flatMap(item => [capabilityLabels[item.id], item.scope]),
         r.role && roleLabels[r.role], r.delivery && deliveryLabels[r.delivery]].filter(Boolean).join(' '),
-      body:bodies.get(resourcePath(r)),
+      ...bodies.get(r.slug),
     })),
     ...notes.map(n => ({
       title:n.title, description:n.description, category:resourceGuideLabel(n.slug),
       url:sitePath(`notes/${n.slug}/`), keywords:'资源导览 方案总览 guide',
-      body:bodies.get(sitePath(`notes/${n.slug}/`)),
+      ...indexedProse(n.html),
     })),
     ...industry.editions.flatMap(edition => edition.items.map(item => ({
       title:item.title, description:item.summary, category:`行业动态 · ${item.topicLabel}`,

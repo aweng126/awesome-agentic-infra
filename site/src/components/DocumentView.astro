@@ -1,4 +1,5 @@
 ---
+import { guideLevel } from '../lib/guide-exercises';
 import { topics, getNotes, groupTopics, resourceGuideLabel, sitePath, repoUrl } from '../lib/content';
 
 interface ReadingLink {
@@ -104,6 +105,7 @@ const editUrl = `${repoUrl}/edit/main/${sourcePath}`;
         <h1>{title}</h1>
         {subtitle && <p class="document-subtitle">{subtitle}</p>}
         <div class="document-meta">
+          {kind === 'note' && slug && <span>{guideLevel(slug)} · {headings.filter(h => h.depth === 2).length} 节</span>}
           {readingMinutes && <span>约 {readingMinutes} 分钟</span>}
           {exercise && <a class="exercise-link" href="#exercise">{exercise} ↓</a>}
           {typeof itemCount === 'number' && <span>{itemCount} 条资源</span>}

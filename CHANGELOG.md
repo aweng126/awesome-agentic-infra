@@ -4,6 +4,9 @@
 
 ## 2026-12-14
 
+- 八个[技术主题](README.md#topics)补充导读、流程图、验证路径与直达清单入口。十二篇[专题](notes/README.md)沿实际任务展开，新增[代码评审参考架构](notes/agentic-infra-reference-architecture.md#场景四从失败测试到代码评审)、[订单调查报文](notes/tools-protocols.md)与[报销审批复测](notes/security-governance.md)。
+- 在[推理与模型服务](notes/inference-serving.md)调节四段耗时，对照首个 Token、总延迟和每次成功交付的成本。首页、知识导览和搜索均能直达两项交互演练。全文搜索命中主题、专题或资源正文时可跳转到对应小节。
+
 - 跟随 [Agent Harness](notes/agent-harness.md) 修复日期计算，运行 [LangGraph 双进程实验](resources/items/langgraph.md)，在[长任务恢复](notes/durable-execution.md)中切换故障位置和恢复策略。补充 [ReAct 实验对照](resources/items/react-paper.md)与[交接案例](resources/items/long-running-harnesses.md)。
 - [沙箱主题](resources/sandbox-and-execution.md)增加架构分工与状态验证。六个沙箱服务补齐隔离与生命周期依据，四个编码执行系统增加接入示例。正文支持复制代码和放大图示。
 
