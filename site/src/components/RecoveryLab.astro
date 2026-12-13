@@ -1,0 +1,56 @@
+---
+import { faults, strategies } from '../lib/recovery';
+---
+<p>任务 R-17 已获审批。第一次提交后进程退出了，重启程序只读到了本地记录。换一个中断位置，看看同一段恢复逻辑会创建几张工单。</p>
+<div class="lab" data-recovery hidden>
+  <div class="controls">
+    <label>中断位置
+      <select name="fault">{Object.entries(faults).map(([key, label]) => <option value={key} selected={key === 'lost'}>{label}</option>)}</select>
+    </label>
+    <label>恢复策略
+      <select name="strategy">{Object.entries(strategies).map(([key, label]) => <option value={key}>{label}</option>)}</select>
+    </label>
+  </div>
+  <div class="result" aria-live="polite" aria-atomic="true">
+    <ol>
+      <li><span>重启时</span><strong data-record></strong></li>
+      <li><span>下一步</span><strong data-action></strong></li>
+      <li><span>目标系统</span><strong data-count></strong></li>
+    </ol>
+    <p data-lesson></p>
+  </div>
+</div>
+<noscript>假设第一张工单已创建，回执丢失。以新请求重发会得到两张工单，按业务标识核对并复用原编号则只有一张。</noscript>
+<p class="note">本地模拟，假设单个写入方、请求已结束且内容不变。不会向外部服务发送数据。</p>
+
+<script>
+  import { simulateRecovery, type faults, type strategies } from '../lib/recovery';
+  const lab = document.querySelector<HTMLElement>('[data-recovery]');
+  if (lab) {
+    const render = () => {
+      const fault = lab.querySelector<HTMLSelectElement>('[name=fault]')!.value as keyof typeof faults;
+      const strategy = lab.querySelector<HTMLSelectElement>('[name=strategy]')!.value as keyof typeof strategies;
+      const result = simulateRecovery(fault, strategy);
+      lab.querySelector('[data-record]')!.textContent = fault === 'saved' ? '本地已有 T-01' : '本地没有回执';
+      lab.querySelector('[data-action]')!.textContent = result.action;
+      lab.querySelector('[data-count]')!.textContent = result.count + ' 张工单 · ' + result.state;
+      lab.querySelector('[data-lesson]')!.textContent = result.lesson;
+    };
+    lab.addEventListener('change', render);
+    window.addEventListener('pageshow', render);
+    render();
+    lab.hidden = false;
+  }
+</script>
+<style>
+  p {line-height:1.85}
+  .controls {display:grid;gap:15px;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));margin-block:22px}
+  label,.note,li span {color:var(--muted);font-size:13px}
+  select {display:block;margin-top:5px;width:100%;font-size:15px;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:7px;padding:10px}
+  .result {padding:18px 20px;background:var(--accent-soft);border-radius:8px}
+  li {display:grid;grid-template-columns:66px 1fr;align-items:baseline;gap:8px;margin-bottom:8px}
+  strong {font-weight:560}
+  [data-count] {color:var(--accent);font-size:20px;font-weight:650}
+  [data-lesson] {border-top:1px solid var(--line);margin-top:14px;padding-top:14px;font-size:14px}
+  .note {margin-top:14px}
+</style>

@@ -21,6 +21,7 @@ links:
     url: https://learn.chatgpt.com/docs/open-source
 maintainer: OpenAI
 form: 开源 Agent Harness、CLI、SDK 与 App Server
+updatedAt: '2026-12-14'
 reviewedAt: '2026-09-28'
 capabilities:
   - id: session-state
@@ -53,3 +54,43 @@ App Server 用 `Thread` 表示会话，`Turn` 表示一次输入及后续执行�
 ## 使用场景与接入方式
 
 可用于 CI 任务、代码维护、内部工具和嵌入式 Agent 产品。一次性自动化可使用 `codex exec`；应用代码可使用 SDK；需要自定义会话界面、流式展示和审批交互时可接入 App Server。[集成入口](https://developers.openai.com/blog/codex-as-a-platform)
+
+## 把一次执行接到产品界面
+
+考虑一个代码评审侧栏。用户选中某次测试失败，要求定位原因，稍后追加“只改解析器，不改调用方”。两条输入可以放在同一个线程里。每个轮次要单独显示进度，每个可见动作也要与发起它的轮次绑定。多开两个侧栏时，页面当前选中的仓库不一定是刚返回结果的仓库。
+
+[平台介绍](https://developers.openai.com/blog/codex-as-a-platform)区分一次性命令、程序化 SDK 和双向客户端。选择时先看应用是否需要在任务进行中接受新输入。夜间检查可以将最终结果当作作业产物。需要展示命令进度、响应审批和处理中断的侧栏，可以先画出客户端和 App Server 间的事件顺序。
+
+| 宿主动作 | 要保存的关联 | 界面何时更新 |
+| --- | --- | --- |
+| 打开修复任务 | 业务任务、仓库、线程 ID | 确认会话已建立 |
+| 发送补充要求 | 输入版本、轮次 ID | 当前轮次开始后 |
+| 接收工具进度 | 操作项 ID、所属轮次、最新状态 | 更新对应项，保留历史轮次 |
+| 接到结束事件 | 终态、结果引用、验证记录 | 分开展示执行结束和独立验收 |
+
+### 离线练习：两个轮次交错时如何展示
+
+以下 JavaScript 是本站简化的界面状态示例。保存为 `view.mjs`，用 Node.js 22 以上执行 `node view.mjs`。样本已归一化，实际客户端需要按[协议文档](https://learn.chatgpt.com/docs/app-server)映射消息。示例只消费本地数组，不调用模型。
+
+```js
+const events = [
+  ["fix", "turn-1", "test", "执行中"],
+  ["docs", "turn-2", "test", "执行中"],
+  ["fix", "turn-1", "test", "完成"],
+];
+const rows = new Map();
+for (const [thread, turn, item, state] of events) {
+  rows.set(JSON.stringify([thread, turn, item]), state);
+}
+console.log([...rows.values()].join(" / "));
+```
+
+预期输出为“完成 / 执行中”。如果只按工具名称更新，最后一个事件会把另一个任务也标成完成。真实客户端还要处理同一操作的多段增量、重复通知和重连后缺失的消息。展示层可以合并相邻进度，验收层仍然需要检查完整结果。
+
+## 续接线程前先核对工作区
+
+[TypeScript SDK](https://learn.chatgpt.com/docs/codex-sdk) 提供 `startThread` 和 `resumeThread`。应用保存线程标识时，可同时记下仓库位置、源提交、最后一次验收用到的测试命令和补丁位置。线程能继续对话，仍然需要单独确认当前目录里有没有上轮写入的内容。
+
+建议先用一次性测试仓库验证四种情况。第一轮只读，第二轮修改一处测试数据，中途关闭界面，再从同一线程回来。依次核对旧消息、未结束的动作、工作区差异和最终测试结果。最后换一份干净副本，检查应用能否识别缺失的补丁并提示重建。把回合结束误当成交付完成，会在第四步暴露出来。
+
+若只需要在自己的脚本里等待最终结果，先阅读 SDK 自动化入口。若希望由自有客户端掌握确认、取消和进度展示，再阅读 [Agent Harness 中的接入对照](../../notes/agent-harness.md#三种接入方式如何取舍)。

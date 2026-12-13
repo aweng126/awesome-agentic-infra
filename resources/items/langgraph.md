@@ -28,6 +28,7 @@ status:
   label: 已发布稳定版
   source: https://docs.langchain.com/oss/python/releases/langgraph-v1
   checked: 2026-12-03
+updatedAt: '2026-12-14'
 reviewedAt: '2026-12-03'
 capabilities:
   - id: workflow-definition
@@ -42,6 +43,9 @@ capabilities:
   - id: execution-events
     scope: 提供流式执行输出与事件，供应用展示任务进展。
     source: https://docs.langchain.com/oss/python/langgraph/overview
+  - id: session-state
+    scope: 线程标识关联图执行状态与检查点，跨进程续接还需要相同的持久化后端。
+    source: https://docs.langchain.com/oss/python/langgraph/persistence
 ---
 
 ## 背景与目标
@@ -67,3 +71,73 @@ Graph API 由三个基本概念组成：State 保存任务当前的数据；Node
 LangGraph 可用于带审批环节的业务流程、多轮工具调用，以及需要自定义执行路径的 Agent。官方快速开始以计算器 Agent 演示“模型选择工具 → 工具返回结果 → 模型继续处理”的循环，适合建立对编排方式的初步认识。[快速开始](https://docs.langchain.com/oss/python/langgraph/quickstart)
 
 接入时，在应用中安装开发库，配置模型与工具，然后调用或流式执行图。旧版预置接口 `create_react_agent` 在 v1 中已被弃用，官方推荐迁移到 LangChain 的 `create_agent`；需要细粒度控制时可继续使用 Graph API。[v1 变更](https://docs.langchain.com/oss/python/releases/langgraph-v1) 正式使用前还需要为持久化选择相应存储后端；追踪、评估和托管部署可以结合 LangSmith 等配套服务。[生态与部署入口](https://docs.langchain.com/oss/python/langgraph/overview)
+
+## 实验：在另一个进程里继续审批
+
+一份 v3 报告等人确认。第一次执行必须停在审批处，进程随后正常退出。第二次启动只能依靠本地数据库和相同的线程标识恢复。这样可以同时验证两件事，检查点究竟存在哪里，以及恢复时节点里的哪一段代码会重新运行。
+
+以下示例使用 [SqliteSaver](https://reference.langchain.com/python/langgraph.checkpoint.sqlite/SqliteSaver)，已在 Python 3.12.13、LangGraph 1.3.3 和 SQLite 检查点扩展 3.2.0 上用独立进程验证。安装依赖需要联网，运行示例无需模型或 API Key。用新的空目录和独立虚拟环境，从该目录运行全部命令。不要复用包含真实审批记录的数据库。
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install langgraph==1.3.3 langgraph-checkpoint-sqlite==3.2.0
+```
+
+保存为 `review.py`。示例用固定的布尔值模拟同意，真实审批需要额外验证审批人、权限、版本和操作状态。
+
+```python
+import sys
+from typing import TypedDict
+from langgraph.graph import StateGraph, START, END
+from langgraph.checkpoint.sqlite import SqliteSaver
+from langgraph.types import Command, interrupt
+
+class Report(TypedDict):
+    version: str
+    approved: bool
+
+def review(state):
+    print("进入审核节点", state["version"])
+    decision = interrupt({"version": state["version"]})
+    return {"approved": decision is True}
+
+builder = StateGraph(Report)
+builder.add_node("review", review)
+builder.add_edge(START, "review")
+builder.add_edge("review", END)
+config = {"configurable": {"thread_id": "R-17"}}
+
+with SqliteSaver.from_conn_string("review.sqlite") as db:
+    graph = builder.compile(checkpointer=db)
+    if sys.argv[1] == "start":
+        graph.invoke({"version": "v3", "approved": False}, config)
+        print("等待", graph.get_state(config).next)
+    elif sys.argv[1] == "resume":
+        if graph.get_state(config).next != ("review",):
+            raise SystemExit("没有待处理的审核")
+        result = graph.invoke(Command(resume=True), config)
+        print(result["version"], result["approved"])
+```
+
+分三次运行。每条命令都会创建新的 Python 进程。Windows 下将 `.venv/bin/python` 换成 `.venv\Scripts\python.exe`。
+
+```sh
+.venv/bin/python review.py start
+.venv/bin/python review.py resume
+.venv/bin/python review.py resume
+```
+
+| 调用 | 本站观察到的结果 | 说明 |
+| --- | --- | --- |
+| start | 进入审核节点 v3，等待 `('review',)` | 当前线程有未完成步骤 |
+| 第一次 resume | 再次进入审核节点 v3，输出 `v3 True` | 进程间状态保留，节点从头运行 |
+| 第二次 resume | 提示“没有待处理的审核”并退出 | 本例在恢复前检查了下一节点 |
+
+**为什么会打印两次“进入审核节点”？** [中断规则](https://docs.langchain.com/oss/python/langgraph/interrupts)说明恢复时包含中断的节点会从头开始。打印日志影响不大，如果同一个位置换成创建工单，这条语句就有再次写入的机会。可以把业务写入拆到审批之后的独立节点，按[长任务恢复](../../notes/durable-execution.md)中的操作键核对目标结果。
+
+### 两个有用的对照
+
+- 执行 start 后，仅在恢复进程中把线程改为 `R-18`。查询指向另一个线程，示例的检查会阻止恢复。再切回 `R-17` 确认原任务仍能继续。
+- 将持久化后端换成进程内保存器。即使线程名相同，第二个进程也读不到第一个进程的内存。这个对照能识别只在同一进程中反复调用的测试盲点。[检查点与存储](https://docs.langchain.com/oss/python/langgraph/persistence)
+
+本例只演示单个节点、单次确认和一个本地写入者。多个审核并发、旧版本迁移和分布式存储需要另行验证。实验结束后关闭进程，删除这个专用目录中的 `review.sqlite` 和虚拟环境即可。

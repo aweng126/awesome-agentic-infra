@@ -54,7 +54,7 @@ rg -ni 'Kimi Code|kimi-cli|worktree|工作树|并行会话' INDUSTRY.md resource
 | 旧文重推、重复线索或本版已处理 | 在 `site/editorial-decisions.json` 按候选的 `url` 更新一条记录，原样使用本次 `fingerprint`，设 `status` 为 `skip`，用 `reason` 说明判断。 |
 | 原文暂时打不开，或版本、适用范围仍待确认 | 以相同格式记录 `follow`，在理由里写清下次要核实的问题。未审到的候选留在队列里。 |
 
-先对照旧结论，遇到行为变化就改写原段落。单个版本的琐碎修复不在详情中逐日追加。实质改动资源正文后记录 `updatedAt`，保留独立的完整核验日期。多版本兼容关系可以参考 [Qwen Code 对照表](../resources/items/qwen-code.md#typescript-sdk-与内置-cli-对照)。
+按[工程知识库编辑指南](content-depth.md)判断本次变化需要补充的示例、限制与验证方法。先对照旧结论，遇到行为变化就改写原段落。单个版本的琐碎修复不在详情中逐日追加。实质改动资源正文后记录 `updatedAt`，保留独立的完整核验日期。多版本兼容关系可以参考 [Qwen Code 对照表](../resources/items/qwen-code.md#typescript-sdk-与内置-cli-对照)。
 
 在导览或主题介绍引用动态时，使用同一官方原文 URL。构建会把动态关联到引用它的章节。专题介绍具体项目时，使用站内资源 Markdown 链接，资源详情会生成指回该段的入口。发布前检查它们是否确实指向讨论该问题的章节，避免为了产生回链而重复粘贴资料。
 

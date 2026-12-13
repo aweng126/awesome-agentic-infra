@@ -32,6 +32,7 @@ status:
   label: E2B Cloud 与 E2B Embed 均已提供
   source: https://e2b.dev/resources/introducing-e2b-embed
   checked: '2026-12-03'
+updatedAt: '2026-12-14'
 reviewedAt: '2026-12-03'
 capabilities:
   - id: environment-lifecycle
@@ -42,6 +43,12 @@ capabilities:
     source: https://docs.e2b.dev/template/quickstart
   - id: execution-state-preservation
     scope: 根据所选暂停模式保存环境状态，完整模式可保留内存和文件系统；外部操作状态须另行核对。
+    source: https://docs.e2b.dev/sandbox/persistence
+  - id: execution-isolation
+    scope: 官方将 Cloud 与单节点 Embed 的沙箱隔离描述为 Firecracker microVM，两者的运维责任不同。
+    source: https://e2b.dev/resources/introducing-e2b-embed
+  - id: filesystem-persistence
+    scope: 暂停可选择只保存文件系统，恢复时重新引导，进程内存不随该模式保留。
     source: https://docs.e2b.dev/sandbox/persistence
 ---
 
@@ -70,3 +77,42 @@ E2B 的常见用途包括代码执行助手、数据分析 Agent，以及需要�
 使用托管服务时，先取得 API Key，在应用中安装 SDK，再创建沙箱并执行命令或代码。需要专用环境时可以补充自定义模板；需要跨请求继续工作时，可以结合沙箱标识和暂停、恢复接口管理执行环境。[接入示例](https://docs.e2b.dev/)
 
 E2B Embed 面向使用方自行运维的单节点环境，提供 Firecracker microVM、模板及管理界面；其功能范围与托管服务不同，不包含官方发布说明列出的部分密钥、卷和身份管理功能。另有由 E2B 运维、部署在客户云账户内的 BYOC 方式。具体功能与部署责任应分别核对。[Embed 官方说明](https://e2b.dev/resources/introducing-e2b-embed) · [部署方式](https://e2b.dev/)
+
+## 先决定保留文件还是保留进程
+
+给一个数据分析助手准备三份状态。第一份是读入磁盘的 CSV，第二份是已经加载到 Python 变量中的表，第三份是数据源那边仍然有效的访问会话。恢复后能列出 CSV 文件，只证明第一份状态存在。还要分别检查计算进程和外部会话。
+
+[暂停说明](https://docs.e2b.dev/sandbox/persistence)区分完整状态与仅文件系统模式。[快照说明](https://docs.e2b.dev/sandbox/snapshots)则描述从同一时间点创建新实例。比较几种做法时，把下一次连接所用的标识也记下来。
+
+| 动作 | 适合的工作 | 验证方式 |
+| --- | --- | --- |
+| 完整暂停后恢复 | 等待用户确认后继续分析 | 保存沙箱 ID，回到原进程检查内存变量 |
+| 仅文件系统暂停 | 重启计算便宜，准备文件耗时 | 复核文件摘要，再从启动入口重建进程 |
+| 从快照启动新实例 | 在同一分析起点并行尝试几组参数 | 核对新实例标识，并区分各自的产物目录 |
+| 从模板创建 | 每次都应从相同的依赖组合开始 | 验证版本与启动命令，避免带入上个任务的临时数据 |
+
+### 一个不需要模型的状态探针
+
+保存为 `probe.py`，在测试环境中用 Python 3 启动。以下脚本在本地验证过，只使用标准库。要验证托管环境，需自行准备有权限的沙箱，可能产生费用。脚本本身不创建云资源。
+
+```python
+from pathlib import Path
+from secrets import token_hex
+
+path = Path("sample-state.txt")
+if not path.exists():
+    path.write_text(token_hex(4))
+in_memory = token_hex(4)
+for step in range(2):
+    print("file", path.read_text(), "process", in_memory, flush=True)
+    if step == 0:
+        input("按回车继续")
+```
+
+同一个进程按回车前后两列都会保持。退出后从同一目录重新运行，文件列保持，进程列重新生成。测试暂停恢复时应连接回原有的执行进程。如果产品或客户端无法重新接管原来的标准输入，就改用可查询状态的测试服务记录这两个值。单纯再次执行 `python3 probe.py` 一定会启动新进程，不能用来否定内存保留。
+
+### 回收与复用的取舍
+
+重复任务只共享依赖时，模板通常比保留每位用户的整个会话更容易管理。一次预处理占用大量时间时，再比较保存状态的成本和重算成本。把暂停保留期限、主动终止和到期后的重建路径一起设计。测试结束后清理专用目录中的脚本和标记文件，核对沙箱、快照各自的留存状态。
+
+若需要在同一个实例标识下退回旧状态，可对照 [Cube Sandbox 的回滚语义](cube-sandbox.md)。如果需求是从一个起点并行创建新环境，阅读 [Daytona 的快照实验](daytona.md)。

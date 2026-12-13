@@ -196,3 +196,37 @@
   .footer-links{gap:12px 20px;font-size:13px}
   .search-scopes{flex-wrap:wrap}
 }
+
+/* Reading pages share the sticky header's scroll padding. */
+main[data-reading-page] :is(h2, h3, #page-toc, #exercise)[id],
+main.topic-shell [id] { scroll-margin-top: 6px; }
+/* Two rapid fragment jumps otherwise leave Chromium at the first heading. */
+html:has(main[data-reading-page], main.topic-shell) { scroll-behavior: auto; }
+@media (max-width:900px) {
+  html:has(main[data-reading-page], main.topic-shell) { scroll-padding-top: 134px; }
+}
+.code-tools span { margin-right:auto }
+.prose pre[data-wrap] code { white-space:pre-wrap; overflow-wrap:anywhere; }
+main[data-reading-page] .prose, main.topic-shell .topic-intro .prose { font-size: 16px; line-height: 1.95; }
+.prose :is(h2,h3):target { color:var(--accent) }
+.prose table, .prose blockquote { font-size: 14px; }
+.prose :is(td, th) { vertical-align: top; line-height: 1.75; }
+.prose-table-scroll { border-radius: 7px; }
+.prose-table-scroll tbody tr:hover { background: var(--surface-alt); }
+.prose .code-tools { display:flex; gap:8px; align-items:center; justify-content:space-between; padding:3px 12px 3px 18px; background:var(--surface); border:1px solid var(--line); border-radius:8px 8px 0 0; }
+.code-tools span { font:12px var(--font-mono); text-transform:uppercase; color:var(--muted); }
+.code-tools button,.diagram-zoom { color:var(--accent); font-size:13px; padding:6px 10px; border:0; background:transparent; border-radius:6px; }
+.code-tools button:hover,.diagram-zoom:hover { background:var(--accent-soft); }
+.prose .code-tools + pre { margin-top:0; border-top:0; border-radius:0 0 8px 8px; font-size:13px; max-height: min(65vh, 40rem); }
+.prose .mermaid-diagram { padding:12px; }
+.prose .mermaid-diagram svg { min-width:0; width:100%; }
+.prose .mermaid-diagram[data-full] svg { min-width:var(--chart-width, 720px); }
+.prose .diagram-tools { margin-top:4px; font-size:13px; }
+.diagram-tools .diagram-zoom { float:right; }
+.diagram-tools .diagram-source { margin-top:0; font-size:13px; }
+.diagram-tools summary { width:fit-content; }
+@media (max-width:600px) {
+  .prose th, .prose td { min-width:118px; padding:10px; }
+  main[data-reading-page] .prose, main.topic-shell .topic-intro .prose { font-size:15.5px; }
+  .prose .code-tools + pre { padding:14px; }
+}

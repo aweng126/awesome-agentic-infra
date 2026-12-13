@@ -21,6 +21,7 @@ links:
     url: https://aws.amazon.com/about-aws/whats-new/2026/06/aws-lambda-microvms/
 maintainer: Amazon Web Services
 form: 托管微虚拟机执行环境与计算服务
+updatedAt: '2026-12-14'
 reviewedAt: '2026-12-03'
 capabilities:
   - id: execution-isolation
@@ -29,6 +30,9 @@ capabilities:
   - id: execution-state-preservation
     scope: 支持实例暂停及恢复并保存内存和磁盘状态；实例寿命和外部连接按服务定义及应用条件处理。
     source: https://docs.aws.amazon.com/lambda/latest/dg/microvms-launching.html
+  - id: environment-lifecycle
+    scope: 空闲策略或 API 可触发挂起，可按配置由流量唤醒或主动恢复，达到最长时长会终止。
+    source: https://docs.aws.amazon.com/lambda/latest/dg/microvms-how-it-works.html
 ---
 
 ## 背景与目标
@@ -50,3 +54,9 @@ MicroVM image 定义可重复使用的执行环境，MicroVM 是从镜像创建�
 ## 使用场景与接入方式
 
 可用于数据处理、交互式开发、自动化测试及按用户分配的代码执行环境。官方快速开始介绍了应用镜像、执行实例与 HTTPS 接口的接入方式；接入前应核对服务可用区域、账户配额及权限要求。[快速开始](https://docs.aws.amazon.com/lambda/latest/dg/microvms-getting-started.html)
+
+## 流量回来时发生了什么
+
+[生命周期说明](https://docs.aws.amazon.com/lambda/latest/dg/microvms-how-it-works.html)把挂起中、已挂起、运行中和终止分开。客户端要记录状态转换结束的时刻。若启用流量触发恢复，可以测试第一条请求是否在预期时间内完成。关闭自动恢复后，单独验证显式恢复和请求重新发送的顺序。
+
+再从同一镜像启动两个实例，检查预初始化阶段已经生成的值。实例专属标识应在启动后建立，不能把镜像里相同的值当作两个业务任务的唯一键。验收时同时观察空闲后的首次响应、接近最长运行时间时的任务交接，以及终止后还能从外部取回哪些结果。
