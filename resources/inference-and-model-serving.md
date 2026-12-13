@@ -2,7 +2,7 @@
 
 收录与 Agent 模型接入、多轮调用、长上下文和并发请求相关的模型网关、推理引擎与分布式服务资料。
 
-**方案定位**
+### 方案定位
 
 - **模型访问层**：[LiteLLM](items/litellm.md) 负责接口适配、模型端点路由和调用用量记录；模型计算仍在上游。
 - **模型执行层**：[SGLang](items/sglang.md) 与 [vLLM](items/vllm.md) 负责模型推理、缓存与输出约束。
@@ -10,11 +10,45 @@
 
 选型时应区分端点选择、推理实例选择与模型内部计算，并结合模型、版本和已授权的数据范围验证功能。推理缓存不是跨会话长期记忆；结构化输出也不能代替业务合法性检查。
 
+### 缓存与分布式服务案例
+
 连续追问同一份文档时，有两种开销可以分别测量。[AWS 的文档检索示例](https://aws.amazon.com/blogs/machine-learning/high-performance-document-and-image-search-using-a-multi-tiered-cache-with-amazon-bedrock-agentcore-and-amazon-elasticache/)按文档内容哈希缓存提取结果，减少重复解析。[SageMaker 上的 SGLang 实验](https://aws.amazon.com/blogs/machine-learning/how-to-use-prompt-caching-for-llms-on-amazon-sagemaker-ai/)则固定系统指令和工具定义，改变用户问题，比较开启和关闭前缀缓存时的延迟。命中 KV 缓存可以省去共享前缀的预填充计算，模型仍需生成输出 Token。多副本部署还要检查请求是否到达持有相应缓存的副本。
 
 多实例模型服务还可以评估共享 KV 缓存层。AWS 的 [ElastiCache 与 LMCache 集成案例](https://aws.amazon.com/blogs/machine-learning/cut-self-hosted-llm-cost-and-latency-with-the-distributed-kv-caching-agent-skill/) 以 vLLM 或 SGLang 为执行引擎，讨论如何用代表性流量比较缓存读取与重复计算的开销。除了首 Token 延迟、缓存命中与容量费用，还需验证模型输出和租户数据隔离。实际支持的硬件、组件版本和配置以对应文档为准。
 
 Cloudflare 将 Infire 定位为研究用参考实现，可用于阅读多 GPU 上的批处理、KV 缓存组织以及独立 Prefill 和 Decode 工作进程的设计。评估这些设计对多轮 Agent 的价值时，除了测量模型吞吐，还应使用合适的请求分布和并发规模验证首 Token 延迟及端到端任务耗时。[Infire 开源说明](https://blog.cloudflare.com/open-sourcing-infire/)
+
+### 先选一个用户能感知的目标
+
+一名同事上传一份长报告，连续问三个问题。第一问要读完整资料，后两问复用前文。优化时可以分别关心首段文字多久出现、完整答案多久交付、同一时间能处理几位用户，以及得到一份正确答案要花多少资源。几种目标可能对应不同的改动。
+
+```mermaid
+flowchart TD
+  accTitle: 从一次提问定位模型调用前后的时间
+  A[用户提问] --> B[检索并组织输入]
+  B --> C[选择端点与等待实例]
+  C --> D[处理前缀与生成首个词元]
+  D --> E[继续生成]
+  E --> F{还需工具吗}
+  F -->|是| G[调用工具并加入结果]
+  G --> B
+  F -->|否| H[校验并展示]
+```
+
+### 遇到不同症状怎样查
+
+| 症状 | 先分解的用时 | 对照实验 |
+| --- | --- | --- |
+| 首次提问很慢 | 文档处理、检索、排队、输入计算 | 固定检索结果，再比较输入长度 |
+| 开头很快，全文很慢 | 后续生成、输出长度和展示缓冲 | 使用相同格式和答案长度重复测试 |
+| 只有并发时变慢 | 排队、实例负载和请求分布 | 逐级增加请求速率，保持输入构成 |
+| 账单上升但任务数稳定 | 轮次数、重复前缀与失败重试 | 按完整任务合并模型请求 |
+
+### 读懂一组简单的测量
+
+假设第一段文字在 0.8 秒出现，整段响应耗时 3.8 秒，输出 101 个词元。按首个词元到最后一个词元之间 100 个间隔估算，后续平均每个间隔约 30 毫秒。若传输层一次发送多个词元，客户端看到的分块时间就无法精确还原每个词元的生成时间。测量时同时记录位置和单位。
+
+先带一段固定材料进入[推理专题](../notes/inference-serving.md)，调整检索和生成时间观察整体变化。再从 [PagedAttention](items/pagedattention.md) 理解内存组织，或从 [SGLang 论文](items/sglang-paper.md) 了解多次调用之间的复用机会。
 
 <!-- resources:start -->
 

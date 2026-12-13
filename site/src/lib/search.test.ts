@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { matchesQuery, matchesResource, searchRank, searchItemsForQuery, searchResultExcerpt, createSearchIndexLoader, isSearchItem, type SearchItem } from './search';
 import { getResources, markdownSearchText } from './content';
-import { getSearchIndex } from './search-index';
+import { getSearchIndex, indexedProse } from './search-index';
 
 test('search supports Chinese, case-insensitive text, full-width and multiple terms', () => {
   assert.equal(matchesQuery('MCP 工具协议 Model Context Protocol', 'ｍｃｐ 工具'), true);
@@ -94,8 +94,20 @@ test('topic prose, guide sections and common engineering expressions are discove
   assert.ok(searchItemsForQuery(items,'Infire').some(i=>i.url.endsWith('/topics/inference-and-model-serving/')));
   assert.equal(searchItemsForQuery(items,'记忆与上下文')[0].category,'技术主题');
   assert.ok(searchItemsForQuery(items,'核心概念速查')[0].url.includes('/#'));
+  assert.equal(searchItemsForQuery(items,'交互演练').filter(i=>i.url.endsWith('/#exercise')).length, 2);
   assert.ok(matchesQuery('持久工作流引擎','长任务'));
   assert.ok(matchesQuery('执行环境隔离','沙箱隔离'));
   assert.ok(matchesQuery('Checkpoint','任务恢复'));
   assert.ok(!matchesQuery('会话列表','任务恢复'));
+});
+
+test('body results land on the matching rendered section, without indexing diagrams or samples', () => {
+  const data = indexedProse('<p>导语</p><h2 id="one">ＨＴＴＰ</h2><p>第一段</p><pre>hidden</pre><h3 id="two">后续</h3><p>模拟回执</p>');
+  const item = {title:'Example', url:'/x/', keywords:'', category:'导览', description:'说明', ...data};
+  assert.doesNotMatch(item.body,/hidden/);
+  assert.equal(searchResultExcerpt(item,'导语').section, undefined);
+  assert.equal(searchResultExcerpt(item,'第一段').section,'one');
+  assert.equal(searchResultExcerpt(item,'模拟回执').section,'two');
+  assert.equal(isSearchItem({...item,sections:[[0,null]]}),false);
+  assert.equal(searchResultExcerpt(item,'Example').section,undefined);
 });

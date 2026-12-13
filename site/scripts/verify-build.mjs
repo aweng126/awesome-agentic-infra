@@ -215,7 +215,12 @@ for (const guide of featuredGuides) {
 assert.ok(home.querySelector('.finder[data-search-open]'), 'Search is available on the cover');
 const homeSections = [...home.querySelectorAll('section')];
 assert.ok(homeSections.indexOf(home.querySelector('.briefing')) < homeSections.indexOf(home.getElementById('topics')), 'News precedes topic browsing');
-assert.equal(home.querySelectorAll('.scenarios a').length,3,'Each architecture scenario has an entry');
+const architecture = documents.get(path.join(root, 'notes/agentic-infra-reference-architecture/index.html'));
+const scenarios = [...architecture.querySelectorAll('.document-body h2')].filter(h => h.textContent.startsWith('场景'));
+assert.ok(scenarios.length >= 4, 'All four published reference architectures remain available');
+assert.deepEqual(new Set([...home.querySelectorAll('.scenarios a')].map(a => a.getAttribute('href'))),
+  new Set(scenarios.map(h => `${base}notes/agentic-infra-reference-architecture/#${h.id}`)), 'Each architecture scenario has an entry');
+assert.equal(home.querySelectorAll('.practice a[href$="#exercise"]').length, 2);
 assert.ok(home.getElementById('scope'), 'Homepage keeps the existing scope anchor');
 assert.ok(home.querySelector(`#related-infrastructure a[href="${servingPath}"]`), 'Homepage retains a Serving entry under related infrastructure');
 
@@ -322,7 +327,13 @@ for (const [file, document] of documents) {
   assert.equal(document.getElementById('search-dialog')?.getAttribute('data-search-index'), searchIndexPath, `${file}: lazy search index uses site base`);
 }
 await verifyLocalUrl(searchIndexPath, 'Global search index');
-for (const item of searchItems.filter(item => !item.external)) await verifyLocalUrl(item.url, `Search: ${item.title}`);
+for (const item of searchItems.filter(item => !item.external)) {
+  await verifyLocalUrl(item.url, `Search: ${item.title}`);
+  for (const [offset, id] of item.sections ?? []) {
+    assert.ok(offset >= 0 && offset < item.body.normalize('NFKC').toLocaleLowerCase().length);
+    await verifyLocalUrl(item.url + '#' + id, `Search passage: ${item.title}`);
+  }
+}
 const sourcesPage = documents.get(path.join(root, 'sources/index.html'));
 assert.ok(sourcesPage, 'The information-source directory is generated');
 const industryPage = documents.get(path.join(root, 'industry/index.html'));

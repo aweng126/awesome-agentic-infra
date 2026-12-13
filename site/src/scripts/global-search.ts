@@ -50,14 +50,21 @@ export function initGlobalSearch(document: Document, fetchIndex: typeof fetch = 
     results!.replaceChildren();
     shown.forEach(item => {
       const link = document.createElement('a');
+      const excerpt = searchResultExcerpt(item, input!.value);
       link.href = item.url;
+      if (excerpt.section && !item.external) link.hash = excerpt.section;
+      if (!item.external) link.addEventListener('click', event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        // A result may be on this page. Release the modal before navigating to its anchor.
+        previousFocus = null;
+        dialog!.close();
+      });
       link.className = 'search-result';
       if (item.external) {
         link.target = '_blank';
         link.rel = 'noopener noreferrer';
         link.setAttribute('aria-label', `${item.title}（外部网站，新窗口）`);
       }
-      const excerpt = searchResultExcerpt(item, input!.value);
       const category = document.createElement('span');
       category.className = 'search-result-category';
       category.textContent = excerpt.bodyMatch ? `${item.category} · 正文命中` : item.category;

@@ -296,6 +296,15 @@ try {
   assert.match(await evaluate('document.querySelector("[data-count]").textContent'), /1 张工单/);
   await evaluate('document.querySelector(".exercise-link").click()');
   await waitFor(() => evaluate('document.querySelector("#exercise").getBoundingClientRect().top < innerHeight'), 'exercise anchor');
+  await navigate('notes/inference-serving/');
+  await noOverflow('latency exercise');
+  await waitFor(() => evaluate('document.querySelector("[data-total]").textContent === "7.0 秒"'), 'latency baseline');
+  await evaluate(`document.querySelector('[data-mode="first"]').click()`);
+  assert.equal(await evaluate('document.querySelector("[data-total]").textContent'), '6.6 秒');
+  await evaluate(`document.querySelector('[data-mode="lookup"]').click()`);
+  assert.equal(await evaluate('document.querySelector("[data-total]").textContent'), '5.0 秒');
+  await evaluate('document.querySelector("[data-latency]").reset()');
+  await waitFor(() => evaluate('document.querySelector("[data-total]").textContent === "7.0 秒"'), 'restore time budget');
   await navigate('resources/langgraph/');
   await noOverflow('executable checkpoint sample');
   assert.ok(await evaluate('document.querySelectorAll(".code-tools button").length >= 3'));
@@ -308,6 +317,11 @@ try {
   })()`);
   assert.ok(await evaluate('document.querySelector("pre[data-wrap]")?.scrollWidth <= document.querySelector("pre[data-wrap]")?.clientWidth'));
   assert.ok(await evaluate('window.testCopy === document.querySelector("code.language-python").textContent'));
+  await evaluate(`document.querySelector('[data-search-open]').click()`);
+  await evaluate(`(() => { const q = document.querySelector('#global-search'); q.value='第二个进程也读不到'; q.dispatchEvent(new Event('input',{bubbles:true})); })()`);
+  await waitFor(() => evaluate(`!!document.querySelector('#search-results a[href*="/resources/langgraph/#"]')`), 'passage search anchor');
+  await evaluate(`document.querySelector('#search-results a[href*="/resources/langgraph/#"]').click()`);
+  await waitFor(() => evaluate(`!document.querySelector('#search-dialog').open && document.querySelector(':target')?.textContent === '两个有用的对照'`), 'same-page search lands on heading');
   await navigate('topics/sandbox-and-execution/');
   await noOverflow('sandbox field guide');
   await evaluate('document.querySelector(".intro-paths a").click()');

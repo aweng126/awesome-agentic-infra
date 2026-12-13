@@ -1,5 +1,7 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
+import { exercises } from '../../lib/guide-exercises';
+import LatencyLab from '../../components/LatencyLab.astro';
 import RecoveryLab from '../../components/RecoveryLab.astro';
 import DocumentView from '../../components/DocumentView.astro';
 import { getNotes, getTopics, sitePath } from '../../lib/content';
@@ -16,6 +18,9 @@ export async function getStaticPaths() {
 }
 
 const { note, relatedTopics } = Astro.props;
+const exercise = exercises.find(entry => entry.slug === note.slug);
+const labs = { 'durable-execution': RecoveryLab, 'inference-serving': LatencyLab };
+const Lab = exercise && labs[exercise.slug];
 const relatedTopic = relatedTopics.length === 1 ? relatedTopics[0] : undefined;
 const resourceLink = relatedTopic
   ? { href: sitePath(`topics/${relatedTopic.slug}/`), title: relatedTopic.zhTitle, label: '查看相关主题' }
@@ -32,10 +37,10 @@ const resourceLink = relatedTopic
     headings={note.headings}
     sourcePath={note.sourcePath}
     readingMinutes={note.readingMinutes}
-    exercise={note.slug === 'durable-execution' ? '模拟工单回执丢失' : undefined}
+    exercise={exercise?.title}
     previous={{ href: sitePath('notes/'), title: '知识导览', label: '返回导览' }}
     next={resourceLink}
   >
-    {note.slug === 'durable-execution' && <RecoveryLab/>}
+    {Lab && <Lab/>}
   </DocumentView>
 </SiteLayout>

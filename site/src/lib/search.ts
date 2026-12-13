@@ -35,6 +35,7 @@ export type SearchItem = {
   keywords: string;
   aliases?: readonly string[];
   body?: string;
+  sections?: readonly [number, string][];
   external?: boolean;
 };
 
@@ -44,6 +45,8 @@ export function isSearchItem(value: unknown): value is SearchItem {
   return [item.title, item.description, item.category, item.url, item.keywords].every(field => typeof field === 'string')
     && (item.external === undefined || typeof item.external === 'boolean')
     && (item.body === undefined || typeof item.body === 'string')
+    && (item.sections === undefined || (Array.isArray(item.sections) && item.sections.every(pair =>
+      Array.isArray(pair) && Number.isSafeInteger(pair[0]) && pair[0] >= 0 && typeof pair[1] === 'string')))
     && (item.aliases === undefined || Array.isArray(item.aliases) && item.aliases.every(alias => typeof alias === 'string'));
 }
 
@@ -83,7 +86,7 @@ export function searchItemsForQuery(items: readonly SearchItem[], query: string)
   }).sort((a,b) => b.score - a.score).map(({item}) => item);
 }
 
-export function searchResultExcerpt(item: SearchItem, query: string): { text: string; bodyMatch: boolean } {
+export function searchResultExcerpt(item: SearchItem, query: string): { text: string; bodyMatch: boolean; section?: string } {
   if (!item.body || matchesQuery(searchMetadata(item), query)) return { text: item.description, bodyMatch: false };
   const metadata = normalize(searchMetadata(item));
   const term = normalize(query).split(/\s+/u).find(word => word && !metadata.includes(word));
@@ -94,8 +97,9 @@ export function searchResultExcerpt(item: SearchItem, query: string): { text: st
   const at = hit ? normalizedBody.indexOf(hit) : -1;
   if (at < 0) return { text: item.description, bodyMatch: false };
   const start = Math.max(0, at - 35);
-  const end = Math.min(body.length, at + term!.length + 100);
-  return { text: `${start > 0 ? '…' : ''}${body.slice(start, end)}${end < body.length ? '…' : ''}`, bodyMatch: true };
+  const end = Math.min(body.length, at + hit!.length + 100);
+  const section = item.sections?.findLast(([offset]) => offset <= at)?.[1];
+  return { text: `${start > 0 ? '…' : ''}${body.slice(start, end)}${end < body.length ? '…' : ''}`, bodyMatch: true, ...(section ? {section} : {}) };
 }
 
 /** Share a single in-flight request; retain success for this page and allow retry on failure. */
