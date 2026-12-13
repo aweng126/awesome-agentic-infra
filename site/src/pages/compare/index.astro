@@ -4,16 +4,17 @@ import Icon from '../../components/Icon.astro';
 import { getResources, resourcePath, sitePath } from '../../lib/content';
 import { comparableGroups } from '../../lib/resource-comparison';
 import { deliveryLabels, capabilityLabels } from '../../lib/resource-taxonomy';
-
 import { capabilityCoverage } from '../../lib/capability-coverage';
-const questions: Record<string,string> = {
-  'agent-framework':'中断时保存哪些状态？恢复后哪些步骤需要重新执行？在哪里插入人工确认？',
-  'agent-harness':'哪些事件可被宿主接收？如何复用会话？工具权限由哪一方控制？',
-  'sandbox-service':'先区分文件保留与执行状态恢复，再对照计算限制、网络策略和环境生命周期。',
-  'hosted-runtime':'谁控制 Agent 循环？谁运行工具？核对会话留存、实例状态与身份边界。',
-};
+import { comparisonCase } from '../../lib/comparison-cases';
+
 const resources = await getResources();
-const groups = comparableGroups(resources);
+const groups = comparableGroups(resources).map(group => {
+  const keys = new Set(group.resources.flatMap(r => r.capabilities.map(c => c.id)));
+  const dimensions = [...keys].map(id => ({
+    id, count: group.resources.filter(r => r.capabilities.some(c => c.id === id)).length,
+  })).sort((a, b) => b.count - a.count);
+  return { ...group, dimensions, practice: comparisonCase(group.role) };
+});
 const coverage = capabilityCoverage(groups.flatMap(group => group.resources));
 const count = groups.reduce((sum, group) => sum + group.resources.length, 0);
 ---
@@ -22,13 +23,17 @@ const count = groups.reduce((sum, group) => sum + group.resources.length, 0);
     <header class="page-heading">
       <p class="eyebrow">COMPARE BY ROLE</p>
       <h1>同类方案对比<span class="accent-dot">。</span></h1>
-      <p>按资源主要角色浏览 {groups.length} 类、{count} 个项目，比较定位、交付方式和许可；每项连接原始资源介绍。</p>
+      <p>从 {groups.length} 类、{count} 个项目中选择同类方案。展开场景看验证步骤，再按能力查阅范围和官方依据。</p>
     </header>
     <details class="method"><summary>收录范围与核验说明</summary><p class="comparison-intro">同组表示主要职责相同，不代表功能等价、兼容或质量排名。表格按资源目录顺序展示；未记录的字段显示为“尚未记录”。对比表中已有 <strong data-comparison-capability-projects>{coverage.recordedCount}/{count}</strong> 个项目具有结构化能力记录，未列出不表示不支持。产品的实际版本、许可条款与地区可用性请以官方资料及具体部署方式为准。<a href={sitePath('resources/')}>返回资源库 <Icon name="arrow" size={14}/></a></p></details>
     <nav class="comparison-index" aria-labelledby="comparison-index-title" id="comparison-index">
       <div class="index-head" id="all-roles"><h2 id="comparison-index-title">选择资源角色</h2>
-        <button type="button" data-table-mode>切换为表格</button>
+        <button type="button" data-table-mode hidden>切换为表格</button>
         <button type="button" data-all-roles hidden>展开全部角色</button></div>
+      <select aria-labelledby="comparison-index-title" data-role-picker hidden>
+        {groups.map(group => <option value={group.role}>{group.label}</option>)}
+        <option value="all">全部角色 · {count} 项</option>
+      </select>
       <ul>{groups.map(group => <li><a href={`#role-${group.role}`}>{group.label}<span>{group.resources.length}</span></a></li>)}</ul>
     </nav>
     {groups.map(group => (
@@ -37,14 +42,34 @@ const count = groups.reduce((sum, group) => sum + group.resources.length, 0);
           <h2 id={`title-${group.role}`}>{group.label} <span>{group.resources.length} 项</span></h2>
           <a href={sitePath(`resources/?type=project&role=${group.role}`)}>在资源库筛选 <Icon name="arrow" size={14}/></a>
         </div>
-        {questions[group.role] && <p class="question">{questions[group.role]}</p>}
-        <div class="dimension">
-          <label>对照维度 <select data-dimension disabled>
-            <option value="">主要定位与全部已核验能力</option>
-            {[...new Set(group.resources.flatMap(r=>r.capabilities.map(c=>c.id)))].map(id=>
-              <option value={id}>{capabilityLabels[id]} · {group.resources.filter(r=>r.capabilities.some(c=>c.id===id)).length} 项有记录</option>)}
-          </select></label>
-          <span>仅对照有来源的记录，缺少记录不代表不支持。</span>
+        {group.practice && <details class="comparison-case">
+          <summary>
+            <span class="question">{group.practice.question}</span>
+            <span class="case-link"><span class="when-closed">{group.practice.checks.length} 步验证</span><span class="when-open">收起步骤</span> <Icon name="chevron" size={16} /></span>
+          </summary>
+          <ol>{group.practice.checks.map(([id, task]) => (
+            <li>
+              <p>{task}</p>
+              <button type="button" data-check={id} hidden aria-pressed="false">
+                查看 {capabilityLabels[id]} <Icon name="arrow" size={13}/>
+              </button>
+            </li>
+          ))}</ol>
+          <div class="case-conclusion">
+            <p>{group.practice.outcome}</p>
+            <a href={sitePath(group.practice.guide[0])}>{group.practice.guide[1]} <Icon name="arrow" size={14} /></a>
+          </div>
+        </details>}
+        <div class="dimension" data-dimension-bar hidden>
+          <label>对照维度
+            <select data-dimension aria-describedby={`notice-${group.role}`}>
+              <option value="">主要定位与全部已核验能力</option>
+              {group.dimensions.map(({id, count}) =>
+                <option value={id}>{capabilityLabels[id]} · {count}/{group.resources.length}</option>)}
+            </select>
+          </label>
+          <span id={`notice-${group.role}`} data-dimension-notice role="status" aria-live="polite"></span>
+          <label hidden data-evidence-label><input type="checkbox" data-evidence-only /> 只看有记录的项目</label>
         </div>
         <div class="table-wrap" role="region" aria-labelledby={`title-${group.role}`} tabindex="0">
           <table>
@@ -92,7 +117,7 @@ const count = groups.reduce((sum, group) => sum + group.resources.length, 0);
   .comparison a:hover { text-decoration: underline; text-underline-offset: 3px; }
   .table-wrap { max-width: 100%; overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; }
   .table-wrap:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-  table { border-collapse: collapse; width: 100%; min-width: 780px; background: var(--surface); text-align: left; font-size: 12px; line-height: 1.7; }
+  table { border-collapse: collapse; width: 100%; min-width: 780px; background: var(--surface); text-align: left; font-size: 13px; line-height: 1.7; }
   thead { background: var(--surface-alt); }
   th, td { padding: 12px 14px; vertical-align: top; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
   tbody tr:last-child > * { border-bottom: 0; }
@@ -108,13 +133,12 @@ const count = groups.reduce((sum, group) => sum + group.resources.length, 0);
   .comparison-status a { display: inline-flex; align-items: center; gap: 4px; justify-self: start; color: var(--accent); }
   .comparison-delivery { display: block; margin-bottom: 4px; font-weight: 600; }
   td p { color: var(--muted); }
-  .comparison-capabilities { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 5px; }
-  .comparison-capabilities a { display: inline-flex; align-items: center; gap: 4px; color: var(--accent); border: 1px solid var(--line); border-radius: 4px; padding: 2px 6px; font-size: 11px; }
+  .comparison-capabilities { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 5px; }
+  .comparison-capabilities a { display: inline-flex; align-items: center; gap: 4px; color: var(--accent); border: 1px solid var(--line); border-radius: 4px; padding: 5px 8px; font-size: 12px; }
   .comparison-review { white-space: nowrap; }
   .return-index { margin-top: 12px; }
-  @media (max-width: 760px) { .comparison-group h2 { font-size: 19px; } .comparison-index { padding: 16px; } }
-</style>
-<style>
+
+
   .method summary,.index-head button{cursor:pointer;color:var(--accent);font-size:13px}
   .index-head{display:flex;align-items:baseline;gap:12px;scroll-margin-top:120px}
   .index-head h2{margin-right:auto}
@@ -123,14 +147,14 @@ const count = groups.reduce((sum, group) => sum + group.resources.length, 0);
   .comparison-index a[aria-current]{background:var(--accent);color:var(--bg)}
   .comparison-index a[aria-current] span{color:inherit}
   .comparison-group:focus{outline:none}
-  .question{font-size:15px;margin-bottom:14px}
+
   .dimension{display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap;color:var(--muted);font-size:13px;margin-bottom:16px}
-  .dimension label{display:flex;align-items:center;gap:10px;flex-wrap:wrap;max-width:100%}
+  .dimension label{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap;min-width:0;max-width:100%}
   .dimension select{max-width:100%;border-radius:8px;padding:9px;border:1px solid var(--line);background:var(--surface);color:var(--accent)}
   .unrecorded{color:var(--muted)}
   .scope{display:block;font-size:14px;margin-top:8px}
-  table{font-size:13px}
   @media(max-width:760px){
+    .comparison-group h2 { font-size: 19px; }
     [data-table-mode]{display:block}
     .comparison-index{padding:12px;margin:16px 0 24px}
     .comparison-index ul{flex-wrap:nowrap;overflow:auto;padding:6px 0}
@@ -149,5 +173,62 @@ const count = groups.reduce((sum, group) => sum + group.resources.length, 0);
     .comparison:not(.wide) td:nth-child(3):before{content:'交付方式　';color:var(--muted)}
     .comparison:not(.wide) .comparison-license:before{content:'许可条款　';color:var(--muted)}
     .comparison:not(.wide) .comparison-review:before{content:'完整核验　';color:var(--muted)}
+  }
+
+  [data-role-picker] { display: none; }
+  .comparison-index:focus { outline: none; }
+  .comparison-case { margin: 0 0 16px; border: 1px solid var(--line); background: var(--surface); border-radius: 10px; }
+  .comparison-case summary {
+    display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between;
+    gap: 6px 12px; list-style: none; padding: 14px 18px; cursor: pointer; border-radius: 10px;
+  }
+  .comparison-case summary::-webkit-details-marker { display: none; }
+  .comparison-case[open] summary, .comparison-case summary:hover { background: var(--surface-alt); }
+  .comparison-case[open] summary { border-radius: 10px 10px 0 0; }
+  .question { font-size: 15px; font-weight: 600; line-height: 1.65; text-wrap: pretty; }
+  .case-link, .case-conclusion a, [data-check] {
+    display: inline-flex; gap: 6px; color: var(--accent); align-items: center; font-size: 13px;
+  }
+  .comparison-case:not([open]) .when-open, .comparison-case[open] .when-closed { display: none; }
+  .comparison-case[open] .case-link :global(svg) { transform: rotate(180deg); }
+  .comparison-case ol {
+    display: grid; grid-template-columns: repeat(auto-fit,minmax(min(210px,100%),1fr));
+    list-style: none; counter-reset: step; gap: 18px; padding: 18px;
+  }
+  .comparison-case li { display: flex; flex-direction: column; align-items: start; gap: 10px; counter-increment: step; }
+  .comparison-case p { font-size: 14px; line-height: 1.8; }
+  .comparison-case li p::before {
+    content: counter(step,decimal-leading-zero); font-family: ui-monospace,monospace;
+    margin-right: 8px; color: var(--accent); font-size: 13px; font-weight: 600;
+  }
+  [data-check] { margin-top: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 7px 10px; text-align: left; }
+  [data-check]:hover { border-color: var(--accent); }
+  [data-check][aria-pressed="true"] { background: var(--accent); color: var(--bg); }
+  .case-conclusion { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px 20px; margin: 0 18px; padding: 13px 0; border-top: 1px solid var(--line); }
+  .case-conclusion p { color: var(--muted); font-size: 13px; flex: 1 1 460px; }
+  .dimension { scroll-margin-top: 14px; }
+  .dimension label[data-evidence-label] { color: var(--text); cursor: pointer; padding: 5px 0; }
+  [data-evidence-label] input { accent-color: var(--accent); width: 17px; height: 17px; }
+  .dimension select, [data-role-picker] { min-width: 0; min-height: 42px; text-overflow: ellipsis; }
+  [data-dimension-notice] { font-size: 12px; }
+  .comparison-description:has(.position[hidden]) .comparison-capabilities { margin-top: 0; }
+  @media (max-width: 760px) {
+    .comparison-index:has([data-role-picker]:not([hidden])) ul { display:none; }
+    .comparison-index [data-role-picker] {
+      display: block; margin-top: 8px; font-size: 16px; width: 100%; background: var(--surface);
+      color: var(--accent); border: 1px solid var(--line); padding: 8px; border-radius: 6px;
+    }
+    .index-head button { min-height: 36px; font-size: 12px; }
+    .comparison-case summary { padding: 12px; }
+    .comparison-case ol { padding: 14px; }
+    .case-conclusion { margin: 0 14px; }
+    .comparison-case li { gap: 6px; }
+    [data-check] { min-height: 40px; }
+    .dimension, .dimension label { width: 100%; }
+    .dimension { gap: 6px; }
+    .dimension select { width: 100%; }
+    .comparison-group { scroll-margin-top: 138px; }
+    .comparison-group-heading { gap: 5px 12px; }
+    .comparison:not(.wide) .comparison-description { font-size: 14px; line-height: 1.8; }
   }
 </style>

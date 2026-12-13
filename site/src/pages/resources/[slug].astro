@@ -114,7 +114,13 @@ const editUrl = `${repoUrl}/edit/main/${resource.sourcePath}`;
           <ul>{resource.capabilities.map(item => <li data-capability={item.id}>
             <strong><a class="capability-filter-link" href={sitePath(`resources/?capability=${item.id}`)}>{capabilityLabels[item.id]}</a></strong>
             <span>{item.scope}</span>
-            <a class="capability-source" href={item.source} target="_blank" rel="noopener noreferrer">官方依据 <Icon name="external" size={12}/><span class="sr-only">（新窗口）</span></a>
+            <div class="evidence-links">
+              <a class="capability-source" href={item.source} target="_blank" rel="noopener noreferrer">官方依据 <Icon name="external" size={12}/><span class="sr-only">（新窗口）</span></a>
+              {group && group.resources.some(peer => peer.slug !== resource.slug && peer.capabilities.some(c => c.id === item.id)) &&
+                <a class="capability-compare" href={sitePath(`compare/?dimension=${item.id}#role-${group.role}`)}>
+                  对比同类<span class="sr-only">的{capabilityLabels[item.id]}</span> <Icon name="arrow" size={13}/>
+                </a>}
+            </div>
           </li>)}</ul>
         </section>}
         {group && <section class="related-resources" aria-labelledby="related-resources-title">
@@ -215,7 +221,8 @@ const editUrl = `${repoUrl}/edit/main/${resource.sourcePath}`;
   .profile-capabilities li { display: grid; gap: 6px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 13px; line-height: 1.7; }
   .profile-capabilities a { color: var(--accent); }
   .profile-capabilities a:hover { text-decoration: underline; text-underline-offset: 3px; }
-  .capability-source { justify-self: start; display: inline-flex; align-items: center; gap: 5px; font-size: 11px; }
+  .evidence-links { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; }
+  .evidence-links a { display: inline-flex; align-items: center; gap: 5px; min-height: 32px; font-size: 12px; }
   .related-resources { margin-top: 34px; padding: 20px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-alt); }
   .related-resources h2 { font-size: 16px; margin-bottom: 8px; scroll-margin-top: 140px; }
   .related-resources p { font-size: 12px; color: var(--muted); line-height: 1.7; }
