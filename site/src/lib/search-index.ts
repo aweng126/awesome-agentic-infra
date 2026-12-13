@@ -1,6 +1,8 @@
 import { getTopics, getResources, getNotes, getSources, getIndustry, getResourceProfiles, sitePath, resourcePath, resourceGuideLabel } from './content';
 import { roleLabels, deliveryLabels, capabilityLabels } from './resource-taxonomy';
 import { parseHTML } from 'linkedom';
+import { comparableGroups } from './resource-comparison';
+import { comparisonCase } from './comparison-cases';
 import { exercises } from './guide-exercises';
 import type { SearchItem } from './search';
 
@@ -38,6 +40,15 @@ export async function getSearchIndex(): Promise<SearchItem[]> {
     {title:'信息源', description:sources.description, category:'站点导航', url:sitePath('sources/'), keywords:'博客 常读 关注 来源 动态 研究 releases blog sources'},
     {title:'行业动态', description:industry.description, category:'站点导航', url:sitePath('industry/'), keywords:'行业动态 技术进展 原文 核验 industry'},
     {title:'更新日志', description:'查看最近新增的资源、内容更新与站点改进。', category:'站点导航', url:sitePath('changelog/'), keywords:'更新 最近更新 新增 changelog updates'},
+    ...comparableGroups(resources).flatMap(({role, label, resources: members}) => {
+      const example = comparisonCase(role);
+      if (!example) return [];
+      return [{
+        title: label + '对比', description: example.question, category: '方案对比',
+        url: sitePath('compare/#role-' + role),
+        keywords: ['同类 验证 选型', ...example.checks.map(([id]) => capabilityLabels[id]), ...members.map(r => r.name)].join(' '),
+      }];
+    }),
     ...exercises.map(({slug,title,description,keywords}) => ({
       title, description, category: '专题章节', keywords: '交互演练 动手实验 ' + keywords,
       url: sitePath(`notes/${slug}/#exercise`),
