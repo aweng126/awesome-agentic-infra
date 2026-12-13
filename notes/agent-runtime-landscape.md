@@ -41,6 +41,8 @@ Agent Runtime 生态涵盖开发框架、可以直接使用或集成的 Agent Ha
 
 前述 [Strands Agents](../resources/items/strands-agents.md) 同时提供可组合的 Harness SDK 与预装配 Harness，因此保留在开发框架分组介绍。SDK 是否开源、Agent 在何处运行以及模型如何接入，是需要分别了解的三个方面。
 
+以 [AWS Quick 的任务协调机制](https://aws.amazon.com/blogs/machine-learning/agentic-os-how-aws-quick-runs-and-coordinates-agents/)为例，工具审批只暂停发起调用的任务，协调器仍可调度其他任务。要在 Python 应用中试验多任务协作，可单独安装 [Strands AI Functions](https://github.com/strands-labs/ai-functions)（`strands-ai-functions`），用 `spawn()` 创建保留历史的线程，由 `InMemoryCoordinator` 路由消息、`LocalWorker` 执行任务。选用 Harness SDK 时，Quick 的优先级调度和故障恢复仍需另行实现或核验。
+
 ## 开源运行平台
 
 这一组面向需要自行部署和管理 Agent 运行环境的团队，提供任务托管与生命周期管理能力。它们承载开发框架构建的 Agent 应用，由使用方维护运行基础设施。

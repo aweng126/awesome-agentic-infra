@@ -4,11 +4,21 @@
 
 ## 2026-12-13
 
+- [Qwen Code 0.29.10 修复切换会话后循环任务不再唤醒的问题](https://github.com/QwenLM/qwen-code/releases/tag/v0.29.10) · 2026-12-12 · [运行时与编排](resources/runtime-and-orchestration.md) — 循环任务安排好下一次唤醒后，即使用户切换会话或关闭 Web Shell 标签页，守护进程也会保留相应会话。升级后可以用这两种操作测试下一轮是否按计划启动。
+  - [Qwen Code](resources/items/qwen-code.md)
+- [LangChain 分享如何用线上评估选择模型](https://www.langchain.com/blog/second-frontier-of-intelligence) · 2026-12-12 · [可观测性与评估](resources/observability-and-evaluation.md) — LangChain 用内部助手 Robin 比较高推理强度的 Opus 5.5 和中等推理强度的 GPT-6.1 Sol。按任务类型分组时差异不明显，单看开放式请求时，Opus 在减少用户纠正方面得分更高。团队据此按首条消息的明确程度选择模型，再跟踪完成情况和每个会话的成本。
 - [AWS 详解 Claude Managed Agents for Amazon Bedrock 预览](https://aws.amazon.com/blogs/machine-learning/introducing-claude-managed-agents-for-amazon-bedrock-preview/) · 2026-12-11 · [部署与调度](resources/deployment-and-scheduling.md) — AWS 托管 Agent 循环和会话历史，内置工具的执行进程可运行在接入方账户中的 AgentCore Runtime 或自行管理的计算环境里。选型时需分别核对预览地域、工具权限以及会话和记忆的保留设置。
   - [Claude Managed Agents](resources/items/claude-managed-agents.md)
   - [Amazon Bedrock AgentCore Runtime](resources/items/amazon-bedrock-agentcore-runtime.md)
 - [Cloudflare 开源 Rust 推理引擎 Infire](https://blog.cloudflare.com/open-sourcing-infire/) · 2026-12-11 · [推理与模型服务](resources/inference-and-model-serving.md) — Cloudflare 以 Apache 2.0 许可发布研究用参考实现，展示多 GPU 推理、KV 缓存管理和 Prefill 与 Decode 分离的实验。原文中的吞吐对比对应特定模型、硬件与并发条件，可作为设计实验的参考。
+- [Claude Code 2.1.346 调整失败回合的追踪状态](https://github.com/anthropics/claude-code/releases/tag/v2.1.346) · 2026-12-11 · [可观测性与评估](resources/observability-and-evaluation.md) — 失败回合在 OpenTelemetry 中标为错误，依赖这一状态的告警和历史报表需要核对统计口径。终端与 SDK 会话还可选择把自定义和追加的系统提示写入追踪记录，默认关闭。
+  - [Claude Agent SDK（Claude Code）](resources/items/claude-agent-sdk.md)
 - [AWS 为 AgentCore Evaluations 增加持续故障分析](https://aws.amazon.com/blogs/machine-learning/track-agent-failures-with-continuous-insights-in-amazon-bedrock-agentcore/) · 2026-12-10 · [可观测性与评估](resources/observability-and-evaluation.md) — 对经过 Failure Analysis 评估的线上会话，服务会将重复故障归到已有问题，保留稳定的标识、受影响会话数和样例。跨版本比较时，可以据此追踪同类故障，再结合被评估会话的覆盖范围判断修复效果。
+- [Hyland 与 AWS 演示如何在运行时核验 Agent 版本审批](https://aws.amazon.com/blogs/machine-learning/from-approval-to-enforcement-how-hyland-and-aws-built-ai-agent-governance-with-agentcore/) · 2026-12-10 · [安全与治理](resources/security-and-governance.md) — 原型在 Agent 启动前和工具调用前分别通过 AgentCore Gateway 核验版本审批凭证，再由各网关的 Cedar 策略判断本次操作能否执行。暂停或撤销版本后，两处都会拒绝新请求。
+  - [Amazon Bedrock AgentCore Runtime](resources/items/amazon-bedrock-agentcore-runtime.md)
+  - [Cedar](resources/items/cedar.md)
+- [AWS 介绍 Quick 如何协调并行任务与审批等待](https://aws.amazon.com/blogs/machine-learning/agentic-os-how-aws-quick-runs-and-coordinates-agents/) · 2026-12-07 · [运行时与编排](resources/runtime-and-orchestration.md) — Quick 用确定性的协调器分配工作进程并传递消息。某个任务等待工具审批时，其他任务和对话可以继续。工作进程失效后，系统可在其他进程上根据会话事件记录恢复任务。
+  - [Strands Agents（Harness SDK）](resources/items/strands-agents.md)
 
 ## 2026-12-10
 

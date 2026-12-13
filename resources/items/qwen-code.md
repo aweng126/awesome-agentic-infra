@@ -57,4 +57,6 @@ CLI 承担工作区中的 Agent 执行，SDK 将提示、模型选择、权限�
 
 0.29.6 将恢复后尚未得到执行者的回合纳入 Hosted Harness 容量计算，只在有空闲回合容量时交付新任务，并在原执行者失去所有权时关闭等待请求、拒绝迟到回复。扩展子 Agent 可配置 `maxTurns`，限制单次回合中的模型调用轮数。这些是执行控制与恢复机制，不保证外部副作用仅执行一次。[0.29.6 发布说明](https://github.com/QwenLM/qwen-code/releases/tag/v0.29.6)
 
-SDK 0.1.47、0.1.48、0.1.49 的发布说明均包含旧 CLI 版本段落。本站核对相应 npm 发布包中的 `dist/BUNDLED_CLI_VERSION`，确认分别内置 CLI 0.29.6、0.29.7、0.29.8。[0.1.47 发布包](https://registry.npmjs.org/@qwen-code/sdk/-/sdk-0.1.47.tgz) · [0.1.48 发布包](https://registry.npmjs.org/@qwen-code/sdk/-/sdk-0.1.48.tgz) · [0.1.49 发布包](https://registry.npmjs.org/@qwen-code/sdk/-/sdk-0.1.49.tgz)
+0.29.9 将 Managed Agent 的追踪上下文传到后台工具调用和自动化任务。会话唤醒时，即使查找原追踪记录失败，恢复流程也会继续，只是新记录缺少与原调用的关联。0.29.10 还会保留已安排下次唤醒的守护进程会话，避免用户切换会话或关闭 Web Shell 标签页后循环任务停止。[0.29.9 发布说明](https://github.com/QwenLM/qwen-code/releases/tag/v0.29.9) · [0.29.10 发布说明](https://github.com/QwenLM/qwen-code/releases/tag/v0.29.10)
+
+SDK 0.1.47 至 0.1.51 的发布说明均包含旧 CLI 版本段落。本站核对相应 npm 发布包中的 `dist/BUNDLED_CLI_VERSION`，确认分别内置 CLI 0.29.6、0.29.7、0.29.8、0.29.9、0.29.10。[0.1.47 发布包](https://registry.npmjs.org/@qwen-code/sdk/-/sdk-0.1.47.tgz) · [0.1.48 发布包](https://registry.npmjs.org/@qwen-code/sdk/-/sdk-0.1.48.tgz) · [0.1.49 发布包](https://registry.npmjs.org/@qwen-code/sdk/-/sdk-0.1.49.tgz) · [0.1.50 发布包](https://registry.npmjs.org/@qwen-code/sdk/-/sdk-0.1.50.tgz) · [0.1.51 发布包](https://registry.npmjs.org/@qwen-code/sdk/-/sdk-0.1.51.tgz)

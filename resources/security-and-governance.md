@@ -15,6 +15,8 @@
 
 AWS 的 [AgentCore Gateway 多服务认证案例](https://aws.amazon.com/blogs/machine-learning/unify-multi-service-authentication-for-ai-agents-with-agentcore-gateway/) 分别使用用户授权、服务间 OAuth 与 IAM 角色签名；需要按后端和调用者选择身份。其 [Policy 内容检查案例](https://aws.amazon.com/blogs/machine-learning/enforce-content-safety-with-guardrails-with-policy-in-amazon-bedrock-agentcore/) 还区分调用前的授权决策和调用后的输出抑制：抑制结果并不能撤销已经发生的工具操作。
 
+版本上线前的审批与运行中每次调用的授权也应分开验证。[Hyland 与 AWS 的原型](https://aws.amazon.com/blogs/machine-learning/from-approval-to-enforcement-how-hyland-and-aws-built-ai-agent-governance-with-agentcore/)在 AgentCore Runtime 入口和工具入口各设置一个网关。网关先核验对应版本的签名凭证、有效期及暂停和撤销状态，再用 [Cedar](items/cedar.md) 策略判断具体操作。验收暂停功能时，应同时测试新会话能否启动、已有会话能否再调用工具。
+
 涉及支付时，还要区分 Agent 建议的操作、买家的真实授权和实际扣款状态。AWS 的 [AgentCore payments 商务支付案例](https://aws.amazon.com/blogs/machine-learning/enable-safe-agentic-payments-through-your-agent-with-agentcore-payments/) 将支付凭据与执行 Agent 分离，使用单独的买家审批及签署的交易授权记录约束扣款。即使授权已获取，商户仍需核实订单与支付结果、处理失败和重复请求，并按实际接入的支付提供方确认支持的结算方式。
 
 <!-- resources:start -->
