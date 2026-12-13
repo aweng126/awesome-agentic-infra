@@ -24,6 +24,7 @@ links:
 maintainer: vLLM 团队与社区
 form: 开源模型推理库与在线服务引擎
 license: Apache-2.0
+updatedAt: '2026-12-14'
 reviewedAt: '2026-12-03'
 capabilities:
   - id: prefix-cache
@@ -32,6 +33,9 @@ capabilities:
   - id: structured-output
     scope: 提供 JSON Schema、正则等结构约束，输出结构符合约束不代表内容准确或业务操作获准。
     source: https://docs.vllm.ai/en/latest/features/structured_outputs/
+  - id: prefill-decode-separation
+    scope: 文档标为实验性。独立实例可分别执行 Prefill 与 Decode，需配置匹配的 KV 传输连接器。
+    source: https://docs.vllm.ai/en/latest/features/disagg_prefill/
 ---
 
 ## 背景与目标
@@ -55,3 +59,34 @@ vLLM 起源于 UC Berkeley 的 Sky Computing Lab，面向大语言模型推理�
 vLLM 可用于自建模型 API、Agent 多轮交互和离线批量生成。启用工具调用时，需要匹配模型、聊天模板与解析器；模型返回函数名称和参数后，由调用方执行实际工具，并将结果加入后续消息。当前工具调用文档区分调用义务、输出结构约束及参数 Schema 约束；能解析不等于业务参数正确，应用仍需校验参数和权限。[调用方职责](https://docs.vllm.ai/en/latest/features/tool_calling/)
 
 入门可以安装对应运行环境的软件包，使用 `vllm serve` 指定模型启动服务，随后调用聊天或文本生成 API。模型文件的许可与 vLLM 引擎的 Apache-2.0 许可分别适用，部署时需选择兼容的模型、计算资源和运行配置。[快速开始](https://docs.vllm.ai/en/latest/getting_started/quickstart/)
+
+### 在同一份年报上验证前缀缓存
+
+让两个问题使用同一份合成年报。先问“报告期是什么”，再问“收入币种是什么”。准备四组请求，固定模型版本、分词器、聊天模板、生成上限与并发度。记录实际送入模型的 Token 序列，不能只看屏幕中相似的两段文字。
+
+| 组别 | 请求前部 | 用来回答什么 |
+| --- | --- | --- |
+| 冷启动对照 | 相同报告，缓存未预热 | 初次读取需要多久 |
+| 复用 | 相同系统提示和报告，问题放在末尾 | 再次处理共同输入是否更快 |
+| 提早分叉 | 每个问题先出现，后接相同报告 | 相同内容换了位置是否仍有收益 |
+| 长输出 | 保留共同前缀，改为生成长摘要 | 节省的输入处理时间占总耗时多少 |
+
+在[自动前缀缓存](https://docs.vllm.ai/en/latest/features/automatic_prefix_caching/)启用与关闭的情况下分开测量。第一组先让引擎完成模型加载，避免混入加载权重的开销。每组记录排队、首个 Token 时间、输出 Token 数和完成时间。如果只看到首个 Token 更快，最后一句的到达时间变化很小，检查输出长度和逐个生成的耗时。
+
+### 对结构与事实分别打分
+
+例如从同一份年报中抽取币种。下面是按 [vLLM 结构化输出文档](https://docs.vllm.ai/en/latest/features/structured_outputs/)编写的请求参数片段，需与模型、消息等字段一起使用。旧客户端若仍发送 `guided_choice`，应检查与当前接口的兼容性。
+
+```json
+{
+  "structured_outputs": {
+    "choice": ["CNY", "USD", "UNKNOWN"]
+  }
+}
+```
+
+给出一份写明人民币的报告、一份美元报告、再给一份缺失币种的报告。允许模型选择未知，分别统计格式合规、币种正确和缺失时正确留空的数量。这里提供的是测试设计，未在 GPU 上测量。
+
+### 什么时候再拆 Prefill 与 Decode
+
+如果长输入到达时其他用户的生成出现明显停顿，可复核 [实验性分离部署](https://docs.vllm.ai/en/latest/features/disagg_prefill/)。分别比较首个 Token 和后续 Token 的间隔，另计 KV 传输成本。文档明确提示不能据此期待吞吐提高。若目标是理解块分配对批量的影响，可接着读 [PagedAttention 论文实验](pagedattention.md)。
