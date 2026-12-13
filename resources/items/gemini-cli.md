@@ -22,6 +22,7 @@ links:
 maintainer: Google 与开源社区
 form: 开源终端 Agent 与可程序化调用的 CLI
 license: Apache-2.0（CLI）
+updatedAt: '2026-12-14'
 reviewedAt: '2026-09-28'
 capabilities:
   - id: session-state
@@ -51,3 +52,18 @@ Gemini CLI 把 Gemini 的模型能力带入开发者终端，面向代码理解�
 ## 使用场景与接入方式
 
 适合本地开发辅助、代码库分析，以及脚本和 CI 中的 Agent 任务。安装 CLI 后，配置 Google 账户、Gemini API 或 Vertex AI 认证；交互任务直接运行 `gemini`，自动化任务按需选择结构化输出。[安装与认证](https://github.com/google-gemini/gemini-cli) · [上手指南](https://geminicli.com/docs/get-started/)
+
+### 脚本怎么判断这次运行能否交付？
+
+以“检查配置中是否遗漏时区”为例。自动化程序要分别读取 CLI 的终止状态和业务检查结论。“正确找到了错误”是一次成功的检查，但配置本身仍需修复。
+
+[Headless 文档](https://geminicli.com/docs/cli/headless/)列出了 JSONL 事件与退出码。可以按下表准备四组测试输入。最后一列是接入方建议的处理逻辑。
+
+| 观察到的信号 | 需要核验 | 接入方动作 |
+| --- | --- | --- |
+| 退出码 0，最终结果写明缺少时区 | 配置文件中是否确实缺失 | 将检查标为完成，把业务项列为待修 |
+| 退出码 42 | 提示词和命令参数 | 先修输入，避免重复执行原命令 |
+| 退出码 1 | 错误内容、已有工具结果 | 区分一般错误与服务调用失败 |
+| 只收到部分工具事件 | 是否仍有进程、是否存在完整结果 | 暂标未完成，检查工作区再决定要不要重试 |
+
+有流式输出时，用 `tool_result` 记录单步结果，`result` 核对最终状态和统计数据。保留测试所用的 CLI 版本。上述编号来自对应文档，不要把它们套到 [TRAE](trae-code-cli.md#让-ci-分别收下过程结论和证据) 等其他程序上。

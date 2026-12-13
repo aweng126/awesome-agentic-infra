@@ -67,3 +67,11 @@ Desktop 1.7.0 修复应用退出时遗留 MCP 服务和后台命令的问题，C
 模型服务方面，2.7.0 起提供原生 Bedrock provider，可使用既有 AWS 凭证链（包括组织的 SSO 配置）访问获准的 Bedrock 模型。CLI 仍在本地执行，模型调用由 AWS 服务承接；部署前需验证地域、模型可用性、最小权限和实际模型调用，不能仅依据界面中的连接状态判断可用性。[CLI 2.7.0 发布说明](https://github.com/MoonshotAI/kimi-code/releases/tag/%40moonshot-ai%2Fkimi-code%402.7.0) · [AWS 接入说明](https://aws.amazon.com/blogs/machine-learning/use-kimi-code-cli-with-models-on-amazon-bedrock/)
 
 CLI 2.9.1 与 Desktop 1.6.1 修复部分工具调用与模型服务兼容问题。新版将不合法的工具参数作为失败的工具结果显式反馈给 Agent，不再在后台隐式重试该调用，并保留对应的会话文本与 Token 用量。接入程序应按实际版本检查错误事件及任务最终结果，不能将收到工具结果等同于执行成功。[CLI 2.9.1 发布说明](https://github.com/MoonshotAI/kimi-code/releases/tag/%40moonshot-ai%2Fkimi-code%402.9.1) · [Desktop 1.6.1 发布说明](https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.6.1)
+
+### 压缩上下文后，如何验证仍在修同一个问题？
+
+准备一份临时仓库，在讨论开始时写清一条验收条件，例如“只修复日期时区转换，输入为空仍应报错”。再加入两段已经否决的方案和一份较长的测试日志。根据[会话与上下文说明](https://moonshotai.github.io/kimi-code/en/guides/sessions)做一次 `/compact`，先要求给出计划，暂不修改文件。
+
+压缩前后分别核对三个问题。当前要修哪一条失败用例？哪个行为必须保持原样？哪两种旧方案已经放弃？把回答和一份放在仓库中的验收说明逐项比较，特别留心被否决的做法是否重新变成建议。
+
+接着关闭再恢复这段会话，检查当前工作树、基线提交和未提交差异。若会话目标仍然正确，测试却在不同工作树里执行，应先修正工作区选择。若工作区相同但空值校验被遗漏，把稳定约束写进测试，交给独立验证步骤。
