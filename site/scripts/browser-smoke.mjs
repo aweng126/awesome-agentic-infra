@@ -106,8 +106,13 @@ try {
   const viewport = async (width, height) => command('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor:1, mobile:width <= 760 });
   const navigate = async route => {
     const url = new URL(base + route, targetOrigin);
-    await command('Page.navigate', { url: url.href });
+    const response = await command('Page.navigate', { url: url.href }).catch(error => {
+      throw new Error(`${url.href} · ${error.message}`, { cause: error });
+    });
+    if (response.errorText) throw new Error(`${url.href} · ${response.errorText}`);
     await waitFor(() => evaluate(`location.pathname === ${JSON.stringify(url.pathname)} && document.readyState === 'complete'`), route || 'homepage');
+    assert.ok(await evaluate("!!document.querySelector('main h1')?.textContent.trim()"),
+      `${url.href} · empty or incomplete page, check the deployment and HTTP response before checking layout`);
     await delay(200); // let initial responsive/requestAnimationFrame handlers run
   };
   let expectedWidth = 0;
@@ -374,6 +379,45 @@ try {
   assert.ok(await evaluate("!document.querySelector('[data-industry-empty]').hidden"));
   await click('[data-industry-reset]');
   assert.equal(await evaluate("document.querySelector('#industry-query').value"),'');
+  await navigate('resources/vllm/');
+  const splitLink = '.profile-capabilities [data-capability="prefill-decode-separation"] .capability-compare';
+  await click(splitLink);
+  await waitFor(() => evaluate("document.querySelector('#role-inference-engine [data-dimension]')?.value==='prefill-decode-separation'"), 'profile opens the shared inference dimension');
+  assert.equal(await evaluate("document.querySelectorAll('#role-inference-engine li:not([hidden]) .scope:not([hidden])').length"), 2);
+  assert.ok(await evaluate("document.querySelector('[data-role-picker]').clientWidth>0"));
+  await enter('[data-role-picker]', 'agent-framework', 'change');
+  assert.equal(await evaluate("location.hash"), '#role-agent-framework');
+  assert.equal(await evaluate("location.search"), '');
+  await click('#role-agent-framework .comparison-case summary');
+  await click('#role-agent-framework [data-check="workflow-recovery"]');
+  assert.ok(await evaluate("document.activeElement.matches('[data-dimension]')"));
+  assert.equal(await evaluate("document.querySelector('#role-agent-framework select').value"), 'workflow-recovery');
+  const allCount = await evaluate("document.querySelectorAll('#role-agent-framework tbody tr').length");
+  const evidenceCount = await evaluate("document.querySelectorAll('#role-agent-framework tbody [data-capability=workflow-recovery]').length");
+  assert.ok(evidenceCount > 0 && evidenceCount < allCount);
+  assert.equal(await evaluate("document.querySelectorAll('#role-agent-framework tr .unrecorded:not([hidden])').length"), allCount - evidenceCount);
+  await click('#role-agent-framework [data-evidence-only]');
+  assert.equal(await evaluate("document.querySelectorAll('#role-agent-framework tbody tr:not([hidden])').length"), evidenceCount);
+  await noOverflow('comparison walkthrough');
+  const filtered = await evaluate("location.search + location.hash");
+  assert.match(filtered, /recorded=1/);
+  await navigate('compare/' + filtered);
+  assert.equal(await evaluate("document.querySelectorAll('#role-agent-framework tbody tr:not([hidden])').length"), evidenceCount);
+  await enter('[data-role-picker]', 'policy-engine', 'change');
+  await evaluate('history.back()');
+  await waitFor(() => evaluate("!document.querySelector('#role-agent-framework').hidden && document.querySelector('#role-agent-framework [data-evidence-only]').checked"), 'back restores the filter and role');
+  await enter('#role-agent-framework [data-dimension]', '', 'change');
+  assert.equal(await evaluate("document.querySelectorAll('#role-agent-framework tbody tr:not([hidden])').length"), allCount);
+  assert.equal(await evaluate('location.search'), '');
+  await viewport(320,720);
+  expectedWidth = 320;
+  await navigate('compare/?dimension=unknown&recorded=1#role-agent-harness');
+  assert.equal(await evaluate("document.querySelector('#role-agent-harness [data-dimension]').selectedIndex"), 0);
+  assert.equal(await evaluate("document.querySelectorAll('#role-agent-harness tbody tr[hidden]').length"), 0);
+  await click('#role-agent-harness .comparison-case summary');
+  await noOverflow('compact role picker and open case');
+  await viewport(375,720);
+  expectedWidth = 375;
   await navigate('compare/#role-sandbox-service');
   assert.ok(await evaluate("!document.querySelector('#role-sandbox-service').hidden"));
   await enter('#role-sandbox-service select','execution-isolation','change');

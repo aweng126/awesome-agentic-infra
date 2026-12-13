@@ -482,6 +482,16 @@ assert.deepEqual(new Set([...compare.querySelectorAll('.comparison-group')].map(
 assert.deepEqual(new Set([...compare.querySelectorAll('.comparison-index a')].map(link => link.getAttribute('href').slice(1))), expectedGroupIds, 'Comparison index covers each group');
 for (const [role, members] of comparableRoles) {
   const group = compare.getElementById(`role-${role}`);
+  const picker = compare.querySelector(`[data-role-picker] option[value="${role}"]`);
+  assert.ok(picker, `${role}: mobile role picker includes this group`);
+  const checks = [...group.querySelectorAll('.comparison-case [data-check]')];
+  assert.ok(checks.length >= 2, `${role}: task has actionable steps`);
+  for (const button of checks) {
+    const id = button.getAttribute('data-check');
+    assert.ok(group.querySelector(`[data-dimension] option[value="${id}"]`), `${role}/${id}: reachable dimension`);
+    assert.ok(group.querySelector(`[data-capability="${id}"] a`), `${role}/${id}: primary source on this table`);
+  }
+  assert.ok(group.querySelector('.comparison-case .case-conclusion a'), `${role}: next reading`);
   const rows = [...group.querySelectorAll('tbody tr')];
   assert.equal(rows.length, members.length, `${role}: comparison table has every project once`);
   assert.deepEqual(new Set(rows.map(row => row.getAttribute('data-resource'))), new Set(members.map(item => item.slug)), `${role}: group membership matches the catalog`);
@@ -566,6 +576,11 @@ for (const resource of catalog) {
     const item = capabilitySection.querySelector(`li[data-capability="${capability.id}"]`);
     assert.ok(item?.textContent.includes(capability.scope), `${resource.slug}: evidence includes scope`);
     assert.equal(item.querySelector('.capability-source')?.getAttribute('href'), capability.source);
+    const shared = comparableRoles.get(resource.role)?.some(peer =>
+      peer.slug !== resource.slug && peer.capabilities?.some(c => c.id === capability.id));
+    assert.equal(item.querySelector('.capability-compare')?.getAttribute('href'),
+      shared ? `${base}compare/?dimension=${capability.id}#role-${resource.role}` : undefined,
+      `${resource.slug}: link to same-role evidence only for shared dimensions`);
     assert.equal(item.querySelector('.capability-filter-link')?.getAttribute('href'), `${base}resources/?capability=${capability.id}`);
   }
   const comparable = resource.type === 'project' && comparableRoles.has(resource.role);
