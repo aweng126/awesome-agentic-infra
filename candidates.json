@@ -23,9 +23,11 @@
     ],
     "resourceHints": [],
     "referencedBy": [],
+    "publishedEdition": "2026-12-10",
     "firstSeenAt": "2026-12-10T13:02:03.971Z",
     "changedAt": "2026-12-10T13:02:03.971Z",
-    "fingerprint": "7daa629531d0cbffa22da97e27389983913e2d5a1cdcd900004fd8ea3063a301"
+    "fingerprint": "7daa629531d0cbffa22da97e27389983913e2d5a1cdcd900004fd8ea3063a301",
+    "publishedFingerprint": "7daa629531d0cbffa22da97e27389983913e2d5a1cdcd900004fd8ea3063a301"
   },
   {
     "title": "Agentic OS: How AWS Quick runs and coordinates agents",
@@ -199,7 +201,9 @@
     "referencedBy": [],
     "firstSeenAt": "2026-12-08T11:51:24.658Z",
     "changedAt": "2026-12-08T11:51:24.658Z",
-    "fingerprint": "7a71d0aad5b7c493206120a4d86e8227b12fb38671e0d628d9475cdd193ef2d3"
+    "fingerprint": "7a71d0aad5b7c493206120a4d86e8227b12fb38671e0d628d9475cdd193ef2d3",
+    "publishedEdition": "2026-12-10",
+    "publishedFingerprint": "7a71d0aad5b7c493206120a4d86e8227b12fb38671e0d628d9475cdd193ef2d3"
   },
   {
     "title": "Cut self-hosted LLM cost and latency with the distributed KV caching agent skill",
@@ -226,10 +230,14 @@
       "aws-ai"
     ],
     "resourceHints": [],
-    "referencedBy": [],
+    "referencedBy": [
+      "amazon-bedrock-agentcore-runtime"
+    ],
+    "publishedEdition": "2026-12-10",
     "firstSeenAt": "2026-12-09T12:43:55.607Z",
     "changedAt": "2026-12-09T12:43:55.607Z",
-    "fingerprint": "56ab0ba058c69aba089081246aea79cdea43daadc015c3ecf7067f9587978853"
+    "fingerprint": "56ab0ba058c69aba089081246aea79cdea43daadc015c3ecf7067f9587978853",
+    "publishedFingerprint": "56ab0ba058c69aba089081246aea79cdea43daadc015c3ecf7067f9587978853"
   },
   {
     "title": "Enable AI agents to pay for AWS Marketplace x402 products with Amazon Bedrock AgentCore payments",
@@ -1030,7 +1038,9 @@
       "claude-code"
     ],
     "resourceHints": [],
-    "referencedBy": [],
+    "referencedBy": [
+      "claude-agent-sdk"
+    ],
     "firstSeenAt": "2026-12-08T11:51:24.658Z",
     "changedAt": "2026-12-08T11:51:24.658Z",
     "fingerprint": "ff729b40fc944d709b8cdcb0f6dd4ba080a2bce7b9084c881aebcff186655bc0"
@@ -1044,7 +1054,9 @@
       "claude-code"
     ],
     "resourceHints": [],
-    "referencedBy": [],
+    "referencedBy": [
+      "claude-agent-sdk"
+    ],
     "firstSeenAt": "2026-12-09T12:43:55.607Z",
     "changedAt": "2026-12-09T12:43:55.607Z",
     "fingerprint": "adfc595cfbf1b939c98320ab90277e1b243605feb14db4407a003f5aceaa9fca"
@@ -1058,10 +1070,14 @@
       "claude-code"
     ],
     "resourceHints": [],
-    "referencedBy": [],
+    "referencedBy": [
+      "claude-agent-sdk"
+    ],
+    "publishedEdition": "2026-12-10",
     "firstSeenAt": "2026-12-10T13:02:03.971Z",
     "changedAt": "2026-12-10T13:02:03.971Z",
-    "fingerprint": "9f124dc07a2d56d01d4ea3c4f511b68823006530612099bf9d53e601aa03275d"
+    "fingerprint": "9f124dc07a2d56d01d4ea3c4f511b68823006530612099bf9d53e601aa03275d",
+    "publishedFingerprint": "9f124dc07a2d56d01d4ea3c4f511b68823006530612099bf9d53e601aa03275d"
   },
   {
     "title": "v2.1.345",
@@ -1434,7 +1450,9 @@
     "resourceHints": [
       "kimi-code"
     ],
-    "referencedBy": [],
+    "referencedBy": [
+      "kimi-code"
+    ],
     "firstSeenAt": "2026-12-10T13:02:03.971Z",
     "changedAt": "2026-12-10T13:02:03.971Z",
     "fingerprint": "9688fa5e35aaee88c97f305a4beea7a1e08da85e76c0893f372490a33bbef01a"
@@ -1726,6 +1744,22 @@
     "firstSeenAt": "2026-12-12T15:34:41.654Z",
     "changedAt": "2026-12-12T15:34:41.654Z",
     "fingerprint": "5a2fb0adcb34f3e8fafc3afc894139d2f9ba56ede63b5c70bf59ca7714aa0881"
+  },
+  {
+    "title": "Kimi Code Desktop 1.7.1-canary.20261213032516-2c23a7c",
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.7.1-canary.20261213032516-2c23a7c",
+    "date": "2026-12-13T03:46:08.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "kimi-code"
+    ],
+    "resourceHints": [
+      "kimi-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-13T09:26:44.006Z",
+    "changedAt": "2026-12-13T09:26:44.006Z",
+    "fingerprint": "b99910d0595dba9fce2441a1250d9e68ac1110e1184c4fc89e2c12706302a3d3"
   },
   {
     "title": "Qwen Code Desktop v0.29.10",
@@ -2185,7 +2219,9 @@
     "referencedBy": [],
     "firstSeenAt": "2026-12-08T11:51:24.658Z",
     "changedAt": "2026-12-08T11:51:24.658Z",
-    "fingerprint": "e1cc578f09f3c99429505d890c5ccd2ad65cacc3cfb431971154c1c374c1a140"
+    "fingerprint": "e1cc578f09f3c99429505d890c5ccd2ad65cacc3cfb431971154c1c374c1a140",
+    "publishedEdition": "2026-12-10",
+    "publishedFingerprint": "e1cc578f09f3c99429505d890c5ccd2ad65cacc3cfb431971154c1c374c1a140"
   },
   {
     "title": "Release v0.29.6-nightly.20261207.38f7c8bf",
@@ -2357,9 +2393,11 @@
     ],
     "resourceHints": [],
     "referencedBy": [],
+    "publishedEdition": "2026-12-10",
     "firstSeenAt": "2026-12-09T12:43:55.607Z",
     "changedAt": "2026-12-10T13:02:03.971Z",
-    "fingerprint": "88f7a45f0d48e5db77d17aafcff1b561380bdb7bd0b73497a0e3836215dda893"
+    "fingerprint": "88f7a45f0d48e5db77d17aafcff1b561380bdb7bd0b73497a0e3836215dda893",
+    "publishedFingerprint": "88f7a45f0d48e5db77d17aafcff1b561380bdb7bd0b73497a0e3836215dda893"
   },
   {
     "title": "December 2026 LangChain Newsletter: State of Agent Engineering findings and new releases",
@@ -2482,6 +2520,20 @@
     "firstSeenAt": "2026-12-12T15:34:41.654Z",
     "changedAt": "2026-12-12T15:34:41.654Z",
     "fingerprint": "b93a17ec82ab9c8fc6d6552db3d4a7a8d56a23bf5055343073b03c647ca0a961"
+  },
+  {
+    "title": "What It Actually Takes to Build on the Second Frontier of Intelligence",
+    "url": "https://www.langchain.com/blog/second-frontier-of-intelligence",
+    "date": "2026-12-12T18:37:13.000Z",
+    "dateKind": "published",
+    "sources": [
+      "langchain-blog"
+    ],
+    "resourceHints": [],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-13T09:26:44.006Z",
+    "changedAt": "2026-12-13T09:26:44.006Z",
+    "fingerprint": "339b39be251641178c405ebbba15972d1879fbcdd3848b0be659f2144926045d"
   },
   {
     "title": "LangChain Raises $300M Series C at $3B Valuation",
