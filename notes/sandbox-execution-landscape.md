@@ -61,6 +61,8 @@ AWS 的 [Strands Box 与 AgentCore Runtime 分层部署](https://aws.amazon.com/
 | [AWS Lambda MicroVMs](../resources/items/aws-lambda-microvms.md) | 托管 Linux 微虚拟机 | 预初始化镜像、内存与磁盘暂停恢复；[核心概念](https://docs.aws.amazon.com/lambda/latest/dg/microvms-how-it-works.html) |
 | [Agent Sandbox](../resources/items/agent-sandbox.md) | Kubernetes 自托管编排控制面 | Sandbox、Template、Claim 和 WarmPool；快照能力依赖底层平台及客户端支持 |
 
+查阅同名产品时先确认运行环境。表中的 Agent Sandbox 运行在 Kubernetes 上。若配置文件里出现的是阿里云 FC Sandbox 接入点，可从[云端沙箱迁移指南对照](../resources/items/alibaba-cloud-agentrun.md#旧沙箱接入该查哪份迁移指南)区分 SDK、管理接口和模板代次。
+
 ## 环境状态与任务状态
 
 状态的语义比接口名称更重要。两个平台都提供“快照”，不代表它们保留同一类数据。

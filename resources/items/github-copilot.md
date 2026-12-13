@@ -18,7 +18,7 @@ links:
   - label: SDK 快速开始
     url: https://github.com/microsoft/copilot-sdk/blob/main/docs/getting-started.md
   - label: Copilot CLI 文档
-    url: https://docs.github.com/en/copilot/concepts/agents/copilot-cli/about-copilot-cli
+    url: https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-cli
   - label: CLI 许可
     url: https://github.com/github/copilot-cli/blob/main/LICENSE.md
 maintainer: GitHub
@@ -59,7 +59,7 @@ SDK 采用 MIT 许可；CLI 使用独立的产品许可，接入的模型与服�
 
 ## 使用场景与接入方式
 
-适合内部开发助手、后台自动化和带工具的业务应用。安装对应语言 SDK，完成认证后创建会话；模型访问可使用 Copilot 账户，也可按 BYOK 配置支持的模型提供方。仅需一次性脚本任务时，可直接使用 CLI 的程序化模式。[SDK 接入](https://github.com/microsoft/copilot-sdk) · [CLI 使用方式](https://docs.github.com/en/copilot/concepts/agents/copilot-cli/about-copilot-cli)
+适合内部开发助手、后台自动化和带工具的业务应用。安装对应语言 SDK，完成认证后创建会话；模型访问可使用 Copilot 账户，也可按 BYOK 配置支持的模型提供方。仅需一次性脚本任务时，可直接使用 CLI 的程序化模式。[SDK 接入](https://github.com/microsoft/copilot-sdk) · [CLI 使用方式](https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-cli)
 
 ### 流式回答结束时，补丁算完成了吗？
 

@@ -53,10 +53,10 @@ flowchart TD
 
 | 项目 | 维护方 | 一句话定位 | 接入与扩展方式 | 官方入口 |
 | --- | --- | --- | --- | --- |
-| [Pi](../resources/items/pi.md) | Earendil 与社区 | 可扩展的编程 Harness 与 Agent 组件 | 终端、TypeScript SDK、RPC；会话管理与扩展 | [仓库](https://github.com/earendil-works/pi) · [SDK](https://pi.dev/docs/latest/sdk) |
+| [Pi](../resources/items/pi.md) | Earendil 与社区 | 可扩展的编程 Harness 与 Agent 组件 | 终端、TypeScript SDK、RPC；会话管理与扩展 | [仓库](https://github.com/earendil-works/pi) · [SDK](https://docs.pi.dev/latest/sdk) |
 | [Codex](../resources/items/codex.md) | OpenAI | 支撑 Codex 多种产品入口的执行系统 | 非交互 CLI、SDK、app-server；线程、工具与审批交互 | [平台说明](https://developers.openai.com/blog/codex-as-a-platform) |
 | [Claude Agent SDK（Claude Code）](../resources/items/claude-agent-sdk.md) | Anthropic | 在程序中使用 Claude Code 的执行能力 | Python / TypeScript SDK；工具、会话、权限与 Hooks | [SDK 文档](https://code.claude.com/docs/en/agent-sdk/overview) |
-| [OpenCode](../resources/items/opencode.md) | OpenCode 团队与社区 | 可嵌入应用的开源编程 Agent | SDK 内嵌运行、客户端接口与插件扩展 | [SDK 文档](https://opencode.ai/v2/docs/build/sdk) |
+| [OpenCode](../resources/items/opencode.md) | OpenCode 团队与社区 | 可嵌入应用的开源编程 Agent | SDK 内嵌运行、客户端接口与插件扩展 | [SDK 文档](https://opencode.ai/docs/build/sdk) |
 | [Gemini CLI](../resources/items/gemini-cli.md) | Google 与社区 | 终端中的开源编程 Agent | 交互 CLI、Headless 模式及 JSON / JSONL 输出 | [文档](https://geminicli.com/docs/) |
 | [GitHub Copilot SDK](../resources/items/github-copilot.md) | GitHub | 将 Copilot CLI 的 Agent 能力集成到应用 | 多语言 SDK；会话、工具及执行事件 | [SDK 仓库](https://github.com/microsoft/copilot-sdk) |
 | [Qwen Code](../resources/items/qwen-code.md) | 阿里巴巴 Qwen 团队与社区 | 面向代码任务的开源 Agent | Headless CLI、SDK、MCP 与编辑器集成 | [仓库](https://github.com/QwenLM/qwen-code) |
@@ -90,7 +90,7 @@ AX 当前接口为 `v1alpha1`，核心概念与规范仍在演进，见 [项目�
 | 阿里云 | [AgentRun](../resources/items/alibaba-cloud-agentrun.md) | Serverless Agent 基础设施平台 | Agent 托管、沙箱、模型治理、工具管理与观测集成 | [产品概述](https://help.aliyun.com/zh/agentrun/what-is-agentrun) |
 | 火山引擎（字节跳动） | [AgentKit Runtime](../resources/items/volcengine-agentkit-runtime.md) | AgentKit 中的 Agent 运行托管服务 | 多框架接入、代码包或镜像部署、弹性伸缩、会话服务配套 | [Runtime 概述](https://docs.volcengine.com/docs/agentkit/agent-runtime-overview?lang=zh) |
 | AWS | [Amazon Bedrock AgentCore Runtime](../resources/items/amazon-bedrock-agentcore-runtime.md) | AgentCore 中的 Agent 与工具托管服务 | 多框架与多模型支持、microVM V2 快照启动或 Instances、会话存储、身份与观测集成 | [Runtime 概述](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agents-tools-runtime.html) |
-| Google Cloud | [Agent Runtime](../resources/items/google-cloud-agent-runtime.md) | Gemini Enterprise Agent Platform 中的托管运行服务 | ADK 等框架接入、部署与伸缩、观测，以及配套的会话、记忆与反馈服务 | [产品与组件概览](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale) |
+| Google Cloud | [Agent Runtime](../resources/items/google-cloud-agent-runtime.md) | Gemini platform 中的托管运行服务 | ADK 等框架接入、部署与伸缩、观测，以及配套的会话、记忆与反馈服务 | [产品与组件概览](https://docs.cloud.google.com/gemini/platform/scale) |
 | Microsoft Azure | [Foundry Hosted Agents](../resources/items/microsoft-foundry-hosted-agents.md) | Foundry Agent Service 中的自定义代码托管服务 | 自带代码与框架部署、弹性运行、会话文件与独立 State Store、身份管理 | [产品概述](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/hosted-agents) |
 | 腾讯云 | [Agent Runtime](../resources/items/tencent-cloud-agent-runtime.md) | Agent 运行基础设施平台 | 弹性部署、会话管理、沙箱；其中 Deployment 处于 Beta 阶段 | [平台概述](https://cloud.tencent.com/document/product/1814/129423) · [Deployment](https://cloud.tencent.com/document/product/1814/137850) |
 | Cloudflare | Workers（配合 Agents SDK） | 前述 Cloudflare Agents 的云端运行平台 | 托管运行、Durable Objects 状态服务、实时连接与任务调度 | [Agents 平台文档](https://developers.cloudflare.com/agents/) |

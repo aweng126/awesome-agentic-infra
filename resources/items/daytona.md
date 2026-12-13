@@ -12,7 +12,7 @@ anchor: resource-daytona
 order: 2
 links:
   - label: 官网
-    url: https://www.daytona.com/
+    url: https://www.daytona.io/
   - label: 文档与快速开始
     url: https://www.daytona.com/docs/quickstart
   - label: 新版沙箱文档

@@ -16,7 +16,7 @@ links:
   - label: 代码仓库
     url: https://github.com/TencentCloud/CubeSandbox
   - label: 文档
-    url: https://cubesandbox.com/guide/
+    url: https://cubesandbox.com/guide/introduction
   - label: 部署指南
     url: https://cubesandbox.com/guide/bare-metal-deploy
   - label: 使用示例

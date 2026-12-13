@@ -4,6 +4,8 @@
 
 ## 2026-12-14
 
+- 修复 [Cube Sandbox](resources/items/cube-sandbox.md) 和 [AgentRun](resources/items/alibaba-cloud-agentrun.md) 的资料入口，更新七个项目的官方链接。补充[阿里云沙箱迁移对照](resources/items/alibaba-cloud-agentrun.md#旧沙箱接入该查哪份迁移指南)，分别核对 SDK、接入点与模板。
+
 - 为 18 个框架、编码工具和协作产品补充实践案例，可跟随[补丁验收](notes/agent-harness.md#用同一份补丁核对三个环节)与[个人助理试用](notes/agent-runtime-landscape.md#第一次试用时怎样检查改动范围)核对实际产物。新增 [Pi 会话分支](resources/items/pi.md)和 [AutoGen 状态恢复](resources/items/autogen.md)，[本地实验](https://blog.kingwen.cn/awesome-agentic-infra/notes/#local-examples)增至十二项。
 
 - 补充 18 个项目的操作案例，包括并发请求、会话恢复、工作负载身份与资料修订。新增 [Docker 文件保留](resources/items/docker-engine.md)、[Playwright MCP 本机页面](resources/items/playwright-mcp.md)和 [OpenLLMetry 父子追踪](resources/items/openllmetry.md)三个实跑示例。
