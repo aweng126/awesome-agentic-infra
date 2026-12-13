@@ -25,6 +25,7 @@ status:
   label: 公开 Beta
   source: https://help.openai.com/en/articles/20001551-agents-api-beta-faq
   checked: '2026-12-03'
+updatedAt: '2026-12-14'
 reviewedAt: '2026-12-03'
 capabilities:
   - id: managed-harness
@@ -58,3 +59,30 @@ Agent 保存模型、指令和可用工具等定义；Environment 描述可选�
 ## 使用场景与接入方式
 
 适用于文档处理、数据分析和内部业务助手等需要异步推进、会话连续性与产物交付的场景。开发者可从 API 快速开始了解 Agent 定义、任务提交和结果接收；应结合具体任务评估工具权限、环境选择及数据管理要求。[快速开始](https://developers.openai.com/api/docs/guides/agents-api/quickstart)
+
+### 从无需工作区的任务开始
+
+假设客服系统提供一个返回订单合计的函数。第一期只要读结果并解释差额，应用可以先不分配运行命令的环境。按[架构文档](https://developers.openai.com/api/docs/guides/agents-api/architecture)，没有执行环境时仍可让 Harness 使用远程 MCP 或由应用处理函数工具。此时缺少内建工作区文件和命令执行能力。
+
+官方架构用下面的配置片段表达无环境模式。它仅是选项示例，创建实际任务还要按[快速开始](https://developers.openai.com/api/docs/guides/agents-api/quickstart)准备账户、Agent 和会话。
+
+```json
+{
+  "environment": {"type": "none"}
+}
+```
+
+如果第二期改为“读取三份表格，运行校验并生成带公式的工作簿”，需要判断这些动作由应用已有服务承担，还是给 Agent 分配能处理文件与执行代码的环境。把入口从只读查询扩展到文件操作时，补查结果保存位置和清理责任。
+
+### 一次报告交付要保留哪些记录
+
+| 记录 | 用来回答的问题 |
+| --- | --- |
+| 应用任务号与会话标识 | 重连后应该查哪项工作 |
+| 工具调用与业务回执 | 本次订单查询或写入是否已经执行 |
+| 工作区标识与文件摘要 | 最终交付的是哪份文件，是否已经转存 |
+| 终态与接收方确认 | 生成、保存和用户收到分别发生在什么时候 |
+
+先用不含客户数据的模拟工具做一轮测试。在应用已取得结果、用户界面尚未显示时刷新页面。恢复后按原任务展示已生成的报告，并验证工具没有再次提交。若接入自有环境，再检查断开后由谁负责释放资源。
+
+[托管运行时专题](../../notes/managed-agent-runtime-landscape.md)列出了执行循环、会话、工具与计算环境的责任。若要在自己启动的进程中直接控制执行流程，可对照 [Codex](codex.md)。本页没有发起付费 API 调用。
