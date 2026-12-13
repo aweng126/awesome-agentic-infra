@@ -31,6 +31,8 @@ flowchart TD
 
 ## 开源框架与项目
 
+先看自己需要保留哪种状态。如果从旧项目迁移，可以在本地[回放 AutoGen 对话](../resources/items/autogen.md#实验迁移前固定一份对话状态)，再用[两路复核汇总](../resources/items/microsoft-agent-framework.md#两路复核怎样汇成一次提交)检查新流程。多实例应用可以对照 [VeADK 会话查找](../resources/items/veadk.md#从同一会话的两次调用定位状态丢失)与 [Strands 会话持久化](../resources/items/strands-agents.md#先验证会话恢复再选择持久化方式)。
+
 这一组面向开发者，提供构建 Agent 应用所需的代码组件。既有专注流程编排的框架，也有覆盖工具接入、多 Agent 协作和应用服务的开发工具包。
 
 | 项目 | 维护方 | 一句话定位 | 主要特点 | 官方入口 |
@@ -103,6 +105,8 @@ AX 当前接口为 `v1alpha1`，核心概念与规范仍在演进，见 [项目�
 - **Google ADK、AX 与 Google Cloud Agent Runtime** 分别对应开发工具包、可自托管的开源运行平台和云端托管服务。Google Cloud Agent Runtime 的旧名称是 Vertex AI Agent Engine，查阅旧资料时可能仍会遇到该名称，见 [官方更名记录](https://docs.cloud.google.com/gemini-enterprise-agent-platform/release-notes)。
 
 ## 上层协作平台
+
+同一任务可能经历多次运行。用 [Paperclip 的三个标识](../resources/items/paperclip.md#一张任务卡跨了两次运行进度接在哪里)区分组织分工、每次执行和外部会话，检查上一轮产物能否交给另一位成员。
 
 这一组以组织、目标和任务为管理对象，通过已有 Agent Runtime 执行具体工作，提供团队分工、任务委派与交付管理能力。按主要职责，这里将其归入 [运行时与编排](../resources/runtime-and-orchestration.md) 中的组织级多 Agent 协作。
 

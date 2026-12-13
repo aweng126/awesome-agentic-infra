@@ -26,6 +26,7 @@ status:
   label: 2.0 已整合原 Runtime 能力
   source: https://github.com/agentscope-ai/agentscope-runtime#archive-notice
   checked: 2026-12-03
+updatedAt: '2026-12-14'
 reviewedAt: '2026-12-03'
 capabilities:
   - id: human-review
@@ -58,3 +59,15 @@ AgentScope 围绕模型的推理和工具使用能力组织 Agent 应用，提�
 ## 使用场景与接入方式
 
 可用于工具型助手、需要用户确认的自动化任务，以及带共享资源和多个会话的 Agent 应用。接入时安装 Python 包，配置模型凭证和 Toolkit，再通过控制台或自有程序运行；需要 Web 应用时，可从官方 Agent Service 与 Web UI 示例继续搭建。[快速开始](https://github.com/agentscope-ai/agentscope#quickstart)
+
+### 用户说“先停一下”之后，哪一步还能继续？
+
+假设助手整理三张发票，识别、计算和提交由不同工具完成。先把提交工具换成只记录次数的测试函数。参考[中断和继续执行](https://github.com/agentscope-ai/agentscope)以及[工具权限与确认](https://docs.agentscope.io/latest/en/building-blocks/permission-system/overview)，分别在三个时点停止。
+
+| 停止时点 | 先留下什么 | 用户要求继续时 |
+| --- | --- | --- |
+| 识别完成，尚未计算 | 输入版本与各页识别结果 | 复用仍然有效的页，继续计算 |
+| 已申请送审，尚未批准 | 条目号、金额、待确认版本 | 展示待确认内容，等待用户决定 |
+| 已发出送审请求，结果未知 | 本次操作标识与最后事件 | 核对审批系统实际记录，再决定后续步骤 |
+
+三次都能在界面显示“已停止”。验收时要多看两处，一是事件记录最后到达了哪一步，二是模拟提交函数实际被调用几次。把已批准单据金额改掉后再继续，还应触发对新内容的确认。框架能组织中断与交互，外部系统已接受的操作仍要由应用核对。

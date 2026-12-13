@@ -24,6 +24,7 @@ links:
 maintainer: Strands Agents 团队与社区
 form: 开源 Agent Harness SDK 与预装配 Harness
 license: Apache-2.0
+updatedAt: '2026-12-14'
 reviewedAt: '2026-09-28'
 capabilities:
   - id: session-state
@@ -62,3 +63,15 @@ Strands Agents 为开发者提供构建 Agent Harness 的组件：围绕模型�
 
 - **自行组合 Agent**：安装 Harness SDK，配置模型、注册工具并创建 `Agent`，再按需接入上下文、会话及记忆组件。[SDK 快速开始](https://strandsagents.com/docs/user-guide/sdk/quickstart/python/)
 - **从预装配方案开始**：安装 Strands harness，使用 `create_harness()` 或 `createHarness()` 创建 Agent，再覆盖需要调整的默认配置；也可通过官方 CLI 交互配置并导出代码。[Harness 快速开始](https://strandsagents.com/docs/user-guide/harness/quickstart/)
+
+### 先验证会话恢复，再选择持久化方式
+
+一项资料整理任务在第 2 轮已经确认输出语言与两个来源，重启后还要继续。最小试验分三次读回。先在原进程读一次，再在新进程以相同会话标识读取，最后换一个标识做对照。分别检查消息、已确认的来源清单和实际产物，避免只凭助手记得语言就判断恢复完整。
+
+[会话管理文档](https://strandsagents.com/docs/user-guide/sdk/agents/session-management/)列出了不同语言和版本的区别。以下三项最容易影响这组试验。
+
+- 使用 Python 时，分清新版 `SnapshotSessionManager` 与已标为弃用的仓库式会话管理器。先核对项目版本，再按对应接口配置存储。
+- Python 与 TypeScript 的新接口都可以接入 Storage。若依赖隐含配置，在一台开发机上跑通的记录不一定能从另一台机器恢复。把测试所用存储位置显式写进运行说明。
+- 在 Python 的 Graph 或 Swarm 场景，由编排器管理整体会话。要核对的不只是每个成员说过什么，还包括已经完成的分支和下一步由谁接手。
+
+对比预装配 Harness 和自己组装的 Agent 时，固定同一模型、工具集和存储，再逐项改变默认配置。参见[组合示例](https://strandsagents.com/docs/user-guide/harness/composing-with-sdk/)。

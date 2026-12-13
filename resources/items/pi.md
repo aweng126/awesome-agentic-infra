@@ -22,6 +22,7 @@ links:
 maintainer: Earendil 与社区
 form: 开源 Agent Harness、终端 CLI 与可嵌入 SDK
 license: MIT
+updatedAt: '2026-12-14'
 reviewedAt: '2026-09-28'
 capabilities:
   - id: session-state
@@ -49,3 +50,45 @@ Pi 将模型、工具和会话组合成可扩展的 Agent 执行系统。用户�
 ## 使用场景与接入方式
 
 可用于编码自动化、自定义 Agent 界面及后台任务。TypeScript SDK 将 Pi 嵌入 Node.js 或 Bun 进程；其他语言可通过 RPC 控制常驻子进程，以标准输入输出交换 JSONL 命令和事件。两种方式分别面向进程内集成与跨语言控制，工作目录、工具和会话存储由接入方配置。[SDK 接入](https://pi.dev/docs/latest/sdk) · [RPC 接入](https://pi.dev/docs/latest/rpc)
+
+### 实验：同一段对话的两个分支
+
+用户先要求生成报表，后来分别考虑 CSV 和 PDF。保存过三条消息，为什么模型下一轮可能只收到其中两条？可以直接观察 [SessionManager](https://pi.dev/docs/latest/sdk) 的会话树及其选中的路径。
+
+把代码保存为 `branches.mjs`，放到新建的空目录。安装需要联网，运行只操作内存中的三条消息，不请求模型。
+
+```js
+import { SessionManager } from '@earendil-works/pi-coding-agent'
+
+const tree = SessionManager.inMemory()
+const add = content => tree.appendMessage({
+  role: 'user', content, timestamp: Date.now()
+})
+const active = () => tree.buildSessionContext().messages
+  .map(message => message.content).join(' → ')
+
+const start = add('生成报表')
+const csv = add('导出 CSV')
+tree.branch(start)
+add('导出 PDF')
+console.log(tree.getEntries().length, active())
+tree.branch(csv)
+console.log(tree.getEntries().length, active())
+```
+
+```sh
+npm init -y
+npm install --ignore-scripts @earendil-works/pi-coding-agent@1.10.0
+node branches.mjs
+```
+
+在 Node.js 24.22.0 下运行，输出为
+
+```text
+3 生成报表 → 导出 PDF
+3 生成报表 → 导出 CSV
+```
+
+两行开头都是 3，说明回到旧分支时新分支仍保留在树中。后面的文字来自当前选择的路径。这里没有触发上下文压缩，也没有真的写文件，进程退出后内存树就消失了。实验结束可以移除该目录。
+
+把这个机制用到代码任务时，切换谈话分支并不会自动撤掉另一条路线已经写入的文件。先记录各自的提交或差异，再决定是否需要两份独立工作目录。对照 [ZCode 的恢复检查](zcode.md#让会话记录和仓库版本各自可追溯)。

@@ -22,6 +22,7 @@ links:
 maintainer: 火山引擎与社区
 form: 开源 Python Agent 开发工具包
 license: Apache-2.0
+updatedAt: '2026-12-14'
 reviewedAt: '2026-12-03'
 capabilities:
   - id: session-state
@@ -51,4 +52,17 @@ Agent 描述行为和可用能力，Runner 驱动一次交互，把输入转换�
 
 ## 使用场景与接入方式
 
-可用于接入火山引擎模型与相关服务的业务助手、多 Agent 应用及 AgentKit 部署项目。安装 `veadk-python`，配置模型名称、API 地址和凭证后运行最小示例；再按实际需求加入存储、追踪和平台集成组件。多实例 Runtime 部署时，官方建议采用数据库支持的短期记忆存储，以便在不同实例间访问会话。[部署说明](https://github.com/volcengine/veadk-python#agentkit-application)[快速开始](https://github.com/volcengine/veadk-python#have-a-try)
+可用于接入火山引擎模型与相关服务的业务助手、多 Agent 应用及 AgentKit 部署项目。安装 `veadk-python`，配置模型名称、API 地址和凭证后运行最小示例；再按实际需求加入存储、追踪和平台集成组件。多实例 Runtime 部署时，官方建议采用数据库支持的短期记忆存储，以便在不同实例间访问会话。[部署说明](https://github.com/volcengine/veadk-python#agentkit-application) · [快速开始](https://github.com/volcengine/veadk-python#have-a-try)
+
+### 从同一会话的两次调用定位状态丢失
+
+在本地演示里，费用助手第一轮记住了“待审版本 3”，第二轮能继续。部署到两个实例后偶发丢失这项信息。先直接查会话记录，避免把模型的回答当成存储层证据。
+
+[Runner 实现](https://github.com/volcengine/veadk-python/blob/main/veadk/runner.py)涉及应用名、用户、会话与会话服务的选择。未提供短期记忆或外部会话服务的路径可以落到内存服务。按下面的顺序做控制实验。
+
+1. 在实例 A 写入一个合成版本号。记录应用名、测试用户、会话号和服务类型，在同一实例读回。
+2. 保持这三项标识不变，换到实例 B。若只有 A 能读到，先核对两个实例是否使用相同的外部存储和命名空间。
+3. 保持会话号不变，换成另一位测试用户。确认应用不会把原用户的单据作为当前用户的上下文。
+4. 用原用户开启一个新会话，检查业务是否真的需要继承这项临时状态。不要为解决跨实例读取就把每次操作都写入长期记忆。
+
+可以先运行 [Google ADK 的内存会话样例](google-adk.md#不调用模型检查一个会话的作用范围)，熟悉这一组对照。它验证的是示例里的服务实现，VeADK 部署还需在实际选中的后端重复验证。

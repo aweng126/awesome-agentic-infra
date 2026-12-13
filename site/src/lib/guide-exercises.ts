@@ -53,6 +53,16 @@ export const localExercises = [
     result: '对比重载前后返回的文档标识和退货条款。',
   },
   {
+    slug: 'pi', section: '实验同一段对话的两个分支', name: 'Pi',
+    tool: 'Node.js + Pi SDK', title: '切换同一段对话的分支',
+    result: '保留三个历史条目，分别读出两条导出路线。',
+  },
+  {
+    slug: 'autogen', section: '实验迁移前固定一份对话状态', name: 'AutoGen',
+    tool: 'Python + AgentChat', title: '为旧应用做一次状态回放',
+    result: '用预设回复和内存快照，比较恢复前后的对话状态。',
+  },
+  {
     slug: 'openllmetry', section: '实验在内存里查清两条-span-的关系', name: 'OpenLLMetry',
     tool: 'Python + Traceloop SDK', title: '核对父子 Span 的关联',
     result: '在进程内查看工作流和明细步骤，定位导出前的问题。',

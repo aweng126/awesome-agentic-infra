@@ -99,6 +99,8 @@ flowchart TD
 
 ## 两次会话之间交接什么
 
+从 [Pi 的会话树实验](../resources/items/pi.md#实验同一段对话的两个分支)可以看到，历史记录条数不变，下一轮选中的路径仍能改变。接着用 [ZCode 的仓库版本对照](../resources/items/zcode.md#让会话记录和仓库版本各自可追溯)检查当前文件是否仍符合上次讨论的前提。
+
 [Anthropic 的长任务案例](../resources/items/long-running-harnesses.md)把初始化和后续开发分开。交接时写一份下一轮可以验证的进度记录。下面是本站示例，字段和值用于说明交接语义。
 
 ```json
