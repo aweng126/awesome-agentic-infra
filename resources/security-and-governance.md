@@ -13,6 +13,10 @@
 
 托管工具接入层的实践例子见 [LangSmith Tool Gateway](https://docs.langchain.com/langsmith/tool-gateway)：工具可见范围、身份与每次请求的授权需要分别管理；调用记录可辅助复核，但观测不等同于允许或拒绝的控制。网关只负责其承接的调用，服务端依然需要执行自身的访问控制。
 
+AWS 的 [AgentCore Gateway 多服务认证案例](https://aws.amazon.com/blogs/machine-learning/unify-multi-service-authentication-for-ai-agents-with-agentcore-gateway/) 分别使用用户授权、服务间 OAuth 与 IAM 角色签名；需要按后端和调用者选择身份。其 [Policy 内容检查案例](https://aws.amazon.com/blogs/machine-learning/enforce-content-safety-with-guardrails-with-policy-in-amazon-bedrock-agentcore/) 还区分调用前的授权决策和调用后的输出抑制：抑制结果并不能撤销已经发生的工具操作。
+
+涉及支付时，还要区分 Agent 建议的操作、买家的真实授权和实际扣款状态。AWS 的 [AgentCore payments 商务支付案例](https://aws.amazon.com/blogs/machine-learning/enable-safe-agentic-payments-through-your-agent-with-agentcore-payments/) 将支付凭据与执行 Agent 分离，使用单独的买家审批及签署的交易授权记录约束扣款。即使授权已获取，商户仍需核实订单与支付结果、处理失败和重复请求，并按实际接入的支付提供方确认支持的结算方式。
+
 <!-- resources:start -->
 
 ## Projects & Platforms

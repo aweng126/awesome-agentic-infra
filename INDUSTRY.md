@@ -9,6 +9,15 @@
   - [Kimi Code CLI](resources/items/kimi-code.md)
 - [Qwen Code 0.29.8 增加可选的 Managed Agent 分布式追踪](https://github.com/QwenLM/qwen-code/releases/tag/v0.29.8) · 2026-12-09 · [可观测性与评估](resources/observability-and-evaluation.md) — 在 Managed Agent 执行链路引入可选的 OpenTelemetry 分布式追踪，默认关闭。同版改善 Web Shell 中 PR 状态、评审线程数的展示，以及查询异常时的退避和重复查询控制。观测方案仍需分别核对遥测配置、数据覆盖与实际任务结果。
   - [Qwen Code](resources/items/qwen-code.md)
+- [Claude Code 2.1.341 修复后台会话重启与定时任务重复执行](https://github.com/anthropics/claude-code/releases/tag/v2.1.341) · 2026-12-09 · [运行时与编排](resources/runtime-and-orchestration.md) — 修复定时任务跨会话重复运行、后台会话重启后漏跑任务或重放首条提示及工具调用的问题。2.1.339 与 2.1.340 还修复工作树误清理和中断恢复时的消息缺失。使用 SDK 的应用应确认实际执行程序版本，并独立验证有副作用的任务是否重复执行。
+  - [Claude Agent SDK（Claude Code）](resources/items/claude-agent-sdk.md)
+- [AWS 介绍 AgentCore payments 的 Agent 商务支付能力](https://aws.amazon.com/blogs/machine-learning/agentcore-payments-now-supports-agentic-commerce-with-stripe-paypal-and-amazon-pay/) · 2026-12-09 · [安全与治理](resources/security-and-governance.md) — 在已有面向 API、MCP 服务等的支付能力之外，托管服务支持通过 Stripe、PayPal 和 Amazon Pay 完成购物结算。支付凭据与 Agent 分离，买家在独立审批步骤确认交易，授权记录约束实际扣款；首发时预授权后延迟购买仅支持 Stripe。该能力属于独立支付组件，并非任意 Runtime 应用自带的功能。
+- [AWS 支持在 AgentCore Runtime 上部署 Strands Box](https://aws.amazon.com/blogs/machine-learning/deploy-ai-agents-with-layered-policy-governed-isolation-using-strands-box-on-amazon-bedrock-agentcore-runtime/) · 2026-12-08 · [沙箱与执行环境](resources/sandbox-and-execution.md) — AWS 介绍通过 AgentCore CLI 部署分层隔离方案：在会话 microVM 内运行采用 Dogwood 策略的 Strands Box，由外部 Gateway 承接工具凭据，并可选用私有 VPC 进一步限制出站访问。各层有不同的控制职责，不能把该组合方案等同于所有 Runtime 部署的默认配置。
+  - [Amazon Bedrock AgentCore Runtime](resources/items/amazon-bedrock-agentcore-runtime.md)
+- [Qwen Code 0.29.6 增强 Hosted Harness 容量控制及任务恢复](https://github.com/QwenLM/qwen-code/releases/tag/v0.29.6) · 2026-12-07 · [运行时与编排](resources/runtime-and-orchestration.md) — 扩展子 Agent 可声明每轮模型调用上限；恢复后尚未获得执行者的回合也计入容量限制，原工作进程失去任务所有权后关闭等待中的请求并拒绝迟到回复。升级托管运行系统时需要验证排队、任务恢复和外部副作用的处理。
+  - [Qwen Code](resources/items/qwen-code.md)
+- [AWS 分享利用 AgentCore Memory 的跨 Agent 语义记忆设计](https://aws.amazon.com/blogs/machine-learning/cross-agent-semantic-memory-with-amazon-bedrock-agentcore/) · 2026-12-07 · [记忆与上下文](resources/memory-and-context.md) — 示例让多个专业 Agent 向同一记忆资源写入事件，按统一用户标识及命名空间组织事实、偏好和会话摘要；长期记忆异步提取，再供其他 Agent 语义检索。共享命名空间不等于已实现访问控制，生产使用需另行检查授权、隐私及数据更新延迟。
+- [LangChain 分享由业务领域专家参与 Agent 评估的方法](https://www.langchain.com/blog/citizen-evaluator-developer) · 2026-12-04 · [可观测性与评估](resources/observability-and-evaluation.md) — 建议由领域专家和工程团队共同定义业务验收条件、整理样例并开展标注，再结合实际使用反馈持续修订评估规则。文中以金融助手的合规与法律团队协作为例，这是厂商分享的实践而非普适的评估标准。
 
 ## 2026-12-07
 

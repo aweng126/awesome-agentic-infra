@@ -44,6 +44,8 @@ flowchart TB
 
 隔离机制、服务交付和业务授权是三件事。即使使用独立虚拟机，也应限制环境接收的数据和凭证、外部服务访问范围及资源消耗。对于高风险或多租户任务，应根据威胁模型与实际部署验证边界，而不是用隔离类型直接推导安全等级。
 
+AWS 的 [Strands Box 与 AgentCore Runtime 分层部署](https://aws.amazon.com/blogs/machine-learning/deploy-ai-agents-with-layered-policy-governed-isolation-using-strands-box-on-amazon-bedrock-agentcore-runtime/) 是一个组合案例：microVM 约束会话执行环境，Box 在其内部实施更细的访问策略，Gateway 将工具凭据留在执行环境之外，可选的网络控制进一步约束出站路径。各层相互补充，并非由某一个组件单独保障全部访问。该部署不是 Runtime 的普遍默认配置，具体支持的环境和策略应以官方部署要求为准。
+
 ## 执行服务与平台对比
 
 下表说明主要定位与已记录的能力，非性能排名；具体区域、功能限制和产品版本以链接中的官方资料为准。交付形态不等同于代码许可。
