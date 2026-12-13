@@ -81,3 +81,57 @@ test('global search fetches only on open, retries a failed response and keeps la
   await flush();
   assert.equal(calls, 2, 'Successfully loaded index is reused after reopening');
 });
+
+test('quick links survive slow and failed loads, and a retry searches the latest input with text-only marks', async () => {
+  const { document, window } = parseHTML(`<!doctype html><html><body>
+    <button data-search-open>搜索</button>
+    <dialog id="search-dialog" data-search-index="/index.json">
+      <input id="global-search" /><span id="search-status"></span>
+      <template id="search-start"><div class="search-start"><a class="search-result" href="/topics/">主题</a></div></template>
+      <div id="search-results"></div>
+    </dialog>
+  </body></html>`);
+  const dialog = document.querySelector<HTMLDialogElement>('#search-dialog')!;
+  const input = document.querySelector<HTMLInputElement>('#global-search')!;
+  const results = document.querySelector<HTMLElement>('#search-results')!;
+  const setQuery = (value: string) => {
+    input.value = value;
+    input.dispatchEvent(new window.Event('input'));
+  };
+  dialog.showModal = () => { dialog.open = true; };
+  dialog.close = () => { dialog.open = false; };
+  let resolve!: (value: Response) => void;
+  let calls = 0;
+  initGlobalSearch(document, async () => {
+    calls++;
+    return new Promise<Response>(done => { resolve = done; });
+  });
+  const flush = () => new Promise<void>(done => setImmediate(done));
+  document.querySelector<HTMLElement>('[data-search-open]')!.click();
+  const link = results.querySelector('a');
+  assert.equal(link?.textContent, '主题');
+  assert.equal(results.getAttribute('aria-busy'), 'true');
+  await flush();
+  resolve(new Response('', { status: 503 }));
+  await flush();
+  assert.equal(results.querySelector('a'), link);
+  assert.ok(results.querySelector('button'));
+  setQuery('MCP');
+  assert.equal(results.querySelector('a'), null);
+  setQuery('');
+  assert.equal(results.querySelector('a')?.textContent, '主题');
+  assert.equal(results.querySelectorAll('button').length, 1);
+  results.querySelector('button')!.click();
+  assert.equal(results.querySelector('button'), null);
+  setQuery('<img>');
+  await flush();
+  resolve(Response.json([{ title: '格式 <img>', description: '…文本 <img>…', url: '/result/', category: '资料', keywords: '' }]));
+  await flush();
+  assert.equal(calls, 2);
+  assert.equal(results.getAttribute('aria-busy'), 'false');
+  assert.equal(results.querySelector('img'), null);
+  assert.equal(results.querySelector('strong mark')?.textContent, '<img>');
+  assert.equal(results.querySelector('p mark')?.textContent, '<img>');
+  results.querySelector<HTMLElement>('p mark')!.click();
+  assert.equal(dialog.open, false);
+});

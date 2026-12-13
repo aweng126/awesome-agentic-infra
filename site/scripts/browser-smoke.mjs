@@ -126,6 +126,11 @@ try {
     assert.ok(size.scroll <= size.width + 1, `${label}: document scroll width ${size.scroll} > viewport ${size.width}`);
     report.push(`${label} ${size.width}px`);
   };
+  const enter = async (sel,value,event='input') => evaluate(`(() => {
+    const el=document.querySelector(${JSON.stringify(sel)});
+    el.value=${JSON.stringify(value)};
+    el.dispatchEvent(new Event(${JSON.stringify(event)},{bubbles:true}));
+  })()`);
   await command('Page.enable');
   await command('Runtime.enable');
   for (const width of [320, 375, 768, 1024, 1440]) {
@@ -260,6 +265,8 @@ try {
   if (!live) assert.equal(countBefore, 0, 'Search index is not requested before opening search');
   await evaluate(`(() => { const b=document.querySelector('[data-search-open]'); b.focus(); b.click(); })()`);
   await waitFor(() => evaluate('document.querySelector("#search-dialog").open && document.querySelectorAll(".search-result").length > 0'), 'search results');
+  assert.equal(await evaluate("document.querySelectorAll('.search-start nav a').length"), 8);
+  await waitFor(() => evaluate("document.querySelector('#search-results').getAttribute('aria-busy') === 'false'"), 'search index becomes available');
   if (!live) assert.equal(requests.filter(p => p.endsWith('/search-index.json')).length, countBefore + 1, 'Search index loads on first open');
   const dialog = await evaluate(`(() => { const d=document.querySelector('#search-dialog'),r=d.getBoundingClientRect();return {focus:document.activeElement.id,font:getComputedStyle(document.querySelector('#global-search')).fontSize,bottom:r.bottom,height:innerHeight}; })()`);
   assert.equal(dialog.focus, 'global-search');
@@ -267,6 +274,18 @@ try {
   assert.ok(dialog.bottom <= dialog.height + 1, 'Search dialog fits the mobile viewport');
   const composed = await evaluate(`(() => { const i=document.querySelector('#global-search');i.dispatchEvent(new CompositionEvent('compositionstart',{bubbles:true}));i.value='记忆';i.dispatchEvent(new InputEvent('input',{bubbles:true,isComposing:true}));const e=new KeyboardEvent('keydown',{key:'Enter',bubbles:true,cancelable:true,isComposing:true});i.dispatchEvent(e);i.dispatchEvent(new CompositionEvent('compositionend',{bubbles:true}));return !e.defaultPrevented; })()`);
   assert.equal(composed, true);
+  // A short visual viewport must still leave space to read and tap the first result.
+  await viewport(320,294);
+  await enter('#global-search','Agent');
+  await waitFor(() => evaluate(`(() => {
+    const dialog = document.querySelector('#search-dialog');
+    const list = document.querySelector('#search-results');
+    const title = list.querySelector('strong');
+    return dialog.hasAttribute('data-compact') && dialog.getBoundingClientRect().bottom <= innerHeight
+      && list.clientHeight >= 100 && title && title.getBoundingClientRect().bottom <= list.getBoundingClientRect().bottom;
+  })()`), 'short viewport keeps first search result visible');
+  await viewport(375,720);
+  await waitFor(() => evaluate("!document.querySelector('#search-dialog').hasAttribute('data-compact')"), 'restore search layout');
   await evaluate(`document.querySelector('#global-search').dispatchEvent(new KeyboardEvent('keydown', {key:'Enter',keyCode:229,bubbles:true,cancelable:true}))`);
   assert.equal(await evaluate('document.querySelector("#search-dialog").open'), true);
   await evaluate('document.querySelector("[data-search-close]").click()');
@@ -412,7 +431,9 @@ try {
   await evaluate(`document.querySelector('[data-search-open]').click()`);
   await evaluate(`(() => { const q = document.querySelector('#global-search'); q.value='第二个进程也读不到'; q.dispatchEvent(new Event('input',{bubbles:true})); })()`);
   await waitFor(() => evaluate(`!!document.querySelector('#search-results a[href*="/resources/langgraph/#"]')`), 'passage search anchor');
-  await evaluate(`document.querySelector('#search-results a[href*="/resources/langgraph/#"]').click()`);
+  const passageMark = '#search-results a[href*="/resources/langgraph/#"] p mark';
+  assert.equal(await evaluate(`document.querySelector('${passageMark}')?.textContent`), '第二个进程也读不到');
+  await click(passageMark);
   await waitFor(() => evaluate(`!document.querySelector('#search-dialog').open && document.querySelector(':target')?.textContent === '两个有用的对照'`), 'same-page search lands on heading');
   await waitFor(() => evaluate("document.querySelector('.reader-open')?.clientWidth > 0"), 'profile chapter menu');
   assert.ok(await evaluate("document.querySelector(':target').getBoundingClientRect().top >= document.querySelector('.site-header').getBoundingClientRect().bottom"), 'same-page search clears the sticky header');
@@ -449,11 +470,6 @@ try {
   assert.equal((await visibleSlugs()).length,32);
   await click('.density');
   assert.ok(await evaluate("document.querySelector('.resource-list').classList.contains('compact')"));
-  const enter = async (sel,value,event='input') => evaluate(`(() => {
-    const el=document.querySelector(${JSON.stringify(sel)});
-    el.value=${JSON.stringify(value)};
-    el.dispatchEvent(new Event(${JSON.stringify(event)},{bubbles:true}));
-  })()`);
   await enter('#resource-search','任务恢复');
   assert.ok((await visibleSlugs()).includes('langgraph'));
   await click('button[data-topic=memory-and-context]');
@@ -466,6 +482,7 @@ try {
   await evaluate(`[...document.querySelectorAll('.search-scopes button')].find(item=>item.textContent.startsWith('实践')).click()`);
   assert.ok(await evaluate(`document.querySelectorAll('.search-result[href*="/resources/"]').length >= 12`));
   await enter('#global-search','本地实验 Pi');
+  assert.equal(await evaluate("document.querySelector('.search-result strong mark')?.textContent"), 'Pi');
   assert.ok(await evaluate("document.querySelector('.search-result').getAttribute('href').includes('resources/pi/#')"));
   await click('[data-search-close]');
   await navigate('industry/');
