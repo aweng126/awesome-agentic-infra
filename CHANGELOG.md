@@ -4,6 +4,8 @@
 
 ## 2026-12-14
 
+- [同类方案](https://blog.kingwen.cn/awesome-agentic-infra/compare/)的 11 类角色增加验证场景。支持从项目详情或搜索进入，按步骤核对官方资料，切换角色、筛选有记录的项目并保留当前维度。手机端可以直接选择角色。
+
 - 18 个项目补充实践案例。可复现 [ADK 会话查找](resources/items/google-adk.md)、[LlamaIndex 索引重载](resources/items/llamaindex-oss.md)、[Cedar](resources/items/cedar.md) 与 [OPA](resources/items/open-policy-agent-opa.md) 的同题授权实验，以及[订单金额回归测试](resources/items/phoenix.md)。
 - [推理与模型服务](notes/inference-serving.md)增加从缓存到副本路由的实验路径。[vLLM](resources/items/vllm.md) 和 [SGLang](resources/items/sglang.md) 可对照 Prefill 与 Decode 分离的适用范围。[托管运行平台](notes/managed-agent-runtime-landscape.md)可沿修订版、会话和交付记录逐步核对。
 

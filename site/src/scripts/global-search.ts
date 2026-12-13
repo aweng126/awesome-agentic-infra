@@ -23,7 +23,7 @@ export function initGlobalSearch(document: Document, fetchIndex: typeof fetch = 
   const scopes = dialog.querySelector<HTMLElement>('.search-scopes');
   const group = (item:SearchItem) => item.external ? '信息源' : item.category==='站点导航' ? '导航'
     : item.url.includes('/topics/') ? '主题' : item.url.includes('/notes/') ? '导览'
-    : item.url.includes('/industry/') ? '动态' : '资源';
+    : item.url.includes('/industry/') ? '动态' : item.category === '方案对比' ? '对比' : '资源';
   let scope = '全部';
   function search() {
     if (!items) return;
@@ -32,7 +32,7 @@ export function initGlobalSearch(document: Document, fetchIndex: typeof fetch = 
       scopes.hidden = matches.length === 0;
       const focused = scopes.contains(document.activeElement);
       scopes.replaceChildren();
-      for (const label of ['全部','资源','主题','导览','动态','信息源','导航']) {
+      for (const label of ['全部','资源','主题','导览','对比','动态','信息源','导航']) {
         const count = label==='全部' ? matches.length : matches.filter(m=>group(m)===label).length;
         if (!count) continue;
         const button = document.createElement('button');
