@@ -9,6 +9,8 @@ export function initReadingMenu(root: HTMLElement, ids: string[]) {
   const list = root.querySelector('#page-toc ul');
   const nav = dialog?.querySelector('nav');
   if (!button || !position || !actions || !dialog?.showModal || !nav || !list) return;
+  const titles = new Map([...list.querySelectorAll('a[href]')].map(link =>
+    [tocFragment(link.getAttribute('href')), link.textContent?.trim()] as const));
   const mobile = window.matchMedia('(max-width: 900px)');
   actions.before(button);
 
@@ -52,7 +54,8 @@ export function initReadingMenu(root: HTMLElement, ids: string[]) {
     if (active) {
       const index = ids.indexOf(active) + 1;
       position.textContent = `${index}/${ids.length}`;
-      button.setAttribute('aria-label', `本页目录，第 ${index} 项，共 ${ids.length} 项`);
+      const title = titles.get(active);
+      button.setAttribute('aria-label', '目录 ' + position.textContent + (title ? '，' + title : ''));
     }
   };
 }

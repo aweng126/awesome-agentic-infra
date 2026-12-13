@@ -38,7 +38,7 @@ const feedsBySource = new Map(feeds.map(feed => [feed.sourceUrl, feed]));
                 </a>
                 <div class="source-description">
                   <p>{source.description}</p>
-                  {feedsBySource.has(source.url) && <a class="source-subscribe" href={feedsBySource.get(source.url)!.feedUrl} target="_blank" rel="noopener noreferrer" aria-label={`订阅 ${source.name} 官方 RSS 或 Atom（新窗口）`}>
+                  {feedsBySource.has(source.url) && <a class="source-subscribe" href={feedsBySource.get(source.url)!.feedUrl} target="_blank" rel="noopener noreferrer" aria-label={`官方 RSS / Atom，订阅 ${source.name}（新窗口）`}>
                     官方 RSS / Atom <Icon name="external" size={12}/>
                   </a>}
                 </div>

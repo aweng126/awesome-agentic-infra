@@ -10,8 +10,8 @@ import { sitePath } from '../lib/content';
   <fieldset>
     <legend>点击切换每次的结果</legend>
     <div class="trials">
-      {['A','B','C','D'].map((name,i) =>
-        <button type="button" data-trial={name} aria-pressed={i !== 2 ? 'true' : 'false'} aria-label={name+' 通过'}>
+      {['A','B','C','D'].map(name =>
+        <button type="button" data-trial={name}>
           {name}<span></span>
         </button>
       )}
@@ -36,11 +36,16 @@ import { sitePath } from '../lib/content';
     const buttons = [...lab.querySelectorAll<HTMLButtonElement>('[data-trial]')];
     const size = lab.querySelector('select')!;
     const list = lab.querySelector('[data-groups]')!;
+    const example = () => buttons.map(button => button.dataset.trial !== 'C');
+    let outcomes = example();
     const update = () => {
-      const outcomes = buttons.map(button => button.getAttribute('aria-pressed') === 'true');
       const k = Number(size.value);
       const counts = trialGroups(outcomes, k);
-      buttons.forEach((button,i) => button.querySelector('span')!.textContent = outcomes[i] ? '通过' : '失败');
+      buttons.forEach((button, i) => {
+        // The visible outcome is also the accessible name. Keep one source for both.
+        button.classList.toggle('passed', outcomes[i]);
+        button.querySelector('span')!.textContent = outcomes[i] ? '通过' : '失败';
+      });
       for (const key of ['all', 'any'] as const) {
         const hits = counts[key];
         const total = counts.groups.length;
@@ -56,13 +61,13 @@ import { sitePath } from '../lib/content';
         return row;
       }));
     };
-    for (const button of buttons) button.addEventListener('click', () => {
-      button.setAttribute('aria-pressed', String(button.getAttribute('aria-pressed') !== 'true'));
+    buttons.forEach((button, i) => button.addEventListener('click', () => {
+      outcomes[i] = !outcomes[i];
       update();
-    });
+    }));
     size.addEventListener('change', update);
     lab.querySelector('[data-restore]')!.addEventListener('click', () => {
-      buttons.forEach((button,i) => button.setAttribute('aria-pressed', String(i !== 2)));
+      outcomes = example();
       size.value = '2';
       update();
     });
@@ -83,7 +88,7 @@ import { sitePath } from '../lib/content';
   .trials { grid-template-columns: repeat(4,minmax(0,1fr)); }
   button, select { font: inherit; color: var(--text); min-height: 44px; border-radius: 8px; background: var(--surface); border: 1px solid var(--line); }
   [data-trial] { display: flex; flex-wrap: wrap; gap: 0 7px; justify-content: center; align-items: center; padding: 7px; font-weight: 600; }
-  [aria-pressed="true"] { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
+  button.passed { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
   .size { display: flex; align-items: center; gap: 10px; }
   select { font-size: 16px; padding: 0 8px; }
   [data-restore] { color: var(--accent); margin-left: auto; border: 0; padding: 0 4px; }

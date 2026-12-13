@@ -15,8 +15,10 @@ export function initResourceFavorites(root: ParentNode, browser: Window | undefi
       button.disabled = !store.available;
       button.setAttribute('aria-pressed', String(saved));
       button.title = saved ? '取消收藏' : '收藏资源';
+      const text = saved ? '已收藏' : '收藏';
       const label = button.querySelector('[data-favorite-label]');
-      if (label) label.textContent = saved ? '已收藏' : '收藏';
+      if (label) label.textContent = text;
+      button.setAttribute('aria-label', [text, button.dataset.favoriteName].join(' ').trim());
     }
     if (error) {
       error.hidden = store.available && !failed;

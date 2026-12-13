@@ -54,12 +54,12 @@ const navigation = [
     <a class="skip-link" href="#main-content">跳到正文</a>
     <header class="site-header">
       <div class="header-inner">
-        <a class="brand" href={sitePath()} aria-label="Agentic Infra 首页"><span class="brand-mark"><Icon name="stack" size={25} /></span><span>Agentic<span class="brand-light"> Infra</span><small>AN OPEN FIELD GUIDE</small></span></a>
+        <a class="brand" href={sitePath()}><span class="brand-mark"><Icon name="stack" size={25} /></span><span>Agentic<span class="brand-light"> Infra</span><small lang="en">AN OPEN FIELD GUIDE</small><span class="sr-only"> 首页</span></span></a>
         <nav class="desktop-nav" aria-label="主导航">
           {navigation.map((item) => <a href={item.href} aria-current={active === item.id ? 'page' : undefined}>{item.label}</a>)}
         </nav>
         <div class="header-actions">
-          <button class="search-trigger" type="button" data-search-open aria-label="全站搜索"><Icon name="search" size={17}/><span>搜索</span><kbd>⌘ K</kbd></button>
+          <button class="search-trigger" type="button" data-search-open aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k"><Icon name="search" size={17}/><span class="sr-only">全站搜索</span><span aria-hidden="true">搜索</span><kbd aria-hidden="true">Ctrl K</kbd></button>
           <a class="icon-button" href={sitePath('resources/?favorites=1')} title="我的收藏" aria-label="我的收藏"><Icon name="bookmark" size={18}/></a>
           <button class="icon-button theme-toggle" type="button" aria-label="切换深色模式"><span class="sun-icon"><Icon name="sun" size={19}/></span><span class="moon-icon"><Icon name="moon" size={19}/></span></button>
           <a class="github-link" href={repoUrl} target="_blank" rel="noopener noreferrer" aria-label="访问 GitHub 仓库（新窗口）"><Icon name="github" size={20}/></a>

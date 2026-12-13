@@ -3,10 +3,6 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
 import { getChangelog, sitePath } from '../../lib/content';
 
 const updates = await getChangelog();
-const formatDate = (date: string) => {
-  const [year, month, day] = date.split('-');
-  return `${year} 年 ${Number(month)} 月 ${Number(day)} 日`;
-};
 ---
 
 <SiteLayout title="更新日志" description="按日期查看 Agentic Infra 新收录的资源、导览内容的补充与站点改进，直接阅读感兴趣的更新。" active="changelog">
@@ -23,7 +19,7 @@ const formatDate = (date: string) => {
         <article id={update.id} class="changelog-entry" aria-labelledby={update.date}>
           {update.legacyIds.map((legacyId) => <span id={legacyId} class="changelog-alias" aria-hidden="true" />)}
           <div class="changelog-date">
-            <h2 id={update.date}><a href={`#${update.id}`} aria-label={`链接到 ${formatDate(update.date)} 的更新`}><time datetime={update.date}>{update.date}</time></a></h2>
+            <h2 id={update.date}><a href={`#${update.id}`} aria-label={`${update.date} 的更新链接`}><time datetime={update.date}>{update.date}</time></a></h2>
             <div class="changelog-date-meta">{index === 0 && <span class="changelog-latest">最新</span>}<span>{update.changeCount} 项更新</span></div>
           </div>
           <div class="changelog-body prose" set:html={update.html} />

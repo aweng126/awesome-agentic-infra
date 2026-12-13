@@ -14,6 +14,9 @@ themeButton?.addEventListener('click',()=>{
   syncThemeButton();
 });
 
+if (/Macintosh|iPhone|iPad|iPod/u.test(navigator.userAgent)) {
+  document.querySelectorAll('[data-search-open] kbd').forEach(key => { key.textContent = '⌘ K'; });
+}
 initGlobalSearch(document);
 initMobileNavigation(document, window);
 
