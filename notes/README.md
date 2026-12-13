@@ -2,6 +2,8 @@
 
 从领域划分了解主题，从方案全景查找项目。各类资源也可通过 [主题索引](../README.md#topics) 浏览。
 
+想直接动手，可以按 [Python](https://blog.kingwen.cn/awesome-agentic-infra/notes/?tool=python#local-examples)、[Node.js](https://blog.kingwen.cn/awesome-agentic-infra/notes/?tool=node#local-examples) 或[其他工具](https://blog.kingwen.cn/awesome-agentic-infra/notes/?tool=other#local-examples)选择本地实验。无需模型密钥，工具和安装要求见各实验正文。
+
 | 导览 | 内容 |
 | --- | --- |
 | [Agentic Infra 领域导览](agentic-infra-overview.md) | 了解 Agentic、Serving 与 Training 的职责、七个主要主题及关联基础设施 |

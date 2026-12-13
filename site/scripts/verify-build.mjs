@@ -798,9 +798,21 @@ assert.ok(guideIndex?.querySelector('h1')?.textContent.includes('知识导览'),
 const exercisePaths = [...guideIndex.querySelectorAll('[data-local-example]')].map(link => link.getAttribute('href'));
 assert.ok(exercisePaths.length >= 12 && exercisePaths.length === new Set(exercisePaths).size);
 assert.ok(searchItems.some(item => item.url === base + 'notes/#local-examples'));
+const labSearch = searchItems.filter(item => item.category === '本地实验');
+assert.deepEqual(labSearch.map(item => item.url).sort(), [...exercisePaths].sort());
+assert.ok(documents.get(path.join(root, 'index.html')).querySelector(`a[href="${base}notes/#local-examples"]`));
+assert.equal(guideIndex.querySelectorAll('[data-lab-group][hidden]').length, 0, 'No-script visitors see every example');
+assert.ok(guideIndex.querySelector('.lab-filter[hidden]'));
+for (const button of guideIndex.querySelectorAll('[data-lab-filter]')) {
+  const group = button.dataset.labFilter;
+  const matches = group === 'all' ? exercisePaths.length : guideIndex.querySelectorAll(`[data-lab-group="${group}"]`).length;
+  assert.ok(matches > 0);
+  assert.equal(Number(button.querySelector('span').textContent), matches);
+}
 for (const href of exercisePaths) {
   const [route, id] = href.split('#');
   const page = documents.get(path.join(root, route.slice(base.length), 'index.html'));
+  assert.equal(page?.querySelector('[data-lab-shortcut]')?.getAttribute('href'), '#' + id, 'Profile shortcut targets the same experiment');
   const heading = page?.getElementById(decodeURIComponent(id));
   assert.ok(heading?.matches('.prose h2, .prose h3'), href + ' must point at a section');
   let sibling = heading.nextElementSibling;
