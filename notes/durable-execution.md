@@ -30,6 +30,7 @@
 ```mermaid
 sequenceDiagram
   accTitle: 工单落地后，调用端尚未保存回执就退出
+  accDescr: 工单系统写入 T-01，但回执在返回途中丢失。程序重启后凭原操作键查回 T-01，随后补记交付状态，避免重建工单。
   participant W as 执行程序
   participant D as 本地记录
   participant T as 工单系统

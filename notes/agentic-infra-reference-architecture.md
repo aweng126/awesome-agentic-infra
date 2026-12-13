@@ -104,6 +104,7 @@ flowchart LR
 ```mermaid
 sequenceDiagram
   accTitle: 修复程序在工作区运行测试，并交由外部系统验证交付
+  accDescr: 作业系统把失败用例交给执行循环。工作区返回补丁后，作业系统在干净副本中重新验证，再提交给评审系统并保留编号。
   participant C as 作业系统
   participant H as 执行循环
   participant W as 临时工作区

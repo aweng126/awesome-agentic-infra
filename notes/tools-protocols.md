@@ -20,6 +20,7 @@
 ```mermaid
 sequenceDiagram
   accTitle: 订单助手使用统计工具后将差异委派给财务助手
+  accDescr: 订单助手用统计工具查合计，再把未核对的差额委派给财务助手。财务助手追问统计口径，得到补充后交付报告。
   participant H as 订单助手
   participant S as 统计工具
   participant A as 财务助手
