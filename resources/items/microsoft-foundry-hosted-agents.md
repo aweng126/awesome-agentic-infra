@@ -19,6 +19,7 @@ links:
     url: https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/agent-state-store
 maintainer: Microsoft
 form: Foundry Agent Service 的容器化 Agent 托管服务
+updatedAt: '2026-12-14'
 reviewedAt: '2026-12-03'
 capabilities:
   - id: managed-app-deployment
@@ -56,3 +57,17 @@ Agent 的版本保存容器与运行配置，Session 表示带有持久状态的
 适合希望保留框架和代码控制权、同时接入 Foundry 模型与 Azure 服务的团队，可用于对话助手、带工具调用的业务应用及接收自定义事件的 Agent 服务。
 
 接入时先在容器中配置协议处理程序，将镜像推送到 Azure Container Registry，再创建并部署 Agent 版本，通过端点进行调用。Python 与 C# 的示例及部署工具可从快速开始进入；任务编排仍在应用代码中实现，云平台提供运行和管理能力。
+
+### 同一份进度要写到哪里？
+
+假设报表已经生成前 80 行，还缺一次经理确认。把三类数据分开保存，接管测试时才能查清哪一层没有恢复。
+
+| 对象 | 存放位置 | 换实例后检查 |
+| --- | --- | --- |
+| 会话里的草稿文件 | [会话持久化范围](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/hosted-agents)内的文件位置 | 用原会话读取，核对正文摘要 |
+| 下一行和待审版本 | 由应用写入[持久状态存储](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/agent-state-store)的 JSON 项 | 读取任务号、版本和最后完成行 |
+| 经理是否已批准 | 审批服务的正式记录 | 按审批单号核对决定与绑定的版本 |
+
+在测试环境先只写文件，故意省去应用的状态写入。更换计算实例后，验证“能看到文件但没有可用进度”能否被识别。再补上显式写入，从第 81 行继续。状态存储由应用或集成框架写入更新，部署容器本身不会填入业务检查点。
+
+还可用两份读取到相同版本的测试进度做并发更新，核对过期写入能否按选用的并发控制方式被识别。若新版把列含义改了，先验证旧进度是否能迁移，再决定继续或重新跑这份报告。

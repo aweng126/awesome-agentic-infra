@@ -22,6 +22,7 @@ links:
 maintainer: Kubernetes SIG Apps 与 Agent Sandbox 社区
 form: 开源 Kubernetes CRD、控制器与客户端 SDK
 license: Apache-2.0
+updatedAt: '2026-12-14'
 reviewedAt: '2026-12-03'
 capabilities:
   - id: declarative-workload
@@ -36,6 +37,9 @@ capabilities:
   - id: filesystem-persistence
     scope: 支持稳定身份和可选持久存储；持久卷不等同于进程内存或完整环境快照。
     source: https://agent-sandbox.sigs.k8s.io/docs/
+  - id: execution-state-preservation
+    scope: 在符合前提的 GKE gVisor 环境中，通过 PodSnapshotSandboxClient 手动保存、恢复沙箱；仅挂载持久卷无法证明内存已恢复。
+    source: https://agent-sandbox.sigs.k8s.io/docs/sandbox/snapshots/
 ---
 
 ## 背景与目标
@@ -60,3 +64,17 @@ Agent Sandbox 面向需要稳定身份、持久文件和独立生命周期的单
 官方示例覆盖代码执行、编码 Agent、浏览器操作、开发环境和强化学习评估沙箱。在本仓库中，它属于部署与调度主题，连接上层 Agent 请求与集群中的执行环境。[场景示例](https://agent-sandbox.sigs.k8s.io/docs/use-cases/)
 
 当前核心 Sandbox API 使用 v1beta1，项目的安装说明要求 Kubernetes 1.25 及以上并启用 CRD CEL 校验，建议 1.29 或以上。接入时先安装核心 CRD 与控制器，再按需要安装模板、申请和预热池扩展。初次使用可从指定镜像的单个 Sandbox 开始，之后再增加持久卷和预热池配置；需要较强执行隔离时，同步为节点与 Pod 配置相应运行时。[安装与入门](https://github.com/kubernetes-sigs/agent-sandbox#installation)
+
+### 预热池能省下哪段时间？
+
+团队在整点集中领取排版环境。模板已经固定，但新任务偶尔要等很久。可以按[扩展资源的分工](https://github.com/kubernetes-sigs/agent-sandbox#extensions)从一次 SandboxClaim 开始记时，先分清“领到环境”和“排好第一页”。
+
+| 时点 | 记录什么 | 用这一段排查什么 |
+| --- | --- | --- |
+| 提交申请 | 申请标识、模板版本、当时可用数量 | 区分已有余量与突发超量 |
+| 环境已可用 | 关联的 Sandbox 标识、就绪时刻 | 等待分配或启动的用时 |
+| 第一页可读 | 首次成功读回结果的时刻、输入版本 | 字体加载、文件准备和应用初始化 |
+
+先单个领取，再让同时申请的数量超过已准备好的环境数。分别统计就绪时间和首个结果时间。如果第二段稳定偏慢，单纯增加预热实例可能无助于排版。还要记录空闲资源占用，按任务释放申请并核对回收结果。
+
+另做恢复试验时，分别保留文件和进程内计数。只领到一份同模板的新环境无法证明任务恢复。要验证内存能否接续，按[官方快照示例](https://agent-sandbox.sigs.k8s.io/docs/sandbox/snapshots/)核对 GKE 与 gVisor 前提，并单独记录恢复后的计数。

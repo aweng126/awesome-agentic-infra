@@ -306,7 +306,11 @@ try {
   await viewport(320, 670);
   await waitFor(() => evaluate("document.querySelector('.reader-open')?.clientWidth > 0"), 'compact chapter menu');
   assert.equal(await evaluate("document.querySelector('.top-return').clientWidth"), 0);
+  await waitFor(() => evaluate(`document.querySelector('#page-toc [aria-current=location]')?.getAttribute('href') === '#exercise'`), 'exercise is the active chapter');
+  const exerciseOffset = () => evaluate("document.querySelector('#exercise').getBoundingClientRect().top");
+  const readingOffset = await exerciseOffset();
   await evaluate("document.querySelector('.reader-open').focus()");
+  assert.equal(await exerciseOffset(), readingOffset, 'focusing the sticky chapter button preserves reading position');
   await click('.reader-open');
   await waitFor(() => evaluate("document.querySelector('#reader-menu').open"), 'open chapters');
   assert.ok(await evaluate("document.activeElement.matches('#reader-menu a[aria-current=location][href=\"#exercise\"]')"));
@@ -314,6 +318,7 @@ try {
   await command('Input.dispatchKeyEvent', {type:'keyDown', key:'Escape', code:'Escape', windowsVirtualKeyCode:27});
   await command('Input.dispatchKeyEvent', {type:'keyUp', key:'Escape', code:'Escape', windowsVirtualKeyCode:27});
   await waitFor(() => evaluate("document.activeElement.matches('.reader-open') && !document.querySelector('#reader-menu').open"), 'dismiss chapters without moving');
+  assert.equal(await exerciseOffset(), readingOffset, 'closing the chapter sheet preserves reading position');
   const firstSection = await evaluate("document.querySelector('#page-toc a').getAttribute('href')");
   await click('.reader-open');
   await click('#reader-menu nav a');
@@ -335,7 +340,7 @@ try {
   await waitFor(() => evaluate('document.querySelector("[data-total]").textContent === "7.0 秒"'), 'restore time budget');
   await navigate('notes/#local-examples');
   await noOverflow('local exercises');
-  assert.ok(await evaluate("document.querySelectorAll('[data-local-example]').length >= 7"));
+  assert.ok(await evaluate("document.querySelectorAll('[data-local-example]').length >= 10"));
   await click('[data-local-example][href*="/langgraph/"]');
   await waitFor(() => evaluate("document.querySelector('.prose h2:target')?.textContent.includes('另一个进程')"), 'jump to the runnable code section');
   await navigate('notes/observability-evaluation-landscape/#exercise');
@@ -368,6 +373,7 @@ try {
   await evaluate(`document.querySelector('#search-results a[href*="/resources/langgraph/#"]').click()`);
   await waitFor(() => evaluate(`!document.querySelector('#search-dialog').open && document.querySelector(':target')?.textContent === '两个有用的对照'`), 'same-page search lands on heading');
   await waitFor(() => evaluate("document.querySelector('.reader-open')?.clientWidth > 0"), 'profile chapter menu');
+  assert.ok(await evaluate("document.querySelector(':target').getBoundingClientRect().top >= document.querySelector('.site-header').getBoundingClientRect().bottom"), 'same-page search clears the sticky header');
   await click('.reader-open');
   assert.equal(await evaluate("document.querySelector('#reader-menu [aria-current=location]')?.textContent"), '两个有用的对照');
   await viewport(1280, 800);

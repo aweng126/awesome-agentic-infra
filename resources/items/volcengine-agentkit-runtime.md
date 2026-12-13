@@ -21,6 +21,7 @@ links:
     url: https://docs.volcengine.com/docs/agentkit/product-features?lang=zh
 maintainer: 火山引擎
 form: AgentKit 平台的 Serverless Agent 托管运行服务
+updatedAt: '2026-12-14'
 reviewedAt: '2026-12-03'
 capabilities:
   - id: managed-app-deployment
@@ -58,3 +59,16 @@ AgentKit SDK 提供多种应用封装：常规 Agent 可使用 `AgentkitSimpleAp
 适合需要在火山引擎部署 VeADK 应用，或希望为已有 Python Agent 接入托管运行环境的团队。可以先使用 CLI 模板创建项目，在本地验证调用和流式响应，再将代码或镜像部署到 Runtime，配置模型连接、环境变量和访问权限。
 
 官方 [SDK 快速开始](https://docs.volcengine.com/docs/agentkit/runtime-sdk?lang=zh) 展示了用 VeADK 编写 Agent、由 AgentKit SDK 封装服务的接入过程。长期会话、记忆或知识检索需要在应用中接入相应组件；关联资源后，具体调用流程仍由应用代码组织。
+
+### 发布新版本后，第一笔请求为什么更慢？
+
+先做一个带版本回显的测试处理器，固定输入和返回内容，暂时不调用模型。应用日志分别记下修订号、进程启动标记、进入处理函数和完成响应的时刻。调用端单独计总耗时，避免拿两台机器的绝对时间直接相减。
+
+| 轮次 | 保持什么相同 | 重点核对 |
+| --- | --- | --- |
+| 空闲后第一次调用 | 镜像、输入、地域 | 是否新建实例，调用端用时与处理耗时相差多少 |
+| 连续调用 | 版本与负载 | 把相同启动标记的请求分到一组 |
+| 切换版本再调用 | 输入、资源规格、并发 | 实际命中的修订号与启动标记 |
+| 接回模型和工具 | 选择相同一组样例 | 模型等待、工具调用和业务处理分别增加多久 |
+
+总耗时减处理时间还包含网络、排队等开销，需要结合平台实例事件确认冷启动。[运行时概述](https://docs.volcengine.com/docs/agentkit/agent-runtime-overview?lang=zh)说明了常驻实例和弹性伸缩的作用。评估是否保留最小实例数时，同时记录空闲时长与常驻成本，结束测试后恢复原配置。

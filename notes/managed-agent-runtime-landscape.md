@@ -80,6 +80,12 @@ LangChain 在 [Building Persistent Agents](https://www.langchain.com/blog/buildi
 
 ## 一次带在途任务的发布演练
 
+以下是可在团队测试环境执行的检查设计，未在各云平台做横向实测。先限定测试资源的使用时长和容量，结束后核对常驻实例与残留数据。
+
+- 部署准备阶段核对 [Workspace 内的模型和工具引用](../resources/items/alibaba-cloud-agentcore.md#同名助手迁移到另一个-workspace)。
+- 发布时使用[版本回显和分段计时](../resources/items/volcengine-agentkit-runtime.md#发布新版本后第一笔请求为什么更慢)，区分首个请求的延迟与业务耗时。
+- 换实例时对照 [Foundry 的三类进度记录](../resources/items/microsoft-foundry-hosted-agents.md#同一份进度要写到哪里)，检查文件、状态和批准记录。
+
 一个资料助手已经在线运行。旧版按“机构、文档号”存储引用，新版增加了必填的资料版本。发布时有三个任务，甲已经生成引用等待用户确认，乙正在调用工具，丙刚刚提交。升级后最值得留意的是甲和乙，因为它们携带着旧约定。
 
 | 任务 | 发布前留下的事实 | 新版必须回答的问题 |

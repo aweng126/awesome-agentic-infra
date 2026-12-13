@@ -109,6 +109,8 @@ flowchart TD
 
 ## 交付前的核验清单
 
+用同一张合成单据做三项独立检查。先核对 [SPIRE 标识的是哪个调用服务](../resources/items/spire.md#服务身份通过后谁有权复核单据)，再检查 [Composio 会话选中的连接](../resources/items/composio.md#查对了记录却用了另一个账号)，最后用 [NeMo Guardrails 的错版报表](../resources/items/nvidia-nemo-guardrails.md#找到一张错版报表最早能被拦下的位置)验证在哪个步骤能阻止错误。任一项失败时，都要能解释业务记录有没有被写入。
+
 - 业务人员能否根据审批记录复原委派范围和实际提交的版本？
 - 不同工作区的测试用户是否只看到各自获准的结果？
 - 当授权服务暂时不可用时，待提交任务是否保留明确的未完成状态？
