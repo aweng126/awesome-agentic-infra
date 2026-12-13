@@ -32,7 +32,7 @@ const additionalGuides = notes.filter((note) => !featuredGuides.some((featured) 
         <p class="eyebrow"><span></span> AGENTIC INFRA &nbsp; / &nbsp; FIELD GUIDE</p>
         <h1>理解 Agent 背后的<br/><em>基础设施。</em></h1>
         <p class="deck">从运行时、沙箱到模型服务，读懂组件如何协作。<br/>查找开源项目与云平台，对照一手资料做技术选型。</p>
-        <button class="finder" data-search-open data-query="" type="button"><Icon name="search"/>搜索项目、技术主题与文章…<kbd>⌘ K</kbd></button>
+        <button class="finder" data-search-open data-query="" type="button" aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k"><Icon name="search"/>搜索项目、技术主题与文章…<kbd aria-hidden="true">Ctrl K</kbd></button>
         <div class="quick">
           {['Agent Harness','MCP','沙箱隔离','任务恢复'].map(q=><button type="button" data-search-open data-query={q}>{q}</button>)}
         </div>

@@ -103,6 +103,14 @@ try {
     if (exceptionDetails) throw new Error(exceptionDetails.exception?.description ?? exceptionDetails.text);
     return result.value;
   };
+  // Ask Chromium for the computed accessible name, including hidden mobile captions.
+  const accessibleName = async selector => {
+    const { root } = await command('DOM.getDocument');
+    const { nodeId } = await command('DOM.querySelector', { nodeId: root.nodeId, selector });
+    assert.ok(nodeId, selector);
+    const { nodes } = await command('Accessibility.getPartialAXTree', { nodeId, fetchRelatives:false });
+    return nodes[0]?.name?.value?.replace(/\s+/gu, ' ').trim() ?? '';
+  };
   let expectedWidth = 0;
   const viewport = async (width, height) => {
     await command('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor:1, mobile:width <= 760 });
@@ -133,10 +141,15 @@ try {
   })()`);
   await command('Page.enable');
   await command('Runtime.enable');
+  await command('Accessibility.enable');
   for (const width of [320, 375, 768, 1024, 1440]) {
     await viewport(width, width <= 760 ? 720 : 900);
     await navigate('');
     await noOverflow('home');
+    assert.match(await accessibleName('.brand'), /Agentic Infra.*首页/u);
+    assert.equal(await accessibleName('.search-trigger'), '全站搜索');
+    assert.ok(await evaluate(`[...document.querySelectorAll('[data-search-open] kbd')].every(kbd =>
+      kbd.textContent === (/Macintosh|iPhone|iPad|iPod/u.test(navigator.userAgent) ? '⌘ K' : 'Ctrl K'))`));
     assert.equal(await evaluate('document.querySelector("[data-map-select]").disabled'), false);
   }
   await viewport(375, 720);
@@ -209,8 +222,11 @@ try {
   const click = selector => evaluate(`document.querySelector(${JSON.stringify(selector)}).click()`);
   const visibleSlugs = () => evaluate(`[...document.querySelectorAll('.resource-card:not([hidden])')].map(card=>card.dataset.resourceSlug)`);
   await waitFor(() => evaluate(`!document.querySelector(${JSON.stringify(mem)}).disabled`), 'favorites initialized');
+  const unsavedName = await accessibleName(mem);
+  assert.match(unsavedName, /^收藏 .+/u);
   await click(mem);
   assert.equal(await pressed(mem), 'true');
+  assert.equal(await accessibleName(mem), '已' + unsavedName);
   assert.equal(await evaluate('document.querySelector("[data-favorites-count]").textContent'), '1');
   await click('[data-favorites-filter]');
   assert.deepEqual(await visibleSlugs(), [firstSlug]);
@@ -346,6 +362,9 @@ try {
   await waitFor(() => evaluate("document.querySelector('.reader-open')?.clientWidth > 0"), 'compact chapter menu');
   assert.equal(await evaluate("document.querySelector('.top-return').clientWidth"), 0);
   await waitFor(() => evaluate(`document.querySelector('#page-toc [aria-current=location]')?.getAttribute('href') === '#exercise'`), 'exercise is the active chapter');
+  const sectionName = await accessibleName('.reader-open');
+  assert.ok(sectionName.startsWith('目录 ' + await evaluate("document.querySelector('[data-reader-position]').textContent")));
+  assert.ok(sectionName.endsWith('，' + await evaluate("document.querySelector('#exercise-heading').textContent.trim()")));
   const exerciseOffset = () => evaluate("document.querySelector('#exercise').getBoundingClientRect().top");
   const readingOffset = await exerciseOffset();
   await evaluate("document.querySelector('.reader-open').focus()");
@@ -406,15 +425,20 @@ try {
   await waitFor(() => evaluate("document.querySelector('.prose h2:target')?.textContent.includes('另一个进程')"), 'jump to the runnable code section');
   await navigate('notes/observability-evaluation-landscape/#exercise');
   await waitFor(() => evaluate("!!document.querySelector('[data-trials]:not([hidden])')"), 'trial combinations');
+  assert.match(await accessibleName('.brand'), /Agentic Infra.*首页/u, 'mobile icon still identifies the homepage');
+  assert.equal(await accessibleName('[data-trial=C]'), 'C 失败');
   const reliability = () => evaluate("[...document.querySelectorAll('[data-trials] strong')].map(node => node.textContent)");
   assert.deepEqual(await reliability(), ['50%', '100%']);
   assert.equal(await evaluate("document.querySelectorAll('[data-groups] li').length"), 6);
   await evaluate("(() => {const select=document.querySelector('#trial-size'); select.value='4'; select.dispatchEvent(new Event('change'));})()");
   assert.deepEqual(await reliability(), ['0%', '100%']);
   await click('[data-trial=C]');
+  assert.equal(await accessibleName('[data-trial=C]'), 'C 通过');
   assert.deepEqual(await reliability(), ['100%', '100%']);
   await click('[data-restore]');
+  assert.equal(await accessibleName('[data-trial=C]'), 'C 失败');
   assert.deepEqual(await reliability(), ['50%', '100%']);
+  report.push('accessible home, search and updated trial names');
   await noOverflow('trial combinations');
   await navigate('resources/langgraph/');
   await noOverflow('executable checkpoint sample');

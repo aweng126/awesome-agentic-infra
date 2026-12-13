@@ -488,6 +488,8 @@ for (const [index, group] of sourceGroups.entries()) {
     assert.equal(subscription?.getAttribute('href'), feedBySource.get(entry.url), `${entry.name}: subscription matches the official feed configuration`);
     if (subscription) {
       assert.equal(subscription.getAttribute('target'), '_blank');
+      const name = subscription.getAttribute('aria-label');
+      assert.ok(name?.includes(subscription.textContent.trim()) && name.includes(entry.name), 'Feed link names include the visible label and publisher');
       assert.ok(subscription.getAttribute('rel').split(/\s+/u).includes('noopener'));
     }
     const matches = searchItems.filter(item => item.external && item.url === entry.url);
@@ -720,6 +722,7 @@ const sourceDays = new Map(dateHeadings.map((heading, index) => {
 assert.equal(changelog.querySelectorAll('.changelog-batch').length, 0, 'Changelog renders daily lists without batch sections');
 const dailyUpdates = entries.map(entry => {
   const date = entry.querySelector('.changelog-date time').getAttribute('datetime');
+  assert.ok(entry.querySelector('.changelog-date a')?.getAttribute('aria-label')?.includes(date), 'Date link name includes the visible date');
   assert.equal(entry.querySelectorAll('time').length, 1, `${date}: only the day is displayed`);
   const details = entry.querySelector('.changelog-body');
   const items = [...details.querySelectorAll(':scope > ul > li, :scope > ol > li')];
