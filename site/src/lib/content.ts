@@ -64,6 +64,7 @@ export interface Resource {
   license?: string;
   status?: ResourceStatus;
   reviewedAt?: string;
+  updatedAt?: string;
   aliases: string[];
   keywords: string[];
   role?: ResourceRole;
@@ -426,6 +427,7 @@ function catalogResource(item: CatalogResource): Resource {
     license: item.license,
     status: item.status,
     reviewedAt: item.reviewedAt,
+    updatedAt: item.updatedAt,
     aliases: item.aliases,
     keywords: item.keywords,
     role: item.role,
