@@ -74,6 +74,7 @@ export async function getSearchIndex(): Promise<SearchItem[]> {
       ...indexedProse(n.html),
     })),
     ...industry.editions.flatMap(edition => edition.items.map(item => ({
+      ...(item.practice ? { body: '影响范围 ' + item.practice.audience + ' 复测建议 ' + item.practice.check } : {}),
       title:item.title, description:item.summary, category:`行业动态 · ${item.topicLabel}`,
       url:sitePath(`industry/#${item.id}`), keywords:`${item.topicLabel} ${item.sourceDate} ${edition.date} ${new URL(item.source).hostname}`,
     }))),

@@ -4,6 +4,8 @@
 
 ## 2026-12-14
 
+- [行业动态](INDUSTRY.md)为覆盖八个主题的 16 条进展补充影响范围与复测建议。可[只看有复测建议的动态](https://blog.kingwen.cn/awesome-agentic-infra/industry/?practice=1)，或从搜索结果直达对应条目。
+
 - [同类方案](https://blog.kingwen.cn/awesome-agentic-infra/compare/)的 11 类角色增加验证场景。支持从项目详情或搜索进入，按步骤核对官方资料，切换角色、筛选有记录的项目并保留当前维度。手机端可以直接选择角色。
 
 - 18 个项目补充实践案例。可复现 [ADK 会话查找](resources/items/google-adk.md)、[LlamaIndex 索引重载](resources/items/llamaindex-oss.md)、[Cedar](resources/items/cedar.md) 与 [OPA](resources/items/open-policy-agent-opa.md) 的同题授权实验，以及[订单金额回归测试](resources/items/phoenix.md)。

@@ -14,6 +14,7 @@
     "resources:audit": "tsx scripts/audit-resources.ts",
     "updates:discover": "tsx scripts/discover-updates.ts",
     "updates:inbox": "tsx scripts/discovery-inbox.ts",
+    "verify:live": "node scripts/verify-live.mjs",
     "test:browser": "node scripts/browser-smoke.mjs"
   },
   "engines": {

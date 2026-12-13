@@ -353,8 +353,14 @@ for (const node of parser.parse(await readFile('../INDUSTRY.md', 'utf8')).childr
       for (const key of [...url.searchParams.keys()]) if (/^utm_/iu.test(key)) url.searchParams.delete(key);
       url.searchParams.sort();
       const id = `industry-item-${createHash('sha256').update(url.href).digest('hex').slice(0, 16)}`;
-      const resources = (item.children[1]?.children ?? []).map(child => child.children[0].children[0].url.slice('resources/items/'.length, -3));
-      industryEditions.at(-1).items.push({ resources, id, url: url.href, title: textContent(article), date: date.value.match(/\d{4}-\d{2}-\d{2}/u)[0],
+      const resources = [];
+      const practice = new Map();
+      for (const child of item.children[1]?.children ?? []) {
+        const [field, value] = child.children[0].children;
+        if (field.type === 'link') resources.push(field.url.slice('resources/items/'.length, -3));
+        else practice.set(textContent(field), value.value.trim());
+      }
+      industryEditions.at(-1).items.push({ resources, practice, id, url: url.href, title: textContent(article), date: date.value.match(/\d{4}-\d{2}-\d{2}/u)[0],
         topic: subject.url.match(/^resources\/(.+)\.md$/u)[1], label: textContent(subject), summary: summary.value.replace(/^\s*—\s*/u, '').trim() });
     }
   }
@@ -402,6 +408,12 @@ for (const edition of industryEditions) {
     assert.equal(row.querySelector('.industry-topic').getAttribute('href'), `${base}topics/${item.topic}/`);
     assert.equal(row.querySelector('h3').textContent, item.title);
     assert.equal(row.querySelector('p').textContent, item.summary);
+    const advice = row.querySelector('[data-industry-practice]');
+    assert.equal(!!advice, item.practice.size > 0, 'Ordinary briefs do not have an empty assessment');
+    if (advice) {
+      assert.equal(advice.querySelector('summary span').textContent, item.practice.get('影响范围'));
+      assert.ok(advice.querySelector('p').textContent.includes(item.practice.get('复测建议')));
+    }
     assert.equal(row.querySelector('.industry-source').getAttribute('href'), item.url);
     assert.equal(row.querySelector('.industry-permalink').getAttribute('href'), `#${item.id}`);
     const indexed = searchItems.filter(data => data.url === `${base}industry/#${item.id}`);
