@@ -22,6 +22,7 @@ links:
 maintainer: Composio 团队与社区
 form: 托管工具服务、开源 SDK 与框架适配器
 license: MIT（SDK 仓库）
+updatedAt: '2026-12-14'
 reviewedAt: '2026-12-03'
 capabilities:
   - id: tool-discovery
@@ -61,3 +62,17 @@ Session 把一次任务中的用户标识、可用工具、认证配置和连接
 ## 使用场景与接入方式
 
 需要代表用户查询邮件、处理工单或操作协作系统的助手，可以使用 Composio 管理连接与工具调用。接入时创建项目并配置 API 密钥，为应用用户建立会话，再选择 SDK 适配器或 MCP 入口。明确任务需要的工具范围后，可以在会话配置中绑定相应账户和工具集。[快速开始](https://docs.composio.dev/docs/quickstart) · [配置说明](https://docs.composio.dev/docs/sessions/tool-access)
+
+### 查对了记录，却用了另一个账号
+
+同一个测试用户连接两套演示工单系统。两边都有编号 42，A 返回“等待复核”，B 返回“已归档”。助手若只回答“找到了 42”，恰好掩盖了选错账户的问题。
+
+先按[连接账户选择规则](https://docs.composio.dev/docs/sessions/connections)明确指定测试连接，再按[工具访问配置](https://docs.composio.dev/docs/sessions/tool-access)将任务限制为查询。把会话编号、所选连接的内部别名、命中的数据标记与操作结果放在一行记录里。
+
+| 只改一个条件 | 观察结果 |
+| --- | --- |
+| 连接 A 换成 B | 仍查询 42，但状态必须来自 B |
+| 用 A 新开会话 | 取回 A 的状态，不能复用 B 的结果缓存 |
+| 要求修改工单 | 只读任务应在操作前停止，两边工单均无变化 |
+
+如果工具显示成功却返回旧状态，分别检查连接选择和应用缓存键。以用户号与工单号作为唯一缓存键会忽略同一用户的两个连接。把连接范围也纳入键，再交换 A、B 的访问次序重测。试验使用隔离的模拟数据，不连接生产工单。

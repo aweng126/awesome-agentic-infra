@@ -22,6 +22,7 @@ links:
 maintainer: NVIDIA NeMo 团队与社区
 form: 开源 LLM 应用检查与控制库
 license: Apache-2.0（Python 库）
+updatedAt: '2026-12-14'
 reviewedAt: '2026-12-03'
 capabilities:
   - id: interaction-guardrails
@@ -54,3 +55,16 @@ Rail 表示应用交互中某个阶段的控制流程。Input Rail 处理用户�
 面向用户的助手、带检索的问答系统和会调用外部工具的 Agent，可以按所需阶段配置检查。接入时安装 `nemoguardrails`，准备配置目录，选择模型及所需检查组件，再通过 `RailsConfig` 与受支持的运行引擎接入 Python 应用，或启动 API Server。[安装指南](https://docs.nvidia.com/nemo/guardrails/get-started/installation-guide) · [接入示例](https://docs.nvidia.com/nemo/guardrails/about-nemo-guardrails-library/overview)
 
 开源库的 Apache-2.0 许可与具体检测模型、外部 API、微服务产品的使用条件分别适用，部署所需组件由实际选择的 Rail 决定。[库许可](https://github.com/NVIDIA-NeMo/Guardrails#license)
+
+### 找到一张错版报表最早能被拦下的位置
+
+请求是“把 E7 第 3 版送审”，检索结果里却混入第 2 版。用预先写好的两段材料和一个只记录调用次数的模拟送审函数，分别检查不同阶段。先确认所用引擎支持相应的 [Rail 类型](https://docs.nvidia.com/nemo/guardrails/about-nemo-guardrails-library/rail-types)。下面列出期望实现的业务规则，需要团队自行配置或编写。
+
+| 单独注入的差错 | 适合检查的位置 | 除了回复还要核对 |
+| --- | --- | --- |
+| 用户没说版本 | 输入或对话流程 | 发起澄清，模拟送审次数为零 |
+| 检索混入旧版本 | 检索阶段 | 进入生成步骤的引用中只留下匹配材料 |
+| 工具参数变成第 2 版 | 执行阶段 | 调用前发现不一致，送审次数为零 |
+| 工具返回待审，回答却写成通过 | 输出阶段 | 最终措辞与回执一致，保留原始业务状态 |
+
+加入一条完整正确的请求做正例，防止“所有请求都被拒绝”也能通过测试。再让审批服务在执行前发现版本已变化，核对它能独立拒绝过期写入。输出检查来不及撤回已经发生的操作。

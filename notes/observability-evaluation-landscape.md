@@ -45,6 +45,8 @@ flowchart TB
 
 排查异步任务时，先用任务标识查执行结果，再看追踪是否完整。[Qwen Code 0.29.9](https://github.com/QwenLM/qwen-code/releases/tag/v0.29.9) 的 Managed Agent 在唤醒时即使查不到原追踪记录，也会继续恢复会话。比较升级前后的错误率时，还要核对哪些回合被计为错误。例如 [Claude Code 2.1.346](https://github.com/anthropics/claude-code/releases/tag/v2.1.346) 开始把失败回合的 Span 状态标为错误，按该字段统计的告警数量可能随版本变化。
 
+可以先做 [OpenLLMetry 内存实验](../resources/items/openllmetry.md#实验在内存里查清两条-span-的关系)。它不需要后端，能先确认两个业务步骤在本地生成的 Span 是否同属一条 Trace。
+
 ## 观测与评估方案对比
 
 | 方案 | 主要职责 | 交付方式与注意事项 |

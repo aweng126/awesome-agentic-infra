@@ -22,6 +22,7 @@ links:
 maintainer: Traceloop 团队与社区
 form: 开源 OpenTelemetry 插桩组件与 SDK
 license: Apache-2.0
+updatedAt: '2026-12-14'
 reviewedAt: '2026-12-03'
 capabilities:
   - id: dependency-instrumentation
@@ -53,3 +54,56 @@ OpenLLMetry 的语义约定已参与 OpenTelemetry GenAI 语义约定的建设�
 ## 使用场景与接入方式
 
 已有统一监控平台、希望把 Agent 模型调用和检索步骤纳入现有链路的应用，可以使用 OpenLLMetry。Python 项目可安装 `traceloop-sdk` 并初始化，对业务函数补充工作流标记，再设置数据导出目的地。具体能自动记录哪些组件取决于所用语言、SDK 和集成版本；自定义步骤可以手动补充记录。[快速开始](https://traceloop.com/docs/openllmetry/getting-started-python)
+
+### 实验：在内存里查清两条 Span 的关系
+
+一张报表包含两笔费用，分别是 3200 分和 4800 分。先让工作流调用一次小计函数，在本进程内核对追踪关系。这样如果后来平台上只有一条记录，可以从采集、传输和展示三个阶段逐个排查。
+
+参考 [Python 业务步骤标记](https://traceloop.com/docs/openllmetry/getting-started-python)和 [SDK 初始化参数](https://github.com/traceloop/openllmetry/blob/main/packages/traceloop-sdk/traceloop/sdk/__init__.py)。把下面的程序保存为 `trace_demo.py`，在新的 Python 虚拟环境运行。安装需要联网，示例不用模型、平台密钥或 Collector。
+
+```python
+from opentelemetry.sdk.trace.export.in_memory_span_exporter import InMemorySpanExporter
+from traceloop.sdk import Traceloop
+from traceloop.sdk.decorators import task, workflow
+
+sink = InMemorySpanExporter()
+Traceloop.init(app_name="report-demo", exporter=sink, disable_batch=True,
+               telemetry_enabled=False, trace_content=False)
+
+@task(name="subtotal")
+def subtotal():
+    return 3200 + 4800
+
+@workflow(name="report")
+def report():
+    return subtotal()
+
+print(report())
+spans = sink.get_finished_spans()
+print(sorted(span.name for span in spans))
+parent = next(span for span in spans if span.parent is None)
+child = next(span for span in spans if span.parent is not None)
+print(child.context.trace_id == parent.context.trace_id,
+      child.parent.span_id == parent.context.span_id)
+```
+
+```sh
+python -m pip install traceloop-sdk==0.64.0 opentelemetry-sdk==1.42.1
+python trace_demo.py
+```
+
+在 Python 3.12.13 的空环境中验证，略去 SDK 的启动提示，输出为
+
+```text
+8000
+['report.workflow', 'subtotal.task']
+True True
+```
+
+第一个 `True` 表示工作流与小计在同一条 Trace 里。第二个表示小计的父标识正好对应报表工作流。两段耗时是嵌套的，统计请求总耗时时不要再把小计加一遍。内存记录随进程退出而消失。
+
+### 为什么固定这组依赖
+
+现场复核时，单装 [traceloop-sdk 0.64.0](https://pypi.org/project/traceloop-sdk/0.64.0/) 的一次解析结果配到了 `opentelemetry-sdk 1.46.1`。导入阶段发生 `ImportError: cannot import name 'LogExporter'`，业务函数尚未开始。上面的组合在独立环境可以运行。这里只记录测过的两组结果，不推断中间所有版本的兼容性。
+
+若要接到远端，按 [Collector 配置](https://www.traceloop.com/docs/openllmetry/integrations/otel-collector)单独测试导出地址、接收端与展示结果。这个本地实验只验证 SDK 能在内存里产出关联正确的 Span。
