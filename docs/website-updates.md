@@ -97,4 +97,14 @@ gh run list --workflow pages.yml --branch main --event push --commit "$merge_sha
 
 确认 **Publish to GitHub Pages** 成功，再从正式域名打开本批更改的页面，检查新增或修订的具体文字。动态关联了资源时，从动态点进资源详情，再沿“相关行业动态”返回同一条。改了专题或对比结论时，核对对应段落或能力字段。若正式页面仍是旧版，稍后复查。若发布失败，查看对应运行日志，修复或重试后再验收。[Pages 运行记录](https://github.com/aweng126/awesome-agentic-infra/actions/workflows/pages.yml) · [正式站点行业动态](https://blog.kingwen.cn/awesome-agentic-infra/industry/)
 
+在与发布提交一致的工作区完成构建后，可以对照正式站和本地页面。命令只访问本次构建的站点地图中列出的地址。默认检查首页，传入相对路径检查改动页，跨站改动可使用 `--all`。
+
+```sh
+npm --prefix site run verify:live -- / compare/ resources/cedar/
+npm --prefix site run verify:live -- --all
+npm --prefix site run test:browser -- --live
+```
+
+`verify:live` 核对标题、规范地址、正文和正文链接。HTTP 200 但正文为空同样记为错误，只重试异常页面。若仍失败，区分内容版本不符、响应为空和连接失败。对照 Pages 产物并在正式域名复测，不能只按工作流状态报告成功。涉及搜索、筛选、收藏或演练的改动还需要浏览器交互检查。
+
 验收后回复用户本批内容、受影响的页面、正式页面链接和 PR。仅更新了编辑记录时说明本次筛选结果。发布受阻时说明实际进度、原因和对应运行链接，只有确认读者能看见更新时才报告“已上线”。
