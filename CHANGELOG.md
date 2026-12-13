@@ -4,6 +4,9 @@
 
 ## 2026-12-14
 
+- 六篇论文导读补充实验对照与复核步骤，包括 [τ-bench 重复试验](resources/items/tau-bench.md)与 [DeltaBox 恢复路径](resources/items/deltabox.md)。[Ray 天气查询](resources/items/build-a-tool-using-agent.md)与 [OWASP 送审案例](resources/items/owasp-agentic-security-initiative.md)补充实践步骤。
+- 用同一笔订单核对 [MCP 两版交互](resources/items/mcp.md)、[A2A 并行调查](resources/items/a2a.md)和 [OpenTelemetry 调用耗时](resources/items/opentelemetry-genai-semantic-conventions.md)。构建时检查页面中的 JSON 示例能否解析。
+
 - 八个[技术主题](README.md#topics)补充导读、流程图、验证路径与直达清单入口。十二篇[专题](notes/README.md)沿实际任务展开，新增[代码评审参考架构](notes/agentic-infra-reference-architecture.md#场景四从失败测试到代码评审)、[订单调查报文](notes/tools-protocols.md)与[报销审批复测](notes/security-governance.md)。
 - 在[推理与模型服务](notes/inference-serving.md)调节四段耗时，对照首个 Token、总延迟和每次成功交付的成本。首页、知识导览和搜索均能直达两项交互演练。全文搜索命中主题、专题或资源正文时可跳转到对应小节。
 
