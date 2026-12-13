@@ -40,7 +40,7 @@ test('catalog metadata rejects malformed classification, URLs, duplicate identif
 test('discovery metadata is bounded and resource guides require type-specific sections', () => {
   const entry = parseResourceDocument(document({ aliases: ['别名', '别名'], keywords: ['检查点'], role: 'agent-framework', delivery: 'library', reviewedAt: '2026-09-27' }), 'example');
   assert.deepEqual(entry.aliases, ['别名']);
-  for (const data of [{ aliases: 'alias' }, { keywords: ['bad\nterm'] }, { role: '__proto__' }, { delivery: 'unknown' }, { reviewedAt: '2026-02-30' }]) {
+  for (const data of [{ aliases: 'alias' }, { keywords: ['bad\nterm'] }, { role: '__proto__' }, { delivery: 'unknown' }, { reviewedAt: '2026-02-30' }, { updatedAt: '2026-02-30' }]) {
     assert.throws(() => parseResourceDocument(document(data), 'example'));
   }
   for (const type of ['spec', 'paper', 'article'] as const) {

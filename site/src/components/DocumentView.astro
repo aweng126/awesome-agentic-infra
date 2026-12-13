@@ -28,7 +28,7 @@ const {
 const notes = [...await getNotes()].sort((left, right) => Number(right.slug === 'agentic-infra-overview') - Number(left.slug === 'agentic-infra-overview'));
 const topicGroups = groupTopics(topics);
 const toc = headings.filter((heading) => heading.depth <= 3);
-const section = kind === 'topic' ? '主题导航' : kind === 'note' ? '资源导览' : '参与共建';
+const section = kind === 'topic' ? '技术主题' : kind === 'note' ? '知识导览' : '参与共建';
 const sectionPath = kind === 'note' ? 'notes/' : 'contributing/';
 const editUrl = `${repoUrl}/edit/main/${sourcePath}`;
 ---
@@ -43,7 +43,7 @@ const editUrl = `${repoUrl}/edit/main/${sourcePath}`;
           <span>搜索与筛选全部资源</span><span aria-hidden="true">→</span>
         </a>
         <div class="guide-nav-group">
-          <p class="sidebar-label category-label"><a class="guide-index-link" href={sitePath('notes/')} aria-label="查看全部资源导览">资源导览 <span aria-hidden="true">→</span></a></p>
+          <p class="sidebar-label category-label"><a class="guide-index-link" href={sitePath('notes/')} aria-label="查看全部知识导览">知识导览 <span aria-hidden="true">→</span></a></p>
           {notes.map((note) => (
             <a
               href={sitePath(`notes/${note.slug}/`)}

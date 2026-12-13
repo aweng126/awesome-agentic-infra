@@ -20,9 +20,32 @@ export function initGlobalSearch(document: Document, fetchIndex: typeof fetch = 
   let composing = false;
   let previousFocus: HTMLElement | null = null;
   let resultLimit = 12;
+  const scopes = dialog.querySelector<HTMLElement>('.search-scopes');
+  const group = (item:SearchItem) => item.external ? '信息源' : item.category==='站点导航' ? '导航'
+    : item.url.includes('/topics/') ? '主题' : item.url.includes('/notes/') ? '导览'
+    : item.url.includes('/industry/') ? '动态' : '资源';
+  let scope = '全部';
   function search() {
     if (!items) return;
-    const filtered = searchItemsForQuery(items, input!.value);
+    const matches = searchItemsForQuery(items, input!.value);
+    if (scopes) {
+      scopes.hidden = matches.length === 0;
+      const focused = scopes.contains(document.activeElement);
+      scopes.replaceChildren();
+      for (const label of ['全部','资源','主题','导览','动态','信息源','导航']) {
+        const count = label==='全部' ? matches.length : matches.filter(m=>group(m)===label).length;
+        if (!count) continue;
+        const button = document.createElement('button');
+        button.type='button';
+        button.textContent=label+' '+count;
+        button.setAttribute('aria-pressed',String(scope===label));
+        button.addEventListener('click',()=>{scope=label; resultLimit=12; search();});
+        scopes.append(button);
+        if (focused && scope===label) button.focus();
+      }
+    }
+    const filtered = scope==='全部' ? matches : matches.filter(m=>group(m)===scope);
+    results!.scrollTop=0;
     const shown = filtered.slice(0, resultLimit);
     results!.replaceChildren();
     shown.forEach(item => {
@@ -97,7 +120,11 @@ export function initGlobalSearch(document: Document, fetchIndex: typeof fetch = 
       results!.setAttribute('aria-busy', 'false');
     }
   }
-  function openSearch() {
+  function openSearch(event?: Event) {
+    const source = event?.currentTarget as HTMLElement | undefined;
+    if (source?.hasAttribute('data-library-query')) input!.value=document.querySelector<HTMLInputElement>('#resource-search')?.value ?? '';
+    if (source?.dataset.query !== undefined) input!.value=source.dataset.query;
+    scope='全部';
     previousFocus = document.activeElement as HTMLElement;
     resultLimit = 12;
     dialog!.showModal();
@@ -111,7 +138,7 @@ export function initGlobalSearch(document: Document, fetchIndex: typeof fetch = 
     const rect = dialog.getBoundingClientRect();
     if (event.target === dialog && (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom)) dialog.close();
   });
-  const refresh = () => { resultLimit = 12; if (items) search(); };
+  const refresh = () => { scope='全部'; resultLimit = 12; if (items) search(); };
   input.addEventListener('compositionstart', () => { composing = true; });
   input.addEventListener('compositionend', () => { composing = false; refresh(); });
   input.addEventListener('input', event => { if (!composing && !(event as InputEvent).isComposing) refresh(); });

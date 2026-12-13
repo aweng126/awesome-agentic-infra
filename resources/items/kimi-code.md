@@ -24,6 +24,7 @@ links:
 maintainer: Moonshot AI（月之暗面）与社区
 form: 开源本地 Coding Agent 与 ACP 服务端
 license: MIT（CLI 源码）；模型与云端服务分别适用其条款
+updatedAt: '2026-12-14'
 reviewedAt: '2026-09-28'
 capabilities:
   - id: session-state
@@ -53,11 +54,15 @@ CLI 2.10.0 移除了全局全文搜索接口 `/api/v1/search` 及相关配置项
 
 适合本地研发、脚本中的代码分析，以及通过 ACP 将同一执行引擎接入不同编辑器。安装后配置模型凭证，再选择交互、非交互或本地服务入口。旧用户可用 `kimi migrate` 迁移配置、MCP 设置和会话历史，但登录授权需重新完成；模型订阅与 CLI 项目分别管理。[迁移指南](https://moonshotai.github.io/kimi-code/en/guides/migration.html)
 
+## 工作树与会话生命周期
+
 从 2.9.0 起，同一 Git 仓库有多项并行改动时，可在 Web 界面新建会话，在环境选择器中选 `Worktree`，为这次任务建立单独的工作目录。通过本地服务集成的客户端，可在 `POST /api/v1/sessions` 请求中传入可选的 `worktree` 字段。[2.9.0 发布说明](https://github.com/MoonshotAI/kimi-code/releases/tag/%40moonshot-ai%2Fkimi-code%402.9.0)
 
 Desktop 1.6.0 同样支持新建会话时选择独立工作树，并在设置中管理工作树。[Desktop 1.6.0 发布说明](https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.6.0)
 
 Desktop 1.7.0 修复应用退出时遗留 MCP 服务和后台命令的问题，CLI 2.10.0 也确认了对应 CLI 执行入口的退出清理修复。新建 CLI 会话默认不在 Desktop 列表中显示，仍可手动导入；在终端 UI 或 ACP 编辑器中发送消息后立即停止，CLI 2.10.0 会取消尚未启动的回合。这里涉及客户端会话展示及取消行为，不等于所有后台任务均具备事务回滚能力。[Desktop 1.7.0](https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.7.0) · [CLI 2.10.0](https://github.com/MoonshotAI/kimi-code/releases/tag/%40moonshot-ai%2Fkimi-code%402.10.0)
+
+## 模型接入与工具兼容性
 
 模型服务方面，2.7.0 起提供原生 Bedrock provider，可使用既有 AWS 凭证链（包括组织的 SSO 配置）访问获准的 Bedrock 模型。CLI 仍在本地执行，模型调用由 AWS 服务承接；部署前需验证地域、模型可用性、最小权限和实际模型调用，不能仅依据界面中的连接状态判断可用性。[CLI 2.7.0 发布说明](https://github.com/MoonshotAI/kimi-code/releases/tag/%40moonshot-ai%2Fkimi-code%402.7.0) · [AWS 接入说明](https://aws.amazon.com/blogs/machine-learning/use-kimi-code-cli-with-models-on-amazon-bedrock/)
 

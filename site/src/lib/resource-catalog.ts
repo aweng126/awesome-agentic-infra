@@ -31,6 +31,7 @@ export interface CatalogResource {
   delivery?: ResourceDelivery;
   capabilities: CapabilityEvidence[];
   reviewedAt?: string;
+  updatedAt?: string;
   links: ResourceLink[];
   body: string;
   hasProfile: boolean;
@@ -131,6 +132,7 @@ export function parseResourceDocument(markdown: string, slug: string): CatalogRe
   const delivery = data.delivery === undefined ? undefined : text(data.delivery, `${slug}.delivery`) as ResourceDelivery;
   if (role && !Object.hasOwn(roleLabels, role)) throw new Error(`${slug}: unknown resource role ${role}.`);
   if (delivery && !Object.hasOwn(deliveryLabels, delivery)) throw new Error(`${slug}: unknown delivery ${delivery}.`);
+  const updatedAt = data.updatedAt === undefined ? undefined : dateText(data.updatedAt, `${slug}.updatedAt`);
   const reviewedAt = data.reviewedAt === undefined ? undefined : dateText(data.reviewedAt, `${slug}.reviewedAt`);
   const capabilities: CapabilityEvidence[] = [];
   if (data.capabilities !== undefined) {
@@ -167,7 +169,7 @@ export function parseResourceDocument(markdown: string, slug: string): CatalogRe
     }
   }
   return { slug, name, summary, type, topic, url, anchor, order: Number(data.order), ...optionalText,
-    status, aliases, keywords, role, delivery, capabilities, reviewedAt, links, body, hasProfile: Boolean(body), sourcePath: `resources/items/${slug}.md` };
+    status, aliases, keywords, role, delivery, capabilities, reviewedAt, updatedAt, links, body, hasProfile: Boolean(body), sourcePath: `resources/items/${slug}.md` };
 }
 
 export function validateResourceCatalog(records: CatalogResource[]): void {

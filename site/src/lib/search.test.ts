@@ -88,3 +88,14 @@ test('lazy index loader shares an in-flight request and permits retry after a fa
   await loader();
   assert.equal(calls, 2);
 });
+
+test('topic prose, guide sections and common engineering expressions are discoverable', async () => {
+  const items = await getSearchIndex();
+  assert.ok(searchItemsForQuery(items,'Infire').some(i=>i.url.endsWith('/topics/inference-and-model-serving/')));
+  assert.equal(searchItemsForQuery(items,'记忆与上下文')[0].category,'技术主题');
+  assert.ok(searchItemsForQuery(items,'核心概念速查')[0].url.includes('/#'));
+  assert.ok(matchesQuery('持久工作流引擎','长任务'));
+  assert.ok(matchesQuery('执行环境隔离','沙箱隔离'));
+  assert.ok(matchesQuery('Checkpoint','任务恢复'));
+  assert.ok(!matchesQuery('会话列表','任务恢复'));
+});

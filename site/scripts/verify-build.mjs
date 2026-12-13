@@ -23,7 +23,7 @@ async function walk(dir) {
 }
 const files = await walk(root);
 const pages = files.filter(file=>file.endsWith('.html'));
-const topicRedirectFile = path.join(root, 'topics/index.html');
+const directoryFile = path.join(root, 'topics/index.html');
 const defaultTopicPath = `${base}topics/runtime-and-orchestration/`;
 let checkedLinks = 0;
 const documents = new Map();
@@ -51,7 +51,7 @@ for(const [file,document] of documents){
   if(document.querySelectorAll('h1').length!==1)problems.push(`${relative}: expected one H1`);
   if(!document.querySelector('main#main-content'))problems.push(`${relative}: missing main target`);
   assert.equal(document.querySelector('main#main-content')?.getAttribute('tabindex'), '-1', `${relative}: skip target can receive focus`);
-  if (file !== topicRedirectFile) assert.equal(document.querySelector('.skip-link')?.getAttribute('href'), '#main-content');
+  assert.equal(document.querySelector('.skip-link')?.getAttribute('href'), '#main-content');
   for (const table of document.querySelectorAll('.prose table')) {
     const wrapper = table.parentElement;
     assert.ok(wrapper.classList.contains('prose-table-scroll'), `${relative}: prose table has its own scroll region`);
@@ -67,16 +67,14 @@ for(const [file,document] of documents){
     ids.add(id);
   }
   const pagePath=base+relative.replace(/index\.html$/,'');
-  if (file !== topicRedirectFile) {
+  {
     for (const selector of ['.desktop-nav', '.mobile-nav']) {
       const navigation = document.querySelector(selector);
       const links = [...(navigation?.querySelectorAll('a[href]') ?? [])];
       assert.deepEqual(links.map((link) => [link.textContent.trim(), link.getAttribute('href')]), [
-        ['首页', base], ['资源导览', `${base}notes/`], ['主题导航', defaultTopicPath], ['资源库', `${base}resources/`], ['信息源', `${base}sources/`], ['行业动态', `${base}industry/`], ['更新日志', `${base}changelog/`],
-      ], `${relative}: ${selector} exposes the seven direct navigation entries`);
-      if (relative === path.join('sources', 'index.html')) {
-        assert.deepEqual(links.filter(link => link.getAttribute('aria-current') === 'page').map(link => link.getAttribute('href')), [`${base}sources/`], `${relative}: sources has its own active navigation entry in ${selector}`);
-      }
+        ['首页', base], ['知识导览', `${base}notes/`], ['技术主题', `${base}topics/`], ['资源库', `${base}resources/`], ['方案对比', `${base}compare/`], ['行业动态', `${base}industry/`],
+      ], `${relative}: ${selector} exposes the six primary sections`);
+      for (const page of ['sources', 'changelog']) assert.ok(document.querySelector(`.footer-links a[href="${base}${page}/"]`));
       if (relative === path.join('industry', 'index.html')) {
         assert.deepEqual(links.filter(link => link.getAttribute('aria-current') === 'page').map(link => link.getAttribute('href')), [`${base}industry/`], `${relative}: editorial digest has its own active navigation entry`);
       }
@@ -84,14 +82,9 @@ for(const [file,document] of documents){
         assert.deepEqual(links.filter(link => link.getAttribute('aria-current') === 'page').map(link => link.getAttribute('href')), [`${base}notes/`], `${relative}: guides have their own active navigation entry in ${selector}`);
       }
       if (relative.startsWith(`topics${path.sep}`)) {
-        assert.deepEqual(links.filter(link => link.getAttribute('aria-current') === 'page').map(link => link.getAttribute('href')), [defaultTopicPath], `${relative}: topic pages keep the topic navigation active in ${selector}`);
+        assert.deepEqual(links.filter(link => link.getAttribute('aria-current') === 'page').map(link => link.getAttribute('href')), [`${base}topics/`], `${relative}: topic pages keep the topic navigation active in ${selector}`);
       }
-      const changelogLink = links
-        .find((link) => link.getAttribute('href') === `${base}changelog/`);
-      if (!changelogLink) problems.push(`${relative}: missing changelog link in ${selector}`);
-      if (relative === path.join('changelog', 'index.html') && changelogLink?.getAttribute('aria-current') !== 'page') {
-        problems.push(`${relative}: changelog must be active in ${selector}`);
-      }
+      if (relative === path.join('compare','index.html')) assert.equal(navigation.querySelector('[aria-current]')?.getAttribute('href'), `${base}compare/`);
     }
     const canonical = document.querySelector('link[rel="canonical"]')?.getAttribute('href');
     assert.ok(canonical, `${relative}: canonical URL is present`);
@@ -169,28 +162,15 @@ const primarySlugs = resourceFiles.map((filename) => filename.slice(0, -3)).filt
 assert.equal(primarySlugs.length, 7, 'The collection has seven primary Agent infrastructure topics');
 assert.ok(resourceFiles.includes(`${servingSlug}.md`), 'Serving remains a source topic with its existing address');
 const primaryTopicPaths = new Set(primarySlugs.map((slug) => `${base}topics/${slug}/`));
-const topicRedirect = documents.get(topicRedirectFile);
-assert.ok(topicRedirect, 'The previous topic index keeps a compatibility page');
-assert.equal(topicRedirect.querySelector('meta[name="robots"]')?.getAttribute('content'), 'noindex, follow', 'The compatibility page is not indexed as duplicate content');
-assert.equal(topicRedirect.querySelector('link[rel="canonical"]')?.getAttribute('href'), absolute(defaultTopicPath), 'The compatibility page points to the default topic');
-assert.equal(topicRedirect.querySelectorAll('.topic-directory-card').length, 0, 'The intermediate topic-card index has been removed');
-const redirectScript = topicRedirect.querySelector('#topic-redirect')?.textContent;
-assert.ok(redirectScript, 'The compatibility page redirects readers to topic content');
-const legacyTargets = new Map([
-  ['', defaultTopicPath],
-  ['#agent-core', defaultTopicPath],
-  ['#cross-cutting', `${base}topics/deployment-and-scheduling/`],
-  ['#related-infrastructure', servingPath],
-]);
-for (const [hash, target] of legacyTargets) {
-  let destination;
-  runInNewContext(redirectScript, { location: { hash, search: '', replace: url => { destination = url; } } }, { timeout: 1000 });
-  assert.equal(destination, target, `Old topic entry ${hash || '/topics/'} reaches the matching content`);
-  await verifyLocalUrl(target, 'Topic compatibility destination');
-  if (hash) assert.equal(topicRedirect.querySelector(`${hash} a`)?.getAttribute('href'), target, 'Readers without JavaScript can follow the matching topic link');
+const directory = documents.get(directoryFile);
+assert.deepEqual(new Set([...directory.querySelectorAll('.directory-row h3 a')].map(a=>a.getAttribute('href'))),new Set([...primaryTopicPaths,servingPath]));
+const redirectScript = directory.querySelector('#topic-redirect')?.textContent;
+for (const hash of ['', '#agent-core', '#cross-cutting', '#related-infrastructure']) {
+  if (hash) assert.ok(directory.querySelector(hash));
+  runInNewContext(redirectScript, { document:directory, location: { hash, replace: () => assert.fail('Keep directory sections on page') } });
 }
 let preservedDestination;
-runInNewContext(redirectScript, { location: { hash: '#resource-langgraph', search: '?from=bookmark', replace: url => { preservedDestination = url; } } }, { timeout: 1000 });
+runInNewContext(redirectScript, { document:directory, location: { hash: '#resource-langgraph', search: '?from=bookmark', replace: url => { preservedDestination = url; } } }, { timeout: 1000 });
 assert.equal(preservedDestination, `${defaultTopicPath}?from=bookmark#resource-langgraph`, 'Compatibility navigation preserves query parameters and content anchors');
 const home = documents.get(path.join(root, 'index.html'));
 assert.ok(home, 'Homepage must be generated');
@@ -220,8 +200,8 @@ const homeTopicCards = [...home.querySelectorAll('.topic-card')];
 assert.equal(homeTopicCards.length, 7, 'Homepage highlights seven primary topic cards');
 assert.deepEqual(new Set(homeTopicCards.map((card) => card.getAttribute('href'))), primaryTopicPaths, 'Homepage primary cards include all Agent topics and exclude Serving');
 assert.equal(home.querySelector('[data-stat="topics"] strong')?.textContent.trim(), String(primarySlugs.length), 'Homepage reports the primary topic count');
-assert.equal(home.querySelector('[data-stat="topics"]')?.getAttribute('href'), defaultTopicPath, 'Homepage topic count opens the default topic content');
-assert.equal(home.querySelector('#topics .section-heading .inline-link')?.getAttribute('href'), defaultTopicPath, 'Homepage topic browsing opens content directly');
+assert.equal(home.querySelector('[data-stat="topics"]')?.getAttribute('href'),  `${base}topics/`, 'Homepage topic count opens the topic directory');
+assert.equal(home.querySelector('#topics .section-heading .inline-link')?.getAttribute('href'),  `${base}topics/`, 'Homepage topic browsing opens the directory');
 assert.equal(home.querySelector('[data-stat="resources"] strong')?.textContent.trim(), String(catalog.length), 'Homepage resource count comes from the catalog');
 assert.equal(home.querySelector('[data-stat="projects"] strong')?.textContent.trim(), String(profiles.filter(resource => resource.type === 'project').length), 'Homepage project count excludes other resource guides');
 assert.equal(home.querySelector('[data-stat="projects"]')?.getAttribute('href'), `${base}resources/?type=project`, 'Project count opens the project resource filter');
@@ -232,9 +212,10 @@ for (const guide of featuredGuides) {
   const guideFile = path.join(root, guide.getAttribute('href').slice(base.length), 'index.html');
   assert.equal(guide.querySelector('h3')?.textContent, documents.get(guideFile)?.querySelector('h1')?.textContent, 'Homepage guide titles match their source articles');
 }
-assert.equal(home.querySelector('.hero-buttons .primary')?.getAttribute('href'), `${base}notes/`, 'Primary homepage entry opens all resource guides');
+assert.ok(home.querySelector('.finder[data-search-open]'), 'Search is available on the cover');
 const homeSections = [...home.querySelectorAll('section')];
-assert.ok(homeSections.indexOf(home.getElementById('guides')) < homeSections.indexOf(home.getElementById('topics')), 'Resource guides precede topic browsing');
+assert.ok(homeSections.indexOf(home.querySelector('.briefing')) < homeSections.indexOf(home.getElementById('topics')), 'News precedes topic browsing');
+assert.equal(home.querySelectorAll('.scenarios a').length,3,'Each architecture scenario has an entry');
 assert.ok(home.getElementById('scope'), 'Homepage keeps the existing scope anchor');
 assert.ok(home.querySelector(`#related-infrastructure a[href="${servingPath}"]`), 'Homepage retains a Serving entry under related infrastructure');
 
@@ -272,8 +253,8 @@ for (const filename of resourceFiles) {
   const currentTopicLinks = [...topic.querySelectorAll('.topic-sidebar a[aria-current="page"]')];
   assert.equal(currentTopicLinks.length, 1, `${filename}: navigation marks only the current topic`);
   assert.equal(currentTopicLinks[0]?.getAttribute('href'), `${base}topics/${topicSlug}/`, `${filename}: the current topic remains active in its group`);
-  assert.deepEqual([...topic.querySelectorAll('.breadcrumbs a')].map(link => link.getAttribute('href')), [base], `${filename}: only the actual homepage is linked in the breadcrumb`);
-  assert.ok(topic.querySelector('.breadcrumbs')?.textContent.includes(topicSlug === servingSlug ? '关联基础设施' : '主题导航'), `${filename}: breadcrumb preserves the topic grouping`);
+  assert.deepEqual([...topic.querySelectorAll('.breadcrumbs a')].map(link => link.getAttribute('href')), [base, `${base}topics/`], `${filename}: breadcrumb links to home and the directory`);
+  assert.ok(topic.querySelector('.breadcrumbs')?.textContent.includes(topicSlug === servingSlug ? '关联基础设施' : '技术主题'), `${filename}: breadcrumb preserves the topic grouping`);
   assert.equal(topic.querySelector('.topic-menu summary > span')?.textContent, `切换主题 · ${topic.querySelector('h1').textContent}`, `${filename}: mobile topic switcher identifies the current topic`);
   const tree = parser.parse(await readFile(`../resources/${filename}`, 'utf8'));
   const anchors = new Set();
@@ -459,7 +440,7 @@ for (const [index, group] of sourceGroups.entries()) {
     assert.equal(matches[0].description, entry.description, `${entry.name}: search uses the reading reason`);
   }
 }
-assert.equal(searchItems.find(item => item.title === '主题导航')?.url, defaultTopicPath, 'Search opens topic content directly');
+assert.equal(searchItems.find(item => item.title === '技术主题')?.url, `${base}topics/`, 'Search opens the topic directory');
 assert.equal(searchItems.find(item => item.title === '关联基础设施')?.url, servingPath, 'Related-infrastructure search opens the Serving content directly');
 const compare = documents.get(path.join(root, 'compare/index.html'));
 assert.ok(compare?.querySelector('main.comparison'), 'Comparison page is generated');
@@ -741,7 +722,7 @@ assert.equal(sitemap.documentElement.localName, 'urlset', 'Sitemap root is prese
 assert.equal(sitemap.documentElement.getAttribute('xmlns'), 'http://www.sitemaps.org/schemas/sitemap/0.9', 'Sitemap declares the standard namespace');
 const sitemapUrls = [...sitemap.querySelectorAll('url > loc')].map(node => node.textContent);
 assert.equal(new Set(sitemapUrls).size, sitemapUrls.length, 'Sitemap URLs are unique');
-const expectedSitemapUrls = pages.filter(file => path.relative(root, file) !== '404.html' && file !== topicRedirectFile)
+const expectedSitemapUrls = pages.filter(file => path.relative(root, file) !== '404.html')
   .map(file => absolute(base + path.relative(root, file).replace(/index\.html$/u, ''))).sort();
 assert.deepEqual([...sitemapUrls].sort(), expectedSitemapUrls, 'Sitemap lists content pages and excludes error and compatibility pages');
 for (const url of sitemapUrls) {
@@ -768,7 +749,7 @@ for (let offset = 8; offset < socialImage.length;) {
 assert.ok(imageEnd && compressedImage.length, 'PNG contains image data and its terminating chunk');
 assert.ok(inflateSync(Buffer.concat(compressedImage)).length > 0, 'PNG image data can be decompressed');
 const guideIndex = documents.get(path.join(root, 'notes/index.html'));
-assert.ok(guideIndex?.querySelector('h1')?.textContent.includes('资源导览'), 'The existing notes address remains the resource-guide index');
+assert.ok(guideIndex?.querySelector('h1')?.textContent.includes('知识导览'), 'The existing notes address remains the resource-guide index');
 const noteFiles = (await readdir('../notes')).filter(file => file.endsWith('.md') && file.toLowerCase() !== 'readme.md');
 const notePaths = new Set(noteFiles.map(file => `${base}notes/${file.slice(0, -3)}/`));
 const guideIndexLinks = [...guideIndex.querySelectorAll('.guide-list h2 a')].map(link => link.getAttribute('href'));

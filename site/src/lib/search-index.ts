@@ -1,19 +1,27 @@
-import { getResources, getNotes, getSources, getIndustry, getPublicSearchText, sitePath, resourcePath, resourceGuideLabel } from './content';
+import { getTopics, getResources, getNotes, getSources, getIndustry, getPublicSearchText, sitePath, resourcePath, resourceGuideLabel } from './content';
 import { roleLabels, deliveryLabels, capabilityLabels } from './resource-taxonomy';
 import type { SearchItem } from './search';
 
 /** Generate once as a static JSON asset rather than embedding it in every page. */
 export async function getSearchIndex(): Promise<SearchItem[]> {
-  const [resources, notes, sources, industry] = await Promise.all([getResources(), getNotes(), getSources(), getIndustry()]);
+  const [resources, notes, sources, industry, topics] = await Promise.all([getResources(), getNotes(), getSources(), getIndustry(), getTopics()]);
   const bodies = await getPublicSearchText(notes);
   return [
-    {title:'资源导览', description:'从领域划分了解基础设施，通过方案全景浏览开发框架、Agent Harness、运行平台与 Agent 产品。', category:'站点导航', url:sitePath('notes/'), keywords:'领域 概览 全景 方案 总览 导览 guides landscape'},
+    {title:'知识导览', description:'从领域划分了解基础设施，通过方案全景浏览开发框架、Agent Harness、运行平台与 Agent 产品。', category:'站点导航', url:sitePath('notes/'), keywords:'领域 概览 全景 方案 总览 导览 guides landscape'},
     {title:'同类方案对比', description:'按资源角色对照项目定位、交付形态、许可与最近核验日期。', category:'站点导航', url:sitePath('compare/'), keywords:'选型 对比 比较 同类 交付 compare'},
-    {title:'主题导航', description:'从运行时与编排开始阅读，通过侧栏切换主题，浏览项目、平台与参考资料。', category:'站点导航', url:sitePath('topics/runtime-and-orchestration/'), keywords:'主题 导航 项目 topics'},
+    {title:'技术主题', description:'从核心执行、跨领域能力和模型服务开始，进入相关资源、专题与方案对比。', category:'站点导航', url:sitePath('topics/'), keywords:'主题 导航 项目 topics'},
     {title:'关联基础设施', description:'了解 Agent 与推理、模型服务基础设施的连接。', category:'站点导航', url:sitePath('topics/inference-and-model-serving/'), keywords:'模型 推理 serving 关联'},
     {title:'信息源', description:sources.description, category:'站点导航', url:sitePath('sources/'), keywords:'博客 常读 关注 来源 动态 研究 releases blog sources'},
     {title:'行业动态', description:industry.description, category:'站点导航', url:sitePath('industry/'), keywords:'行业动态 技术进展 原文 核验 industry'},
     {title:'更新日志', description:'查看最近新增的资源、内容更新与站点改进。', category:'站点导航', url:sitePath('changelog/'), keywords:'更新 最近更新 新增 changelog updates'},
+    ...topics.map(t => ({
+      title:t.zhTitle, description:t.description, category:'技术主题', url:sitePath(`topics/${t.slug}/`),
+      aliases:[t.title], keywords:t.learningNotes.map(n=>n.title).join(' '), body:t.introText,
+    })),
+    ...notes.flatMap(n => n.headings.filter(h=>h.depth===2).map(h=>({
+      title:h.text, category:'专题章节', description:n.title, keywords:'',
+      url:sitePath(`notes/${n.slug}/#${h.id}`),
+    }))),
     ...resources.map(r => ({
       title:r.name, description:r.description, category:r.topicZhTitle, url:resourcePath(r), aliases:r.aliases,
       keywords:[r.topicTitle, r.type, r.maintainer, r.form, ...r.keywords,

@@ -1,46 +1,60 @@
 ---
-import { sitePath } from '../../lib/content';
-
-const defaultPath = sitePath('topics/runtime-and-orchestration/');
-const crossCuttingPath = sitePath('topics/deployment-and-scheduling/');
-const servingPath = sitePath('topics/inference-and-model-serving/');
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import Icon from '../../components/Icon.astro';
+import { getTopics, getIndustry, sitePath } from '../../lib/content';
+import { comparableGroups } from '../../lib/resource-comparison';
+const topics = await getTopics();
+const groups = comparableGroups(topics.flatMap(t=>t.entries));
+const news = (await getIndustry()).editions.flatMap(e=>e.items);
+const layers = [
+  {id:'agent-core', scope:'core', label:'核心执行能力', intro:'一次任务如何推进？'},
+  {id:'cross-cutting', scope:'crossCutting', label:'跨领域能力', intro:'如何让应用稳定上线？'},
+  {id:'related-infrastructure', scope:'serving', label:'关联基础设施', intro:'模型调用如何落到计算资源上？'},
+];
+const defaultPath=sitePath('topics/runtime-and-orchestration/');
 ---
-
-<!doctype html>
-<html lang="zh-CN">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="robots" content="noindex, follow" />
-    <link rel="canonical" href={new URL(defaultPath, Astro.site)} />
-    <title>进入主题内容 · Agentic Infra</title>
-    <script id="topic-redirect" is:inline define:vars={{ defaultPath, crossCuttingPath, servingPath }}>
-      const destinations = {
-        '#agent-core': defaultPath,
-        '#cross-cutting': crossCuttingPath,
-        '#related-infrastructure': servingPath,
-      };
-      const destination = destinations[location.hash] || defaultPath;
-      const hash = Object.hasOwn(destinations, location.hash) ? '' : location.hash;
-      location.replace(destination + location.search + hash);
-    </script>
-  </head>
-  <body>
-    <main id="main-content" tabindex="-1">
-      <h1>主题导航已直接进入内容页</h1>
-      <p>从运行时与编排开始阅读，通过页面侧栏切换其他主题。</p>
-      <ul>
-        <li id="agent-core"><a href={defaultPath}>运行时与编排</a></li>
-        <li id="cross-cutting"><a href={crossCuttingPath}>部署与调度</a></li>
-        <li id="related-infrastructure"><a href={servingPath}>推理与模型服务</a></li>
-      </ul>
-    </main>
-  </body>
-</html>
-
+<SiteLayout title="技术主题" active="topics" description="按执行、部署与治理、推理服务浏览 Agent 基础设施，直接进入资源、专题和同类对比。">
+  <main class="container directory" tabindex="-1" id="main-content">
+    <header class="page-heading">
+      <p class="eyebrow">INFRASTRUCTURE ATLAS</p>
+      <h1>技术主题<span class="accent-dot">。</span></h1>
+      <p>从任务执行到上线运维，按组件职责查找项目、阅读专题或比较方案。</p>
+    </header>
+    <nav aria-label="选择技术层次">{layers.map(l=><a href={'#'+l.id}>{l.label} ↓</a>)}</nav>
+    {layers.map((layer,i)=><section id={layer.id}>
+      <div><p class="eyebrow">0{i+1} / 03</p><h2>{layer.label}</h2><p>{layer.intro}</p></div>
+      <div>{topics.filter(t=>t.scope===layer.scope).map(t=>{
+        const comparisons=groups.filter(g=>g.resources.some(r=>r.topicSlug===t.slug));
+        const count=news.filter(n=>n.topic===t.slug).length;
+        return <article class="directory-row">
+          <span class="topic-icon"><Icon name={t.icon}/></span>
+          <div><h3><a href={sitePath(`topics/${t.slug}/`)}>{t.zhTitle} →</a></h3>
+          <p>{t.description}</p>
+          <div class="links">
+            <a href={sitePath('resources/?topic='+t.slug)}>{t.entries.length} 条资源</a>
+            {count>0 && <a href={sitePath('industry/?topic='+t.slug)}>{count} 条动态</a>}
+            {t.learningNotes.map(n=><a href={sitePath('notes/'+n.slug+'/')}>{n.title.split('：')[0]}</a>)}
+            {comparisons.map(g=><a href={sitePath('compare/#role-'+g.role)}>对比 {g.label}</a>)}
+          </div></div>
+        </article>
+      })}</div>
+    </section>)}
+  </main>
+  <script id="topic-redirect" is:inline define:vars={{defaultPath}}>
+    if (location.hash && !document.getElementById(location.hash.slice(1)))
+      location.replace(defaultPath+location.search+location.hash);
+  </script>
+</SiteLayout>
 <style>
-  body { margin: 0; background: #f7f8f2; color: #222d27; font: 16px/1.8 system-ui, sans-serif; }
-  main { max-width: 640px; margin: 12vh auto; padding: 24px; }
-  h1 { font-size: 24px; line-height: 1.5; }
-  a { color: #215b49; text-underline-offset: 4px; }
+  .directory{max-width:1080px;padding-bottom:70px}
+  nav,.links{display:flex;gap:8px 16px;flex-wrap:wrap;color:var(--accent);font-size:14px}
+  nav{margin:0 0 32px}
+  section{display:grid;grid-template-columns:30% 1fr;border-top:1px solid var(--accent);padding:32px 0}
+  h2{font-size:23px;margin-top:10px}
+  p:not(.eyebrow){margin:7px 0 12px;color:var(--muted);font-size:14px}
+  .directory-row{display:flex;gap:16px;padding-bottom:24px}
+  .directory-row+.directory-row{border-top:1px solid var(--line);padding-top:24px}
+  .links a{background:var(--surface);border:1px solid var(--line);padding:4px 10px;border-radius:6px;font-size:13px}
+  a:hover{color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+  @media(max-width:760px){section{grid-template-columns:1fr;gap:15px;padding:22px 0}.directory-row{gap:12px}.links{gap:6px}nav{gap:10px}}
 </style>

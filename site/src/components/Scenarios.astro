@@ -1,0 +1,24 @@
+---
+import { sitePath } from '../lib/content';
+import Icon from './Icon.astro';
+const scenarios=[
+  ['book','做一个能标注出处的问答助手','检索范围、用户权限与引用校验','场景一有出处的文档问答'],
+  ['sandbox','让 Agent 处理上传的表格','执行环境、文件权限与产物交付','场景二受控表格整理与文件产物'],
+  ['runtime','让长任务在中断后继续','进度保存、重复执行与人工审批','场景三需要跨时间运行的业务任务'],
+];
+---
+<div class="scenarios">
+  {scenarios.map(([icon,title,summary,anchor])=>
+    <a href={sitePath('notes/agentic-infra-reference-architecture/#'+anchor)}>
+      <Icon name={icon}/><strong>{title}</strong><span>{summary}</span><b>查看参考架构 →</b>
+    </a>)}
+</div>
+<style>
+  .scenarios{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  a{display:grid;gap:6px;padding:24px;background:var(--surface-alt);border-radius:12px;color:var(--accent)}
+  a:hover{background:var(--accent-soft)}
+  strong{font-size:17px;margin-top:10px;color:var(--text)}
+  span,b{font-size:13px;color:var(--muted)}
+  b{color:var(--accent);margin-top:12px;font-weight:550}
+  @media(max-width:760px){.scenarios{grid-template-columns:1fr;gap:8px}a{grid-template-columns:auto 1fr;gap:2px 14px;padding:16px}strong{margin:0;font-size:15px}span{grid-column:2}b{display:none}}
+</style>

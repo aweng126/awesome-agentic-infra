@@ -34,7 +34,35 @@ if (explorer) {
     const button = buttons.find(button => button.dataset[field] === value);
     return button?.textContent?.replace(/\s*\d+\s*$/u, '').trim() ?? value;
   };
+  const more=explorer.querySelector<HTMLButtonElement>('[data-more]');
+  const density=explorer.querySelector<HTMLButtonElement>('.density');
+  const batch=16;
+  let limit=more ? Math.min(cards.length, Math.max(batch, Math.floor(Number(params.get('shown'))) || batch)) : Infinity;
+  let lastFilter='';
+  let compact=params.get('view')==='compact';
+  if(density){
+    density.hidden=false;
+    density.addEventListener('click',()=>{compact=!compact;update();});
+  }
+  const advanced=explorer.querySelector<HTMLDetailsElement>('.advanced');
+  if(advanced && (role!=='all'|| capability!=='all')) advanced.open=true;
   function update() {
+    const key=JSON.stringify([topic,type,input.value,role,delivery,capability,favoriteOnly]);
+    if(lastFilter && key!==lastFilter && more) limit=batch;
+    lastFilter=key;
+    list?.classList.toggle('compact',compact);
+    density?.setAttribute('aria-pressed',String(compact));
+    // Keep selected values removable even when another facet no longer matches.
+    const subset=cards.filter(card=>topic==='all'||card.dataset.topic===topic);
+    for(const [select,attr] of [[roleSelect,'role'],[capabilitySelect,'capabilities'],[deliverySelect,'delivery']] as const) {
+      if(!select) continue;
+      const values=new Set(subset.flatMap(card=>card.dataset[attr]?.split(' ') ?? []));
+      for(const option of select.options) {
+        option.hidden=option.value!=='all' && option.value!==select.value && !values.has(option.value);
+        option.disabled=option.hidden;
+      }
+      for(const group of select.querySelectorAll('optgroup')) group.hidden=![...group.children].some(el=>!el.hasAttribute('hidden'));
+    }
     let count = 0;
     let savedCount = 0;
     let allTopicCount = 0;
@@ -69,6 +97,14 @@ if (explorer) {
     }
     const sorted = [...cards].sort((a,b) => searchRank(b.dataset.title ?? '',input.value)-searchRank(a.dataset.title ?? '',input.value));
     if (list && sorted.some((card, index) => list.children[index] !== card)) sorted.forEach(card => list.append(card));
+    if (more) {
+      const matches=sorted.filter(card=>!card.hidden);
+      const anchor=matches.findIndex(card=>'#'+card.id===location.hash);
+      if(anchor>=limit) limit=anchor+1;
+      for(const card of matches.slice(limit)) card.hidden=true;
+      more.hidden=count<=limit;
+      more.textContent=`再看 ${Math.max(0,Math.min(batch,count-limit))} 条 · 已显示 ${Math.min(limit,count)}/${count}`;
+    }
     if (favoriteFilter) {
       favoriteFilter.disabled = !favorites.available && !favoriteOnly;
       favoriteFilter.setAttribute('aria-pressed', String(favoriteOnly));
@@ -95,7 +131,7 @@ if (explorer) {
     document.querySelector<HTMLElement>('#no-results')!.hidden = count !== 0;
     reset.hidden = !favoriteOnly && !input.value && [topic,type,role,delivery,capability].every(value=>value==='all');
     const url = new URL(location.href);
-    for (const [key,value] of Object.entries({favorites:favoriteOnly?'1':'',q:input.value,topic:topic==='all'?'':topic,type:type==='all'?'':type,role:role==='all'?'':role,delivery:delivery==='all'?'':delivery,capability:capability==='all'?'':capability})) {
+    for (const [key,value] of Object.entries({view:compact?'compact':'',shown:more && limit>batch && count>batch?String(limit):'',favorites:favoriteOnly?'1':'',q:input.value,topic:topic==='all'?'':topic,type:type==='all'?'':type,role:role==='all'?'':role,delivery:delivery==='all'?'':delivery,capability:capability==='all'?'':capability})) {
       if (value) url.searchParams.set(key,value); else url.searchParams.delete(key);
     }
     history.replaceState(null,'',url);
@@ -118,6 +154,16 @@ if (explorer) {
     const summary=document.querySelector('#filter-summary');
     if(summary) summary.textContent=chips.length?`${chips.length} 项条件 · ${count} 条结果`:`全部资源 · ${count} 条`;
   }
+  more?.addEventListener('click',()=>{
+    const start=limit;
+    limit+=batch;
+    update();
+    list?.querySelectorAll<HTMLElement>('.resource-card:not([hidden]) h2 a')[start]?.focus();
+  });
+  if(more) window.addEventListener('hashchange',()=>{
+    update();
+    cards.find(card=>'#'+card.id===location.hash && !card.hidden)?.scrollIntoView({block:'start'});
+  });
   favoriteFilter?.addEventListener('click',()=>{favoriteOnly=!favoriteOnly;update();});
   favorites.subscribe(()=>{
     const focusedCard = document.activeElement?.closest<HTMLElement>('.resource-card');

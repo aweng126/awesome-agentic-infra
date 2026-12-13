@@ -35,10 +35,20 @@
 - <a id="resource-openai-dots"></a> [OpenAI Dots](https://learn.chatgpt.com/docs/dots) — ChatGPT 中持续处理事务的个人 Agent，结合记忆、云电脑、应用连接与后台任务，在多轮交流之间推进工作，并可委派 ChatGPT Work 或 Codex 执行任务。 [项目介绍](items/openai-dots.md)
 - <a id="resource-lightvela"></a> [LightVela](https://lightvela.com/) — 腾讯轻量云团队的托管个人 Agent 产品，在云端持续运行 Hermes Agent，通过网页和聊天软件接收任务，支持长期记忆、技能扩展与定时执行。 [项目介绍](items/lightvela.md)
 
+## Papers
+
+- <a id="resource-react-paper"></a> [ReAct: Synergizing Reasoning and Acting in Language Models](https://arxiv.org/abs/2210.03629)（2023，ICLR）— 将推理、行动和外部反馈交替组织的研究。可用来理解工具结果如何改变下一步决策，以及为何需要观察任务过程。 [论文导读](items/react-paper.md)
+
+## Articles & Documentation
+
+- <a id="resource-long-running-harnesses"></a> [Effective harnesses for long-running agents](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents) — Anthropic 用跨会话软件开发案例说明如何初始化工作区、分解功能、验证进度，并让下一个会话接续任务。 [资料导读](items/long-running-harnesses.md)
+
 <!-- resources:end -->
 
 ## 方案总览
 
 - [Agent Runtime 全景：框架、Harness、平台与产品](../notes/agent-runtime-landscape.md) — 汇总开发框架、Coding Agent 执行系统、运行平台与通用 Agent 产品，介绍各方案的定位、特点和接入入口。
+- [Agent Harness 全景：用一次代码修改看懂执行循环](../notes/agent-harness.md) — 从一次代码修复理解工具循环、宿主职责和工作交接。
+- [长任务恢复：进程重启后，哪一步可以重做](../notes/durable-execution.md) — 用工单回执丢失的例子区分状态恢复与业务结果。
 
 [返回首页](../README.md)

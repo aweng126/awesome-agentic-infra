@@ -1,20 +1,23 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import Icon from '../../components/Icon.astro';
-import { getResourceProfiles, getResources, getIndustry, resourcePath, sitePath, repoUrl } from '../../lib/content';
+import { readingLinks } from '../../lib/reading-links';
+import { getNotes, getResourceProfiles, getResources, getIndustry, resourcePath, sitePath, repoUrl } from '../../lib/content';
 import FavoriteButton from '../../components/FavoriteButton.astro';
 import ResourceMeta from '../../components/ResourceMeta.astro';
 import { comparableGroups, crossTopicCapabilities } from '../../lib/resource-comparison';
 import { deliveryLabels, capabilityLabels } from '../../lib/resource-taxonomy';
 
 export async function getStaticPaths() {
-  const [profiles, resources, digest] = await Promise.all([getResourceProfiles(), getResources(), getIndustry()]);
+  const [profiles, resources, digest, notes] = await Promise.all([getResourceProfiles(), getResources(), getIndustry(), getNotes()]);
+  const guides = readingLinks(notes, []);
   const news = digest.editions.flatMap(edition => edition.items);
   const groups = comparableGroups(resources);
   return profiles.map((resource) => ({
     params: { slug: resource.slug },
     props: {
       resource,
+      passages: guides.get(resourcePath(resource)) ?? [],
       news: news.filter(item => item.resources.some(entry => entry.slug === resource.slug)),
       group: groups.find(group => group.resources.some(item => item.slug === resource.slug)) ?? null,
       crossTopics: crossTopicCapabilities(resource, resources),
@@ -22,7 +25,7 @@ export async function getStaticPaths() {
   }));
 }
 
-const { resource, group, crossTopics, news } = Astro.props;
+const { resource, group, crossTopics, news, passages } = Astro.props;
 const relatedResources = group?.resources.filter(item => item.slug !== resource.slug).slice(0, 3) ?? [];
 const typeLabels = { project: '项目与平台', paper: '论文', spec: '协议规范', article: '文章与文档' };
 const toc = [
@@ -30,6 +33,7 @@ const toc = [
   ...(resource.capabilities.length ? [{ depth: 2, id: 'profile-capabilities-title', text: '已核验能力' }] : []),
   ...(group ? [{ depth: 2, id: 'related-resources-title', text: '同类资源' }] : []),
   ...(crossTopics.length ? [{ depth: 2, id: 'cross-topic-title', text: '跨主题的共同能力' }] : []),
+  ...(passages.length ? [{depth:2,id:'reading-links',text:'专题解读'}] : []),
   ...(news.length ? [{depth: 2, id: 'resource-news', text: '相关行业动态'}] : []),
 ];
 const topicPath = sitePath(`topics/${resource.topicSlug}/`);
@@ -62,6 +66,11 @@ const editUrl = `${repoUrl}/edit/main/${resource.sourcePath}`;
         </div>
         <p class="sr-only" data-favorites-status role="status"></p>
         <p class="favorites-error" data-favorites-error role="alert" hidden></p>
+        <nav class="shortcuts" aria-label="快速阅读">
+          {group && <a href={sitePath('compare/#role-'+group.role)}>比较同类方案 →</a>}
+          {news.length>0 && <a href="#resource-news">相关动态 · {news.length} ↓</a>}
+          {passages.length>0 && <a href="#reading-links">专题解读 · {passages.length} ↓</a>}
+        </nav>
         <nav class="official-links" aria-label="官方资料">
           {resource.links.map((link) => <a href={link.url} target="_blank" rel="noopener noreferrer">
             {link.label}<Icon name="external" size={14}/><span class="sr-only">（在新窗口打开）</span>
@@ -75,8 +84,9 @@ const editUrl = `${repoUrl}/edit/main/${resource.sourcePath}`;
           {resource.maintainer && <div><dt>维护方</dt><dd>{resource.maintainer}</dd></div>}
           {resource.form && <div><dt>产品形态</dt><dd>{resource.form}</dd></div>}
           {resource.license && <div><dt>许可证</dt><dd>{resource.license}</dd></div>}
+          {resource.updatedAt && <div><dt>最近内容更新</dt><dd><time datetime={resource.updatedAt}>{resource.updatedAt}</time></dd></div>}
           <div class="profile-review">
-            <dt>最近内容核验</dt>
+            <dt>最近完整核验</dt>
             <dd>{resource.reviewedAt ? <time datetime={resource.reviewedAt}>{resource.reviewedAt}</time> : '尚未记录'}</dd>
           </div>
           {resource.status && <div class="profile-status">
@@ -126,6 +136,10 @@ const editUrl = `${repoUrl}/edit/main/${resource.sourcePath}`;
           </li>)}</ul>
           <a class="cross-topic-guide" href={sitePath('notes/agentic-infra-reference-architecture/')}>阅读跨主题参考架构 <Icon name="arrow" size={14}/></a>
         </section>}
+        {passages.length>0 && <section class="passages">
+          <h2 id="reading-links">专题解读</h2>
+          {passages.map(p=><a href={p.href}>{p.label} →</a>)}
+        </section>}
         {news.length > 0 && <section class="resource-news" aria-labelledby="resource-news">
           <h2 id="resource-news">相关行业动态</h2>
           <ul>{news.map(item => <li><time datetime={item.sourceDate}>{item.sourceDate}</time>
@@ -152,6 +166,12 @@ const editUrl = `${repoUrl}/edit/main/${resource.sourcePath}`;
 </SiteLayout>
 
 <style>
+  .shortcuts,.passages{display:flex;gap:6px 18px;flex-wrap:wrap;font-size:13px;color:var(--accent);margin-top:16px}
+  .shortcuts:empty{display:none}
+  .passages{flex-direction:column;padding:20px;background:var(--surface-alt);border-radius:12px;font-size:14px}
+  .passages h2{font-size:19px;color:var(--text);margin-bottom:8px}
+  .shortcuts a:hover,.passages a:hover{text-decoration:underline;text-underline-offset:4px}
+
   .resource-profile { max-width: 1160px; padding: 38px 36px 80px; margin: 0 auto; }
   .breadcrumbs { display: flex; align-items: baseline; flex-wrap: wrap; gap: 9px; margin-bottom: 34px; color: var(--muted); font-size: 11px; line-height: 1.7; }
   .breadcrumbs a:hover { color: var(--accent); }

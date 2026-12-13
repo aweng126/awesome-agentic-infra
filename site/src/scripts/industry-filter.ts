@@ -10,15 +10,29 @@ export function initIndustryFilter(root: HTMLElement, browser: Window = window) 
   const resets = [...root.querySelectorAll<HTMLButtonElement>('[data-industry-reset]')];
   const validTopics = new Set([...select.options].map(option => option.value));
 
+  const query = root.querySelector<HTMLInputElement>('#industry-query');
+  const kind = root.querySelector<HTMLSelectElement>('#industry-kind');
+  const month = root.querySelector<HTMLSelectElement>('#industry-month');
+  const controls = {q:query,kind,month};
+  const searchable=new Map([...root.querySelectorAll<HTMLElement>('[data-industry-topic]')].map(item=>[
+    item, (item.textContent+' '+(item.dataset.host??'')).normalize('NFKC').toLowerCase(),
+  ]));
   function render(topic: string) {
+    const terms=(query?.value??'').normalize('NFKC').trim().toLowerCase().split(/\s+/u);
     let count = 0;
     for (const section of sections) {
       let editionCount = 0;
       for (const item of section.querySelectorAll<HTMLElement>('[data-industry-topic]')) {
-        item.hidden = topic !== 'all' && item.dataset.industryTopic !== topic;
+        item.hidden = (topic !== 'all' && item.dataset.industryTopic !== topic)
+          || (!!kind && kind.value!=='all' && item.dataset.kind!==kind.value)
+          || (!!month && month.value!=='all' && item.dataset.month!==month.value)
+          || !terms.every(term=>searchable.get(item)!.includes(term));
         if (!item.hidden) editionCount++;
       }
       section.hidden = editionCount === 0;
+      const archive=section.querySelector('details');
+      if(archive) archive.open=section===sections[0] || topic!=='all' || !!query?.value ||
+        (!!month && month.value!=='all') || (!!kind && kind.value!=='all');
       const link = links.find(link => link.dataset.industryEditionLink === section.id);
       if (link) link.hidden = section.hidden;
       for (const counter of [section, link]) {
@@ -31,18 +45,28 @@ export function initIndustryFilter(root: HTMLElement, browser: Window = window) 
     if (total) total.textContent = `共 ${count} 条动态`;
     if (index) index.hidden = count === 0;
     if (empty) empty.hidden = count !== 0;
-    for (const reset of resets) reset.hidden = topic === 'all';
+    for (const reset of resets) reset.hidden = topic === 'all' && !query?.value && (!kind || kind.value==='all') && (!month || month.value==='all');
   }
 
   function replace(topic: string, clearHash = false) {
     const url = new URL(browser.location.href);
     if (topic === 'all') url.searchParams.delete('topic'); else url.searchParams.set('topic', topic);
+    for(const [key,control] of Object.entries(controls)){
+      if(!control) continue;
+      if(control.value && (key==='q' || control.value!=='all')) url.searchParams.set(key,control.value);
+      else url.searchParams.delete(key);
+    }
     if (clearHash) url.hash = '';
     if (url.href !== browser.location.href) browser.history.replaceState(browser.history.state, '', url);
   }
 
   function readLocation() {
     const url = new URL(browser.location.href);
+    if(query) query.value=url.searchParams.get('q')??'';
+    for(const [key,control] of [['month',month],['kind',kind]] as const){
+      const value=url.searchParams.get(key);
+      if(control) control.value=value && [...control.options].some(o=>o.value===value)?value:'all';
+    }
     const requested = url.searchParams.get('topic');
     let topic = requested && validTopics.has(requested) ? requested : 'all';
     // A direct article/edition anchor takes precedence over an incompatible filter.
@@ -57,10 +81,30 @@ export function initIndustryFilter(root: HTMLElement, browser: Window = window) 
     }
     const wasHidden = Boolean(target?.closest('[hidden]'));
     render(topic);
+    if(targetSection && target?.closest('[hidden]')){
+      clearExtra();
+      render(topic);
+    }
+    const archive=targetSection?.querySelector('details');
+    if(archive) archive.open=true;
     replace(topic);
-    if (wasHidden && target && !target.closest('[hidden]')) target.scrollIntoView({ block: 'start' });
+    if ((wasHidden || archive) && target && !target.closest('[hidden]')) target.scrollIntoView({ block: 'start' });
   }
 
+  function clearExtra(){
+    if(query) query.value='';
+    if(kind) kind.value='all';
+    if(month) month.value='all';
+  }
+  for(const [key,control] of Object.entries(controls)){
+    if(!control) continue;
+    control.disabled=false;
+    control.addEventListener(key==='q'?'input':'change',()=>{render(select.value);replace(select.value,true);});
+  }
+  for (const link of links) link.addEventListener('click',()=>{
+    const archive=sections.find(s=>s.id===link.dataset.industryEditionLink)?.querySelector('details');
+    if(archive) archive.open=true;
+  });
   select.disabled = false;
   select.addEventListener('change', () => {
     const topic = validTopics.has(select.value) ? select.value : 'all';
@@ -68,6 +112,7 @@ export function initIndustryFilter(root: HTMLElement, browser: Window = window) 
     replace(topic, true);
   });
   for (const reset of resets) reset.addEventListener('click', () => {
+    clearExtra();
     render('all');
     replace('all', true);
     select.focus();

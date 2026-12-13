@@ -64,6 +64,7 @@ export interface Resource {
   license?: string;
   status?: ResourceStatus;
   reviewedAt?: string;
+  updatedAt?: string;
   aliases: string[];
   keywords: string[];
   role?: ResourceRole;
@@ -138,6 +139,7 @@ export interface Topic {
   headings: Heading[];
   entries: Resource[];
   introHtml: string;
+  introText: string;
   resourceHtml: string;
   learningNotes: Note[];
   sourcePath: string;
@@ -425,6 +427,7 @@ function catalogResource(item: CatalogResource): Resource {
     license: item.license,
     status: item.status,
     reviewedAt: item.reviewedAt,
+    updatedAt: item.updatedAt,
     aliases: item.aliases,
     keywords: item.keywords,
     role: item.role,
@@ -631,7 +634,7 @@ export async function getTopicSections(markdown: string, sourcePath: string, not
     renderMarkdown(intro, sourcePath),
     renderMarkdown(resourceSections.join('\n'), sourcePath, '', 1),
   ]);
-  return { introHtml: introduction.html, resourceHtml: references.html, learningNotes };
+  return { introText: markdownSearchText(intro), introHtml: introduction.html, resourceHtml: references.html, learningNotes };
 }
 
 export async function getResources(): Promise<Resource[]> {

@@ -1,8 +1,20 @@
 const normalize = (value: string) => value.normalize('NFKC').toLocaleLowerCase().trim();
 
+// Expand specific reader terms only. Capability filters still require exact evidence IDs.
+const relatedTerms = new Map<string,string[]>([
+  ['长任务',['持久执行','持久工作流','long-running']],
+  ['任务恢复',['检查点','checkpoint','持久执行','恢复执行']],
+  ['断点续跑',['检查点','checkpoint','恢复执行']],
+  ['沙箱隔离',['执行环境隔离','隔离底座']],
+  ['长期记忆',['long-term memory','long term memory']],
+  ['工具调用',['tool calling','function calling']],
+  ['人工介入',['human-in-the-loop','hitl','人工审批']],
+]);
+const variants = (term:string) => [term,...(relatedTerms.get(term) ?? [])];
+
 export function matchesQuery(text: string, query: string): boolean {
   const haystack = normalize(text);
-  return normalize(query).split(/\s+/).filter(Boolean).every(word => haystack.includes(word));
+  return normalize(query).split(/\s+/).filter(Boolean).every(word => variants(word).some(token=>haystack.includes(token)));
 }
 
 /** Rank names ahead of incidental mentions, keeping the original order for ties. */
@@ -54,8 +66,9 @@ export function searchItemScore(item: SearchItem, query: string): number | null 
   let score = 0;
   for (const term of terms) {
     const best = fields.find(([value]) => value.includes(term));
-    if (!best) return null;
-    score += best[1];
+    if (best) score += best[1];
+    else if (variants(term).some(token=>fields.some(([value])=>value.includes(token)))) score += 0.5;
+    else return null;
   }
   const titleRank = searchRank(item.title, needle);
   const aliasRank = Math.max(0, ...(item.aliases ?? []).map(alias => searchRank(alias, needle)));
@@ -76,7 +89,9 @@ export function searchResultExcerpt(item: SearchItem, query: string): { text: st
   const term = normalize(query).split(/\s+/u).find(word => word && !metadata.includes(word));
   // Normalize the displayed snippet too, so offsets match full-width and compatibility characters.
   const body = item.body.normalize('NFKC');
-  const at = term ? body.toLocaleLowerCase().indexOf(term) : -1;
+  const normalizedBody = body.toLocaleLowerCase();
+  const hit = term && variants(term).find(token=>normalizedBody.includes(token));
+  const at = hit ? normalizedBody.indexOf(hit) : -1;
   if (at < 0) return { text: item.description, bodyMatch: false };
   const start = Math.max(0, at - 35);
   const end = Math.min(body.length, at + term!.length + 100);

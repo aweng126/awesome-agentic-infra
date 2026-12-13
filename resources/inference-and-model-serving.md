@@ -28,7 +28,12 @@ Cloudflare 将 Infire 定位为研究用参考实现，可用于阅读多 GPU �
 ## Papers
 
 - <a id="resource-pagedattention"></a> [Efficient Memory Management for Large Language Model Serving with PagedAttention](https://arxiv.org/abs/2309.06180)（2023，SOSP）— 提出 PagedAttention，改进 LLM 服务中的 KV cache 内存管理，讨论长上下文和并发生成的服务端内存开销。 [论文导读](items/pagedattention.md)
+- <a id="resource-sglang-paper"></a> [SGLang: Efficient Execution of Structured Language Model Programs](https://arxiv.org/abs/2312.07104)（2024，NeurIPS）— 研究多次生成、并行分支和结构化输出的执行效率，介绍 RadixAttention 的 KV 缓存复用与受约束解码。 [论文导读](items/sglang-paper.md)
 
 <!-- resources:end -->
+
+## 方案总览
+
+- [推理与模型服务：为什么首个 Token 更快，任务却仍然很慢](../notes/inference-serving.md) — 按任务时间线定位推理延迟，设计前缀缓存对照实验。
 
 [返回首页](../README.md)

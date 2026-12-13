@@ -18,7 +18,7 @@ const [topics, industry] = await Promise.all([getTopics(), getIndustry()]);
 const industryCount = industry.editions.flatMap(edition => edition.items).filter(item => item.topic === topic.slug).length;
 const topicGroups = groupTopics(topics);
 const isRelated = topic.scope === 'serving';
-const sectionLabel = isRelated ? '关联基础设施' : '主题导航';
+const sectionLabel = isRelated ? '关联基础设施' : '技术主题';
 const editUrl = `${repoUrl}/edit/main/${topic.sourcePath}`;
 const showResourceIndex = ['runtime-and-orchestration', 'deployment-and-scheduling'].includes(topic.slug);
 const resourceTypes = [
@@ -40,10 +40,10 @@ const resourceGroups = resourceTypes.map((kind) => {
 
 <SiteLayout title={`${topic.zhTitle} · ${sectionLabel}`} description={topic.description} active="topics">
   <main id="main-content" tabindex="-1" class="topic-shell">
-    <aside class="topic-sidebar" aria-label="主题导航">
+    <aside class="topic-sidebar" aria-label="技术主题">
       <details class="topic-menu" open>
         <summary><span>切换主题 · {topic.zhTitle}</span><span aria-hidden="true">⌄</span></summary>
-        <nav aria-label="主题导航">
+        <nav aria-label="技术主题">
           {topicGroups.map((group) => <div class="topic-nav-group" data-topic-group={group.id}>
           <p class="sidebar-label">{group.title}</p>
           <ol class="topic-navigation">
@@ -65,7 +65,7 @@ const resourceGroups = resourceTypes.map((kind) => {
     <div class="topic-content">
       <nav class="breadcrumbs" aria-label="面包屑">
         <a href={sitePath()}>首页</a><span aria-hidden="true">/</span>
-        <span>{sectionLabel}</span><span aria-hidden="true">/</span>
+        <a href={sitePath('topics/')}>{sectionLabel}</a><span aria-hidden="true">/</span>
         <span aria-current="page">{topic.zhTitle}</span>
       </nav>
       <header class="topic-header">
@@ -73,6 +73,10 @@ const resourceGroups = resourceTypes.map((kind) => {
         <h1>{topic.zhTitle}</h1>
         <p class="topic-subtitle">{topic.title}</p>
         {industryCount > 0 && <a class="topic-industry-link" data-topic-industry-count={industryCount} href={sitePath(`industry/?topic=${topic.slug}`)}>阅读相关行业动态 · {industryCount} 条 <Icon name="arrow" size={14}/></a>}
+        <div class="topic-paths">
+          {topic.learningNotes.map(note => <a href={sitePath(`notes/${note.slug}/`)}>读专题 · {note.title.split('：')[0]} →</a>)}
+          <a href={sitePath(`resources/?topic=${topic.slug}`)}>筛选本主题资源 →</a>
+        </div>
       </header>
 
       {showResourceIndex && <nav class="topic-resource-index" id="topic-resource-index" tabindex="-1" aria-labelledby="resource-index-heading">
@@ -130,6 +134,7 @@ const resourceGroups = resourceTypes.map((kind) => {
 </script>
 
 <style>
+  .topic-paths {display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:10px;font-size:14px;color:var(--accent)}
   .topic-shell { display: grid; grid-template-columns: 220px minmax(0, 820px); gap: 66px; max-width: 1210px; margin: 0 auto; padding: 42px 36px 80px; align-items: start; }
   .topic-sidebar { min-width: 0; position: sticky; top: 110px; }
   .topic-menu summary { display: none; }

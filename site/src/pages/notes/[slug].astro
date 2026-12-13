@@ -22,7 +22,7 @@ const resourceLink = relatedTopic
 ---
 
 <SiteLayout title={note.title} description={note.description} active="guides"
-  breadcrumbs={[{name:'首页',href:sitePath()},{name:'资源导览',href:sitePath('notes/')},{name:note.title,href:sitePath(`notes/${note.slug}/`)}]}>
+  breadcrumbs={[{name:'首页',href:sitePath()},{name:'知识导览',href:sitePath('notes/')},{name:note.title,href:sitePath(`notes/${note.slug}/`)}]}>
   <DocumentView
     title={note.title}
     kind="note"
@@ -30,7 +30,7 @@ const resourceLink = relatedTopic
     html={note.html}
     headings={note.headings}
     sourcePath={note.sourcePath}
-    previous={{ href: sitePath('notes/'), title: '资源导览', label: '返回导览' }}
+    previous={{ href: sitePath('notes/'), title: '知识导览', label: '返回导览' }}
     next={resourceLink}
   />
 </SiteLayout>
