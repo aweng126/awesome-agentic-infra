@@ -8,6 +8,7 @@ keywords: ["工具协议", "上下文协议", "工具发现", "JSON-RPC", "resou
 url: https://modelcontextprotocol.io/specification/latest
 anchor: resource-mcp
 order: 3
+updatedAt: '2026-12-14'
 reviewedAt: '2026-09-27'
 links:
   - label: 协议规范
@@ -35,6 +36,71 @@ MCP 为 AI 应用连接工具、数据和上下文服务提供统一接口。应
 一次工具交互通常从获取服务能力和工具列表开始，应用随后通过 `tools/call` 传入工具名称与参数，服务执行操作并返回结果。消息采用 JSON-RPC；本地服务可使用 stdio，远程服务可使用 Streamable HTTP。调用结果是否进入下一轮模型上下文，由宿主应用决定。[交互示例](https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture)
 
 本站收录的 [Playwright MCP](playwright-mcp.md) 将浏览器操作封装为 MCP 工具，[Composio](composio.md) 提供带账户连接的工具接入能力。与独立 Agent 系统协作时，还可继续了解 [A2A](a2a.md) 的任务与消息接口。
+
+### 先认版本，再抓第一条消息
+
+和同一个服务通信的两个客户端，抓到的第一条消息可能不同。先看[版本兼容说明](https://modelcontextprotocol.io/specification/2026-07-28/basic/versioning)，再看工具清单。把两种流程混在一起，容易误判为服务没有启动。
+
+| 在哪一步看 | 2025-11-25 | 2026-07-28 |
+| --- | --- | --- |
+| 建立通信 | `initialize` 交换版本和能力，客户端发出 `notifications/initialized` | 每次请求声明版本和客户端能力，可以先调用 `server/discover` |
+| 找工具 | 服务声明支持工具后，读取 `tools/list` | 查服务能力和 `tools/list`，注意是否还有下一页 |
+| 对方不支持所用版本 | 核对初始化结果，决定能否继续 | 核对版本错误和可用版本，选择双方支持的版本或明确报错 |
+
+早期流程见[旧版生命周期](https://modelcontextprotocol.io/specification/2025-11-25/basic/lifecycle)。新版服务端要实现 `server/discover`，客户端可按需使用。服务的发现结果不能替代某个具体用户有权访问的工具清单。
+
+### 同一笔订单查询，新版怎样发送
+
+[工具与协议专题](../../notes/tools-protocols.md)给出旧版的汇总请求。这里保留相同的日期和金额口径，按 [2026-07-28 请求元数据](https://modelcontextprotocol.io/specification/2026-07-28/basic)改写。下例仅展示 JSON-RPC 消息体。客户端声明空的能力集合，同时提供可选的客户端名称和版本。HTTP 接入还需按[传输规范](https://modelcontextprotocol.io/specification/2026-07-28/basic/transports)设置请求头。
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 18,
+  "method": "tools/call",
+  "params": {
+    "_meta": {
+      "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+      "io.modelcontextprotocol/clientCapabilities": {},
+      "io.modelcontextprotocol/clientInfo": {
+        "name": "orders-demo",
+        "version": "1.0.0"
+      }
+    },
+    "name": "orders_total",
+    "arguments": {
+      "from": "2026-11-02",
+      "until": "2026-11-09",
+      "timeZone": "Asia/Shanghai",
+      "currency": "CNY"
+    }
+  }
+}
+```
+
+假设自定义工具声明结果中的 `netFen` 是扣减退款后的整数分，另有必填币种。下面是合成的成功响应。先按 `id` 找回请求，再核对字段和单位。若界面显示“8,000 元”，就可以定位到应用的金额换算。
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 18,
+  "result": {
+    "content": [
+      {"type": "text", "text": "{\"netFen\":8000,\"currency\":\"CNY\"}"}
+    ],
+    "structuredContent": {"netFen": 8000, "currency": "CNY"},
+    "isError": false
+  }
+}
+```
+
+### 用三份回执验收客户端
+
+- 收到顶层 `error` 时，记录协议错误码，核对请求结构和方法。不要把它合并到当天的统计数据里。
+- 收到 `result.isError` 为真时，保留可解释的工具失败信息。例如日期范围无效，先更正范围再查询。
+- 收到成功结果时，若声明了 `outputSchema`，按它校验结构。把 8,000 分显示成 80.00 元，再用一笔零净额的测试订单确认“零”没有被展示成失败。
+
+两类错误与结构化结果的定义见[工具规范](https://modelcontextprotocol.io/specification/2026-07-28/server/tools)。金额字段和测试数据是本站示例，实际接入需取得目标工具的定义。
 
 ## 阅读与接入
 
