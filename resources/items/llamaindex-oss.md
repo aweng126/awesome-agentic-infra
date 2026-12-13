@@ -26,6 +26,7 @@ status:
   label: OSS 框架仍可用；团队重心转向文档处理产品
   source: https://github.com/run-llama/llama_index
   checked: '2026-12-03'
+updatedAt: '2026-12-14'
 reviewedAt: '2026-12-03'
 capabilities:
   - id: knowledge-indexing
@@ -59,3 +60,60 @@ OSS 框架与 LlamaParse 产品有不同边界。官方已说明团队主要精�
 ## 使用场景与接入方式
 
 已有私有知识库、文档检索或数据问答需求的应用，可以从 OSS 框架的数据链路开始。Python 用户可安装包含常用集成的 `llama-index`，也可安装 `llama-index-core` 后逐项添加模型和存储集成。数据保存位置、模型调用及外部系统凭据由应用配置；索引可以持久化后重新加载。[安装入口](https://developers.llamaindex.ai/python/framework/) · [持久化说明](https://developers.llamaindex.ai/python/framework/module_guides/storing/save_load/)
+
+### 动手做一次索引重载
+
+有两张业务说明卡，一张写退货期限，一张写配送时间。先查到退货卡，把索引存到磁盘，再从文件建立新的检索器。若只看最后生成的一句“七天”，很难判断模型有没有读到正确资料。这里直接核对来源标识和原文。
+
+以下例子在 Python 3.12.13 和 `llama-index-core` 0.14.26 下验证。将代码保存为 `reload.py`，在独立虚拟环境里执行。安装依赖需要联网，检索使用两个关键词组成的本地向量，无需模型账户。示例只处理下面两条能命中关键词的材料。
+
+```python
+from tempfile import TemporaryDirectory
+from llama_index.core import (
+    Document, StorageContext, VectorStoreIndex, load_index_from_storage,
+)
+from llama_index.core.embeddings import BaseEmbedding
+
+class Tags(BaseEmbedding):
+    def _get_text_embedding(self, text):
+        return [float(k in text) for k in ("退货", "配送")]
+
+    def _get_query_embedding(self, query):
+        return self._get_text_embedding(query)
+
+    async def _aget_query_embedding(self, query):
+        return self._get_query_embedding(query)
+
+def first(index):
+    hit = index.as_retriever(similarity_top_k=1).retrieve("退货期限")[0]
+    return hit.node.ref_doc_id, hit.node.get_content()
+
+docs = [Document(id_="R1", text="退货期为七天"),
+        Document(id_="D1", text="配送需要两天")]
+with TemporaryDirectory() as folder:
+    index = VectorStoreIndex.from_documents(docs, embed_model=Tags())
+    before = first(index)
+    index.storage_context.persist(persist_dir=folder)
+    del index
+    storage = StorageContext.from_defaults(persist_dir=folder)
+    loaded = load_index_from_storage(storage, embed_model=Tags())
+    assert before == first(loaded) == ("R1", "退货期为七天")
+    print(first(loaded))
+```
+
+```bash
+python -m pip install llama-index-core==0.14.26
+python reload.py
+```
+
+应得到 `('R1', '退货期为七天')`，脚本结束自动清理临时目录。这里的向量只标记文本中是否有“退货”和“配送”。它能隔离存取环节，不能用来评估语义检索质量。换成“多久能寄到”时，这个简单表示会丢掉有效信息。
+
+### 换成真实文档后，分别检查三件事
+
+| 现象 | 先检查 | 保留的证据 |
+| --- | --- | --- |
+| 重载后全都找不到 | 存储目录、索引 ID、后端配置 | 构建批次和文档清单 |
+| 能召回，但排在前面的是旧条款 | 数据版本、生效日期、更新流程 | 命中的片段和来源版本 |
+| 检索结果正确，回答仍然出错 | 片段是否进入最终上下文，提示词如何表述 | 检索结果与答案逐条对照 |
+
+按 [VectorStoreIndex 指南](https://developers.llamaindex.ai/python/framework/module_guides/indexing/vector_store_index/)和[保存与加载文档](https://developers.llamaindex.ai/python/framework/module_guides/storing/save_load/)核对实际存储后端。若问题转为“上个月客户归属哪个团队”，还要表示关系随时间变化的过程，可对照 [Graphiti](graphiti.md)。

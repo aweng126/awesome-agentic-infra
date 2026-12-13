@@ -22,6 +22,7 @@ links:
 maintainer: Langfuse 团队（ClickHouse）与社区
 form: 可自托管的观测与评估平台，另提供云服务
 license: MIT（核心）；EE 目录使用独立许可
+updatedAt: '2026-12-14'
 reviewedAt: '2026-12-03'
 capabilities:
   - id: trace-analysis
@@ -56,3 +57,32 @@ Observation 表示一个模型调用、检索或工具操作；Trace 将同一�
 ## 使用场景与接入方式
 
 需要查看 Agent 调用链、定位失败步骤或持续评估应用结果的团队，可以从一个任务的完整 Trace 开始接入。先选择 Cloud 或自行部署，创建项目后配置 SDK 与凭据，再按用户、会话和任务组织记录。自托管支持 Docker Compose、Kubernetes 等方式，所需存储与运行组件由官方部署文档说明。[部署入口](https://langfuse.com/self-hosting) · [接入概览](https://langfuse.com/docs/observability/overview)
+
+### 从一句错误金额找到要改的步骤
+
+用户反馈“账单里是 80 元，助手为什么说 8,000 元”。按[观测数据模型](https://langfuse.com/docs/observability/data-model)找到对应会话，再找到生成这次答复的 Trace。先对齐业务请求和回复版本，再按时间展开相关 Observation。用合成订单替代原始客户数据。
+
+| 观察位置 | 本例记录 | 可排查的问题 |
+| --- | --- | --- |
+| 工具请求 | 本周、人民币、已扣退款 | 是否查错区间或币种 |
+| 工具结果 | `netFen = 8000` | 源数据的数值和单位 |
+| 模型输入 | “订单净额 8000” | 拼装上下文时丢失了分这一单位 |
+| 最终回答 | “8,000 元” | 输出没有再做单位核验 |
+
+如果工具返回的值就已经错了，先沿[订单请求和回执](mcp.md)核对工具业务口径。若工具正确而传给模型的文字丢了单位，优先修复数据转换。只有在输入单位清晰但模型解释错误时，才把改变提示词或增加确定性格式化作为主要对照。
+
+### 把一次反馈变成可重复的实验
+
+[SDK 实验指南](https://langfuse.com/docs/evaluation/experiments/experiments-via-sdk)支持用本地或平台数据集运行任务。可以先准备下面三条脱敏样例。约定被测函数仅返回展示金额的字符串，货币固定为人民币。
+
+```json
+[
+  {"input": {"netFen": 8000}, "expected_output": "80.00"},
+  {"input": {"netFen": 0}, "expected_output": "0.00"},
+  {"input": {"netFen": null}, "expected_output": "待核对"}
+]
+```
+
+运行旧实现时给这批样本固定一个版本，再只修改金额转换。第二次运行保留同一组输入和评分规则。按单个样例检查由错变对和由对变错的项目。修正单位换算后，若把缺失金额当成零，仍应阻止这项改动通过。
+
+例子展示的是数据组织，未调用托管接口。要对金额值打分可复用 [Phoenix 页的本地函数](phoenix.md)。如果会话里看不到工具操作，先核对关联与导出，再去判断是否是模型问题。

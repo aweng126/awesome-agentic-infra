@@ -4,6 +4,9 @@
 
 ## 2026-12-14
 
+- 18 个项目补充实践案例。可复现 [ADK 会话查找](resources/items/google-adk.md)、[LlamaIndex 索引重载](resources/items/llamaindex-oss.md)、[Cedar](resources/items/cedar.md) 与 [OPA](resources/items/open-policy-agent-opa.md) 的同题授权实验，以及[订单金额回归测试](resources/items/phoenix.md)。
+- [推理与模型服务](notes/inference-serving.md)增加从缓存到副本路由的实验路径。[vLLM](resources/items/vllm.md) 和 [SGLang](resources/items/sglang.md) 可对照 Prefill 与 Decode 分离的适用范围。[托管运行平台](notes/managed-agent-runtime-landscape.md)可沿修订版、会话和交付记录逐步核对。
+
 - 六篇论文导读补充实验对照与复核步骤，包括 [τ-bench 重复试验](resources/items/tau-bench.md)与 [DeltaBox 恢复路径](resources/items/deltabox.md)。[Ray 天气查询](resources/items/build-a-tool-using-agent.md)与 [OWASP 送审案例](resources/items/owasp-agentic-security-initiative.md)补充实践步骤。
 - 用同一笔订单核对 [MCP 两版交互](resources/items/mcp.md)、[A2A 并行调查](resources/items/a2a.md)和 [OpenTelemetry 调用耗时](resources/items/opentelemetry-genai-semantic-conventions.md)。构建时检查页面中的 JSON 示例能否解析。
 

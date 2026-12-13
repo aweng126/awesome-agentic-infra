@@ -22,6 +22,7 @@ links:
 maintainer: Google 与社区
 form: 开源 Agent 开发工具包
 license: Apache-2.0（Python SDK）
+updatedAt: '2026-12-14'
 reviewedAt: '2026-12-03'
 capabilities:
   - id: workflow-definition
@@ -30,6 +31,12 @@ capabilities:
   - id: execution-events
     scope: 通过 Event 表达交互、动作与状态变化，应用可以读取相应执行结果。
     source: https://adk.dev/events/
+  - id: session-state
+    scope: Session 关联应用、用户与会话标识，保存状态和事件。可恢复范围取决于 SessionService 的实现。
+    source: https://adk.dev/sessions/session/
+  - id: human-review
+    scope: 工具确认可暂停并请求确认或结构化输入。各语言支持不同，TypeScript、Go 与 Kotlin 文档标为实验性。
+    source: https://adk.dev/tools-custom/confirmation/
 ---
 
 ## 背景与目标
@@ -54,3 +61,40 @@ ADK 2.0 引入图工作流，把 Agent、代码函数、工具及人工输入放
 ## 使用场景与接入方式
 
 可用于带业务工具的助手、多角色协作及需要固定处理环节的业务流程。先选择语言 SDK，配置模型凭证并定义 Agent，在本地工具中测试；需要上线时，再选择相应的服务封装和部署环境。Python 项目可从 `google-adk` 包和官方快速开始进入。[快速开始](https://adk.dev/get-started/)
+
+### 不调用模型，检查一个会话的作用范围
+
+费用助手记住了待复核的单据版本。下一次请求能否取回它，取决于会话键和存储实现。下面直接使用 [Session 文档](https://adk.dev/sessions/session/)里的内存服务，把查找、切换用户和更换服务分开测试。保存为 `session.py`。
+
+```python
+import asyncio
+from google.adk.sessions import InMemorySessionService
+
+async def main():
+    service = InMemorySessionService()
+    key = dict(app_name="expense", user_id="mei", session_id="review-7")
+    await service.create_session(**key, state={"version": 3})
+    current = await service.get_session(**key)
+    other = await service.get_session(**{**key, "user_id": "lin"})
+    fresh = await InMemorySessionService().get_session(**key)
+    print(current.state["version"], other is None, fresh is None)
+    await service.delete_session(**key)
+    assert await service.get_session(**key) is None
+
+asyncio.run(main())
+```
+
+使用独立虚拟环境。安装需要联网，程序只操作进程内数据，结束前删除测试会话。本站在 Python 3.12.13 下运行了下面的版本。
+
+```bash
+python -m pip install google-adk==2.16.1
+python session.py
+```
+
+实际输出为 `3 True True`。第一个值来自原始会话。第二个值说明切换到 Lin 后没有查到 Mei 的会话。第三个值说明即使键完全相同，新创建的内存服务也没有之前的记录。这个结果验证了查找范围，业务系统仍需验证请求者的身份及权限。
+
+### 把查找实验延伸到人工确认
+
+按[工具确认指南](https://adk.dev/tools-custom/confirmation/)，工具可以等待简单确认或收集结构化答复。接入时先核对语言与会话服务支持情况。假定等待期间报销单从第 3 版改成第 4 版，恢复时要重新读取业务版本，再判断原决定能否使用。
+
+用两个服务副本轮流接受请求。第一个发起确认，第二个处理答复。记录请求关联、等待状态和实际执行次数。若第二个副本只看得到对话文字，检查跨实例存储和事件提交方式。可沿 [ADK 事件循环](https://adk.dev/runtime/event-loop/)核对时序，再看[云端发布演练](google-cloud-agent-runtime.md)。这部分需要实际应用配合，上面的本地脚本仅验证会话层。

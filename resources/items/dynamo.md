@@ -24,6 +24,7 @@ links:
 maintainer: NVIDIA 与 Dynamo 社区
 form: 开源分布式模型推理服务框架
 license: Apache-2.0
+updatedAt: '2026-12-14'
 reviewedAt: '2026-12-03'
 capabilities:
   - id: prefill-decode-separation
@@ -56,3 +57,27 @@ Frontend 接收并规范化模型请求，Router 选择工作进程，后端推�
 适合需要集中管理多个模型执行进程、利用重复上下文，或分别扩展 Prefill 与 Decode 的模型服务平台。上层 Agent 通过模型 API 获取推理结果，工具执行、记忆和任务编排则使用 Agent 侧组件。
 
 官方提供按推理后端组织的容器、安装包和部署示例。可以先启动 Frontend 与一个后端 Worker 验证请求，再扩展为多节点或 Kubernetes 部署。选择配置时，应结合模型、硬件和后端支持矩阵确认缓存、并行与传输功能。[快速开始](https://github.com/ai-dynamo/dynamo#quick-start)、[兼容范围](https://docs.nvidia.com/dynamo/latest/reference/compatibility)
+
+### 为什么有完整缓存的副本也会落选
+
+假设有三个推理工作进程。客户的报告前缀刚刚在甲上算过，但甲还在为多条长回复生成内容。乙只保留了前一部分，丙刚刚启动。要为下一条问题挑选工作进程，先把两类成本列在一起。
+
+| 候选 | 还能复用多少 | 到达时的负载 |
+| --- | --- | --- |
+| 甲 | 大部分前缀 | 已有多条长回复在生成 |
+| 乙 | 报告开头 | 尚有余量 |
+| 丙 | 暂无记录 | 空闲 |
+
+根据 [Dynamo 的 KV 感知路由](https://docs.nvidia.com/dynamo/latest/knowledge-base/concepts/system-architecture/kv-aware-routing)，可复用部分能降低预估的输入处理成本，工作进程的活跃负载也参与选择。仅凭表中这些描述不能断言哪一个一定获选。若只按命中率排序，可能把排队时间最长的甲当成最佳选择。
+
+### 设计一次能解释原因的回放
+
+1. 固定模型、引擎、实例类型、推理参数和请求到达间隔。先准备一批共享长报告的短问答，再准备一批互不相关的短问题。
+2. 比较仅考虑负载和同时考虑 KV 复用的路由策略。两轮用可比的初始缓存状态，记录每个工作进程收到的请求、复用量、排队和实际生成时间。
+3. 在报告组加入几条长输出任务。观察后续短问题是否集中到少数工作进程，分别计算首个 Token 的中位数与高分位延迟，保留最慢请求的路由记录。
+
+如果两种策略看起来完全一样，检查工作进程是否能发布 KV 创建和释放事件、索引是否更新，以及后端未提供事件时配置了何种估算方式。没有可复用输入的对照组可帮助判断差异究竟来自前缀还是负载分布。
+
+### 把路由层标在系统图上
+
+[LiteLLM](litellm.md) 的逻辑模型可以映射到多个服务端点。选中一个自建集群后，集群内部还可以根据当前计算和缓存状态分配请求。若使用 [vLLM](vllm.md) 或 [SGLang](sglang.md) 的分离部署，回放还要分别记录 Prefill 队列、KV 传输和 Decode 等待。对照 [Dynamo 架构](https://docs.nvidia.com/dynamo/latest/knowledge-base/overview)核查实际后端，这里没有假定固定的集群规模或收益。
