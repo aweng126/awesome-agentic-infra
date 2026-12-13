@@ -24,7 +24,16 @@ export function initCodeSamples(root: HTMLElement) {
     });
     const bar = document.createElement('div');
     bar.className = 'code-tools';
-    bar.append(label, button);
+    const wrap = document.createElement('button');
+    wrap.type = 'button';
+    wrap.textContent = '自动换行';
+    wrap.setAttribute('aria-pressed', 'false');
+    wrap.addEventListener('click', () => {
+      const wrapped = pre.toggleAttribute('data-wrap');
+      wrap.setAttribute('aria-pressed', String(wrapped));
+      wrap.textContent = wrapped ? '取消换行' : '自动换行';
+    });
+    bar.append(label, wrap, button);
     pre.before(bar);
     pre.tabIndex = 0;
     pre.setAttribute('aria-label', lang + ' 示例');

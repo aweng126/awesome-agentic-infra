@@ -4,6 +4,9 @@
 
 ## 2026-12-14
 
+- 跟随 [Agent Harness](notes/agent-harness.md) 修复日期计算，运行 [LangGraph 双进程实验](resources/items/langgraph.md)，在[长任务恢复](notes/durable-execution.md)中切换故障位置和恢复策略。补充 [ReAct 实验对照](resources/items/react-paper.md)与[交接案例](resources/items/long-running-harnesses.md)。
+- [沙箱主题](resources/sandbox-and-execution.md)增加架构分工与状态验证。六个沙箱服务补齐隔离与生命周期依据，四个编码执行系统增加接入示例。正文支持复制代码和放大图示。
+
 - 从[技术主题总览](README.md#topics)进入八个技术方向，在[知识导览](notes/README.md)按阅读路径查阅专题。首页增加交互地图和搜索，近期动态移到首屏附近。
 - 新增 [Agent Harness](notes/agent-harness.md)、[长任务恢复](notes/durable-execution.md)、[工具与协议](notes/tools-protocols.md)、[安全与治理](notes/security-governance.md)、[推理与模型服务](notes/inference-serving.md)五篇专题。
 - 新增 [ReAct](resources/items/react-paper.md)、[SGLang](resources/items/sglang-paper.md) 两篇论文导读和 [Anthropic 长任务工程案例](resources/items/long-running-harnesses.md)。[Qwen Code](resources/items/qwen-code.md) 增加 SDK 与内置 CLI 对照表。

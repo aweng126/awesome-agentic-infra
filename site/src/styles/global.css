@@ -199,7 +199,14 @@
 
 /* Reading pages share the sticky header's scroll padding. */
 main[data-reading-page] :is(h2, h3, #page-toc, #exercise)[id],
-main.topic-shell .topic-intro :is(h2, h3)[id] { scroll-margin-top: 6px; }
+main.topic-shell [id] { scroll-margin-top: 6px; }
+/* Two rapid fragment jumps otherwise leave Chromium at the first heading. */
+html:has(main[data-reading-page], main.topic-shell) { scroll-behavior: auto; }
+@media (max-width:900px) {
+  html:has(main[data-reading-page], main.topic-shell) { scroll-padding-top: 134px; }
+}
+.code-tools span { margin-right:auto }
+.prose pre[data-wrap] code { white-space:pre-wrap; overflow-wrap:anywhere; }
 main[data-reading-page] .prose, main.topic-shell .topic-intro .prose { font-size: 16px; line-height: 1.95; }
 .prose :is(h2,h3):target { color:var(--accent) }
 .prose table, .prose blockquote { font-size: 14px; }

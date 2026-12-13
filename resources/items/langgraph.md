@@ -76,7 +76,7 @@ LangGraph 可用于带审批环节的业务流程、多轮工具调用，以及�
 
 一份 v3 报告等人确认。第一次执行必须停在审批处，进程随后正常退出。第二次启动只能依靠本地数据库和相同的线程标识恢复。这样可以同时验证两件事，检查点究竟存在哪里，以及恢复时节点里的哪一段代码会重新运行。
 
-以下示例已在 Python 3.12.13、LangGraph 1.3.3 和 SQLite 检查点扩展 3.2.0 上用独立进程验证。安装依赖需要联网，运行示例无需模型或 API Key。用新的空目录和独立虚拟环境，从该目录运行全部命令。不要复用包含真实审批记录的数据库。
+以下示例使用 [SqliteSaver](https://reference.langchain.com/python/langgraph.checkpoint.sqlite/SqliteSaver)，已在 Python 3.12.13、LangGraph 1.3.3 和 SQLite 检查点扩展 3.2.0 上用独立进程验证。安装依赖需要联网，运行示例无需模型或 API Key。用新的空目录和独立虚拟环境，从该目录运行全部命令。不要复用包含真实审批记录的数据库。
 
 ```sh
 python3 -m venv .venv

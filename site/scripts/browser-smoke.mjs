@@ -296,7 +296,25 @@ try {
   assert.match(await evaluate('document.querySelector("[data-count]").textContent'), /1 张工单/);
   await evaluate('document.querySelector(".exercise-link").click()');
   await waitFor(() => evaluate('document.querySelector("#exercise").getBoundingClientRect().top < innerHeight'), 'exercise anchor');
-  report.push('lost receipt and idempotent recovery');
+  await navigate('resources/langgraph/');
+  await noOverflow('executable checkpoint sample');
+  assert.ok(await evaluate('document.querySelectorAll(".code-tools button").length >= 3'));
+  await evaluate(`(() => {
+    Object.defineProperty(navigator, 'clipboard', { configurable: true, value: {writeText: async text=>window.testCopy=text} });
+    const pre = document.querySelector('code.language-python').closest('pre');
+    const controls = pre.previousElementSibling.querySelectorAll('button');
+    controls[0].click();
+    controls[1].click();
+  })()`);
+  assert.ok(await evaluate('document.querySelector("pre[data-wrap]")?.scrollWidth <= document.querySelector("pre[data-wrap]")?.clientWidth'));
+  assert.ok(await evaluate('window.testCopy === document.querySelector("code.language-python").textContent'));
+  await navigate('topics/sandbox-and-execution/');
+  await noOverflow('sandbox field guide');
+  await evaluate('document.querySelector(".intro-paths a").click()');
+  await waitFor(() => evaluate('document.querySelector(".topic-intro h3:target") !== null'), 'intro section anchor');
+  await evaluate(`document.querySelector('.topic-paths a[href="#reference-materials"]').click()`);
+  await waitFor(() => evaluate('(() => { const top = document.querySelector("#reference-materials").getBoundingClientRect().top; return top >= document.querySelector(".site-header").getBoundingClientRect().bottom && top < innerHeight; })()'), 'jump past the introduction');
+  report.push('lost receipt, checkpoint sample copy and topic shortcuts');
   await viewport(375, 720);
   await navigate('notes/agentic-infra-reference-architecture/');
   await noOverflow('reference architecture');

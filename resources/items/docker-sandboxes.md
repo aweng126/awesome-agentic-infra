@@ -27,6 +27,7 @@ status:
   label: 云端 API 与 SDK 支持订阅接入
   source: https://docs.docker.com/ai/sandboxes-api/
   checked: '2026-12-03'
+updatedAt: '2026-12-14'
 reviewedAt: '2026-12-03'
 capabilities:
   - id: execution-isolation
@@ -34,6 +35,12 @@ capabilities:
     source: https://docs.docker.com/ai/sandboxes/architecture/
   - id: egress-policy
     scope: 本地架构提供出站策略检查，用于限制获准的外部访问；云端与本地配置分别核对。
+    source: https://docs.docker.com/ai/sandboxes/architecture/
+  - id: environment-lifecycle
+    scope: 本地沙箱可以停止和重启，显式移除时删除虚拟机及其内部内容。云端需另查期限。
+    source: https://docs.docker.com/ai/sandboxes/architecture/
+  - id: filesystem-persistence
+    scope: 本地沙箱内部文件可跨停止和重启保留，直接挂载的工作区文件位于宿主机。
     source: https://docs.docker.com/ai/sandboxes/architecture/
 ---
 
@@ -59,3 +66,9 @@ Docker Sandboxes 为 AI 编码 Agent 提供专用执行环境，让 Agent 在其
 本地模式适合编码 Agent 修改项目、运行测试或构建容器；安装 `sbx`、登录 Docker 并配置 Agent 的认证方式后即可创建环境。CLI 可独立安装，使用它不要求预先安装 Docker Desktop 或 Docker Engine；运行本地沙箱需满足操作系统和虚拟化要求。[安装指南](https://docs.docker.com/ai/sandboxes/install/)
 
 需要远程执行任务时，可开通 Docker Agentic Platform 的云端访问，再通过 `sbx --cloud`、REST API 或 TypeScript SDK 接入。云端计算单独计费，接口、权限与本地能力分别维护。[云端入门](https://docs.docker.com/ai/sandboxes/cloud/) · [API 与 SDK](https://docs.docker.com/ai/sandboxes-api/)
+
+## 区分工作区和沙箱内部文件
+
+[本地架构](https://docs.docker.com/ai/sandboxes/architecture/)明确区分宿主直接挂载的工作区和虚拟机内部存储。用一次性仓库做实验，分别在挂载目录和实例内部临时目录写入不同标记。停止再启动，验证标记、已安装的包和内部镜像。导出需要的产物并核对副本后，只清理这次实验的实例，再检查宿主目录保留了哪些内容。
+
+这项测试能解释两个常见现象。重启后依赖仍在，不能证明旧进程仍在运行。删除本地沙箱后宿主目录还有差异，也不能推断云端环境能直接读写同一个目录。切换到云端前按[本地与云端对照](https://docs.docker.com/ai/sandboxes/cloud/local-vs-cloud/)重新确认源代码传入、结果取回和过期策略。
