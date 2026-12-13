@@ -5,49 +5,58 @@ const { topics } = Astro.props;
 const to = (slug: string) => sitePath(`topics/${slug}/`);
 const filter = (slug: string) => sitePath(`resources/?topic=${slug}`);
 const initial = topics.find(topic => topic.slug === 'runtime-and-orchestration')!;
+const nodes = ['运行时','记忆','沙箱','工具','部署','观测','治理','推理'];
+const order = ['runtime','memory','sandbox','tools','deployment','observability','security','inference'];
+const layers = [0,1,2];
 ---
-<figure class="infra-map" aria-labelledby="infra-map-title" aria-describedby="infra-map-desc" data-infrastructure-map>
-  <figcaption id="infra-map-title"><span class="live-dot" aria-hidden="true"></span>Agentic Infra 与模型基础设施的关系</figcaption>
-  <p class="sr-only" id="infra-map-desc">Agentic Infra 调用 LLM Serving Infra 并接收推理结果。LLM Training Infra 向 Serving 发布模型产物，这条箭头表示模型交付关系。部署、观测与安全是跨领域能力。图中链接可进入对应主题导读，也可通过主题速览了解资料数量与职责。</p>
-  <div class="map-domains">
-    <section class="map-domain agentic-domain" aria-labelledby="agentic-domain-title">
-      <div class="domain-heading"><h2 id="agentic-domain-title">Agentic Infra</h2><span class="focus-label">本站重点</span></div>
-      <p class="domain-description">让 Agent 持续、可靠地完成任务</p>
-      <a class="runtime-node" href={to('runtime-and-orchestration')} data-map-topic="runtime-and-orchestration" data-map-active="true">运行时与编排 <span aria-hidden="true">→</span></a>
-      <div class="agent-capabilities">
-        <a href={to('memory-and-context')} data-map-topic="memory-and-context">记忆与上下文</a>
-        <a href={to('tools-and-protocols')} data-map-topic="tools-and-protocols">工具与协议</a>
-        <a href={to('sandbox-and-execution')} data-map-topic="sandbox-and-execution" aria-label="沙箱与执行环境主题导读">沙箱与执行</a>
-      </div>
-    </section>
-
-    <div class="model-exchange" aria-hidden="true">
-      <span><b>↓</b> 模型请求</span><span><b>↑</b> 推理结果</span>
-    </div>
-
-    <a class="map-domain serving-domain" href={to('inference-and-model-serving')} data-map-topic="inference-and-model-serving">
-      <div class="domain-heading"><h2>LLM Serving Infra</h2><span class="domain-link-arrow" aria-hidden="true">→</span></div>
-      <div class="serving-details"><p class="domain-description">推理 · 批处理 · KV cache</p><p class="domain-detail">自建服务 / 托管 API</p></div>
-    </a>
-
-    <p class="model-release" aria-hidden="true"><b>↑</b> 模型产物发布</p>
-
-    <section class="map-domain training-domain" aria-labelledby="training-domain-title">
-      <h2 id="training-domain-title">LLM Training Infra</h2>
-      <p class="domain-description">数据 · 分布式训练 · 微调 <span>（背景领域）</span></p>
-    </section>
-  </div>
-  <div class="shared-capabilities">
-    <p><strong>跨领域能力</strong><span>本站聚焦 Agent 场景</span></p>
-    <div>
-      <a href={to('deployment-and-scheduling')} data-map-topic="deployment-and-scheduling">部署与调度</a>
-      <a href={to('observability-and-evaluation')} data-map-topic="observability-and-evaluation">观测与评估</a>
-      <a href={to('security-and-governance')} data-map-topic="security-and-governance">安全与治理</a>
-    </div>
+<figure class="infra-map" aria-labelledby="infra-map-title" data-infrastructure-map>
+  <figcaption id="infra-map-title"><span>FIG. 01 &nbsp; / &nbsp; AGENT STACK</span><span>基础设施地图</span></figcaption>
+  <div class="diagram">
+    <svg viewBox="0 0 560 300" aria-hidden="true" class="plate">
+      <defs>
+        <pattern id="lattice" width="48" height="24" patternUnits="userSpaceOnUse"><path d="M0 12 24 0 48 12 24 24Z" stroke="#8ddfc4" stroke-opacity=".12" fill="none" stroke-width=".7"/></pattern>
+        <linearGradient id="glass" x2="0.8" y2="1"><stop stop-color="#61a98c"/><stop offset="1" stop-color="#164338"/></linearGradient>
+        <linearGradient id="core" x2=".8" y2="1"><stop stop-color="#f0ffc7"/><stop offset="1" stop-color="#a3df73"/></linearGradient>
+        <radialGradient id="bloom"><stop stop-color="#9df796" stop-opacity=".38"/><stop offset="1" stop-color="#5fdea8" stop-opacity="0"/></radialGradient>
+      </defs>
+      <path fill="url(#lattice)" d="M0 0H560V300H0Z"/>
+      <ellipse cx="280" cy="155" rx="186" ry="146" fill="url(#bloom)"/>
+      {nodes.map((_,i)=>{
+        const x=i<4?105:455, y=43+(i%4)*71, dx=i<4?1:-1;
+        return <g fill="none" stroke="#8ac9a9" stroke-width="1">
+          <path d={`M${x} ${y}h${dx*32}l${dx*55} ${i%4<2?27:-27}h${dx*46}`}/>
+          <circle cx={x+32*dx} cy={y} r="2.6" fill="#bdec95"/>
+        </g>
+      })}
+      <g transform="translate(280 0)" stroke-linejoin="round">
+        {layers.map(i=><g transform={`translate(0 ${207-i*63})`}>
+          <path d="M-114 0v14L0 72l114-58V0" fill="#0f332e" stroke="#88caaa"/>
+          <path d="M-114 0v14L0 72V58" fill="#2f6951" stroke="#9ed1a4"/>
+          <path d="M-114 0 0-58 114 0 0 58Z" fill={i===2?'url(#core)':'url(#glass)'} stroke="#d0f7b0" stroke-width="1.4"/>
+          <path d="M-97 0 0-49 97 0 0 49Z" fill="none" stroke={i===2?'#7faa62':'#8ec89c'}/>
+          {Array.from({length:12},(_,j)=><path d={`M${-104+j*7} ${10+j*3.55}v5`} stroke="#bce999" stroke-width="2"/>)}
+          {[0,1,2].map(j=><circle r="2" cx={95-j*8} cy={17+j*4} fill="#c5f992"/>)}
+          {i<2 && <g stroke="#c5f992" stroke-dasharray="3 4" fill="none">
+            {[-78,78].map(x=><path d={`M${x} 7v-43`}/>)}
+            <path d="M-54 21 0 48 54 21M0 48V7"/>
+          </g>}
+        </g>)}
+        <g transform="translate(0 81) scale(1 .58)" stroke="#1a483b" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" fill="none">
+          <path d="M-38 -14 0 -34 38 -14 0 6ZM-38 2 0 22 38 2M-38 18 0 38 38 18"/>
+        </g>
+      </g>
+    </svg>
+    {order.map((icon,i)=>{
+      const topic=topics.find(t=>t.icon===icon)!;
+      return <a style={`top:${(43+i%4*71)/3}%;${i<4?'left':'right'}:4%`} href={to(topic.slug)}
+        aria-label={topic.zhTitle} data-map-topic={topic.slug} data-map-active={i===0?'true':undefined}>
+        {nodes[i]}<span> ↗</span>
+      </a>
+    })}
   </div>
   <div class="map-preview">
     <div class="map-preview-heading">
-      <label for="map-topic-preview">主题速览</label>
+      <label class="sr-only" for="map-topic-preview">主题速览</label>
       <select id="map-topic-preview" data-map-select disabled>
         {topics.map(topic => <option value={topic.slug} selected={topic.slug === initial.slug}
           data-title={topic.zhTitle} data-count={topic.entries.length} data-scope={topicScopeLabels[topic.scope]}
@@ -70,51 +79,21 @@ const initial = topics.find(topic => topic.slug === 'runtime-and-orchestration')
 </script>
 
 <style>
-  .infra-map{min-width:0;border:1px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:var(--shadow);overflow:hidden}
-  figcaption{display:flex;align-items:center;gap:9px;padding:14px 20px;border-bottom:1px solid var(--line);font-size:14px;line-height:1.6;font-weight:550}
-  .map-domains{padding:16px 22px;background-image:radial-gradient(var(--line) .7px,transparent .7px);background-size:18px 18px}
-  .map-domain{display:block;position:relative;padding:12px 16px;border:1px solid var(--line);border-radius:9px;background:var(--surface)}
-  .domain-heading{display:flex;align-items:center;justify-content:space-between;gap:10px}
-  .map-domain h2{font:550 15px/1.5 var(--font-mono);letter-spacing:-.35px}
-  .domain-description{font-size:12px;line-height:1.7;color:var(--muted);margin-top:3px}
-  .agentic-domain{border-color:var(--accent);background:var(--accent-soft);padding-bottom:14px}
-  .agentic-domain h2{color:var(--accent);font-size:17px}
-  .focus-label{font-size:10px;white-space:nowrap;color:var(--accent);border:1px solid var(--accent);border-radius:4px;padding:1px 6px}
-  .runtime-node{display:flex;align-items:center;justify-content:center;gap:14px;background:#225c48;color:#f0f5e5;border-radius:5px;padding:8px 10px;font-size:13px;font-weight:550;margin-top:9px}
-  .runtime-node:hover{background:#194936}
-  .agent-capabilities{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;position:relative;padding-top:15px}
-  .agent-capabilities::before{content:'';position:absolute;top:7px;left:calc((100% - 14px)/6);right:calc((100% - 14px)/6);border-top:1px solid var(--accent);opacity:.4}
-  .agent-capabilities::after{content:'';position:absolute;top:0;left:50%;height:7px;border-left:1px solid var(--accent);opacity:.4}
-  .agent-capabilities a{position:relative;display:grid;align-items:center;padding:7px 3px;border:1px solid var(--line);border-radius:5px;background:var(--surface);text-align:center;font-size:11px;line-height:1.6}
-  .agent-capabilities a::before{content:'';position:absolute;bottom:100%;left:50%;height:9px;border-left:1px solid var(--accent);opacity:.4}
-  .agent-capabilities a:hover,.shared-capabilities a:hover{border-color:var(--accent);color:var(--accent)}
-  .model-exchange{display:flex;justify-content:center;gap:36px;padding:3px 0;color:var(--accent)}
-  .model-exchange span,.model-release{display:flex;align-items:center;justify-content:center;gap:9px;font-size:11px;line-height:1.5}
-  .model-exchange b,.model-release b{font-size:25px;line-height:1.35;font-weight:400}
-  .serving-domain{border-color:var(--muted)}
-  .serving-domain:hover{border-color:var(--accent);background:var(--surface-alt)}
-  .domain-link-arrow{color:var(--muted);font-size:15px}
-  .serving-details{display:flex;align-items:baseline;justify-content:space-between;gap:0 12px;flex-wrap:wrap}
-  .domain-detail{font-size:11px;color:var(--muted);margin-top:2px}
-  .model-release{color:var(--muted);padding:2px 0}
-  .training-domain{width:88%;margin-inline:auto;background:var(--surface-alt)}
-  .training-domain h2{font-size:14px}
-  .training-domain .domain-description{font-size:11px}
-  .shared-capabilities{padding:10px 20px 13px;border-top:1px solid var(--line)}
-  .shared-capabilities>p{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 10px;font-size:10px;color:var(--muted);margin-bottom:9px}
-  .shared-capabilities strong{font-weight:550;color:var(--text)}
-  .shared-capabilities>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
-  .shared-capabilities a{display:block;padding:6px 3px;border:1px solid var(--line);border-radius:5px;font-size:11px;text-align:center;white-space:nowrap;background:var(--surface-alt)}
-  [data-map-topic][data-map-active="true"] { outline: 2px solid var(--accent); outline-offset: 2px; }
-  [data-map-topic]:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-  .map-preview { padding: 12px 20px 15px; border-top: 1px solid var(--line); background: var(--surface-alt); }
-  .map-preview-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-  .map-preview-heading label { font-size: 12px; font-weight: 600; white-space: nowrap; }
-  .map-preview-heading select { max-width: 70%; min-width: 0; min-height: 36px; padding: 6px 9px; border-radius: 5px; border: 1px solid var(--line); background: var(--surface); color: var(--text); font: inherit; font-size: 11px; }
-  .map-preview-status { color: var(--accent); font-size: 11px; font-weight: 600; line-height: 1.7; margin-top: 9px; }
-  .map-preview-description { color: var(--muted); font-size: 11px; line-height: 1.7; margin-top: 5px; }
-  .map-preview-links { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 9px; color: var(--accent); font-size: 11px; }
-  .map-preview-links a:hover { text-decoration: underline; text-underline-offset: 3px; }
-  @media(max-width:760px){.infra-map{max-width:520px;width:100%;margin-inline:auto}}
-  @media(max-width:380px){figcaption{padding:14px 15px;font-size:13px}.map-domains{padding:15px 12px}.map-domain{padding:11px 10px}.agent-capabilities{gap:5px}.agent-capabilities::before{left:calc((100% - 10px)/6);right:calc((100% - 10px)/6)}.shared-capabilities,.map-preview{padding:12px}}
+  .infra-map{background:radial-gradient(ellipse at 45% 5%,#204c40,#102e29 84%);border-radius:20px;overflow:hidden;color:#f5fbea;min-width:0;box-shadow:0 18px 40px -22px #0b412a66}
+  figcaption{padding:20px 24px 0;display:flex;justify-content:space-between;align-items:center;font:11px var(--font-mono);letter-spacing:1.3px;color:#c8e4ce}
+  .diagram{position:relative;margin:5px 0 0}
+  .plate{width:100%;display:block}
+  .diagram a{position:absolute;transform:translateY(-50%);font-size:clamp(12px,1vw,14px);text-align:center;min-width:15%;padding:6px 8px;border-radius:7px;border:1px solid #568474;color:#deefe7;background:#1a3d34;transition:background .18s}
+  .diagram a span{font:12px var(--font-mono)}
+  .diagram a[data-map-active]{color:#173629;background:#d2f59b;border-color:#d2f59b}
+  .infra-map :focus-visible{outline-color:#dbf6ae}
+  .map-preview{padding:15px 22px 18px;border-top:1px solid #ffffff21;display:grid;gap:7px;grid-template-columns:1fr auto;align-items:center}
+  .map-preview-heading{grid-column:2;grid-row:1}
+  select{color:#ddeddf;background:#1c4136;border:1px solid #547c6f;padding:5px 7px;border-radius:6px;font-size:12px;max-width:142px}
+  .map-preview-status{font-size:13px;font-weight:550;color:#dafbb1;grid-area:1/1}
+  .map-preview-description{color:#c7d8d3;font-size:13px;grid-column:1/-1}
+  .map-preview-links{display:flex;gap:22px;grid-column:1/-1;font-size:12px}
+  .map-preview-links a:hover{text-decoration:underline}
+  @media(max-width:1020px){.diagram a span{display:none}.map-preview{padding:12px 16px}.map-preview-status{font-size:12px}.diagram a{padding:4px 6px}}
+  @media(max-width:480px){.map-preview{display:flex;flex-wrap:wrap;gap:8px 12px}.map-preview-status{flex-basis:100%}.map-preview-links{order:-1}.map-preview-description{font-size:12px}.diagram a{padding:3px 6px}figcaption{font-size:10px;padding:15px 16px 0}}
 </style>

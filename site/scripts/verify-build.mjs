@@ -212,9 +212,10 @@ for (const guide of featuredGuides) {
   const guideFile = path.join(root, guide.getAttribute('href').slice(base.length), 'index.html');
   assert.equal(guide.querySelector('h3')?.textContent, documents.get(guideFile)?.querySelector('h1')?.textContent, 'Homepage guide titles match their source articles');
 }
-assert.equal(home.querySelector('.hero-buttons .primary')?.getAttribute('href'), `${base}notes/`, 'Primary homepage entry opens all resource guides');
+assert.ok(home.querySelector('.finder[data-search-open]'), 'Search is available on the cover');
 const homeSections = [...home.querySelectorAll('section')];
-assert.ok(homeSections.indexOf(home.getElementById('guides')) < homeSections.indexOf(home.getElementById('topics')), 'Resource guides precede topic browsing');
+assert.ok(homeSections.indexOf(home.querySelector('.briefing')) < homeSections.indexOf(home.getElementById('topics')), 'News precedes topic browsing');
+assert.equal(home.querySelectorAll('.scenarios a').length,3,'Each architecture scenario has an entry');
 assert.ok(home.getElementById('scope'), 'Homepage keeps the existing scope anchor');
 assert.ok(home.querySelector(`#related-infrastructure a[href="${servingPath}"]`), 'Homepage retains a Serving entry under related infrastructure');
 

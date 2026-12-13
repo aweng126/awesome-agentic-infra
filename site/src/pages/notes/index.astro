@@ -1,9 +1,14 @@
 ---
+import Scenarios from '../../components/Scenarios.astro';
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import { getNotes, resourceGuideLabel, sitePath } from '../../lib/content';
 
 const notes = await getNotes();
-const guides = [...notes].sort((left, right) => Number(right.slug === 'agentic-infra-overview') - Number(left.slug === 'agentic-infra-overview'));
+const overview=['agentic-infra-overview','agentic-infra-reference-architecture'];
+const paths=[
+  {name:'01 / 建立全局认识', guides:overview.map(id=>notes.find(n=>n.slug===id)!)},
+  {name:'02 / 深入技术专题', guides:notes.filter(n=>!overview.includes(n.slug))},
+];
 ---
 
 <SiteLayout title="知识导览" description="了解 Agentic Infra 的分类范围，浏览开发框架、执行系统、运行平台与 Agent 产品总览。" active="guides">
@@ -11,34 +16,39 @@ const guides = [...notes].sort((left, right) => Number(right.slug === 'agentic-i
     <header class="guides-header">
       <p class="eyebrow">RESOURCE GUIDES</p>
       <h1>知识导览<span class="accent-dot">。</span></h1>
-      <p>了解主题范围和方案分类，找到适合继续查阅的项目与官方资料。</p>
+      <p>先认识组件分工，再选一个技术方向深入阅读。也可以直接从具体的应用场景开始。</p>
     </header>
-    <section aria-label="领域导览与方案总览">
+    {paths.map(({name,guides})=><section aria-label={name}>
+      <p class="path">{name}</p>
       <ul class="guide-list">
         {guides.map((guide) => <li>
-          <p class="guide-role">{resourceGuideLabel(guide.slug)}</p>
+          <p class="guide-role">{resourceGuideLabel(guide.slug)} · 约 {guide.readingMinutes} 分钟</p>
           <h2><a href={sitePath(`notes/${guide.slug}/`)}>{guide.title}<span aria-hidden="true">→</span></a></h2>
           <p class="guide-description">{guide.description}</p>
         </li>)}
       </ul>
-    </section>
+    </section>)}
+    <p class="path">03 / 把组件用在实际场景中</p>
+    <Scenarios/>
     <a class="guides-return" href={sitePath('resources/')}>搜索与筛选全部资源 <span aria-hidden="true">→</span></a>
   </main>
 </SiteLayout>
 
 <style>
-  .notes-page { max-width: 900px; margin: 0 auto; padding: 64px 36px 80px; }
+  .notes-page { max-width: 1100px; margin: 0 auto; padding: 64px 36px 80px; }
   .guides-header { margin-bottom: 36px; }
   .guides-header .eyebrow { margin-bottom: 16px; }
   h1 { font-size: clamp(30px, 4vw, 42px); letter-spacing: -.045em; line-height: 1.4; }
   .guides-header > p:last-child { margin-top: 18px; color: var(--muted); font-size: 14px; line-height: 1.9; }
-  .guide-list { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
+  .path{margin:38px 0 16px;font-size:16px;font-weight:600;color:var(--accent)}
+  .guide-list { display:grid;grid-template-columns:1fr 1fr;gap:0 32px;list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
   .guide-list li { padding: 26px 0; border-bottom: 1px solid var(--line); }
   .guide-role { margin-bottom: 9px; color: var(--muted); font-size: 11px; }
-  .guide-list h2 { font-size: 20px; font-weight: 550; line-height: 1.65; }
+  .guide-list h2 { font-size: 18px; font-weight: 550; line-height: 1.65; }
   .guide-list h2 a { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; }
   .guide-list h2 a:hover { color: var(--accent); }
   .guide-description { margin-top: 10px; color: var(--muted); font-size: 13px; line-height: 1.9; }
   .guides-return { display: inline-flex; align-items: center; gap: 12px; margin-top: 28px; color: var(--accent); font-size: 12px; }
+  @media(max-width:760px){.guide-list{grid-template-columns:1fr}}
   @media (max-width: 600px) { .notes-page { padding: 40px 20px 60px; } .guide-list h2 { font-size: 18px; } }
 </style>

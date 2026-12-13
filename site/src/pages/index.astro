@@ -1,8 +1,9 @@
 ---
+import Scenarios from '../components/Scenarios.astro';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import Icon from '../components/Icon.astro';
 import InfrastructureMap from '../components/InfrastructureMap.astro';
-import { getTopics, getResources, getNotes, getChangelog, getIndustry, groupTopics, resourceGuideLabel, sitePath, topicScopeLabels } from '../lib/content';
+import { getTopics, getResources, getNotes, getChangelog, getIndustry, groupTopics, resourceGuideLabel, sitePath } from '../lib/content';
 const topics = await getTopics();
 const resources = await getResources();
 const updates = await getChangelog();
@@ -14,227 +15,150 @@ const primaryTopics = topicGroups.find((group) => group.id === 'primary')?.topic
 const relatedTopics = topicGroups.find((group) => group.id === 'related')?.topics ?? [];
 const notes = await getNotes();
 const featuredGuides = [
-  { slug: 'agentic-infra-overview', icon: 'stack', description: '了解 Agentic、Serving 与 Training 的职责，以及各个基础设施主题之间的关系。' },
-  { slug: 'agent-runtime-landscape', icon: 'runtime', description: '浏览开发框架、Coding Agent 执行系统、运行平台与通用 Agent 产品，了解代表方案的定位和接入入口。' },
+  { slug: 'agentic-infra-overview', description: '了解 Agentic、Serving 与 Training 的职责，以及各个基础设施主题之间的关系。' },
+  { slug: 'agent-runtime-landscape', description: '浏览开发框架、Coding Agent 执行系统、运行平台与通用 Agent 产品，了解代表方案的定位和接入入口。' },
 ].map((featured) => {
   const note = notes.find((note) => note.slug === featured.slug);
   if (!note) throw new Error(`Missing homepage resource guide: ${featured.slug}`);
   return { ...note, ...featured };
 });
 const additionalGuides = notes.filter((note) => !featuredGuides.some((featured) => featured.slug === note.slug));
-const topicIcons: Record<string, string> = {
-  'runtime-and-orchestration': 'runtime',
-  'sandbox-and-execution': 'sandbox',
-  'memory-and-context': 'memory',
-  'tools-and-protocols': 'tools',
-  'inference-and-model-serving': 'inference',
-  'deployment-and-scheduling': 'deployment',
-  'observability-and-evaluation': 'observability',
-  'security-and-governance': 'security',
-};
 ---
 <SiteLayout title="理解 Agent 背后的基础设施" active="home">
-  <main id="main-content" tabindex="-1">
-    <div class="hero container">
-      <section class="hero-copy" aria-labelledby="hero-title">
-        <p class="eyebrow"><span class="live-dot"></span> A FIELD GUIDE TO AGENTIC INFRASTRUCTURE</p>
-        <h1 id="hero-title">理解 Agent 背后的<br/><span>基础设施。</span></h1>
-        <p class="hero-description">从领域划分与方案全景，认识 Agent 基础设施。<br/>按主题发现项目、云平台与参考资料，<br class="desktop-break"/>通过中文介绍了解定位、能力与接入方式。</p>
-        <div class="hero-buttons">
-          <a class="button primary" href={sitePath('notes/')}>浏览知识导览 <Icon name="book" size={18}/></a>
-          <a class="button outline" href={sitePath('resources/')}>探索资源库 <Icon name="arrow" size={18}/></a>
+  <main id="main-content" tabindex="-1" class="container front">
+    <div class="cover" id="scope">
+      <div class="intro">
+        <p class="eyebrow"><span></span> AGENTIC INFRA &nbsp; / &nbsp; FIELD GUIDE</p>
+        <h1>理解 Agent 背后的<br/><em>基础设施。</em></h1>
+        <p class="deck">从运行时、沙箱到模型服务，读懂组件如何协作。<br/>查找开源项目与云平台，对照一手资料做技术选型。</p>
+        <button class="finder" data-search-open data-query="" type="button"><Icon name="search"/>搜索项目、技术主题与文章…<kbd>⌘ K</kbd></button>
+        <div class="quick">
+          {['Agent Harness','MCP','沙箱隔离','任务恢复'].map(q=><button type="button" data-search-open data-query={q}>{q}</button>)}
         </div>
-        <p class="hero-small">开源共建 <span>·</span> 中文导读 <span>·</span> 一手来源</p>
-      </section>
-      <section class="home-guides" id="guides" aria-labelledby="guides-title">
-        <div class="section-heading">
-          <div><p class="eyebrow">RESOURCE GUIDES / 知识导览</p><h2 id="guides-title">先了解全貌，再探索具体方案<span class="accent-dot">。</span></h2></div>
-          <a class="inline-link" href={sitePath('notes/')}>查看全部导览 <Icon name="arrow" size={17}/></a>
+        <div class="metrics">
+          <a href={sitePath('topics/')} data-stat="topics"><strong>{primaryTopics.length}</strong> 主要主题</a>
+          <a href={sitePath('resources/')} data-stat="resources"><strong>{resources.length}</strong> 精选资源</a>
+          <a href={sitePath('resources/?type=project')} data-stat="projects"><strong>{projectProfileCount}</strong> 项目与平台</a>
         </div>
-        <p class="guides-description" id="scope">了解领域组成与方案分布，再按七个主题查找资源；模型服务单列为关联基础设施。</p>
-        <div class="guide-grid">
-          {featuredGuides.map((guide) => (
-            <a class="guide-card" href={sitePath(`notes/${guide.slug}/`)}>
-              <div class="guide-card-label"><Icon name={guide.icon} size={18}/><span>{resourceGuideLabel(guide.slug)}</span><Icon name="arrow" size={18}/></div>
-              <h3>{guide.title}</h3>
-              <p>{guide.description}</p>
-            </a>
-          ))}
-        </div>
-        {additionalGuides.length > 0 && (
-          <div class="additional-guides">
-            <h3>专题与架构导览</h3>
-            <ul aria-label="更多专题与架构导览">
-              {additionalGuides.map((guide) => (
-                <li><a href={sitePath(`notes/${guide.slug}/`)}>{guide.title.split('：')[0]} <Icon name="arrow" size={14}/></a></li>
-              ))}
-            </ul>
-          </div>
-        )}
-        <ul class="resource-stats" aria-label="资源收录概况">
-          <li><a href={sitePath('topics/')} data-stat="topics"><strong>{primaryTopics.length}</strong> 个主要主题</a></li>
-          <li><a href={sitePath('resources/')} data-stat="resources"><strong>{resources.length}</strong> 条精选资源</a></li>
-          <li><a class="profile-stat-link" href={sitePath('resources/?type=project')} data-stat="projects"><strong>{projectProfileCount}</strong> 篇项目介绍 <Icon name="arrow" size={13}/></a></li>
-        </ul>
-      </section>
-      <div class="hero-map"><InfrastructureMap topics={topics}/></div>
+      </div>
+      <div class="atlas"><InfrastructureMap topics={topics}/></div>
     </div>
-    <section class="topics-section container" id="topics" aria-labelledby="topics-title">
+    {latestIndustry && <section class="briefing">
       <div class="section-heading">
-        <div><p class="eyebrow">BROWSE BY TOPIC</p><h2 id="topics-title">按主题探索资源<span class="accent-dot">。</span></h2><p class="topics-description">从核心执行能力，到围绕 Agent 任务展开的部署、观测与治理。</p></div>
-        <a class="inline-link" href={sitePath('topics/')}>按主题浏览 <Icon name="arrow" size={17}/></a>
+        <div><p class="eyebrow">INDUSTRY BRIEF &nbsp; / &nbsp; {latestIndustry.date} 收录</p><h2>近期值得关注</h2></div>
+        <a class="inline-link" href={sitePath('industry/')}>全部动态 <Icon name="arrow" size={17}/></a>
       </div>
-      <div class="topic-grid">
-        {primaryTopics.map((topic, i) => (
-          <a class:list={['topic-card', { 'cross-cutting-topic': topic.scope === 'crossCutting' }]} href={sitePath(`topics/${topic.slug}/`)}>
-            <div class="topic-card-top"><span class="topic-icon"><Icon name={topicIcons[topic.slug]} size={23}/></span><span class="topic-number">{String(i+1).padStart(2,'0')}</span></div>
-            <p class="topic-scope">{topicScopeLabels[topic.scope]}</p>
-            <h3>{topic.zhTitle}</h3><p class="topic-english">{topic.title}</p><p class="topic-description">{topic.description}</p>
-            <div class="topic-card-bottom"><span>浏览主题资源 · {topic.entries.length} 条资料</span><Icon name="arrow" size={18}/></div>
-          </a>
-        ))}
+      <div class="industry-preview-list">
+        {latestIndustry.items.slice(0,3).map(item=><a href={sitePath('industry/#'+item.id)}>
+          <div><span>{item.topicLabel}</span><time datetime={item.sourceDate}>{item.sourceDate} 发布</time><Icon name="arrow" size={16}/></div>
+          <h3>{item.title}</h3>
+          <p>{item.summary}</p>
+        </a>)}
       </div>
-      <aside class="related-infrastructure" id="related-infrastructure" aria-labelledby="related-infrastructure-title">
-        <h3 id="related-infrastructure-title">关联基础设施</h3>
-        {relatedTopics.map((topic) => (
-          <a class="related-topic" href={sitePath(`topics/${topic.slug}/`)}>
-            <span class="related-topic-icon"><Icon name={topicIcons[topic.slug]} size={23}/></span>
-            <div class="related-topic-copy"><h4>{topic.zhTitle}<span>LLM Serving</span></h4><p>{topic.description}</p></div>
-            <span class="related-topic-action">查看关联资料 · {topic.entries.length} 条资料 <Icon name="arrow" size={18}/></span>
-          </a>
-        ))}
-      </aside>
-    </section>
-    {latestIndustry && <section class="industry-preview container" aria-labelledby="industry-preview-title">
-      <div class="section-heading">
-        <div><p class="eyebrow">INDUSTRY BRIEFING</p><h2 id="industry-preview-title">行业动态<span class="accent-dot">。</span></h2><p class="industry-preview-description">选读经过原文核验的技术进展 · <time datetime={latestIndustry.date}>{latestIndustry.date}</time> 收录</p></div>
-        <a class="inline-link" href={sitePath('industry/')}>查看全部动态 <Icon name="arrow" size={17}/></a>
-      </div>
-      <ul class="industry-preview-list">
-        {latestIndustry.items.slice(0, 3).map(item => <li>
-          <div><span>{item.topicLabel}</span> · <time datetime={item.sourceDate}>{item.sourceDate}</time></div>
-          <a href={sitePath(`industry/#${item.id}`)}>{item.title} <Icon name="arrow" size={14}/></a>
-        </li>)}
-      </ul>
+      {recentChanges.length>0 && <details class="log">
+        <summary>本站更新记录 <time>{recentChanges[0].date}</time></summary>
+        {recentChanges.map(change=><article class="recent-update">
+          <a class="recent-update-date" href={sitePath('changelog/#'+change.id)}><time datetime={change.date}>{change.date}</time></a>
+          <div class="recent-update-summary" set:html={change.summaryHtml}/>
+          <a class="recent-update-link" href={sitePath('changelog/#'+change.id)}>当日详情 →</a>
+        </article>)}
+      </details>}
     </section>}
-    {recentChanges.length > 0 && (
-      <section class="recent-updates container" aria-labelledby="recent-updates-title">
-        <div class="section-heading">
-          <div><p class="eyebrow">RECENT UPDATES</p><h2 id="recent-updates-title">最近更新<span class="accent-dot">。</span></h2></div>
-          <a class="inline-link" href={sitePath('changelog/')}>查看全部更新 <Icon name="arrow" size={17}/></a>
+    <section id="topics">
+      <div class="section-heading">
+        <div><p class="eyebrow">TECHNOLOGY INDEX</p><h2>按技术主题探索</h2></div>
+        <a class="inline-link" href={sitePath('topics/')}>主题总览 <Icon name="arrow" size={17}/></a>
+      </div>
+      <div class="grid">
+        {[...primaryTopics,...relatedTopics].map(t=><div id={t.scope==='serving'?'related-infrastructure':undefined}>
+          <a class={t.scope==='serving'?'serving':'topic-card'} href={sitePath('topics/'+t.slug+'/')}>
+            <div><Icon name={t.icon} size={23}/><span>{t.scope==='serving'?'关联 · ':''}{t.entries.length} 条</span></div>
+            <h3>{t.zhTitle}</h3><p>{t.description}</p>
+          </a>
+        </div>)}
+      </div>
+    </section>
+    <section>
+      <div class="section-heading">
+        <div><p class="eyebrow">ARCHITECTURE IN PRACTICE</p><h2>从实际问题出发</h2></div>
+        <a class="inline-link" href={sitePath('compare/')}>方案对比 <Icon name="arrow" size={17}/></a>
+      </div>
+      <Scenarios/>
+    </section>
+    <section id="guides">
+      <div class="section-heading">
+        <div><p class="eyebrow">READING ROOM</p><h2>知识导览</h2></div>
+        <a class="inline-link" href={sitePath('notes/')}>全部导览 <Icon name="arrow" size={17}/></a>
+      </div>
+      <div class="guides-grid">
+        {featuredGuides.map(g=><a class="guide-card" href={sitePath('notes/'+g.slug+'/')}>
+          <span>{resourceGuideLabel(g.slug)} · {g.readingMinutes} 分钟</span>
+          <h3>{g.title}</h3><p>{g.description}</p>
+        </a>)}
+        <div class="additional-guides">
+          {additionalGuides.map(g=><a href={sitePath('notes/'+g.slug+'/')}>{g.title.split('：')[0]} <Icon name="arrow" size={16}/></a>)}
         </div>
-        <div class="recent-update-list">
-          {recentChanges.map((change) => (
-            <article class="recent-update">
-              <a class="recent-update-date" href={sitePath(`changelog/#${change.id}`)} aria-label={`查看 ${change.date} 的更新`}><time datetime={change.date}>{change.date}</time></a>
-              <div class="recent-update-body"><div class="recent-update-summary" set:html={change.summaryHtml} /><a class="recent-update-link" href={sitePath(`changelog/#${change.id}`)}>查看当日更新 <Icon name="arrow" size={14}/></a></div>
-            </article>
-          ))}
-        </div>
-      </section>
-    )}
-    <section class="contribute-banner container"><span class="topic-icon"><Icon name="stack" size={26}/></span><div><h2>让资源库持续丰富。</h2><p>分享值得关注的资源，纠正事实，或修复失效链接。</p></div><a class="button outline" href={sitePath('contributing/')}>一起完善 <Icon name="arrow" size={17}/></a></section>
+      </div>
+    </section>
   </main>
 </SiteLayout>
-
 <style>
-  .hero { grid-template-areas: 'copy map' 'guides guides'; gap: 36px 35px; padding-top: 38px; padding-bottom: 0; }
-  .hero-copy { grid-area: copy; min-width: 0; }
-  .hero-map { grid-area: map; min-width: 0; }
-  .home-guides { grid-area: guides; min-width: 0; padding: 28px; background: var(--surface-alt); border: 1px solid var(--line); border-radius: var(--radius); }
-  .home-guides .section-heading { margin-bottom: 12px; gap: 16px; }
-  .home-guides .section-heading h2 { font-size: 25px; margin-top: 8px; text-wrap: balance; }
-  .home-guides .section-heading .inline-link { flex-shrink: 0; }
-  .guides-description { color: var(--muted); font-size: 13px; line-height: 1.8; margin-bottom: 22px; }
-  .guide-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
-  .guide-card { display: block; min-width: 0; padding: 20px 22px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); transition: border-color .2s, background .2s; }
-  .guide-card:hover { border-color: var(--accent); }
-  .guide-card-label { display: flex; align-items: center; gap: 8px; font-size: 11px; color: var(--accent); margin-bottom: 12px; }
-  .guide-card-label :global(svg:last-child) { margin-left: auto; }
-  .guide-card h3 { font-size: 19px; line-height: 1.5; margin-bottom: 9px; }
-  .guide-card p { color: var(--muted); font-size: 13px; line-height: 1.8; }
-  .additional-guides { margin-top: 20px; }
-  .additional-guides h3 { font-size: 12px; color: var(--muted); font-weight: 550; margin-bottom: 10px; }
-  .additional-guides ul { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0; }
-  .additional-guides a { display: inline-flex; align-items: center; gap: 8px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); font-size: 12px; line-height: 1.6; }
-  .additional-guides a:hover { color: var(--accent); border-color: var(--accent); }
-  .additional-guides a :global(svg) { flex-shrink: 0; }
-  .resource-stats { list-style: none; display: flex; flex-wrap: wrap; gap: 10px 26px; padding: 0; margin-top: 20px; color: var(--muted); font-size: 12px; }
-  .resource-stats a { display: inline-flex; align-items: center; gap: 5px; }
-  .resource-stats strong { color: var(--text); font-weight: 600; }
-  .resource-stats a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
-  .topics-section { padding-top: 52px; padding-bottom: 40px; }
-  .recent-update-summary { color: var(--muted); }
-  .recent-update-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 11px; font-size: 11px; }
-  .recent-updates { padding-top: 20px; padding-bottom: 54px; }
-  .industry-preview { padding-top: 20px; padding-bottom: 35px; }
-  .industry-preview-description { color: var(--muted); font-size: 12px; margin-top: 12px; line-height: 1.7; }
-  .industry-preview-list { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; list-style: none; padding: 0; }
-  .industry-preview-list li { min-width: 0; padding: 16px; border: 1px solid var(--line); border-radius: 7px; background: var(--surface); }
-  .industry-preview-list li > div { color: var(--muted); font-size: 11px; line-height: 1.7; margin-bottom: 8px; }
-  .industry-preview-list a { display: inline-flex; align-items: baseline; gap: 6px; font-size: 14px; line-height: 1.6; overflow-wrap: anywhere; }
-  .industry-preview-list a :global(svg) { flex-shrink: 0; }
-  .industry-preview-list a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
-  @media (max-width: 760px) { .industry-preview-list { grid-template-columns: 1fr; } }
-  .recent-update-list { border-top: 1px solid var(--line); }
-  .recent-update { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 24px; padding: 22px 0; border-bottom: 1px solid var(--line); }
-  .recent-update-date { padding-top: 3px; color: var(--muted); font: 11px/1.9 var(--font-mono); }
-  .recent-update-date:hover { color: var(--accent); }
-  .recent-update-body { min-width: 0; font-size: 13px; line-height: 1.9; color: var(--muted); overflow-wrap: anywhere; }
-  .recent-update-summary > :global(ul), .recent-update-summary > :global(ol) { padding-left: 1.3em; }
-  .recent-update-summary :global(li::marker) { color: var(--muted); }
-  .recent-update-summary :global(li + li) { margin-top: 7px; }
-  .recent-update-body :global(li > ul), .recent-update-body :global(li > ol) { margin-top: 8px; padding-left: 20px; }
-  .recent-update-body :global(a) { color: var(--accent); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 4px; }
-  .recent-update-body :global(a:hover) { text-decoration-color: var(--accent); }
-
-  .topics-description { margin-top: 14px; max-width: 520px; color: var(--muted); font-size: 13px; line-height: 1.8; }
-  .topic-scope { color: var(--muted); font-size: 10px; line-height: 1.6; margin-bottom: 9px; }
-  .topic-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); }
-  .topic-card { grid-column: span 3; }
-  .cross-cutting-topic { grid-column: span 4; }
-  .related-infrastructure { display: flex; align-items: center; gap: 28px; margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); }
-  .related-infrastructure > h3 { flex-shrink: 0; font-size: 12px; font-weight: 450; letter-spacing: .04em; color: var(--muted); }
-  .related-topic { display: flex; align-items: center; gap: 16px; flex: 1; min-width: 0; padding: 10px 0; }
-  .related-topic-icon { color: var(--muted); flex-shrink: 0; }
-  .related-topic-copy { flex: 1; min-width: 0; }
-  .related-topic h4 { display: flex; align-items: baseline; gap: 12px; margin: 0; font-size: 15px; font-weight: 550; line-height: 1.6; }
-  .related-topic h4 span { color: var(--muted); font: 10px/1.6 var(--font-mono); font-weight: 400; }
-  .related-topic p { margin-top: 5px; color: var(--muted); font-size: 12px; line-height: 1.8; }
-  .related-topic-action { display: inline-flex; align-items: center; gap: 12px; flex-shrink: 0; color: var(--accent); font-size: 11px; }
-  .related-topic:hover h4 { color: var(--accent); }
-  .related-topic:hover .related-topic-action { text-decoration: underline; text-underline-offset: 4px; }
-  @media (max-width: 1050px) {
-    .topic-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .topic-card { grid-column: auto; }
-    .topic-card:last-child { grid-column: 1 / -1; }
-    .related-infrastructure { align-items: flex-start; gap: 12px; flex-direction: column; }
-    .related-topic { width: 100%; }
+  .front{padding-bottom:84px}
+  .cover{display:grid;grid-template-columns:1fr 1.05fr;gap:6%;align-items:center;padding:44px 0 48px}
+  .intro{min-width:0}
+  .intro .eyebrow{color:var(--accent);font-size:11px}
+  .intro .eyebrow span{width:25px;height:2px;background:var(--accent)}
+  h1{font-size:clamp(38px,4.4vw,58px);letter-spacing:-.055em;line-height:1.26;margin:22px 0;font-weight:700}
+  em{font-style:normal;color:var(--accent)}
+  .deck{font-size:16px;color:var(--muted);line-height:1.95}
+  .finder{width:100%;border:1px solid color-mix(in srgb,var(--accent) 33%,var(--line));border-radius:12px;color:var(--muted);background:var(--surface);padding:16px 18px;display:flex;align-items:center;gap:13px;box-shadow:0 5px 15px #183f2b09;margin-top:28px;text-align:left}
+  .finder:hover,.grid a:hover,.industry-preview-list a:hover{border-color:var(--accent);box-shadow:var(--shadow)}
+  kbd{margin-left:auto;padding:4px 7px}
+  .quick,.metrics{display:flex;align-items:center;flex-wrap:wrap}
+  .quick{gap:0 16px;margin-top:6px}
+  .quick button{background:none;padding:6px 0;border:none;font-size:12px;color:var(--accent)}
+  .metrics{margin-top:28px;font-size:13px;color:var(--muted)}
+  .metrics strong{font:600 21px var(--font-mono);color:var(--text);margin-right:3px}
+  .metrics a+a:before{content:"";border-left:1px solid var(--line);margin:0 19px}
+  .metrics a:hover,.quick button:hover,.guide-card:hover h3,.additional-guides a:hover,.log a:hover{text-decoration:underline;text-underline-offset:4px}
+  .briefing{border-top:1px solid var(--line);padding-top:34px}
+  section+section{margin-top:58px}
+  .section-heading{margin-bottom:22px;align-items:end}
+  .section-heading h2{margin-top:6px;font-size:26px}
+  .section-heading .inline-link{font-size:14px;margin:0}
+  .industry-preview-list,.grid,.guides-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+  .industry-preview-list a,.grid a,.guide-card{display:block;background:var(--surface);border:1px solid var(--line);padding:22px;border-radius:12px;transition:border-color .2s,box-shadow .2s}
+  .industry-preview-list a>div,.grid a div,.additional-guides a{display:flex;align-items:center;gap:12px;color:var(--accent);font-size:12px}
+  .industry-preview-list span{background:var(--accent-soft);padding:3px 8px;border-radius:5px}
+  .industry-preview-list a:nth-child(2) span{background:#f4e7c7;color:#755021}
+  .industry-preview-list a:nth-child(3) span{background:#dee9f8;color:#364f71}
+  .industry-preview-list time{color:var(--muted);margin-right:auto;font-size:11px}
+  h3{margin:14px 0 8px;font-size:18px;line-height:1.55;letter-spacing:-.02em}
+  section a p{font-size:14px;line-height:1.8;color:var(--muted)}
+  .industry-preview-list a p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .grid a{height:100%;min-height:0;padding:19px}
+  .grid a div,.additional-guides a{justify-content:space-between}
+  .grid .serving{border-style:dashed;background:var(--surface-alt)}
+  .guide-card span,.log{font-size:13px;color:var(--accent)}
+  .additional-guides a{padding:10px 4px;border-bottom:1px solid var(--line);font-size:14px}
+  .log{margin-top:16px}
+  summary{cursor:pointer;padding:6px 0;color:var(--muted)}
+  .recent-update{display:grid;grid-template-columns:auto 1fr auto;gap:20px;padding:16px 0;border-top:1px solid var(--line)}
+  .recent-update-summary{color:var(--text)}
+  .recent-update-summary :global(a){color:var(--accent);text-decoration:underline}
+  @media(max-width:1020px){.cover{gap:3%}.deck{font-size:14px}.metrics a+a:before{margin:0 10px}.grid{grid-template-columns:repeat(2,1fr)}.industry-preview-list a{padding:16px}.industry-preview-list time{font-size:10px}}
+  @media(max-width:820px){
+    .front{display:flex;flex-direction:column;padding-bottom:38px}
+    .cover{display:contents}.intro{padding:32px 0 26px}.atlas{order:1;margin-top:34px}section+section{order:2}
+    h1{font-size:clamp(29px,9.4vw,47px);margin:16px 0}.deck br{display:none}
+    .metrics{margin-top:14px;font-size:12px}.metrics strong{font-size:17px}.finder{padding:12px;margin-top:20px;font-size:14px}
+    .intro .eyebrow{font-size:10px}.quick{gap:0 12px}.briefing{padding-top:24px}
+    .section-heading{margin-bottom:14px;flex-direction:row;align-items:end}.section-heading h2{font-size:21px}.section-heading .inline-link{font-size:12px}
+    .industry-preview-list,.guides-grid,.recent-update{grid-template-columns:1fr;gap:10px}
+    .industry-preview-list a p{display:none}.finder kbd{display:none}.industry-preview-list h3{margin:7px 0 0;font-size:16px}
+    .grid{gap:10px}.grid a{padding:14px}.grid a p{font-size:13px}.grid h3{font-size:15px;margin-top:12px}
+    section+section{margin-top:36px}.recent-update-summary{padding-left:16px}
   }
-  @media (max-width: 760px) {
-    .hero { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'copy' 'guides' 'map'; padding-top: 30px; gap: 30px; }
-    .hero h1 { margin-top: 18px; }
-    .hero-description br { display: none; }
-    .hero-small { margin-top: 18px; }
-    .home-guides { padding: 22px; }
-    .home-guides .section-heading { display: block; }
-    .home-guides .section-heading h2 { font-size: 23px; }
-    .home-guides .section-heading .inline-link { margin-top: 12px; font-size: 12px; }
-    .guide-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
-    .guide-card { padding: 18px; }
-    .guide-card h3 { font-size: 18px; }
-    .resource-stats { gap: 8px 18px; }
-  }
-  @media (max-width: 600px) {
-    .topics-section { padding-top: 38px; padding-bottom: 26px; }
-    .recent-updates { padding-top: 16px; padding-bottom: 36px; }
-    .recent-update { grid-template-columns: 1fr; gap: 7px; padding: 18px 0; }
-
-    .topic-grid { grid-template-columns: minmax(0, 1fr); }
-    .topic-card { min-height: 0; }
-    .topic-english { min-height: 0; }
-    .related-topic { display: grid; grid-template-columns: 23px minmax(0, 1fr); align-items: start; gap: 8px 14px; }
-    .related-topic h4 { flex-wrap: wrap; gap: 2px 10px; }
-    .related-topic-action { grid-column: 2; margin-top: 3px; }
-  }
+  @media(max-width:370px){.metrics a+a:before{margin:0 6px}.metrics{font-size:11px}.quick{gap:0 9px}.grid a{padding:11px}kbd{display:none}}
 </style>
