@@ -20,6 +20,26 @@ test('industry editions keep original publication date distinct and stable artic
   assert.deepEqual(chronological.editions.map(edition => edition.date), ['2026-12-04', '2026-12-03']);
 });
 
+test('optional editorial checks stay paired, separate from product claims and stable under reordering', () => {
+  const digest = (rows: string[]) => parseIndustry(intro + '## 2026-12-03\n\n' + entry +
+    rows.map(row => '\n  - ' + row).join(''), sources).editions[0].items[0];
+  const audience = '**影响范围** 接入团队';
+  const check = '**复测建议** 核对调用次数。';
+  const project = '[MCP](resources/items/mcp.md)';
+  const brief = digest([project]);
+  const detail = digest([audience, project, check]);
+  assert.deepEqual(detail.practice, { audience: '接入团队', check: '核对调用次数。' });
+  assert.equal(brief.practice, undefined);
+  assert.equal(detail.id, brief.id);
+  assert.equal(detail.summary, brief.summary);
+  assert.deepEqual(detail.resources, brief.resources);
+  assert.deepEqual(digest([check, audience, project]), detail);
+  for (const rows of [[audience], [check], [audience, check, check], [audience, '**复测建议**'],
+    [audience, '**复测建议** [任意链接](https://example.com)'], ['**其他** 说明']]) {
+    assert.throws(() => digest(rows));
+  }
+});
+
 test('industry source data rejects duplicate URLs, unregistered origins, invalid dates and broken topic mappings', () => {
   const digest = (line: string) => intro + '## 2026-12-03\n\n' + line;
   for (const invalid of [
@@ -44,6 +64,10 @@ test('published industry entries appear only in editorial search and route direc
   for (const edition of digest.editions) for (const entry of edition.items) {
     const result = index.find(item => item.url === sitePath(`industry/#${entry.id}`));
     assert.equal(result?.description, entry.summary);
+    if (entry.practice) {
+      assert.ok(result?.body?.includes(entry.practice.audience));
+      assert.ok(result?.body?.includes(entry.practice.check));
+    }
     assert.equal(result?.external, undefined);
     assert.ok(result?.category.startsWith('行业动态'));
   }

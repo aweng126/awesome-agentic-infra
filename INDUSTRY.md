@@ -5,36 +5,60 @@
 ## 2026-12-13
 
 - [Qwen Code 0.29.10 修复切换会话后循环任务不再唤醒的问题](https://github.com/QwenLM/qwen-code/releases/tag/v0.29.10) · 2026-12-12 · [运行时与编排](resources/runtime-and-orchestration.md) — 循环任务安排好下一次唤醒后，即使用户切换会话或关闭 Web Shell 标签页，守护进程也会保留相应会话。升级后可以用这两种操作测试下一轮是否按计划启动。
+  - **影响范围** 用 Web Shell 跟进循环任务的团队
+  - **复测建议** 给一项合成任务安排下一次唤醒，分别在切换会话、关闭标签页后回看任务记录。核对原会话是否按期继续、是否只执行一次。单独测试守护进程重启，不要把两种结果混在一起。
   - [Qwen Code](resources/items/qwen-code.md)
 - [LangChain 分享如何用线上评估选择模型](https://www.langchain.com/blog/second-frontier-of-intelligence) · 2026-12-12 · [可观测性与评估](resources/observability-and-evaluation.md) — LangChain 用内部助手 Robin 比较高推理强度的 Opus 5.5 和中等推理强度的 GPT-6.1 Sol。按任务类型分组时差异不明显，单看开放式请求时，Opus 在减少用户纠正方面得分更高。团队据此按首条消息的明确程度选择模型，再跟踪完成情况和每个会话的成本。
+  - **影响范围** 按任务分配模型的应用团队
+  - **复测建议** 从同一业务各抽取明确请求和开放请求，去除客户信息。固定工具与完成条件，逐组比较用户纠正次数、交付率和每次交付成本。交换样本占比后再次计算，检查整体平均值是否掩盖某一组的变化。
 - [AWS 详解 Claude Managed Agents for Amazon Bedrock 预览](https://aws.amazon.com/blogs/machine-learning/introducing-claude-managed-agents-for-amazon-bedrock-preview/) · 2026-12-11 · [部署与调度](resources/deployment-and-scheduling.md) — AWS 托管 Agent 循环和会话历史，内置工具的执行进程可运行在接入方账户中的 AgentCore Runtime 或自行管理的计算环境里。选型时需分别核对预览地域、工具权限以及会话和记忆的保留设置。
+  - **影响范围** 在 AWS 上接入托管执行循环的团队
+  - **复测建议** 用两行模拟订单生成一份报表。把内置工具、应用自定义工具、会话历史和最终文件分别标到实际运行位置。结束测试会话后，核对各处的数据留存、读取权限和清理回执。
   - [Claude Managed Agents](resources/items/claude-managed-agents.md)
   - [Amazon Bedrock AgentCore Runtime](resources/items/amazon-bedrock-agentcore-runtime.md)
 - [Cloudflare 开源 Rust 推理引擎 Infire](https://blog.cloudflare.com/open-sourcing-infire/) · 2026-12-11 · [推理与模型服务](resources/inference-and-model-serving.md) — Cloudflare 以 Apache 2.0 许可发布研究用参考实现，展示多 GPU 推理、KV 缓存管理和 Prefill 与 Decode 分离的实验。原文中的吞吐对比对应特定模型、硬件与并发条件，可作为设计实验的参考。
+  - **影响范围** 评估自建推理服务的团队
+  - **复测建议** 先按原文固定模型、硬件和并发，再加一组短问答与长报告混合的请求。对照吞吐、首个 Token 和生成间隔，同时核对输出质量。研究实现的峰值不能直接用作生产容量。
 - [Claude Code 2.1.346 调整失败回合的追踪状态](https://github.com/anthropics/claude-code/releases/tag/v2.1.346) · 2026-12-11 · [可观测性与评估](resources/observability-and-evaluation.md) — 失败回合在 OpenTelemetry 中标为错误，依赖这一状态的告警和历史报表需要核对统计口径。终端与 SDK 会话还可选择把自定义和追加的系统提示写入追踪记录，默认关闭。
+  - **影响范围** 维护 Claude Code 错误告警的团队
+  - **复测建议** 在两个版本各跑一次成功回合和一次可控的测试失败，确认同一故障生成多少条错误记录。按版本重算错误率，再调整告警阈值。检查未开启提示词采集时，示例提示内容没有进入追踪。
   - [Claude Agent SDK（Claude Code）](resources/items/claude-agent-sdk.md)
 - [AWS 为 AgentCore Evaluations 增加持续故障分析](https://aws.amazon.com/blogs/machine-learning/track-agent-failures-with-continuous-insights-in-amazon-bedrock-agentcore/) · 2026-12-10 · [可观测性与评估](resources/observability-and-evaluation.md) — 对经过 Failure Analysis 评估的线上会话，服务会将重复故障归到已有问题，保留稳定的标识、受影响会话数和样例。跨版本比较时，可以据此追踪同类故障，再结合被评估会话的覆盖范围判断修复效果。
+  - **影响范围** 跟踪线上问题修复效果的团队
+  - **复测建议** 按问题标识抽取发布前后的代表会话，核对它们是否仍指向同一个根因。同时保留总会话量、参加评估的会话量和受影响会话量，避免把抽样率变化误判为修复。
 - [Hyland 与 AWS 演示如何在运行时核验 Agent 版本审批](https://aws.amazon.com/blogs/machine-learning/from-approval-to-enforcement-how-hyland-and-aws-built-ai-agent-governance-with-agentcore/) · 2026-12-10 · [安全与治理](resources/security-and-governance.md) — 原型在 Agent 启动前和工具调用前分别通过 AgentCore Gateway 核验版本审批凭证，再由各网关的 Cedar 策略判断本次操作能否执行。暂停或撤销版本后，两处都会拒绝新请求。
+  - **影响范围** 管理多个 Agent 版本审批的团队
+  - **复测建议** 在测试环境分别保留获批和已暂停的版本。核对启动决定与后续工具决定能否追到同一版本，检查被拒请求没有产生业务写入。记录审批发生变化到两处生效的时间差。
   - [Amazon Bedrock AgentCore Runtime](resources/items/amazon-bedrock-agentcore-runtime.md)
   - [Cedar](resources/items/cedar.md)
 - [AWS 介绍 Quick 如何协调并行任务与审批等待](https://aws.amazon.com/blogs/machine-learning/agentic-os-how-aws-quick-runs-and-coordinates-agents/) · 2026-12-07 · [运行时与编排](resources/runtime-and-orchestration.md) — Quick 用确定性的协调器分配工作进程并传递消息。某个任务等待工具审批时，其他任务和对话可以继续。工作进程失效后，系统可在其他进程上根据会话事件记录恢复任务。
+  - **影响范围** 设计并行任务与人工确认的团队
+  - **复测建议** 安排两条相互独立的测试任务。让一条等待确认，另一条继续生成报告。记录等待期间的消息归属，并在测试进程重建后确认已完成的报告没有重复交付。
   - [Strands Agents（Harness SDK）](resources/items/strands-agents.md)
 
 ## 2026-12-10
 
 - [LangChain 发布 LangSmith Managed Agents](https://www.langchain.com/blog/langsmith-managed-agents) · 2026-12-09 · [部署与调度](resources/deployment-and-scheduling.md) — 将 Deep Agents Harness 与 LangSmith Agent Server 组合，内置会话持久化、定时任务、事件触发、记忆与身份管理。团队可以从 Studio 原型导出代码项目继续开发，官方提供云托管、BYOC 和自托管部署选项。选型时仍需核对运行状态、数据落点与权限边界。
 - [Kimi Code CLI 2.10.0 调整会话索引与本地搜索接口](https://github.com/MoonshotAI/kimi-code/releases/tag/%40moonshot-ai%2Fkimi-code%402.10.0) · 2026-12-10 · [运行时与编排](resources/runtime-and-orchestration.md) — 移除全局全文搜索及对应的本地 API，使用 Node.js 内置 SQLite 维护会话索引；索引不可用时可回退读取会话文件。该版还修复退出时遗留 MCP 服务和后台命令的问题。依赖原搜索入口的客户端需要核对升级影响。
+  - **影响范围** 依赖本地会话搜索的客户端维护者
+  - **复测建议** 列出原有搜索入口，分开核对历史会话列表、读取一条指定会话和全文检索。旧入口不可用时应明确提示。单独检查历史会话能否打开，避免把搜索接口变化误诊为数据丢失。
   - [Kimi Code CLI](resources/items/kimi-code.md)
 - [Qwen Code 0.29.8 增加可选的 Managed Agent 分布式追踪](https://github.com/QwenLM/qwen-code/releases/tag/v0.29.8) · 2026-12-09 · [可观测性与评估](resources/observability-and-evaluation.md) — 在 Managed Agent 执行链路引入可选的 OpenTelemetry 分布式追踪，默认关闭。同版改善 Web Shell 中 PR 状态、评审线程数的展示，以及查询异常时的退避和重复查询控制。观测方案仍需分别核对遥测配置、数据覆盖与实际任务结果。
   - [Qwen Code](resources/items/qwen-code.md)
 - [Claude Code 2.1.341 修复后台会话重启与定时任务重复执行](https://github.com/anthropics/claude-code/releases/tag/v2.1.341) · 2026-12-09 · [运行时与编排](resources/runtime-and-orchestration.md) — 修复定时任务跨会话重复运行、后台会话重启后漏跑任务或重放首条提示及工具调用的问题。2.1.339 与 2.1.340 还修复工作树误清理和中断恢复时的消息缺失。使用 SDK 的应用应确认实际执行程序版本，并独立验证有副作用的任务是否重复执行。
+  - **影响范围** 使用后台会话运行周期任务的团队
+  - **复测建议** 准备一个只写本地测试计数的周期任务，保留两个会话并重启其中一个后台会话。按计划触发时刻汇总实际执行次数，分别检查一次未触发和同一时刻多次触发。
   - [Claude Agent SDK（Claude Code）](resources/items/claude-agent-sdk.md)
 - [AWS 介绍 AgentCore payments 的 Agent 商务支付能力](https://aws.amazon.com/blogs/machine-learning/agentcore-payments-now-supports-agentic-commerce-with-stripe-paypal-and-amazon-pay/) · 2026-12-09 · [安全与治理](resources/security-and-governance.md) — 在已有面向 API、MCP 服务等的支付能力之外，托管服务支持通过 Stripe、PayPal 和 Amazon Pay 完成购物结算。支付凭据与 Agent 分离，买家在独立审批步骤确认交易，授权记录约束实际扣款；首发时预授权后延迟购买仅支持 Stripe。该能力属于独立支付组件，并非任意 Runtime 应用自带的功能。
 - [AWS 支持在 AgentCore Runtime 上部署 Strands Box](https://aws.amazon.com/blogs/machine-learning/deploy-ai-agents-with-layered-policy-governed-isolation-using-strands-box-on-amazon-bedrock-agentcore-runtime/) · 2026-12-08 · [沙箱与执行环境](resources/sandbox-and-execution.md) — AWS 介绍通过 AgentCore CLI 部署分层隔离方案：在会话 microVM 内运行采用 Dogwood 策略的 Strands Box，由外部 Gateway 承接工具凭据，并可选用私有 VPC 进一步限制出站访问。各层有不同的控制职责，不能把该组合方案等同于所有 Runtime 部署的默认配置。
+  - **影响范围** 评估分层隔离部署的团队
+  - **复测建议** 用同一份测试清单逐层标出工作文件、计算进程、工具凭据和网络连接的责任方。先核对实际启用的配置，再用允许和拒绝两类模拟工具请求验证结果。分别保留运行环境与网关决定。
   - [Amazon Bedrock AgentCore Runtime](resources/items/amazon-bedrock-agentcore-runtime.md)
 - [Qwen Code 0.29.6 增强 Hosted Harness 容量控制及任务恢复](https://github.com/QwenLM/qwen-code/releases/tag/v0.29.6) · 2026-12-07 · [运行时与编排](resources/runtime-and-orchestration.md) — 扩展子 Agent 可声明每轮模型调用上限；恢复后尚未获得执行者的回合也计入容量限制，原工作进程失去任务所有权后关闭等待中的请求并拒绝迟到回复。升级托管运行系统时需要验证排队、任务恢复和外部副作用的处理。
   - [Qwen Code](resources/items/qwen-code.md)
 - [AWS 分享利用 AgentCore Memory 的跨 Agent 语义记忆设计](https://aws.amazon.com/blogs/machine-learning/cross-agent-semantic-memory-with-amazon-bedrock-agentcore/) · 2026-12-07 · [记忆与上下文](resources/memory-and-context.md) — 示例让多个专业 Agent 向同一记忆资源写入事件，按统一用户标识及命名空间组织事实、偏好和会话摘要；长期记忆异步提取，再供其他 Agent 语义检索。共享命名空间不等于已实现访问控制，生产使用需另行检查授权、隐私及数据更新延迟。
+  - **影响范围** 让多个助手共享客户偏好的团队
+  - **复测建议** 让销售助手保存一条合成偏好，分别在提取完成前后从支持助手读取。再切换到另一个测试用户查询，核对没有带入上一位的偏好。把异步可见时间与用户范围分别记录。
 - [LangChain 分享由业务领域专家参与 Agent 评估的方法](https://www.langchain.com/blog/citizen-evaluator-developer) · 2026-12-04 · [可观测性与评估](resources/observability-and-evaluation.md) — 建议由领域专家和工程团队共同定义业务验收条件、整理样例并开展标注，再结合实际使用反馈持续修订评估规则。文中以金融助手的合规与法律团队协作为例，这是厂商分享的实践而非普适的评估标准。
 
 ## 2026-12-07
@@ -46,6 +70,8 @@
 - [LangChain 分享以工单协调人和 Agent 的设计思路](https://www.langchain.com/blog/unreasonable-effectiveness-of-ticketing-systems-for-agents) · 2026-12-06 · [运行时与编排](resources/runtime-and-orchestration.md) — 作者区分人向 Agent 委派可独立验收的任务、Agent 向人请求异步审批，以及 Agent 之间拆分和跟踪长任务三类情形。工单可显式记录目标、阻塞和交付结果，帮助协调工作；这是工程经验而非统一协议，也不能替代实际权限检查与任务完成验证。
 
 - [LangSmith Tool Gateway 进入公开 Beta](https://www.langchain.com/blog/langsmith-tool-gateway) · 2026-11-19 · [工具与协议](resources/tools-and-protocols.md) — 在 Agent 和 MCP 服务之间增加统一的工具接入层，集中管理账号、调用权限及工具调用记录。官方文档区分供 Agent 发现的工具集合与实际调用的授权策略，并支持敏感操作的人工确认；工具调用追踪需要启用，组织审计日志另有套餐要求。
+  - **影响范围** 集中接入多个 MCP 服务的团队
+  - **复测建议** 用两个权限范围不同的测试账户读取工具清单，随后只对模拟资源试调。分开记录发现结果、授权决定、人工确认和实际调用，让拒绝的请求在业务系统里保持零写入。
 - [Kimi Code CLI 2.7.0 新增原生 Amazon Bedrock 模型接入](https://aws.amazon.com/blogs/machine-learning/use-kimi-code-cli-with-models-on-amazon-bedrock/) · 2026-11-19 · [运行时与编排](resources/runtime-and-orchestration.md) — AWS 介绍新版 CLI 可以复用已有 AWS 身份与短期凭证，而不必另行管理 Bedrock API Key。实际调用仍取决于 IAM 授权、地域、模型与网络可用性；这是本地 Harness 接入托管模型服务的方案，并非将执行环境迁移到云端。
   - [Kimi Code CLI](resources/items/kimi-code.md)
 
@@ -59,6 +85,8 @@
 
 - [LangChain 分享企业 Agent 的知识维护闭环](https://www.langchain.com/blog/knowledge-factory) · 2026-11-21 · [记忆与上下文](resources/memory-and-context.md) — 将工作步骤、相对稳定的业务知识和实时数据的访问指引分别维护。执行任务的 Agent 可以上报知识缺口，再由负责整理知识的 Agent 结合原始资料与运行记录提出修订。这是 LangChain 分享的工程方法，可用于设计知识纠错流程。
 - [AWS 发布面向自托管模型的分布式 KV 缓存 Skill 实践](https://aws.amazon.com/blogs/machine-learning/cut-self-hosted-llm-cost-and-latency-with-the-distributed-kv-caching-agent-skill/) · 2026-11-20 · [推理与模型服务](resources/inference-and-model-serving.md) — AWS 介绍通过 LMCache 将 vLLM 或 SGLang 与共享缓存层集成，并以实际流量估计缓存复用收益。短输入的缓存读取可能慢于重新计算，选型需要结合重复前缀比例、首 Token 延迟和缓存成本，接入后还应验证模型输出。
+  - **影响范围** 考虑引入共享 KV 缓存的推理团队
+  - **复测建议** 用相同输入分别记录本地重算和跨节点读取所需时间。按前缀长度、复用次数与队列负载分组，计入缓存传输和存储成本，找出读取开始比重算更快的区间。
   - [vLLM](resources/items/vllm.md)
   - [SGLang](resources/items/sglang.md)
 - [Claude Code 2.1.336 支持单独延长 SDK 后台命令的超时](https://github.com/anthropics/claude-code/releases/tag/v2.1.336) · 2026-12-03 · [运行时与编排](resources/runtime-and-orchestration.md) — 在 Agent SDK 或云端会话中运行耗时的后台 Shell 命令，可以单独调长它的默认时限，前台命令沿用原有设置。这个版本还修复了后台会话重启后重复执行某些已停止或已主动结束的回合的问题。
@@ -67,12 +95,16 @@
 - [Qwen Code 0.29.4 将 Hosted Harness 调度统一为工作进程拉取任务](https://github.com/QwenLM/qwen-code/releases/tag/v0.29.4) · 2026-12-04 · [运行时与编排](resources/runtime-and-orchestration.md) — 升级托管部署前，应检查工作进程是否仍依赖控制面推送任务或通过 HTTP 直连。该版本移除了这两条旧路径，由工作进程主动领取任务。Managed Agent 的 ACP v1 请求也可由不同副本处理，负载均衡器无需将同一会话固定到一个副本。
   - [Qwen Code](resources/items/qwen-code.md)
 - [Kimi Code CLI 2.9.0 支持为会话创建独立 Git 工作树](https://github.com/MoonshotAI/kimi-code/releases/tag/%40moonshot-ai%2Fkimi-code%402.9.0) · 2026-12-03 · [运行时与编排](resources/runtime-and-orchestration.md) — 在同一个 Git 项目中并行安排两项改动时，可以从 Web 界面为新会话选择工作树，让各会话在各自的目录编辑文件。通过本地服务创建会话的客户端也可以请求工作树。组织管理员还能统一配置工具和插件限制，恢复已有会话时也会应用组织策略。
+  - **影响范围** 在同一代码库并行运行多个会话的团队
+  - **复测建议** 在测试仓库为两项改动各建一个工作树。只修改各自的样例文件，再比较目录、分支、文件差异和测试产物。检查共享的外部缓存是否影响结果，另行核对进程与权限边界。
   - [Kimi Code CLI](resources/items/kimi-code.md)
 - [LangSmith Engine Goals 将业务结果关联到 Agent 的执行记录](https://www.langchain.com/blog/goal-oriented-agent-improvement-langsmith-engine) · 2026-12-03 · [可观测性与评估](resources/observability-and-evaluation.md) — 团队可以用自然语言设定目标，Engine 会检查执行记录里是否已有相应指标，并据此筛选改进建议。LangChain 在内部视频编辑工具中把成品是否发布写回执行记录，由此发现一次局部修改可能重做整段视频。团队把这些会话加入回归集，同时检查用户要求的改动和此前已获认可的片段。
 
 ## 2026-12-03
 
 - [Cloudflare 推出 Search for Agents：站点内容索引与可发现检索入口](https://blog.cloudflare.com/search-for-agents/) · 2026-11-25 · [记忆与上下文](resources/memory-and-context.md) — Cloudflare 介绍站点所有者可启用由 AI Search 支持的索引服务，在自身域名提供可发现的检索入口，并返回 Markdown 形式的相关内容，而非生成的问答结果。该进展体现检索与模型推理的职责分离；可访问范围、内容更新频率及索引质量仍需按站点配置核对。
+  - **影响范围** 向 Agent 提供站内检索的内容团队
+  - **复测建议** 用一个含明确答案的问题和一个站内无答案的问题测试。核对返回片段、来源地址和原文版本，修改一处内容后记录索引可见的时间。单独评估下游模型是否引用了正确证据。
 - [Amazon SageMaker HyperPod 新增全局推理网关](https://aws.amazon.com/blogs/machine-learning/introducing-amazon-sagemaker-hyperpod-global-inference-gateway-one-endpoint-across-regions-and-clusters/) · 2026-11-20 · [推理与模型服务](resources/inference-and-model-serving.md) — AWS 介绍面向已登记 HyperPod 集群的跨集群、跨地域推理路由。全局层负责选择集群并处理故障转移，集群内部网关继续选择模型服务实例；这是请求路由层的职责，不替代模型执行引擎。实际部署需另行评估地域、模型可用性及故障转移条件。
 - [Amazon Bedrock AgentCore Harness 更新托管默认配置及生命周期钩子](https://aws.amazon.com/blogs/machine-learning/amazon-bedrock-agentcore-harness-adds-strands-harness-defaults-built-in-tools-and-lifecycle-hooks/) · 2026-11-19 · [部署与调度](resources/deployment-and-scheduling.md) — AWS 介绍基于 Strands harness 的托管默认能力，以及在调用生命周期关键节点执行检查或发送通知的机制。需分别理解托管 Harness 与自有代码的 Runtime 部署责任，并明确应用权限及固定配置要求；通知型钩子与可作出允许或拒绝决定的同步检查并不等价。
   - [Amazon Bedrock AgentCore Runtime](resources/items/amazon-bedrock-agentcore-runtime.md)

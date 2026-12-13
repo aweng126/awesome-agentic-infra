@@ -14,6 +14,7 @@ export interface IndustryItem {
   topicLabel: string;
   resources: { slug: string; label: string }[];
   summary: string;
+  practice?: { audience: string; check: string };
 }
 export interface IndustryEdition { date: string; id: string; items: IndustryItem[] }
 export interface IndustryDigest { title: string; description: string; editions: IndustryEdition[] }
@@ -74,13 +75,24 @@ export function parseIndustry(markdown: string, registeredSources: readonly { ur
         throw new Error(`${current.date}: duplicate/unregistered source, invalid date, topic or empty text: ${title}`);
       }
       const resources: IndustryItem['resources'] = [];
+      const practice = new Map<string, string>();
       const related = item.children[1];
       if (related) {
-        if (related.type !== 'list' || related.ordered) throw new Error('Related resources must be an unordered list of links.');
+        if (related.type !== 'list' || related.ordered) throw new Error('Related resources and checks must be an unordered list.');
         for (const row of related.children) {
           const body = row.children[0];
-          if (row.children.length !== 1 || body.type !== 'paragraph' || body.children.length !== 1) throw new Error('Expected one resource link.');
-          const link = body.children[0];
+          if (row.children.length !== 1 || body.type !== 'paragraph') throw new Error('Expected a resource or check.');
+          const [link, value] = body.children;
+          if (link?.type === 'strong') {
+            const key = text(link);
+            if (!['影响范围', '复测建议'].includes(key) || practice.has(key) ||
+                body.children.length !== 2 || value.type !== 'text' || !value.value.trim()) {
+              throw new Error(`${title}: invalid or duplicate editorial check.`);
+            }
+            practice.set(key, value.value.trim());
+            continue;
+          }
+          if (body.children.length !== 1) throw new Error('Expected one resource link.');
           const slug = link.type === 'link' && /^resources\/items\/([a-z0-9]+(?:-[a-z0-9]+)*)\.md$/u.exec(link.url)?.[1];
           if (!slug || resources.some(entry => entry.slug === slug)) throw new Error('Invalid or duplicate related resource.');
           const label = text(link);
@@ -88,9 +100,12 @@ export function parseIndustry(markdown: string, registeredSources: readonly { ur
           resources.push({ slug, label });
         }
       }
+      if (practice.size === 1) throw new Error(`${title}: provide both 影响范围 and 复测建议.`);
       seenSources.add(source);
       current.items.push({ id: `industry-item-${createHash('sha256').update(source).digest('hex').slice(0, 16)}`,
-        title, source, sourceDate, topic: topic.slug, topicLabel: topic.zhTitle, resources, summary });
+        title, source, sourceDate, topic: topic.slug, topicLabel: topic.zhTitle, resources, summary,
+        ...(practice.size ? { practice: { audience: practice.get('影响范围')!, check: practice.get('复测建议')! } } : {}),
+      });
     }
   }
   if (!editions.length || editions.some(edition => !edition.items.length)) throw new Error('Industry digest needs nonempty editions.');
