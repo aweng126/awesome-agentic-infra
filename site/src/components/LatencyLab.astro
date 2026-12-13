@@ -1,0 +1,83 @@
+---
+import { stages } from '../lib/latency';
+---
+<p>把开头的 7 秒任务缩短到 5 秒。试着先将第二次调用的首个 Token 等待时间减半，再观察还需要节省多少时间。</p>
+<form hidden data-latency>
+  <div class="outcome" aria-live="polite" aria-atomic="true">
+    <strong data-total></strong>
+    <span data-goal></span>
+    <p data-longest></p>
+    <div class="tracks" aria-hidden="true">
+      <div class="track">{stages.map(() => <i></i>)}</div>
+      <span>5 秒目标</span>
+    </div>
+  </div>
+  {stages.map(({label, initial}, i) => <label>
+    <span><small>0{i+1}</small>{label}</span>
+    <output for={'timing-'+i}>{(initial/10).toFixed(1)} 秒</output>
+    <input type="range" aria-label={label} id={'timing-'+i} min="1" max={initial*2} step="1" value={initial}/>
+  </label>)}
+  <div class="presets">
+    <button type="button" data-mode="first">首个 Token 减半</button>
+    <button type="button" data-mode="lookup">检索缩至 1 秒</button>
+    <button type="reset">恢复原始数据</button>
+  </div>
+</form>
+<noscript>第二次调用的首个 Token 等待时间减半后总计 6.6 秒。只将检索缩至 1 秒，刚好达到 5 秒。</noscript>
+<p class="caption">演示数据。四段时间按先后相加，假设没有并行、重试和渲染开销。预设按钮从原始数据重新计算。</p>
+<script>
+  import { timing, stages } from '../lib/latency';
+  const lab = document.querySelector<HTMLFormElement>('[data-latency]');
+  if (lab) {
+    const inputs = [...lab.querySelectorAll('input')];
+    const bars = [...lab.querySelectorAll<HTMLElement>('.track i')];
+    const seconds = (n: number) => (n / 10).toFixed(1) + ' 秒';
+    const update = () => {
+      const values = inputs.map(input => input.valueAsNumber);
+      const {total, saved, excess, bottlenecks} = timing(values);
+      inputs.forEach((input,i) => {
+        bars[i].style.width = (values[i] / 140 * 100) + '%';
+        input.setAttribute('aria-valuetext', seconds(values[i]));
+        input.parentElement!.querySelector('output')!.value = seconds(values[i]);
+      });
+      lab.querySelector('[data-total]')!.textContent = seconds(total);
+      const change = saved ? (saved > 0 ? '节省 ' : '增加 ') + seconds(Math.abs(saved)) : '与原始用时相同';
+      lab.querySelector('[data-goal]')!.textContent = change + (excess ? '，还需缩短 ' + seconds(excess) : '，已达到目标');
+      lab.querySelector('[data-longest]')!.textContent = '耗时最长的阶段为' + bottlenecks.join('、') + '。';
+    };
+    for (const button of lab.querySelectorAll<HTMLButtonElement>('[data-mode]')) {
+      button.addEventListener('click', () => {
+        inputs.forEach((input,i) => { input.valueAsNumber = stages[i].initial; });
+        if (button.dataset.mode === 'first') inputs[2].valueAsNumber /= 2;
+        else inputs[1].valueAsNumber = 10;
+        update();
+      });
+    }
+    lab.addEventListener('input', update);
+    lab.addEventListener('reset', () => requestAnimationFrame(update));
+    window.addEventListener('pageshow', update);
+    update();
+    lab.hidden = false;
+  }
+</script>
+<style>
+  form {margin:20px 0;display:grid;gap:10px}
+  .outcome {background:var(--accent-soft);border-radius:9px;padding:14px 18px;margin-bottom:10px}
+  strong,output {font-variant-numeric:tabular-nums;color:var(--accent);font-weight:650}
+  strong {font-size:26px;margin-right:14px}
+  .outcome span {display:inline-block;font-size:15px}
+  .caption,.outcome p {font-size:13px;color:var(--muted)}
+  .tracks {margin-top:18px;position:relative;padding-bottom:23px}
+  .track {display:flex;height:14px;background:var(--surface);border-radius:5px;overflow:hidden}
+  .track i {background:var(--accent);border-right:1px solid var(--surface)}
+  .track i:nth-child(2) {opacity:.58}
+  .track i:nth-child(3) {opacity:.84}
+  .track i:nth-child(4) {opacity:.4}
+  .tracks span {position:absolute;top:-4px;left:35.714%;border-left:2px solid var(--text);padding:21px 0 0 6px;font-size:11px;line-height:1}
+  label {display:grid;grid-template-columns:1fr auto;gap:0 10px;align-items:center;font-size:14px}
+  small {font:12px var(--font-mono);color:var(--muted);margin-right:10px}
+  input {grid-column:1/-1;accent-color:var(--accent);width:100%;margin:0;cursor:pointer;height:32px}
+  .presets {display:flex;flex-wrap:wrap;gap:8px}
+  button {padding:8px 12px;border-radius:7px;border:1px solid var(--line);background:var(--bg);font-size:14px;color:var(--accent)}
+  button:hover {border-color:var(--accent)}
+</style>

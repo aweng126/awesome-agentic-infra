@@ -296,6 +296,15 @@ try {
   assert.match(await evaluate('document.querySelector("[data-count]").textContent'), /1 张工单/);
   await evaluate('document.querySelector(".exercise-link").click()');
   await waitFor(() => evaluate('document.querySelector("#exercise").getBoundingClientRect().top < innerHeight'), 'exercise anchor');
+  await navigate('notes/inference-serving/');
+  await noOverflow('latency exercise');
+  await waitFor(() => evaluate('document.querySelector("[data-total]").textContent === "7.0 秒"'), 'latency baseline');
+  await evaluate(`document.querySelector('[data-mode="first"]').click()`);
+  assert.equal(await evaluate('document.querySelector("[data-total]").textContent'), '6.6 秒');
+  await evaluate(`document.querySelector('[data-mode="lookup"]').click()`);
+  assert.equal(await evaluate('document.querySelector("[data-total]").textContent'), '5.0 秒');
+  await evaluate('document.querySelector("[data-latency]").reset()');
+  await waitFor(() => evaluate('document.querySelector("[data-total]").textContent === "7.0 秒"'), 'restore time budget');
   await navigate('resources/langgraph/');
   await noOverflow('executable checkpoint sample');
   assert.ok(await evaluate('document.querySelectorAll(".code-tools button").length >= 3'));
