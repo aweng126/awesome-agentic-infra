@@ -74,7 +74,7 @@ sequenceDiagram
 | 正常结果为零条 | 数据范围与业务规则 | 检查权限、日期和分页，允许真正的空结果 |
 | 合计与财务报表不一致 | 业务解释 | 核对订单时间与入账时间，按需委派调查 |
 
-[MCP 生命周期](https://modelcontextprotocol.io/specification/2025-11-25/basic/lifecycle)定义连接建立时的版本和能力协商。排查“昨天能调今天找不到”的问题时，先还原客户端版本、服务地址、双方声明的能力和实际取得的目录，再看业务参数。动态目录有变化时还要考虑本地缓存。
+上例按 [2025-11-25 生命周期](https://modelcontextprotocol.io/specification/2025-11-25/basic/lifecycle)在连接建立时协商版本和能力。[2026-07-28 版](https://modelcontextprotocol.io/specification/2026-07-28/basic/versioning)将版本和客户端能力随每次请求发送，可直接对照[新版订单请求和回执](../resources/items/mcp.md#同一笔订单查询新版怎样发送)。排查“昨天能调今天找不到”的问题时，先还原客户端版本、服务地址、双方声明的能力和实际取得的目录，再看业务参数。动态目录有变化时还要考虑本地缓存。
 
 [LangSmith Tool Gateway 的发布案例](https://www.langchain.com/blog/langsmith-tool-gateway)可以放在这一层阅读。工具目录集中以后，调用方仍需知道业务账户是谁、对哪些资源有权限、调用成功后谁保存结果。换一个工具网关不会自动统一各系统对“上周退货”的定义。
 

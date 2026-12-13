@@ -60,6 +60,9 @@ for(const [file,document] of documents){
     assert.ok(wrapper.getAttribute('aria-label'));
     assert.ok([...table.querySelectorAll('thead th')].every(cell => cell.getAttribute('scope') === 'col'));
   }
+  for (const [index, sample] of [...document.querySelectorAll('main pre > code.language-json')].entries()) {
+    assert.doesNotThrow(() => JSON.parse(sample.textContent), `${relative}: invalid JSON in example ${index + 1}`);
+  }
   const ids = new Set();
   for (const element of document.querySelectorAll('[id]')) {
     const id = element.getAttribute('id');
