@@ -33,6 +33,8 @@ export async function getSearchIndex(): Promise<SearchItem[]> {
   ]);
   const bodies = new Map(profiles.map(r => [r.slug, indexedProse(r.html)]));
   return [
+    {title:'资源库', description:'按主题、类型、角色与能力查找项目、论文、协议和文章。', category:'站点导航', url:sitePath('resources/'), keywords:'项目 全部资料 筛选 library'},
+    {title:'我的收藏', description:'在当前浏览器中查找已收藏的资源。', category:'站点导航', url:sitePath('resources/?favorites=1'), keywords:'收藏夹 书签 favorites bookmarks'},
     {title:'知识导览', description:'从领域划分了解基础设施，通过方案全景浏览开发框架、Agent Harness、运行平台与 Agent 产品。', category:'站点导航', url:sitePath('notes/'), keywords:'领域 概览 全景 方案 总览 导览 guides landscape'},
     {
       title: '本地实验', category: '站点导航', url: sitePath('notes/#local-examples'),

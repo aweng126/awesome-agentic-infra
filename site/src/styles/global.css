@@ -123,7 +123,7 @@
   .empty-state{text-align:center;padding:75px 20px;color:var(--muted)}.empty-state h2{font-size:21px;color:var(--text);margin:20px 0 12px}.empty-state p{font-size:13px;margin-bottom:22px}
   .not-found{padding-block:130px;min-height:60vh}.not-found h1{margin-block:25px}.not-found p:not(.eyebrow){color:var(--muted);margin-bottom:30px}
   .noscript-note{padding:15px;border:1px solid var(--line);font-size:13px;margin-top:20px}
-  #search-dialog{width:min(650px,calc(100vw - 28px));max-height:min(680px,calc(100dvh - 40px));margin:clamp(12px,5dvh,60px) auto 0;padding:0;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--text);box-shadow:0 30px 100px #0003}
+  #search-dialog{width:min(650px,calc(100vw - 28px));max-height:min(680px,calc(var(--search-height,100dvh) - 40px));margin:calc(var(--search-offset,0px) + clamp(12px,5dvh,36px)) auto 0;padding:0;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--text);box-shadow:0 30px 100px #0003}
   #search-dialog[open]{display:flex;flex-direction:column;overflow:hidden}#search-dialog::backdrop{background:#10221980;backdrop-filter:blur(4px)}
   .search-dialog-head{display:flex;flex-shrink:0;align-items:center;gap:14px;padding:18px 20px;border-bottom:1px solid var(--line);color:var(--muted)}.search-dialog-head input{border:0;outline:0;background:none;flex:1;font-size:16px}.search-dialog-head:focus-within{box-shadow:inset 0 0 0 2px var(--accent)}
   .search-dialog-meta{display:flex;flex-shrink:0;align-items:center;justify-content:space-between;gap:10px;padding:12px 20px;font-size:10px;color:var(--muted)}.search-results{min-height:0;padding:0 10px 12px;max-height:480px;overflow:auto;overscroll-behavior:contain}
@@ -179,6 +179,24 @@
 .search-scopes button{white-space:nowrap;background:transparent;border:1px solid var(--line);border-radius:7px;padding:7px 10px;font-size:12px}
 .search-scopes button[aria-pressed=true]{background:var(--accent);color:var(--bg);border-color:var(--accent)}
 .search-result p,.search-dialog-meta,.search-result-category{font-size:12px}
+.search-result:has(mark) p { -webkit-line-clamp:3; }
+.search-result strong { overflow-wrap:anywhere; }
+.search-result mark { background:var(--lime); color:#203b28; border-radius:3px; }
+.search-start { padding:2px 10px 8px; }
+.search-start nav { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; }
+.search-start a.search-result { flex-direction:row; align-items:center; justify-content:space-between; font-size:14px; padding:10px; min-height:44px; }
+.search-start nav a.search-result { justify-content:center; background:var(--surface-alt); color:var(--accent); }
+.search-start nav a.search-result:hover, .search-start nav a.search-result:focus-visible { background:var(--accent-soft); }
+.search-start > p { padding:16px 0 8px; font-size:12px; color:var(--muted); border-bottom:1px solid var(--line); }
+.search-start > a span { color:var(--accent); }
+.search-start a:focus-visible { outline-offset:1px; }
+@media(max-width:520px){
+  .search-start { padding-inline:6px; }
+  .search-start nav { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .search-start > a.search-result { padding:10px 4px; }
+  .search-dialog-head input { min-width:0; }
+  .search-scopes button { min-height:36px; }
+}
 .footer-links{flex-wrap:wrap}
 @media(max-width:360px){.header-inner{padding-inline:12px}.brand{font-size:16px;gap:6px}.brand small{letter-spacing:1px}.header-actions{gap:0}}
 
@@ -195,6 +213,14 @@
   .footer-links{gap:12px 20px;font-size:13px}
   .search-scopes{flex-wrap:wrap}
 }
+#search-dialog[data-compact] {
+  max-height:calc(var(--search-height,100dvh) - 12px);
+  margin-top:calc(var(--search-offset,0px) + 6px);
+}
+#search-dialog[data-compact] .search-dialog-head { padding:2px 12px; }
+#search-dialog[data-compact] .search-dialog-meta { padding:5px 14px; }
+#search-dialog[data-compact] .search-scopes { flex-wrap:nowrap; padding:3px 12px 6px; scrollbar-width:thin; }
+#search-dialog[data-compact] .search-result { gap:3px; padding-block:8px; }
 
 /* Reading pages share the sticky header's scroll padding. */
 main[data-reading-page] :is(h2, h3, #page-toc, #exercise)[id],

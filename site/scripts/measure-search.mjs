@@ -19,19 +19,23 @@ export async function measureSearch({ viewport, navigate, command, evaluate }) {
             resolve(performance.now() - started);
           });
           const timeout = setTimeout(() => { observer.disconnect(); reject(new Error('Search measurement timed out')); }, 8000);
-          observer.observe(results, {childList:true, subtree:true});
+          observer.observe(results, {childList:true, subtree:true, attributes:true, attributeFilter:['aria-busy']});
           action();
         });
       }
+      const started = performance.now();
       const openMs = await measure(() => document.querySelector('[data-search-open]').click(),
         () => !!results.querySelector('a.search-result'));
+      const ready = () => results.getAttribute('aria-busy') === 'false';
+      if (!ready()) await measure(() => {}, ready);
+      const readyMs = performance.now() - started;
       const queryMs = await measure(() => {
         input.value = 'mem0';
         input.dispatchEvent(new Event('input', {bubbles:true}));
       }, () => results.querySelector('strong')?.textContent.trim().toLowerCase() === 'mem0');
       const html = performance.getEntriesByType('navigation')[0];
       const index = performance.getEntriesByType('resource').find(entry => new URL(entry.name).pathname.endsWith('/search-index.json'));
-      return {htmlBytes:html.encodedBodySize, indexBytes:index.encodedBodySize, openMs, queryMs};
+      return {htmlBytes:html.encodedBodySize, indexBytes:index.encodedBodySize, openMs, readyMs, queryMs};
     })()`));
   }
   const median = key => samples.map(sample => sample[key]).sort((a,b) => a-b)[2];

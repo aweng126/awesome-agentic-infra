@@ -1,4 +1,4 @@
-import { createSearchIndexLoader, isSearchItem, searchItemsForQuery, searchResultExcerpt, type SearchItem } from '../lib/search';
+import { createSearchIndexLoader, isSearchItem, prepareSearch, searchHighlights, searchResultExcerpt, type SearchItem } from '../lib/search';
 
 // Some input methods signal the commit key with the legacy 229 value after compositionend.
 function composingKey(event: { isComposing: boolean; keyCode?: number }) {
@@ -20,7 +20,8 @@ export function initGlobalSearch(document: Document, fetchIndex: typeof fetch = 
     if (!Array.isArray(data) || !data.every(isSearchItem)) throw new Error('Invalid search index');
     return data;
   });
-  let items: SearchItem[] | undefined;
+  const welcome = document.querySelector<HTMLTemplateElement>('#search-start');
+  let find: ReturnType<typeof prepareSearch> | undefined;
   let loading = false;
   let composing = false;
   let previousFocus: HTMLElement | null = null;
@@ -31,15 +32,51 @@ export function initGlobalSearch(document: Document, fetchIndex: typeof fetch = 
     : item.url.includes('/topics/') ? '主题' : item.url.includes('/notes/') ? '导览'
     : item.url.includes('/industry/') ? '动态' : item.category === '方案对比' ? '对比' : '资源';
   let scope = '全部';
+  // Internal links can target a section on the current page. Release the dialog before moving focus.
+  results.addEventListener('click', event => {
+    const link = (event.target as Element | null)?.closest?.('a');
+    if (!link || link.target === '_blank' || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    previousFocus = null;
+    dialog.close();
+  });
+  function showWelcome() {
+    if (!welcome || input!.value.trim()) return false;
+    if (scopes) scopes.hidden = true;
+    // When loading completes, preserve any link the reader has already focused.
+    if (!results!.querySelector('.search-start')) {
+      results!.replaceChildren(welcome.content.cloneNode(true));
+      results!.scrollTop = 0;
+    }
+    status!.textContent = '常用入口';
+    return true;
+  }
   function search() {
-    if (!items) return;
-    const matches = searchItemsForQuery(items, input!.value);
+    if (!find || showWelcome()) return;
+    const matches = find(input!.value);
+    const ranges = searchHighlights(input!.value);
+    function writeMatch(target: HTMLElement, value: string) {
+      let offset = 0;
+      for (const [start, end] of ranges(value)) {
+        if (start > offset) target.append(value.slice(offset, start));
+        const mark = document.createElement('mark');
+        mark.textContent = value.slice(start, end);
+        target.append(mark);
+        offset = end;
+      }
+      if (offset < value.length) target.append(value.slice(offset));
+    }
     if (scopes) {
       scopes.hidden = matches.length === 0;
       const focused = scopes.contains(document.activeElement);
+      if (!focused) scopes.scrollLeft = 0;
       scopes.replaceChildren();
+      const counts = new Map<string, number>();
+      for (const item of matches) {
+        const label = group(item);
+        counts.set(label, (counts.get(label) ?? 0) + 1);
+      }
       for (const label of ['全部','资源','主题','导览','实践','对比','动态','信息源','导航']) {
-        const count = label==='全部' ? matches.length : matches.filter(m=>group(m)===label).length;
+        const count = label === '全部' ? matches.length : counts.get(label);
         if (!count) continue;
         const button = document.createElement('button');
         button.type='button';
@@ -59,12 +96,6 @@ export function initGlobalSearch(document: Document, fetchIndex: typeof fetch = 
       const excerpt = searchResultExcerpt(item, input!.value);
       link.href = item.url;
       if (excerpt.section && !item.external) link.hash = excerpt.section;
-      if (!item.external) link.addEventListener('click', event => {
-        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-        // A result may be on this page. Release the modal before navigating to its anchor.
-        previousFocus = null;
-        dialog!.close();
-      });
       link.className = 'search-result';
       if (item.external) {
         link.target = '_blank';
@@ -75,7 +106,7 @@ export function initGlobalSearch(document: Document, fetchIndex: typeof fetch = 
       category.className = 'search-result-category';
       category.textContent = excerpt.bodyMatch ? `${item.category} · 正文命中` : item.category;
       const title = document.createElement('strong');
-      title.textContent = item.title;
+      writeMatch(title, item.title);
       if (item.external) {
         const arrow = document.createElement('span');
         arrow.textContent = ' ↗';
@@ -83,7 +114,7 @@ export function initGlobalSearch(document: Document, fetchIndex: typeof fetch = 
         title.append(arrow);
       }
       const description = document.createElement('p');
-      description.textContent = excerpt.text;
+      writeMatch(description, excerpt.text);
       link.append(category, title, description);
       results!.append(link);
     });
@@ -108,30 +139,49 @@ export function initGlobalSearch(document: Document, fetchIndex: typeof fetch = 
       results!.append(message);
     }
   }
-  async function loadAndSearch() {
-    if (items) { search(); return; }
-    if (loading) return;
-    loading = true;
-    results!.setAttribute('aria-busy', 'true');
+  function showPending() {
+    if (showWelcome()) return;
     status!.textContent = '正在加载搜索索引…';
     results!.replaceChildren();
+  }
+  function showFailure() {
+    if (!showWelcome()) results!.replaceChildren();
+    status!.textContent = '未能加载搜索索引，请重试';
+    if (results!.querySelector('.search-show-all')) return;
+    const retry = document.createElement('button');
+    retry.type = 'button';
+    retry.className = 'search-show-all';
+    retry.textContent = '重新加载搜索索引';
+    retry.addEventListener('click', () => { input!.focus(); void loadAndSearch(); });
+    results!.prepend(retry);
+  }
+  async function loadAndSearch() {
+    if (find) { search(); return; }
+    if (loading) { showPending(); return; }
+    loading = true;
+    results!.querySelector('.search-show-all')?.remove();
+    results!.setAttribute('aria-busy', 'true');
+    showPending();
     try {
-      items = await getIndex();
+      find = prepareSearch(await getIndex());
       if (dialog!.open && !composing) search();
     } catch {
-      if (dialog!.open) {
-        status!.textContent = '未能加载搜索索引，请重试';
-        const retry = document.createElement('button');
-        retry.type = 'button';
-        retry.className = 'search-show-all';
-        retry.textContent = '重新加载搜索索引';
-        retry.addEventListener('click', () => { input!.focus(); void loadAndSearch(); });
-        results!.replaceChildren(retry);
-      }
+      if (dialog!.open) showFailure();
     } finally {
       loading = false;
       results!.setAttribute('aria-busy', 'false');
     }
+  }
+  // Mobile keyboards can resize the visual viewport without changing CSS viewport units.
+  const view = document.defaultView;
+  const viewport = view?.visualViewport;
+  function fitSearch() {
+    const height = viewport?.height ?? view?.innerHeight;
+    if (!height) return;
+    dialog!.toggleAttribute('data-compact', height <= 520);
+    dialog!.style.setProperty('--search-height', Math.floor(height) + 'px');
+    const offset = viewport?.scale === 1 ? Math.max(0, viewport.offsetTop) : 0;
+    dialog!.style.setProperty('--search-offset', Math.round(offset) + 'px');
   }
   function openSearch(event?: Event) {
     document.querySelector<HTMLDialogElement>('#reader-menu[open]')?.close();
@@ -141,18 +191,32 @@ export function initGlobalSearch(document: Document, fetchIndex: typeof fetch = 
     scope='全部';
     previousFocus = document.activeElement as HTMLElement;
     resultLimit = 12;
+    fitSearch();
     dialog!.showModal();
+    (viewport ?? view)?.addEventListener('resize', fitSearch);
+    viewport?.addEventListener('scroll', fitSearch);
     input!.focus();
     void loadAndSearch();
   }
   document.querySelectorAll('[data-search-open]').forEach(button => button.addEventListener('click', openSearch));
   document.querySelector('[data-search-close]')?.addEventListener('click', () => dialog.close());
-  dialog.addEventListener('close', () => previousFocus?.focus());
+  dialog.addEventListener('close', () => {
+    (viewport ?? view)?.removeEventListener('resize', fitSearch);
+    viewport?.removeEventListener('scroll', fitSearch);
+    composing = false;
+    previousFocus?.focus();
+  });
   dialog.addEventListener('click', event => {
     const rect = dialog.getBoundingClientRect();
     if (event.target === dialog && (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom)) dialog.close();
   });
-  const refresh = () => { scope='全部'; resultLimit = 12; if (items) search(); };
+  const refresh = () => {
+    scope='全部';
+    resultLimit = 12;
+    if (find) search();
+    else if (loading) showPending();
+    else showFailure();
+  };
   input.addEventListener('compositionstart', () => { composing = true; });
   input.addEventListener('compositionend', () => { composing = false; refresh(); });
   input.addEventListener('input', event => { if (!composing && !(event as InputEvent).isComposing) refresh(); });
@@ -164,7 +228,7 @@ export function initGlobalSearch(document: Document, fetchIndex: typeof fetch = 
     if (!links.length || (at < 0 && document.activeElement !== input)) return;
     if (event.key === 'ArrowDown') { event.preventDefault(); links[Math.min(at + 1, links.length - 1)]?.focus(); }
     if (event.key === 'ArrowUp') { event.preventDefault(); if (at <= 0) input.focus(); else links[at - 1]?.focus(); }
-    if (event.key === 'Enter' && document.activeElement === input) { event.preventDefault(); links[0]?.click(); }
+    if (event.key === 'Enter' && document.activeElement === input && input.value.trim()) { event.preventDefault(); links[0]?.click(); }
   });
   document.addEventListener('keydown', event => {
     if (!composing && !composingKey(event) && (event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {

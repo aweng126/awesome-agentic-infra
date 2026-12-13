@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import { exercises } from '../lib/guide-exercises';
 import Icon from '../components/Icon.astro';
 import { sitePath, repoUrl } from '../lib/content';
 import { pageSchema, serializePageSchema, type Breadcrumb } from '../lib/page-schema';
@@ -72,9 +73,25 @@ const navigation = [
     <a href="#main-content" class="top-return" hidden aria-label="回到页面顶部" title="回到顶部"><Icon name="arrow" size={20}/></a>
     <footer class="site-footer"><div class="footer-inner"><div><a class="footer-brand" href={sitePath()}>Agentic Infra<span> / </span>发现项目，了解方案。</a><p>汇集 Agent 基础设施资源，提供中文项目介绍与官方资料入口。</p></div><div class="footer-links"><a href={sitePath('sources/')}>信息源</a><a href={sitePath('changelog/')}>更新日志</a><a href={sitePath('feed.xml')}>RSS 订阅</a><a href={sitePath('contributing/')}>参与贡献</a><a href={`${repoUrl}/blob/main/LICENSE`}>CC BY 4.0</a><a href={repoUrl}>GitHub ↗</a></div></div></footer>
     <dialog id="search-dialog" aria-labelledby="search-title" data-search-index={sitePath('search-index.json')}>
-      <div class="search-dialog-head"><Icon name="search" size={21}/><label id="search-title" class="sr-only" for="global-search">全站搜索</label><input id="global-search" type="search" placeholder="搜索项目、主题、文章和动态…" autocomplete="off"/><button class="icon-button" type="button" data-search-close aria-label="关闭搜索"><Icon name="close" size={19}/></button></div>
+      <div class="search-dialog-head"><Icon name="search" size={21}/><label id="search-title" class="sr-only" for="global-search">全站搜索</label><input id="global-search" type="search" placeholder="搜索全站内容…" autocomplete="off"/><button class="icon-button" type="button" data-search-close aria-label="关闭搜索"><Icon name="close" size={19}/></button></div>
       <div class="search-dialog-meta"><span id="search-status" role="status">输入关键词，探索整个知识库</span><kbd>ESC 关闭</kbd></div>
       <div class="search-scopes" aria-label="搜索范围" role="group" hidden></div>
+      <template id="search-start">
+        <div class="search-start">
+          <nav aria-label="常用入口">
+            {[
+              ...navigation.slice(1),
+              {label:'本地实验',href:sitePath('notes/#local-examples')},
+              {label:'我的收藏',href:sitePath('resources/?favorites=1')},
+              {label:'信息源',href:sitePath('sources/')},
+            ].map(({label,href}) => <a href={href} class="search-result">{label}</a>)}
+          </nav>
+          <p>动手试试</p>
+          {exercises.map(({title,slug}) => <a class="search-result" href={sitePath(`notes/${slug}/#exercise`)}>
+            {title}<span aria-hidden="true">→</span>
+          </a>)}
+        </div>
+      </template>
       <div id="search-results" class="search-results" aria-busy="false"></div>
     </dialog>
     <script>
