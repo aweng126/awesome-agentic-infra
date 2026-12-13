@@ -47,7 +47,7 @@ flowchart TB
 | [腾讯云 Agent Runtime](../resources/items/tencent-cloud-agent-runtime.md) | 通过 Deployment 连接稳定服务地址和可调度沙箱实例 | 会话亲和和空闲停止或暂停；Deployment 仍为 Beta，官方建议测试与 PoC |
 | [Cloudflare Agents](../resources/items/cloudflare-agents.md) | Worker 与 Durable Objects 上运行 Agent 应用 | 实例持久身份、SQLite、事件和定时调度；可组合应用 Harness 与执行环境 |
 
-这些方案不是仅提供隔离计算的沙箱服务。它们还围绕应用提供调用入口、会话或其他运行管理能力。它们也不要求每个应用都将长期记忆、知识库和任务状态放在同一个服务中；应根据实际数据流选择组件。
+这些平台同时管理应用的调用入口和运行资源。一次发布成功，只说明新的应用可以接收请求。若它依赖独立的代码执行服务，还要单独验证工具调用、旧环境重连和管理脚本。以[阿里云沙箱接入变更](../resources/items/alibaba-cloud-agentrun.md#旧沙箱接入该查哪份迁移指南)为例，应用版本不变时，执行端也可能需要迁移。
 
 ## 托管 Harness 与综合构建平台
 
