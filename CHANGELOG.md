@@ -4,6 +4,7 @@
 
 ## 2026-12-14
 
+- 全站搜索打开后即可进入[我的收藏](https://blog.kingwen.cn/awesome-agentic-infra/resources/?favorites=1)、本地实验和三项交互演练。试着搜“任务恢复”，查看标题和正文中高亮的匹配词，点击结果可跳到相应小节。手机键盘弹出时，分类按钮可横向滑动。
 - 25 张图随正文一起显示，附读图说明和可展开的源码。打开[执行循环](notes/agent-harness.md#五个组件如何分工)或[回执丢失示意图](notes/durable-execution.md#请求成功了为什么还会重做)，点击图示可放大、缩小或适应窗口，关闭后回到阅读位置。
 
 - 首页和项目详情可直达[本地代码实验](https://blog.kingwen.cn/awesome-agentic-infra/notes/#local-examples)。按 [Python](https://blog.kingwen.cn/awesome-agentic-infra/notes/?tool=python#local-examples)、[Node.js](https://blog.kingwen.cn/awesome-agentic-infra/notes/?tool=node#local-examples) 或其他工具筛选，返回列表保留选择。站内搜索可直接定位每一段实验代码。
@@ -27,9 +28,9 @@
 - 用同一笔订单核对 [MCP 两版交互](resources/items/mcp.md)、[A2A 并行调查](resources/items/a2a.md)和 [OpenTelemetry 调用耗时](resources/items/opentelemetry-genai-semantic-conventions.md)。构建时检查页面中的 JSON 示例能否解析。
 
 - 八个[技术主题](README.md#topics)补充导读、流程图、验证路径与直达清单入口。十二篇[专题](notes/README.md)沿实际任务展开，新增[代码评审参考架构](notes/agentic-infra-reference-architecture.md#场景四从失败测试到代码评审)、[订单调查报文](notes/tools-protocols.md)与[报销审批复测](notes/security-governance.md)。
-- 在[推理与模型服务](notes/inference-serving.md)调节四段耗时，对照首个 Token、总延迟和每次成功交付的成本。首页、知识导览和搜索均能直达两项交互演练。全文搜索命中主题、专题或资源正文时可跳转到对应小节。
+- 在[推理与模型服务](notes/inference-serving.md)调节四段耗时，对照首个 Token、总延迟和每次成功交付的成本。首页和知识导览也可直达三项交互演练。
 
-- 跟随 [Agent Harness](notes/agent-harness.md) 修复日期计算，运行 [LangGraph 双进程实验](resources/items/langgraph.md)，在[长任务恢复](notes/durable-execution.md)中切换故障位置和恢复策略。补充 [ReAct 实验对照](resources/items/react-paper.md)与[交接案例](resources/items/long-running-harnesses.md)。
+- 跟随 [Agent Harness](notes/agent-harness.md) 修复日期计算，运行 [LangGraph 跨进程审批实验](resources/items/langgraph.md#实验在另一个进程里继续审批)，在[长任务恢复](notes/durable-execution.md)中切换故障位置和恢复策略。补充 [ReAct 实验对照](resources/items/react-paper.md)与[交接案例](resources/items/long-running-harnesses.md)。
 - [沙箱主题](resources/sandbox-and-execution.md)增加架构分工与状态验证。六个沙箱服务补齐隔离与生命周期依据，四个编码执行系统增加接入示例。正文支持复制代码和放大图示。
 
 - 从[技术主题总览](README.md#topics)进入八个技术方向，在[知识导览](notes/README.md)按阅读路径查阅专题。首页增加交互地图和搜索，近期动态移到首屏附近。
