@@ -3,7 +3,7 @@ import { roleLabels, deliveryLabels, capabilityLabels } from './resource-taxonom
 import { parseHTML } from 'linkedom';
 import { comparableGroups } from './resource-comparison';
 import { comparisonCase } from './comparison-cases';
-import { exercises } from './guide-exercises';
+import { exercises, localExercises } from './guide-exercises';
 import type { SearchItem } from './search';
 
 // Keep one record per page. Link excerpts to rendered headings, including
@@ -34,6 +34,11 @@ export async function getSearchIndex(): Promise<SearchItem[]> {
   const bodies = new Map(profiles.map(r => [r.slug, indexedProse(r.html)]));
   return [
     {title:'知识导览', description:'从领域划分了解基础设施，通过方案全景浏览开发框架、Agent Harness、运行平台与 Agent 产品。', category:'站点导航', url:sitePath('notes/'), keywords:'领域 概览 全景 方案 总览 导览 guides landscape'},
+    {
+      title: '本地实验', category: '站点导航', url: sitePath('notes/#local-examples'),
+      description: '用合成数据验证任务恢复、会话查询、索引重载、授权和评分。可直达代码与预期结果。',
+      keywords: ['动手实践 示例代码 脚本', ...localExercises.map(example => example.tool + ' ' + example.name + ' ' + example.title)].join(' '),
+    },
     {title:'同类方案对比', description:'按资源角色对照项目定位、交付形态、许可与最近核验日期。', category:'站点导航', url:sitePath('compare/'), keywords:'选型 对比 比较 同类 交付 compare'},
     {title:'技术主题', description:'从核心执行、跨领域能力和模型服务开始，进入相关资源、专题与方案对比。', category:'站点导航', url:sitePath('topics/'), keywords:'主题 导航 项目 topics'},
     {title:'关联基础设施', description:'了解 Agent 与推理、模型服务基础设施的连接。', category:'站点导航', url:sitePath('topics/inference-and-model-serving/'), keywords:'模型 推理 serving 关联'},

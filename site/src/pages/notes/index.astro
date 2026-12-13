@@ -1,5 +1,5 @@
 ---
-import { guideLevel } from '../../lib/guide-exercises';
+import { guideLevel, localExercises } from '../../lib/guide-exercises';
 import Scenarios from '../../components/Scenarios.astro';
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import { getNotes, resourceGuideLabel, sitePath } from '../../lib/content';
@@ -14,12 +14,16 @@ const paths=[
 ];
 ---
 
-<SiteLayout title="知识导览" description="了解 Agentic Infra 的分类范围，浏览开发框架、执行系统、运行平台与 Agent 产品总览。" active="guides">
+<SiteLayout title="知识导览" description="从 Agent 基础设施分工出发，读懂具体场景中的组件协作，动手做交互演练和本地代码实验。" active="guides">
   <main id="main-content" tabindex="-1" class="notes-page">
     <header class="guides-header">
       <p class="eyebrow">RESOURCE GUIDES</p>
       <h1>知识导览<span class="accent-dot">。</span></h1>
-      <p>先认识组件分工，再选一个技术方向深入阅读。也可以直接从具体的应用场景开始。</p>
+      <p>先认识组件分工，再选一个方向深入阅读。想直接上手，可以从下面两处开始。</p>
+      <nav aria-label="动手实践">
+        <a href="#scenarios">看场景与交互演练 ↓</a>
+        <a href="#local-examples">做本地实验 ↓</a>
+      </nav>
     </header>
     {paths.map(({name,guides})=><section aria-label={name}>
       <p class="path">{name}</p>
@@ -31,8 +35,21 @@ const paths=[
         </li>)}
       </ul>
     </section>)}
-    <p class="path">04 / 把组件用在实际场景中</p>
+    <h2 class="path" id="scenarios">04 / 把组件用在实际场景中</h2>
     <Scenarios/>
+    <section aria-labelledby="local-examples">
+      <h2 class="path" id="local-examples">05 / 在本地跑一遍</h2>
+      <p class="examples-intro">这 {localExercises.length} 个实验用合成数据运行，无需模型密钥。前两个只用 Python 标准库，其余实验需要安装相应工具或依赖。点击标题可直达代码和预期结果。</p>
+      <ul class="example-list">
+        {localExercises.map(example => <li>
+          <a href={sitePath(`resources/${example.slug}/#${example.section}`)} data-local-example>
+            <span><b>{example.name}</b><small>{example.tool}</small></span>
+            <span><strong>{example.title}</strong><small>{example.result}</small></span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </li>)}
+      </ul>
+    </section>
     <a class="guides-return" href={sitePath('resources/')}>搜索与筛选全部资源 <span aria-hidden="true">→</span></a>
   </main>
 </SiteLayout>
@@ -42,7 +59,25 @@ const paths=[
   .guides-header { margin-bottom: 36px; }
   .guides-header .eyebrow { margin-bottom: 16px; }
   h1 { font-size: clamp(30px, 4vw, 42px); letter-spacing: -.045em; line-height: 1.4; }
-  .guides-header > p:last-child { margin-top: 18px; color: var(--muted); font-size: 14px; line-height: 1.9; }
+  .guides-header > p:not(.eyebrow) { margin-top: 18px; color: var(--muted); font-size: 14px; line-height: 1.9; }
+  .guides-header nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0 22px; margin-top: 6px; }
+  .guides-header nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); font-size: 14px; }
+  .guides-header nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .path[id] { scroll-margin-top: 42px; }
+  .examples-intro { max-width: 50em; font-size: 14px; color: var(--muted); line-height: 1.9; }
+  .example-list { list-style: none; padding: 0; margin: 20px 0 0; border-top: 1px solid var(--line); }
+  .example-list li { border-bottom: 1px solid var(--line); }
+  .example-list a { display: grid; grid-template-columns: minmax(210px, 27%) 1fr auto; align-items: center; gap: 12px; padding: 18px 14px; }
+  .example-list a:hover { background: var(--surface-alt); }
+  .example-list a:hover strong, .example-list b, .example-list [aria-hidden] { color: var(--accent); }
+  .example-list b { font-size: 14px; font-weight: 550; }
+  .example-list strong { font-size: 16px; font-weight: 600; }
+  .example-list small { display: block; color: var(--muted); margin-top: 4px; font-size: 13px; line-height: 1.7; }
+  @media (max-width: 660px) {
+    .example-list a { grid-template-columns: minmax(0,1fr) auto; gap: 8px; padding: 18px 0; }
+    .example-list span:first-child { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 2px 12px; align-items: baseline; }
+    .example-list span:first-child small { margin: 0; font-size: 12px; }
+  }
   .path{margin:38px 0 16px;font-size:16px;font-weight:600;color:var(--accent)}
   .guide-list { display:grid;grid-template-columns:1fr 1fr;gap:0 32px;list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
   .guide-list li { padding: 26px 0; border-bottom: 1px solid var(--line); }

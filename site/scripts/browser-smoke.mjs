@@ -333,6 +333,11 @@ try {
   assert.equal(await evaluate('document.querySelector("[data-total]").textContent'), '5.0 秒');
   await evaluate('document.querySelector("[data-latency]").reset()');
   await waitFor(() => evaluate('document.querySelector("[data-total]").textContent === "7.0 秒"'), 'restore time budget');
+  await navigate('notes/#local-examples');
+  await noOverflow('local exercises');
+  assert.ok(await evaluate("document.querySelectorAll('[data-local-example]').length >= 7"));
+  await click('[data-local-example][href*="/langgraph/"]');
+  await waitFor(() => evaluate("document.querySelector('.prose h2:target')?.textContent.includes('另一个进程')"), 'jump to the runnable code section');
   await navigate('notes/observability-evaluation-landscape/#exercise');
   await waitFor(() => evaluate("!!document.querySelector('[data-trials]:not([hidden])')"), 'trial combinations');
   const reliability = () => evaluate("[...document.querySelectorAll('[data-trials] strong')].map(node => node.textContent)");

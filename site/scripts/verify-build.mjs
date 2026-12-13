@@ -795,6 +795,18 @@ assert.ok(imageEnd && compressedImage.length, 'PNG contains image data and its t
 assert.ok(inflateSync(Buffer.concat(compressedImage)).length > 0, 'PNG image data can be decompressed');
 const guideIndex = documents.get(path.join(root, 'notes/index.html'));
 assert.ok(guideIndex?.querySelector('h1')?.textContent.includes('知识导览'), 'The existing notes address remains the resource-guide index');
+const exercisePaths = [...guideIndex.querySelectorAll('[data-local-example]')].map(link => link.getAttribute('href'));
+assert.ok(exercisePaths.length >= 7 && exercisePaths.length === new Set(exercisePaths).size);
+assert.ok(searchItems.some(item => item.url === base + 'notes/#local-examples'));
+for (const href of exercisePaths) {
+  const [route, id] = href.split('#');
+  const page = documents.get(path.join(root, route.slice(base.length), 'index.html'));
+  const heading = page?.getElementById(decodeURIComponent(id));
+  assert.ok(heading?.matches('.prose h2, .prose h3'), href + ' must point at a section');
+  let sibling = heading.nextElementSibling;
+  while (sibling && !sibling.matches('h2, h3, pre')) sibling = sibling.nextElementSibling;
+  assert.ok(sibling?.matches('pre') && sibling.querySelector('code'), href + ' must still contain sample code');
+}
 const noteFiles = (await readdir('../notes')).filter(file => file.endsWith('.md') && file.toLowerCase() !== 'readme.md');
 const notePaths = new Set(noteFiles.map(file => `${base}notes/${file.slice(0, -3)}/`));
 const guideIndexLinks = [...guideIndex.querySelectorAll('.guide-list h2 a')].map(link => link.getAttribute('href'));
