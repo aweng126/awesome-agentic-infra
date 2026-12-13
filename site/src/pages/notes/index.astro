@@ -5,9 +5,11 @@ import { getNotes, resourceGuideLabel, sitePath } from '../../lib/content';
 
 const notes = await getNotes();
 const overview=['agentic-infra-overview','agentic-infra-reference-architecture'];
+const core=['agent-runtime-landscape','agent-harness','sandbox-execution-landscape','memory-context-landscape','tools-protocols'];
 const paths=[
   {name:'01 / 建立全局认识', guides:overview.map(id=>notes.find(n=>n.slug===id)!)},
-  {name:'02 / 深入技术专题', guides:notes.filter(n=>!overview.includes(n.slug))},
+  {name:'02 / 理解执行系统', guides:core.map(id=>notes.find(n=>n.slug===id)!)},
+  {name:'03 / 上线、恢复与治理', guides:notes.filter(n=>!overview.includes(n.slug)&&!core.includes(n.slug))},
 ];
 ---
 
@@ -28,7 +30,7 @@ const paths=[
         </li>)}
       </ul>
     </section>)}
-    <p class="path">03 / 把组件用在实际场景中</p>
+    <p class="path">04 / 把组件用在实际场景中</p>
     <Scenarios/>
     <a class="guides-return" href={sitePath('resources/')}>搜索与筛选全部资源 <span aria-hidden="true">→</span></a>
   </main>

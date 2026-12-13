@@ -26,4 +26,8 @@
 
 <!-- resources:end -->
 
+## 方案总览
+
+- [工具与协议：调用一个工具，还是委派一项任务](../notes/tools-protocols.md) — 对照 MCP 工具接入与 A2A 任务委派。
+
 [返回首页](../README.md)

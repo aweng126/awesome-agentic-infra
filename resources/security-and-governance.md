@@ -34,4 +34,8 @@ AWS 的 [AgentCore Gateway 多服务认证案例](https://aws.amazon.com/blogs/m
 
 <!-- resources:end -->
 
+## 方案总览
+
+- [安全与治理：把一次委派拆成可核验的授权决定](../notes/security-governance.md) — 沿报销汇总流程核对委派、授权、审批和业务回执。
+
 [返回首页](../README.md)

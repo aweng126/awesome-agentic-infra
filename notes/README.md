@@ -11,5 +11,10 @@
 | [Memory & Context 全景：会话、长期记忆与检索](memory-context-landscape.md) | 区分上下文、执行状态、长期记忆与外部知识，比较代表性方案及评估维度 |
 | [Managed Agent Runtime 全景：托管边界、会话与应用上线](managed-agent-runtime-landscape.md) | 比较自带代码、托管 Harness 与综合构建平台，明确会话与执行责任 |
 | [Observability & Evaluation 全景：执行追踪、任务评估与持续改进](observability-evaluation-landscape.md) | 区分遥测规范、插桩、观测平台与研究基准，说明任务质量评价和反馈闭环 |
+| [Agent Harness 全景：用一次代码修改看懂执行循环](agent-harness.md) | 从一次代码修复理解工具循环、宿主职责和工作交接。 |
+| [长任务恢复：进程重启后，哪一步可以重做](durable-execution.md) | 用工单回执丢失的例子区分状态恢复与业务结果。 |
+| [工具与协议：调用一个工具，还是委派一项任务](tools-protocols.md) | 对照 MCP 工具接入与 A2A 任务委派。 |
+| [安全与治理：把一次委派拆成可核验的授权决定](security-governance.md) | 沿报销汇总流程核对委派、授权、审批和业务回执。 |
+| [推理与模型服务：为什么首个 Token 更快，任务却仍然很慢](inference-serving.md) | 按任务时间线定位推理延迟，设计前缀缓存对照实验。 |
 
 [返回首页](../README.md)
