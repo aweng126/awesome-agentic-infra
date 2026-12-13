@@ -111,6 +111,8 @@ AWS 的 [AgentCore Memory 跨 Agent 示例](https://aws.amazon.com/blogs/machine
 
 ## 如何构建上下文评估清单
 
+两种容易被忽略的错误值得专门留样。用 [Letta Code 的测试命令迁移](../resources/items/letta-letta-code.md#让助手记住变更又能解释旧决定)区分当前规则和历史决定，再用 [Cloudflare Agents 的两个窗口](../resources/items/cloudflare-agents.md#两个浏览器窗口应当看见同一份进度吗)检查同步数据的可见范围。前者检验时间，后者检验共享边界。
+
 上下文预算包括指令、对话、记忆、检索内容及工具结果。应用可以先定义必要信息与优先级，再验证长任务是否会遗漏关键约束。调用模型的输入长度和 KV cache 命中率有助于观察推理成本，但不能替代答案正确性或任务成功率评估。
 
 | 评估维度 | 示例验证场景 |

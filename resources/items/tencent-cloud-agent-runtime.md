@@ -23,6 +23,7 @@ status:
   label: 弹性部署（Deployment）为 Beta，官方建议用于测试与 PoC
   source: https://cloud.tencent.com/document/product/1814/137850
   checked: '2026-12-03'
+updatedAt: '2026-12-14'
 reviewedAt: '2026-12-03'
 capabilities:
   - id: managed-app-deployment
@@ -60,3 +61,16 @@ Agent 应用和 MCP 工具服务需要稳定的访问地址，而背后的计算
 适合验证自建 Agent 或工具服务的托管方式，尤其是希望观察同一会话如何复用环境、空闲时如何回收资源的团队。可从 Cookbook 的 HTTP 示例开始，再换成自己的 Agent 或 MCP 服务。
 
 接入使用 `agr` 工具完成环境初始化、创建部署和调试。调试阶段可通过本地代理访问；正式的数据面调用使用带 Token 的部署地址。平台管理的是服务与实例，任务规划及模型调用仍由部署的应用负责。
+
+### 一组并发请求究竟要占多少实例？
+
+给两个合成任务 A、B 分别发送两条有重叠的请求，记录每次请求的 Affinity ID、应用返回的实例标识、排队时长和完成时刻。先跑默认配置，再按[官方部署示例](https://cloud.tencent.com/document/product/1814/137850)比较 `BEST_EFFORT` 与 `EXCLUSIVE`。保持每实例并发上限和最大实例数相同。
+
+| 要问的问题 | 从记录中找什么 |
+| --- | --- |
+| A 的请求是否复用 | 两条 A 请求的实例标识是否相同 |
+| A、B 是否共享 | 两组标识是否重叠，请求时间是否确有交集 |
+| 资源紧张时怎样表现 | 等待、扩容或返回错误，分别计数 |
+| 空闲后是否还能继续 | 实例生命周期事件，以及第一个可读的业务版本 |
+
+同一实例能接受两条请求，不代表它们能同时改同一张报表。加一个测试，让 A 的两条请求都带着旧版号提交不同的结果，检查业务存储能否识别争用。回看[亲和示例](https://github.com/TencentCloudAgentRuntime/ags-cookbook/tree/main/examples/deployment-cookbook)时，把路由行为和写入冲突分别记录。

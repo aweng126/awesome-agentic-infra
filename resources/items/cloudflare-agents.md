@@ -22,6 +22,7 @@ links:
 maintainer: Cloudflare 与社区
 form: 开源 SDK 与 Cloudflare 托管运行环境
 license: MIT（SDK）
+updatedAt: '2026-12-14'
 reviewedAt: '2026-12-03'
 capabilities:
   - id: instance-state
@@ -51,3 +52,15 @@ SDK 是应用代码中的开发组件，实际部署依托 Cloudflare 的托管�
 ## 使用场景与接入方式
 
 可用于长期会话助手、实时协作界面、定期处理任务及连接外部事件的自动化应用。可从官方 starter 创建项目，或在现有 Workers 项目中安装 `agents`，配置 Durable Object 绑定及 SQLite migration，再进行本地开发和部署。面向聊天应用，原 SDK 中的 AI Chat 入口已逐步迁移至独立的 `@cloudflare/ai-chat` 包，新项目也可评估更高层的 `@cloudflare/think`。[包说明](https://github.com/cloudflare/agents) SDK 的 MIT 许可适用于代码，托管运行资源使用 Cloudflare 服务。[仓库示例](https://github.com/cloudflare/agents)
+
+### 两个浏览器窗口应当看见同一份进度吗？
+
+把一个 Agent 实例对应到一份协作报表。A 和 B 是有权查看该报表的两个客户端，C 属于另一份报表。先用合成数据做三轮试验。
+
+1. 在服务端把已处理行数从 79 更新到 80。让 A、B 显示修订号和行数，同时检查 C 仍是原来的数值。
+2. 断开 B，继续处理到 90。B 重新接入后，比较它看到的修订号与服务端当前值，观察界面会不会短暂显示旧记录。
+3. 将必须留在服务端的调试标记写入独立记录，核对客户端收到的状态里没有这段内容。
+
+[State API](https://developers.cloudflare.com/agents/runtime/lifecycle/state/)说明，一份 Agent 状态由 SQLite 保存并同步给连接的客户端。因此，设计实例的归属范围时，要先写清楚哪些人可以看到同一份状态。需要保留在服务端的中间记录可另用 [Agent 的 SQL 接口](https://developers.cloudflare.com/agents/runtime/agents-api/)管理。
+
+如果两台设备都能改进度，测试两次基于第 79 行的更新。由业务逻辑校验版本和行数，避免迟到的更新把已完成进度退回。

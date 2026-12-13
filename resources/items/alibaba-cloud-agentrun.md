@@ -21,6 +21,7 @@ links:
     url: https://functionai.console.aliyun.com
 maintainer: 阿里云
 form: 基于函数计算的 Serverless Agent 云服务
+updatedAt: '2026-12-14'
 reviewedAt: '2026-12-03'
 capabilities:
   - id: managed-app-deployment
@@ -58,3 +59,13 @@ Agent Runtime 承载 Agent 应用，Sandbox 承载由 Agent 调用的代码或�
 适合已有 Agent 代码、希望接入阿里云 Serverless 环境的团队，也适合只需要托管沙箱或模型访问组件的应用。可先按 SDK 示例在本地运行，再通过代码或镜像创建 Agent，设置资源规格、网络与凭证，完成调试后发布版本。
 
 在本仓库中，AgentRun 属于部署与调度主题；[运行时与编排](../runtime-and-orchestration.md) 中的框架决定任务逻辑，而这里的云服务提供应用上线后的执行与管理环境。
+
+### 会话命中旧实例时，怎样发现漏存的状态？
+
+准备一个只处理合成报表的测试版本。在进程启动时生成随机标记，每次请求返回这个标记、当前内存计数和已落库的最后一行。标记仅供实验排查，业务进度按稳定任务号查询。
+
+1. 连续请求同一个会话两次，记录标记是否一致。若计数从 1 变 2，说明本轮观察到了进程复用。
+2. 让任务在第 80 行停止，先保存进度。按测试环境配置等待空闲实例释放，核实实例确已更换后再请求。若标记没变，这次没有覆盖换实例的情况。
+3. 新进程应能读出第 80 行，从 81 继续。若对话还在但报表从头生成，核对应用实际写入的检查点和取回进度用的任务号。
+
+[运行时说明](https://help.aliyun.com/zh/agentrun/what-is-agentrun)介绍了会话亲和与空闲释放。复测时记录[实例并发和空闲参数](https://help.aliyun.com/zh/functioncompute/create-agent-by-code-high-code)，将短时间复用率与更换进程后的恢复成功率分开报告。使用测试资源会产生相应费用，完成后清理。

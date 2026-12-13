@@ -21,6 +21,7 @@ links:
     url: https://agentcore.console.aliyun.com
 maintainer: 阿里云
 form: Agent 构建、托管与治理云平台
+updatedAt: '2026-12-14'
 reviewedAt: '2026-12-03'
 capabilities:
   - id: managed-harness
@@ -58,3 +59,16 @@ Workspace 是资源的组织边界；Agent 是执行任务的单元；Team 则�
 适合需要统一管理多个 Agent、共享模型和工具配置，或让已有 Agent 加入团队协作的组织。初次使用可从 [控制台](https://agentcore.console.aliyun.com) 创建 Workspace，配置模型连接，再选择 Harness、高代码或纳管方式接入 Agent。
 
 阿里云 AgentCore 与 [阿里云 AgentRun](alibaba-cloud-agentrun.md) 是独立条目：前者介绍统一构建与治理平台，后者介绍基于函数计算的运行时、沙箱及配套组件。它也与 AWS 的 [Amazon Bedrock AgentCore Runtime](amazon-bedrock-agentcore-runtime.md) 属于不同厂商的产品。
+
+### 同名助手迁移到另一个 Workspace
+
+假设报价助手要从开发区迁到验收区。两个环境里都能看见“报价助手”，测试时却拿到了不同版本的价格表。先按 [Workspace 的资源范围](https://help.aliyun.com/zh/agentcore/manage-workspace)拆开依赖。显示名称相同，仍需要核对实际引用。
+
+| 依赖 | 迁移前留什么记录 | 在验收区怎么核对 |
+| --- | --- | --- |
+| 模型与连接 | 模型版本、连接名称、用途 | 在目标空间确认连接与预期版本 |
+| Skill | 计算规则版本与合成样例 | 用固定数量核对阶梯价边界 |
+| MCP 工具 | 数据集版本、允许的查询范围 | 只读查询一条验收区专属的测试条目 |
+| Team | 分工、最终汇总者 | 检查复核结果使用的价格表版本 |
+
+按[对象关系](https://help.aliyun.com/zh/agentcore/agentcore-basic-concepts)先验证单个 Agent，再接回 Team。给开发、验收两张合成价表分别放入 D3、T4 标识，验收报告里应只出现 T4。出现 D3 时先检查工具连接的实际数据源。记录依赖标识即可，交接表中不放连接密钥。
