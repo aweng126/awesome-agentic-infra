@@ -20,12 +20,12 @@ const deliveries = Object.entries(deliveryLabels).filter(([delivery]) => resourc
 ---
 <SiteLayout title="资源库" description="按主题、资源类型和关键词，查找 Agent 基础设施项目、论文与技术资料。" active="resources">
   <main id="main-content" tabindex="-1" class="container explorer" data-resource-explorer>
-    <div class="page-heading"><p class="eyebrow">THE RESOURCE LIBRARY</p><h1>查找基础设施资料<span class="accent-dot">。</span></h1><p>按主题、类型或关键词筛选，了解项目与方案，继续探索官方资料。</p></div>
+    <div class="page-heading"><p class="eyebrow">THE RESOURCE LIBRARY</p><h1>资源库<span class="accent-dot">。</span></h1><p>按主题、类型或关键词筛选，了解项目与方案，继续探索官方资料。</p></div>
     <nav class="selection-entries" aria-label="选型导航">
       <a class="comparison-entry" href={sitePath('compare/')}>按角色比较同类方案 <Icon name="arrow" size={16}/></a>
       <a class="comparison-entry" href={sitePath('notes/agentic-infra-reference-architecture/')}>阅读跨主题参考架构 <Icon name="arrow" size={16}/></a>
     </nav>
-    <div class="explorer-search"><Icon name="search" size={22}/><label class="sr-only" for="resource-search">搜索资源</label><input id="resource-search" type="search" autocomplete="off" placeholder="搜索名称、技术机制或关键词，如 sandbox、记忆、MCP…"/><span>已收录 {resources.length} 条</span></div>
+    <div class="explorer-search"><Icon name="search" size={22}/><label class="sr-only" for="resource-search">搜索资源</label><input id="resource-search" type="search" autocomplete="off" placeholder="搜索项目、能力或关键词…"/><span>已收录 {resources.length} 条</span></div>
     <div class="explorer-layout">
       <aside class="filter-sidebar" aria-label="按主题筛选">
         <details class="filter-panel" open>
@@ -43,15 +43,17 @@ const deliveries = Object.entries(deliveryLabels).filter(([delivery]) => resourc
           </div>
         </div>)}
         <div class="product-filters">
-          <label for="resource-role">资源角色</label>
-          <select id="resource-role"><option value="all">全部角色</option>{roles.map(([value, label]) => <option value={value}>{label}</option>)}</select>
           <label for="resource-delivery">交付方式</label>
           <select id="resource-delivery"><option value="all">全部交付方式</option>{deliveries.map(([value, label]) => <option value={value}>{label}</option>)}</select>
+          <details class="advanced"><summary>高级筛选</summary>
+          <label for="resource-role">资源角色</label>
+          <select id="resource-role"><option value="all">全部角色</option>{roles.map(([value, label]) => <option value={value}>{label}</option>)}</select>
           {capabilities.length > 0 && <div class="capability-filter">
             <label for="resource-capability">已核验能力</label>
             <select id="resource-capability" aria-describedby="capability-hint"><option value="all">全部能力</option>{capabilities.map(group => <optgroup label={group.label}>{group.options.map(option => <option value={option.id}>{option.label}</option>)}</optgroup>)}</select>
             <p id="capability-hint">当前覆盖 <strong data-capability-topics>{coverage.topicCount}</strong> 个主题、<strong data-capability-projects>{coverage.recordedCount}/{coverage.projectCount}</strong> 个项目；未收录不代表不支持。</p>
           </div>}
+          </details>
         </div>
         </div>
         </details>
@@ -74,6 +76,7 @@ const deliveries = Object.entries(deliveryLabels).filter(([delivery]) => resourc
         <div id="active-filters" class="active-filters" aria-label="当前筛选条件" hidden></div>
         <div class="results-meta">
           <p id="resource-count" role="status">共 {resources.length} 条资源</p>
+          <button class="density" type="button" aria-pressed="false" hidden>紧凑模式</button>
           <button class="reset-filters" type="button" id="reset-filters" hidden>清除筛选</button>
         </div>
         <div class="resource-list">
@@ -84,7 +87,7 @@ const deliveries = Object.entries(deliveryLabels).filter(([delivery]) => resourc
                   <div class="resource-card-actions"><span class="resource-type">{typeLabel[resource.type]}</span><FavoriteButton slug={resource.slug} name={resource.name}/></div>
                 </div>
                 <ResourceMeta resource={resource}/>
-                <p>{resource.description}</p>
+                <p class="resource-summary">{resource.description}</p>
                 {resource.capabilities.length > 0 && <ul class="resource-capability-evidence" data-capability-evidence aria-label="命中的已核验能力" hidden>
                   {resource.capabilities.map(item => <li data-evidence-capability={item.id} hidden>
                     <strong>{capabilityLabels[item.id]}</strong>
@@ -101,6 +104,7 @@ const deliveries = Object.entries(deliveryLabels).filter(([delivery]) => resourc
               </article>
           ))}
         </div>
+        <button type="button" class="button outline more" hidden data-more></button>
         <div id="no-results" class="empty-state" hidden>
           <Icon name="search" size={34}/>
           <h2 id="no-results-title">还没有找到匹配的资源</h2>
@@ -116,6 +120,21 @@ const deliveries = Object.entries(deliveryLabels).filter(([delivery]) => resourc
 </SiteLayout>
 
 <style>
+  .advanced{min-width:0}
+  .advanced summary{cursor:pointer;font-size:14px;color:var(--accent);padding-block:8px}
+  .advanced label{display:block;padding:5px 0}
+  .results-meta{gap:14px;font-size:13px;margin:12px 0}
+  .density{margin-left:auto;border:1px solid var(--line);background:var(--surface);padding:6px 12px;border-radius:6px;color:var(--accent);font-size:12px}
+  .density[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent)}
+  .more{margin:24px auto;display:flex}
+  .resource-list.compact .resource-card{padding:10px 0}
+  .resource-list.compact .resource-summary,.resource-list.compact .resource-links{display:none}
+  .resource-list.compact .resource-card :global(.resource-brief-facts){margin:3px 0}
+  .resource-card h2 a:hover{color:var(--accent)}
+  .resource-summary{font-size:14px}
+  .resource-links{font-size:13px}
+  @media(max-width:760px){.type-filters{flex-wrap:nowrap;overflow:auto}.type-filters button{flex-shrink:0;font-size:12px}.selection-entries{gap:6px 12px}.comparison-entry{font-size:12px}.explorer .page-heading p:last-child{display:none}.explorer .page-heading{padding:20px 0 4px}.explorer-layout{padding-top:12px}}
+
   .capability-filter { display: contents; }
   #capability-hint { color: var(--muted); font-size: 11px; line-height: 1.7; margin-top: 6px; }
   .selection-entries { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-bottom: 18px; }
