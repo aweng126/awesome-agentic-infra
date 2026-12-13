@@ -333,6 +333,18 @@ try {
   assert.equal(await evaluate('document.querySelector("[data-total]").textContent'), '5.0 秒');
   await evaluate('document.querySelector("[data-latency]").reset()');
   await waitFor(() => evaluate('document.querySelector("[data-total]").textContent === "7.0 秒"'), 'restore time budget');
+  await navigate('notes/observability-evaluation-landscape/#exercise');
+  await waitFor(() => evaluate("!!document.querySelector('[data-trials]:not([hidden])')"), 'trial combinations');
+  const reliability = () => evaluate("[...document.querySelectorAll('[data-trials] strong')].map(node => node.textContent)");
+  assert.deepEqual(await reliability(), ['50%', '100%']);
+  assert.equal(await evaluate("document.querySelectorAll('[data-groups] li').length"), 6);
+  await evaluate("(() => {const select=document.querySelector('#trial-size'); select.value='4'; select.dispatchEvent(new Event('change'));})()");
+  assert.deepEqual(await reliability(), ['0%', '100%']);
+  await click('[data-trial=C]');
+  assert.deepEqual(await reliability(), ['100%', '100%']);
+  await click('[data-restore]');
+  assert.deepEqual(await reliability(), ['50%', '100%']);
+  await noOverflow('trial combinations');
   await navigate('resources/langgraph/');
   await noOverflow('executable checkpoint sample');
   assert.ok(await evaluate('document.querySelectorAll(".code-tools button").length >= 3'));

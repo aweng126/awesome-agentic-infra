@@ -31,13 +31,13 @@ const scenarios=[
   strong{font-size:17px;margin-top:10px;color:var(--text)}
   span,b{font-size:13px;color:var(--muted)}
   b{color:var(--accent);margin-top:12px;font-weight:550}
-  .practice {display:grid;grid-template-columns:auto 1fr 1fr;align-items:center;gap:16px;margin-top:14px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+  .practice {display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));align-items:center;gap:16px;margin-top:14px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
   .practice .title {font-size:14px;font-weight:600;color:var(--accent);padding:0 20px 0 12px}
   .practice a {padding:10px 12px;background:transparent;grid-template-columns:1fr;gap:3px}
   .practice a:hover {background:var(--accent-soft)}
   .practice strong {margin:0;font-size:15px;color:var(--accent)}
   .practice span {grid-column:auto}
-  @media(max-width:1050px){.scenarios{grid-template-columns:1fr 1fr}}
+  @media(max-width:1050px){.scenarios{grid-template-columns:1fr 1fr}.practice{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.practice .title{grid-column:1/-1}}
   @media(max-width:760px){.practice{grid-template-columns:1fr;gap:2px;padding:12px 8px}.practice .title{padding:4px 12px;color:var(--muted);font-size:12px}}
   @media(max-width:760px){.scenarios{grid-template-columns:1fr;gap:8px}a{grid-template-columns:auto 1fr;gap:2px 14px;padding:16px}strong{margin:0;font-size:15px}span{grid-column:2}b{display:none}}
 </style>

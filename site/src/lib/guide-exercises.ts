@@ -11,6 +11,12 @@ export const exercises = [
     description: '调节检索和生成耗时，找出最慢的一步。',
     keywords: '延迟 推理耗时 TTFT 端到端',
   },
+  {
+    slug: 'observability-evaluation-landscape',
+    title: '四次里成功三次，够可靠吗？',
+    description: '改变试验结果，对照至少一次和每次都成功。',
+    keywords: 'τ-bench tau-bench pass^k pass@k 可靠性 重复运行 一致性 组合',
+  },
 ] as const;
 
 export function guideLevel(slug: string) {

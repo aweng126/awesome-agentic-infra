@@ -1,6 +1,7 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import { exercises } from '../../lib/guide-exercises';
+import ReliabilityLab from '../../components/ReliabilityLab.astro';
 import LatencyLab from '../../components/LatencyLab.astro';
 import RecoveryLab from '../../components/RecoveryLab.astro';
 import DocumentView from '../../components/DocumentView.astro';
@@ -19,7 +20,7 @@ export async function getStaticPaths() {
 
 const { note, relatedTopics } = Astro.props;
 const exercise = exercises.find(entry => entry.slug === note.slug);
-const labs = { 'durable-execution': RecoveryLab, 'inference-serving': LatencyLab };
+const labs = { 'durable-execution': RecoveryLab, 'inference-serving': LatencyLab, 'observability-evaluation-landscape': ReliabilityLab };
 const Lab = exercise && labs[exercise.slug];
 const relatedTopic = relatedTopics.length === 1 ? relatedTopics[0] : undefined;
 const resourceLink = relatedTopic

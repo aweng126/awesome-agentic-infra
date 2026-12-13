@@ -1,0 +1,102 @@
+---
+import { sitePath } from '../lib/content';
+---
+<p>同一笔模拟退货，重置后试了四次，只有 C 失败。从四次记录里任取两次，有多少种组合会让你觉得任务可靠？</p>
+<div class="trial-lab" hidden data-trials>
+  <div class="scores" role="status" aria-atomic="true">
+    <div><span>每次都成功</span><strong data-all></strong><small data-all-count></small></div>
+    <div><span>至少一次成功</span><strong data-any></strong><small data-any-count></small></div>
+  </div>
+  <fieldset>
+    <legend>点击切换每次的结果</legend>
+    <div class="trials">
+      {['A','B','C','D'].map((name,i) =>
+        <button type="button" data-trial={name} aria-pressed={i !== 2 ? 'true' : 'false'} aria-label={name+' 通过'}>
+          {name}<span></span>
+        </button>
+      )}
+    </div>
+  </fieldset>
+  <div class="size">
+    <label for="trial-size">每组取</label>
+    <select id="trial-size">
+      {[1,2,3,4].map(k => <option value={k} selected={k === 2}>{k} 次</option>)}
+    </select>
+    <button type="button" data-restore>恢复示例</button>
+  </div>
+  <ul data-groups aria-label="所有组合及组内成功次数"></ul>
+</div>
+<noscript><p>四次里选两次有六种组合，AB、AD、BD 都成功，AC、BC、CD 只成功一次。六组中每次都成功的有 3 组，至少成功一次的有 6 组。</p></noscript>
+<p class="hint">保留三次通过、一次失败，把每组改为四次。此时只有一组，全部成功的比例降到 0%，至少一次成功仍为 100%。只有能辨别并采纳正确结果时，“至少一次成功”才适合衡量重试收益。</p>
+<p class="hint">以上只统计已有记录，不能据此预测下一次表现。<a href={sitePath('resources/tau-bench/#用四次试验算一遍')}>用 Python 复核这六种组合 →</a></p>
+<script>
+  import { trialGroups } from '../lib/reliability';
+  const lab = document.querySelector<HTMLElement>('[data-trials]');
+  if (lab) {
+    const buttons = [...lab.querySelectorAll<HTMLButtonElement>('[data-trial]')];
+    const size = lab.querySelector('select')!;
+    const list = lab.querySelector('[data-groups]')!;
+    const update = () => {
+      const outcomes = buttons.map(button => button.getAttribute('aria-pressed') === 'true');
+      const k = Number(size.value);
+      const counts = trialGroups(outcomes, k);
+      buttons.forEach((button,i) => button.querySelector('span')!.textContent = outcomes[i] ? '通过' : '失败');
+      for (const key of ['all', 'any'] as const) {
+        const hits = counts[key];
+        const total = counts.groups.length;
+        lab.querySelector(`[data-${key}]`)!.textContent = Number((100 * hits / total).toFixed(1)) + '%';
+        lab.querySelector(`[data-${key}-count]`)!.textContent = `${hits} / ${total} 组`;
+      }
+      list.replaceChildren(...counts.groups.map(({label, hits}) => {
+        const row = document.createElement('li');
+        row.classList.toggle('passed', hits === k);
+        const name = document.createElement('b');
+        name.textContent = label;
+        row.append(name, `成功 ${hits}/${k}`);
+        return row;
+      }));
+    };
+    for (const button of buttons) button.addEventListener('click', () => {
+      button.setAttribute('aria-pressed', String(button.getAttribute('aria-pressed') !== 'true'));
+      update();
+    });
+    size.addEventListener('change', update);
+    lab.querySelector('[data-restore]')!.addEventListener('click', () => {
+      buttons.forEach((button,i) => button.setAttribute('aria-pressed', String(i !== 2)));
+      size.value = '2';
+      update();
+    });
+    window.addEventListener('pageshow', update);
+    update();
+    lab.hidden = false;
+  }
+</script>
+<style>
+  .trial-lab { margin: 20px 0; display: grid; gap: 17px; font-size: 14px; }
+  .scores, .trials, ul { display: grid; gap: 8px; grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .scores > div { display: grid; padding: 12px 15px; border-radius: 10px; background: var(--surface-alt); }
+  .scores > div:first-child { background: var(--accent-soft); }
+  .scores strong { font-size: 28px; line-height: 1.45; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .scores small { color: var(--muted); font-size: 13px; }
+  fieldset { padding: 0; border: 0; min-width: 0; }
+  legend { margin-bottom: 8px; }
+  .trials { grid-template-columns: repeat(4,minmax(0,1fr)); }
+  button, select { font: inherit; color: var(--text); min-height: 44px; border-radius: 8px; background: var(--surface); border: 1px solid var(--line); }
+  [data-trial] { display: flex; flex-wrap: wrap; gap: 0 7px; justify-content: center; align-items: center; padding: 7px; font-weight: 600; }
+  [aria-pressed="true"] { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
+  .size { display: flex; align-items: center; gap: 10px; }
+  select { font-size: 16px; padding: 0 8px; }
+  [data-restore] { color: var(--accent); margin-left: auto; border: 0; padding: 0 4px; }
+  ul { list-style: none; padding: 0; margin: 0; }
+  ul :global(li) { display: flex; flex-wrap: wrap; gap: 0 8px; padding: 7px 10px; border-radius: 6px; background: var(--surface-alt); font-size: 13px; }
+  ul :global(li.passed) { color: var(--accent); background: var(--accent-soft); }
+  ul :global(b) { min-width: 3em; }
+  .hint { color: var(--muted); font-size: 14px; margin-top: 12px; }
+  a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+  @media (max-width: 500px) {
+    [data-trial] { flex-direction: column; line-height: 1.6; }
+    .scores > div { font-size: 13px; padding: 10px; }
+    .scores strong { font-size: 24px; }
+    ul :global(li) { flex-direction: column; }
+  }
+</style>
