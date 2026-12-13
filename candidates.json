@@ -544,10 +544,15 @@
       "aws-ai"
     ],
     "resourceHints": [],
-    "referencedBy": [],
+    "referencedBy": [
+      "amazon-bedrock-agentcore-runtime",
+      "claude-managed-agents"
+    ],
+    "publishedEdition": "2026-12-13",
     "firstSeenAt": "2026-12-11T16:21:46.991Z",
     "changedAt": "2026-12-11T16:21:46.991Z",
-    "fingerprint": "6ff330d173395befc080463e601842a4b2169045b8ecd30c18ee03f4f7b0e551"
+    "fingerprint": "6ff330d173395befc080463e601842a4b2169045b8ecd30c18ee03f4f7b0e551",
+    "publishedFingerprint": "6ff330d173395befc080463e601842a4b2169045b8ecd30c18ee03f4f7b0e551"
   },
   {
     "title": "Introducing enhanced infrastructure observability in Amazon SageMaker HyperPod",
@@ -771,9 +776,11 @@
     ],
     "resourceHints": [],
     "referencedBy": [],
+    "publishedEdition": "2026-12-13",
     "firstSeenAt": "2026-12-11T16:21:46.991Z",
     "changedAt": "2026-12-11T16:21:46.991Z",
-    "fingerprint": "6d3cee683a83f86e6cfabc727bb73a65b049d7121587244a2dfafcf84a2cef6b"
+    "fingerprint": "6d3cee683a83f86e6cfabc727bb73a65b049d7121587244a2dfafcf84a2cef6b",
+    "publishedFingerprint": "6d3cee683a83f86e6cfabc727bb73a65b049d7121587244a2dfafcf84a2cef6b"
   },
   {
     "title": "Unify multi-service authentication for AI agents with AgentCore Gateway",
@@ -843,9 +850,11 @@
     ],
     "resourceHints": [],
     "referencedBy": [],
+    "publishedEdition": "2026-12-13",
     "firstSeenAt": "2026-12-11T16:21:46.991Z",
     "changedAt": "2026-12-11T16:21:46.991Z",
-    "fingerprint": "c1f7056b8d25be3b66b40fcf9414814f65075e7512b0b7c0425e7db330cebe39"
+    "fingerprint": "c1f7056b8d25be3b66b40fcf9414814f65075e7512b0b7c0425e7db330cebe39",
+    "publishedFingerprint": "c1f7056b8d25be3b66b40fcf9414814f65075e7512b0b7c0425e7db330cebe39"
   },
   {
     "title": "Post-quantum cryptography is still safe",
