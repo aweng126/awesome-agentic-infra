@@ -5,6 +5,14 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
 import { getNotes, resourceGuideLabel, sitePath } from '../../lib/content';
 
 const notes = await getNotes();
+const labs = localExercises.map(example => ({
+  ...example,
+  group: example.tool.startsWith('Python') ? 'python' : example.tool.startsWith('Node.js') ? 'node' : 'other',
+}));
+const labGroups = [
+  { value: 'all', label: '全部' }, { value: 'python', label: 'Python' },
+  { value: 'node', label: 'Node.js' }, { value: 'other', label: '其他工具' },
+].map(group => ({ ...group, count: labs.filter(lab => group.value === 'all' || group.value === lab.group).length }));
 const overview=['agentic-infra-overview','agentic-infra-reference-architecture'];
 const core=['agent-runtime-landscape','agent-harness','sandbox-execution-landscape','memory-context-landscape','tools-protocols'];
 const paths=[
@@ -39,9 +47,16 @@ const paths=[
     <Scenarios/>
     <section aria-labelledby="local-examples">
       <h2 class="path" id="local-examples">05 / 在本地跑一遍</h2>
-      <p class="examples-intro">这 {localExercises.length} 个实验用合成数据运行，无需模型密钥。前两个只用 Python 标准库，其余实验需要安装相应工具或依赖。点击标题可直达代码和预期结果。</p>
-      <ul class="example-list">
-        {localExercises.map(example => <li>
+      <p class="examples-intro">这 {labs.length} 个实验都用合成数据，无需模型密钥。只想快速试一下，可以从 τ-bench 或 Phoenix 开始，两者都只用 Python 标准库。每项都附代码与预期结果。</p>
+      <div class="lab-filter" role="group" aria-label="按实验所需工具筛选" hidden>
+        {labGroups.filter(group => group.count).map(group =>
+          <button type="button" data-lab-filter={group.value} aria-pressed={group.value === 'all'} aria-controls="lab-list">
+            {group.label} <span>{group.count}</span>
+          </button>)}
+      </div>
+      <p id="lab-status" class="sr-only" role="status"></p>
+      <ul class="example-list" id="lab-list">
+        {labs.map(example => <li data-lab-group={example.group}>
           <a href={sitePath(`resources/${example.slug}/#${example.section}`)} data-local-example>
             <span><b>{example.name}</b><small>{example.tool}</small></span>
             <span><strong>{example.title}</strong><small>{example.result}</small></span>
@@ -54,6 +69,36 @@ const paths=[
   </main>
 </SiteLayout>
 
+<script>
+  const toolbar = document.querySelector<HTMLElement>('.lab-filter');
+  const status = document.querySelector<HTMLElement>('#lab-status');
+  if (toolbar && status) {
+    const buttons = [...toolbar.querySelectorAll<HTMLButtonElement>('[data-lab-filter]')];
+    const samples = [...document.querySelectorAll<HTMLElement>('[data-lab-group]')];
+    const apply = () => {
+      const value = new URL(location.href).searchParams.get('tool');
+      const selected = buttons.find(button => button.dataset.labFilter === value) ?? buttons[0];
+      buttons.forEach(button => button.setAttribute('aria-pressed', String(button === selected)));
+      for (const sample of samples) {
+        sample.hidden = selected.dataset.labFilter !== 'all' && sample.dataset.labGroup !== selected.dataset.labFilter;
+      }
+      status.textContent = `显示 ${samples.filter(item => !item.hidden).length} 个本地实验`;
+    };
+    for (const button of buttons) button.addEventListener('click', () => {
+      const url = new URL(location.href);
+      const tool = button.dataset.labFilter;
+      if (tool && tool !== 'all') url.searchParams.set('tool', tool);
+      else url.searchParams.delete('tool');
+      url.hash = 'local-examples';
+      history.replaceState(history.state, '', url);
+      apply();
+    });
+    apply();
+    toolbar.hidden = false;
+    window.addEventListener('popstate', apply);
+  }
+</script>
+
 <style>
   .notes-page { max-width: 1100px; margin: 0 auto; padding: 64px 36px 80px; }
   .guides-header { margin-bottom: 36px; }
@@ -65,6 +110,15 @@ const paths=[
   .guides-header nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
   .path[id] { scroll-margin-top: 42px; }
   .examples-intro { max-width: 50em; font-size: 14px; color: var(--muted); line-height: 1.9; }
+  .lab-filter { margin-top: 14px; display: flex; gap: 8px; }
+  .lab-filter button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-size: 14px; min-height: 44px; padding: 5px 16px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); color: var(--text); }
+  .lab-filter button:hover { border-color: var(--accent); }
+  .lab-filter button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--surface); font-weight: 600; }
+  .lab-filter span { font: 12px var(--font-mono); }
+  @media (max-width: 530px) {
+    .lab-filter { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .lab-filter button { padding-inline: 4px; }
+  }
   .example-list { list-style: none; padding: 0; margin: 20px 0 0; border-top: 1px solid var(--line); }
   .example-list li { border-bottom: 1px solid var(--line); }
   .example-list a { display: grid; grid-template-columns: minmax(210px, 27%) 1fr auto; align-items: center; gap: 12px; padding: 18px 14px; }

@@ -97,6 +97,9 @@ test('topic prose, guide sections and common engineering expressions are discove
   assert.equal(searchItemsForQuery(items,'交互演练').filter(i=>i.url.endsWith('/#exercise')).length, 3);
   assert.ok(searchItemsForQuery(items,'交互演练 可靠性')[0].url.endsWith('observability-evaluation-landscape/#exercise'));
   assert.ok(searchItemsForQuery(items,'本地实验 Python')[0].url.endsWith('notes/#local-examples'));
+  assert.ok(searchItemsForQuery(items,'本地实验 Pi')[0].url.includes('resources/pi/#实验'));
+  assert.ok(searchItemsForQuery(items,'LangGraph 重启进程')[0].url.includes('resources/langgraph/#实验'));
+  assert.ok(searchItemsForQuery(items,'本地实验 Node.js').filter(item => item.category === '本地实验').length >= 3);
   assert.ok(matchesQuery('持久工作流引擎','长任务'));
   assert.ok(matchesQuery('执行环境隔离','沙箱隔离'));
   assert.ok(matchesQuery('Checkpoint','任务恢复'));

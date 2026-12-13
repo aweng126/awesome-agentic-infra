@@ -201,7 +201,7 @@
 main[data-reading-page] :is(h2, h3, #page-toc, #exercise)[id],
 main.topic-shell [id] { scroll-margin-top: 6px; }
 /* Two rapid fragment jumps otherwise leave Chromium at the first heading. */
-html:has(main[data-reading-page], main.topic-shell) { scroll-behavior: auto; }
+html:has(main[data-reading-page], main.topic-shell, main.notes-page) { scroll-behavior: auto; }
 @media (max-width:900px) {
   html:has(main[data-reading-page], main.topic-shell) { scroll-padding-top: 134px; }
 }

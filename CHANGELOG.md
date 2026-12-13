@@ -4,6 +4,8 @@
 
 ## 2026-12-14
 
+- 首页和项目详情可直达[本地代码实验](https://blog.kingwen.cn/awesome-agentic-infra/notes/#local-examples)。按 [Python](https://blog.kingwen.cn/awesome-agentic-infra/notes/?tool=python#local-examples)、[Node.js](https://blog.kingwen.cn/awesome-agentic-infra/notes/?tool=node#local-examples) 或其他工具筛选，返回列表保留选择。站内搜索可直接定位每一段实验代码。
+
 - 修复 [Cube Sandbox](resources/items/cube-sandbox.md) 和 [AgentRun](resources/items/alibaba-cloud-agentrun.md) 的资料入口，更新七个项目的官方链接。补充[阿里云沙箱迁移对照](resources/items/alibaba-cloud-agentrun.md#旧沙箱接入该查哪份迁移指南)，分别核对 SDK、接入点与模板。
 
 - 为 18 个框架、编码工具和协作产品补充实践案例，可跟随[补丁验收](notes/agent-harness.md#用同一份补丁核对三个环节)与[个人助理试用](notes/agent-runtime-landscape.md#第一次试用时怎样检查改动范围)核对实际产物。新增 [Pi 会话分支](resources/items/pi.md)和 [AutoGen 状态恢复](resources/items/autogen.md)，[本地实验](https://blog.kingwen.cn/awesome-agentic-infra/notes/#local-examples)增至十二项。

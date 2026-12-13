@@ -1,4 +1,5 @@
 ---
+import { localExercises } from '../../lib/guide-exercises';
 import ReadingMenu from '../../components/ReadingMenu.astro';
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import Icon from '../../components/Icon.astro';
@@ -27,6 +28,7 @@ export async function getStaticPaths() {
 }
 
 const { resource, group, crossTopics, news, passages } = Astro.props;
+const lab = localExercises.find(example => example.slug === resource.slug);
 const relatedResources = group?.resources.filter(item => item.slug !== resource.slug).slice(0, 3) ?? [];
 const typeLabels = { project: '项目与平台', paper: '论文', spec: '协议规范', article: '文章与文档' };
 const toc = [
@@ -69,6 +71,7 @@ const editUrl = `${repoUrl}/edit/main/${resource.sourcePath}`;
         <p class="sr-only" data-favorites-status role="status"></p>
         <p class="favorites-error" data-favorites-error role="alert" hidden></p>
         <nav class="shortcuts" aria-label="快速阅读">
+          {lab && <a href={`#${lab.section}`} data-lab-shortcut>本地实验 ↓</a>}
           {group && <a href={sitePath('compare/#role-'+group.role)}>比较同类方案 →</a>}
           {news.length>0 && <a href="#resource-news">相关动态 · {news.length} ↓</a>}
           {passages.length>0 && <a href="#reading-links">专题解读 · {passages.length} ↓</a>}
