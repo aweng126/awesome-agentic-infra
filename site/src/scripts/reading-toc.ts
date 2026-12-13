@@ -1,3 +1,4 @@
+import { initReadingMenu } from './reading-menu';
 import { initCodeSamples } from './code-samples';
 import { activeReadingSection, markReadingSection, tocFragment } from '../lib/reading-toc';
 
@@ -9,6 +10,7 @@ if (root) {
     .map(link => tocFragment(link.getAttribute('href'))).filter((id): id is string => Boolean(id)))];
   const headings = ids.map(id => document.getElementById(id))
     .filter((heading): heading is HTMLElement => Boolean(heading && root.contains(heading)));
+  const updateMenu = initReadingMenu(root, ids);
   let scheduled = false;
   let current: string | undefined;
   function update() {
@@ -19,6 +21,7 @@ if (root) {
     const scroller = document.scrollingElement ?? document.documentElement;
     const atEnd = scroller.scrollHeight > window.innerHeight && scroller.scrollHeight - scroller.scrollTop - window.innerHeight <= 3;
     const active = activeReadingSection(headings.map(heading => ({ id: heading.id, top: heading.getBoundingClientRect().top })), readingLine, atEnd);
+    updateMenu?.(active);
     if (active !== current) {
       current = active;
       markReadingSection(root, active);

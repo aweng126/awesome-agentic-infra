@@ -1,4 +1,5 @@
 ---
+import ReadingMenu from '../../components/ReadingMenu.astro';
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import Icon from '../../components/Icon.astro';
 import { readingLinks } from '../../lib/reading-links';
@@ -169,6 +170,7 @@ const editUrl = `${repoUrl}/edit/main/${resource.sourcePath}`;
       </aside>
     </div>
   </main>
+  {toc.length > 0 && <ReadingMenu />}
   <script>import '../../scripts/profile'; import '../../scripts/reading-toc';</script>
 </SiteLayout>
 

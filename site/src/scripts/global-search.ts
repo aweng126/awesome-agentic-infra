@@ -1,5 +1,10 @@
 import { createSearchIndexLoader, isSearchItem, searchItemsForQuery, searchResultExcerpt, type SearchItem } from '../lib/search';
 
+// Some input methods signal the commit key with the legacy 229 value after compositionend.
+function composingKey(event: { isComposing: boolean; keyCode?: number }) {
+  return event.isComposing || event.keyCode === 229;
+}
+
 export function initGlobalSearch(document: Document, fetchIndex: typeof fetch = fetch) {
   const dialog = document.querySelector<HTMLDialogElement>('#search-dialog');
   const input = document.querySelector<HTMLInputElement>('#global-search');
@@ -128,6 +133,7 @@ export function initGlobalSearch(document: Document, fetchIndex: typeof fetch = 
     }
   }
   function openSearch(event?: Event) {
+    document.querySelector<HTMLDialogElement>('#reader-menu[open]')?.close();
     const source = event?.currentTarget as HTMLElement | undefined;
     if (source?.hasAttribute('data-library-query')) input!.value=document.querySelector<HTMLInputElement>('#resource-search')?.value ?? '';
     if (source?.dataset.query !== undefined) input!.value=source.dataset.query;
@@ -151,7 +157,7 @@ export function initGlobalSearch(document: Document, fetchIndex: typeof fetch = 
   input.addEventListener('input', event => { if (!composing && !(event as InputEvent).isComposing) refresh(); });
   dialog.addEventListener('keydown', event => {
     // Enter is also used to commit Chinese/Japanese IME candidates; never open a result then.
-    if (composing || event.isComposing || event.keyCode === 229 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (composing || composingKey(event) || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     const links = [...results.querySelectorAll<HTMLAnchorElement>('a')];
     const at = links.indexOf(document.activeElement as HTMLAnchorElement);
     if (!links.length || (at < 0 && document.activeElement !== input)) return;
@@ -160,7 +166,7 @@ export function initGlobalSearch(document: Document, fetchIndex: typeof fetch = 
     if (event.key === 'Enter' && document.activeElement === input) { event.preventDefault(); links[0]?.click(); }
   });
   document.addEventListener('keydown', event => {
-    if (!composing && !event.isComposing && event.keyCode !== 229 && (event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+    if (!composing && !composingKey(event) && (event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
       event.preventDefault();
       if (dialog.open) dialog.close();
       else openSearch();

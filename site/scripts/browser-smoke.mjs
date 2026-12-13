@@ -103,7 +103,11 @@ try {
     if (exceptionDetails) throw new Error(exceptionDetails.exception?.description ?? exceptionDetails.text);
     return result.value;
   };
-  const viewport = async (width, height) => command('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor:1, mobile:width <= 760 });
+  let expectedWidth = 0;
+  const viewport = async (width, height) => {
+    await command('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor:1, mobile:width <= 760 });
+    expectedWidth = width;
+  };
   const navigate = async route => {
     const url = new URL(base + route, targetOrigin);
     const response = await command('Page.navigate', { url: url.href }).catch(error => {
@@ -115,7 +119,6 @@ try {
       `${url.href} · empty or incomplete page, check the deployment and HTTP response before checking layout`);
     await delay(200); // let initial responsive/requestAnimationFrame handlers run
   };
-  let expectedWidth = 0;
   const noOverflow = async (label) => {
     const size = await evaluate('({ width: document.documentElement.clientWidth, scroll: document.documentElement.scrollWidth, inner: innerWidth })');
     assert.equal(size.inner, expectedWidth, `${label}: layout viewport matches the test device`);
@@ -126,14 +129,12 @@ try {
   await command('Page.enable');
   await command('Runtime.enable');
   for (const width of [320, 375, 768, 1024, 1440]) {
-    expectedWidth = width;
     await viewport(width, width <= 760 ? 720 : 900);
     await navigate('');
     await noOverflow('home');
     assert.equal(await evaluate('document.querySelector("[data-map-select]").disabled'), false);
   }
   await viewport(375, 720);
-  expectedWidth = 375;
   await navigate('industry/');
   await noOverflow('industry');
   await waitFor(() => evaluate('!document.querySelector("#industry-topic-filter").disabled'), 'industry topic filter initialized');
@@ -266,6 +267,7 @@ try {
   assert.ok(dialog.bottom <= dialog.height + 1, 'Search dialog fits the mobile viewport');
   const composed = await evaluate(`(() => { const i=document.querySelector('#global-search');i.dispatchEvent(new CompositionEvent('compositionstart',{bubbles:true}));i.value='记忆';i.dispatchEvent(new InputEvent('input',{bubbles:true,isComposing:true}));const e=new KeyboardEvent('keydown',{key:'Enter',bubbles:true,cancelable:true,isComposing:true});i.dispatchEvent(e);i.dispatchEvent(new CompositionEvent('compositionend',{bubbles:true}));return !e.defaultPrevented; })()`);
   assert.equal(composed, true);
+  await evaluate(`document.querySelector('#global-search').dispatchEvent(new KeyboardEvent('keydown', {key:'Enter',keyCode:229,bubbles:true,cancelable:true}))`);
   assert.equal(await evaluate('document.querySelector("#search-dialog").open'), true);
   await evaluate('document.querySelector("[data-search-close]").click()');
   await waitFor(() => evaluate('!document.querySelector("#search-dialog").open'), 'dialog closes');
@@ -301,6 +303,27 @@ try {
   assert.match(await evaluate('document.querySelector("[data-count]").textContent'), /1 张工单/);
   await evaluate('document.querySelector(".exercise-link").click()');
   await waitFor(() => evaluate('document.querySelector("#exercise").getBoundingClientRect().top < innerHeight'), 'exercise anchor');
+  await viewport(320, 670);
+  await waitFor(() => evaluate("document.querySelector('.reader-open')?.clientWidth > 0"), 'compact chapter menu');
+  assert.equal(await evaluate("document.querySelector('.top-return').clientWidth"), 0);
+  await evaluate("document.querySelector('.reader-open').focus()");
+  await click('.reader-open');
+  await waitFor(() => evaluate("document.querySelector('#reader-menu').open"), 'open chapters');
+  assert.ok(await evaluate("document.activeElement.matches('#reader-menu a[aria-current=location][href=\"#exercise\"]')"));
+  await noOverflow('mobile chapter sheet');
+  await command('Input.dispatchKeyEvent', {type:'keyDown', key:'Escape', code:'Escape', windowsVirtualKeyCode:27});
+  await command('Input.dispatchKeyEvent', {type:'keyUp', key:'Escape', code:'Escape', windowsVirtualKeyCode:27});
+  await waitFor(() => evaluate("document.activeElement.matches('.reader-open') && !document.querySelector('#reader-menu').open"), 'dismiss chapters without moving');
+  const firstSection = await evaluate("document.querySelector('#page-toc a').getAttribute('href')");
+  await click('.reader-open');
+  await click('#reader-menu nav a');
+  await waitFor(() => evaluate(`decodeURIComponent(location.hash)===${JSON.stringify(firstSection)} && !document.querySelector('#reader-menu').open`), 'navigate to a section');
+  assert.ok(await evaluate("document.activeElement.matches(':target') && document.activeElement.getBoundingClientRect().top >= document.querySelector('.site-header').getBoundingClientRect().bottom"));
+  await waitFor(() => evaluate("document.querySelector('[data-reader-position]').textContent.startsWith('1/')"), 'chapter counter');
+  await click('.reader-open');
+  await click('#reader-menu .reader-top');
+  await waitFor(() => evaluate("scrollY === 0 && document.querySelector('.reader-open').hidden"), 'return to the top');
+  await viewport(375, 720);
   await navigate('notes/inference-serving/');
   await noOverflow('latency exercise');
   await waitFor(() => evaluate('document.querySelector("[data-total]").textContent === "7.0 秒"'), 'latency baseline');
@@ -327,6 +350,12 @@ try {
   await waitFor(() => evaluate(`!!document.querySelector('#search-results a[href*="/resources/langgraph/#"]')`), 'passage search anchor');
   await evaluate(`document.querySelector('#search-results a[href*="/resources/langgraph/#"]').click()`);
   await waitFor(() => evaluate(`!document.querySelector('#search-dialog').open && document.querySelector(':target')?.textContent === '两个有用的对照'`), 'same-page search lands on heading');
+  await waitFor(() => evaluate("document.querySelector('.reader-open')?.clientWidth > 0"), 'profile chapter menu');
+  await click('.reader-open');
+  assert.equal(await evaluate("document.querySelector('#reader-menu [aria-current=location]')?.textContent"), '两个有用的对照');
+  await viewport(1280, 800);
+  await waitFor(() => evaluate("!document.querySelector('#reader-menu').open && document.querySelector('.reader-open').hidden"), 'return to desktop reading layout');
+  await viewport(375, 720);
   await navigate('topics/sandbox-and-execution/');
   await noOverflow('sandbox field guide');
   await evaluate('document.querySelector(".intro-paths a").click()');
@@ -434,14 +463,12 @@ try {
   assert.equal(await evaluate("document.querySelectorAll('#role-agent-framework tbody tr:not([hidden])').length"), allCount);
   assert.equal(await evaluate('location.search'), '');
   await viewport(320,720);
-  expectedWidth = 320;
   await navigate('compare/?dimension=unknown&recorded=1#role-agent-harness');
   assert.equal(await evaluate("document.querySelector('#role-agent-harness [data-dimension]').selectedIndex"), 0);
   assert.equal(await evaluate("document.querySelectorAll('#role-agent-harness tbody tr[hidden]').length"), 0);
   await click('#role-agent-harness .comparison-case summary');
   await noOverflow('compact role picker and open case');
   await viewport(375,720);
-  expectedWidth = 375;
   await navigate('compare/#role-sandbox-service');
   assert.ok(await evaluate("!document.querySelector('#role-sandbox-service').hidden"));
   await enter('#role-sandbox-service select','execution-isolation','change');
