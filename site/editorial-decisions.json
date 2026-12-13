@@ -558,9 +558,249 @@
     "reason": "官方原文 12 月 8 日确认新站点开始加入网页发现信号共享，但既有站点计划 2027-01-15 扩展，验证器尚为未来功能。届时核实实际默认设置及与 Search for Agents 的独立边界，再决定是否补充。"
   },
   {
-    "url": "https://aws.amazon.com/blogs/machine-learning/agentic-os-how-aws-quick-runs-and-coordinates-agents/",
-    "fingerprint": "1778681a87f18c425f5c8fbd63754f5e75234e04618af1f9705c44588ca59528",
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.7.1-canary.20261213032516-2c23a7c",
+    "fingerprint": "b99910d0595dba9fce2441a1250d9e68ac1110e1184c4fc89e2c12706302a3d3",
     "status": "follow",
-    "reason": "原文说明 Quick 的协调层已作为 Strands Agents 与 AI Functions 开源。待核实相应公开项目的接口、独立运行方式及与现有 Strands Harness SDK 资源的关系，再决定独立收录或补充导览。"
+    "reason": "Desktop 1.7.1 的 12 月 13 日 canary 仅注明来源提交 2c23a7c，待正式版说明确认是否涉及会话或工具行为变化。"
+  },
+  {
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.7.1-canary.20261212062741-2c23a7c",
+    "fingerprint": "5a2fb0adcb34f3e8fafc3afc894139d2f9ba56ede63b5c70bf59ca7714aa0881",
+    "status": "skip",
+    "reason": "12 月 12 日与 13 日的 Desktop 1.7.1 canary 均指向 2c23a7c，合并到后者跟进。"
+  },
+  {
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/desktop-v0.29.10",
+    "fingerprint": "1698a6e790083d847c97ca1516731869c39e9e6279af7cbf95f1f09b543c84ff",
+    "status": "skip",
+    "reason": "Desktop 0.29.10 列出的 #19940 与同版主发布记录一致，循环唤醒修复已收录。"
+  },
+  {
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/sdk-typescript-v0.1.51",
+    "fingerprint": "189ab8c880517ec806daa6255e000ddf16504084b4e985f5baf94af46d3a05ea",
+    "status": "skip",
+    "reason": "发布说明含多段旧版本信息。已核对 npm 包的 SHA-512 与 dist/BUNDLED_CLI_VERSION，SDK 0.1.51 内置 CLI 0.29.10，见 Qwen Code 详情。"
+  },
+  {
+    "url": "https://www.langchain.com/blog/december-2026-langchain-newsletter",
+    "fingerprint": "528428d42e52545330356dc47948c511b57f0561ca2ccc2896eed3498a3cd8fe",
+    "status": "skip",
+    "reason": "12 月 10 日月报汇总调查、课程和产品消息，Managed Agents 已按 12 月 9 日的独立发布文章收录。"
+  },
+  {
+    "url": "https://www.langchain.com/blog/november-2026-langchain-newsletter",
+    "fingerprint": "b93a17ec82ab9c8fc6d6552db3d4a7a8d56a23bf5055343073b03c647ca0a961",
+    "status": "skip",
+    "reason": "原文为 11 月 13 日融资与课程月报，12 月订阅时间并非新发布日。"
+  },
+  {
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.7.1-canary.20261211032504-482a458",
+    "fingerprint": "128ca765f8da9346111b411a92c65487e67e3ff97d3c9139bdfbcad452061961",
+    "status": "skip",
+    "reason": "Desktop 1.7.1 预发布仅标出来源 482a458，无独立行为说明，合并到同一目标版本的最新构建跟进。"
+  },
+  {
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/%40moonshot-ai%2Fkimi-code%402.11.0-canary.20261211020145-b2bed32",
+    "fingerprint": "b4ec9f45f415fba30deef5804800899e4c1a5f64e91002873ab2353ffae6ecff",
+    "status": "follow",
+    "reason": "CLI 2.11.0 canary 的 #6236 增加 kap-server 技能列表和开关路由。待正式发布说明确认公开接口、适用客户端及兼容范围。"
+  },
+  {
+    "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.345",
+    "fingerprint": "eb05873459b8fdf781842e6eb7800332dda0b8dddf8f68ff546190cd6288b046",
+    "status": "skip",
+    "reason": "2.1.345 的终端工作流恢复与已完成 Agent 的处理方式已并入 Claude Agent SDK 详情，未推断为 SDK 新接口。"
+  },
+  {
+    "url": "https://aws.amazon.com/blogs/machine-learning/build-conversational-voice-agents-on-webrtc-with-amazon-ivs/",
+    "fingerprint": "340efdf5409e975caa91d67375e27dc4fd1bfa8639cbe91e06c5734a23c0a86b",
+    "status": "skip",
+    "reason": "12 月 10 日的 Amazon IVS 案例主要讨论实时音频传输和 WebRTC 选型，未改变现有 Agent 执行或工具接入说明。"
+  },
+  {
+    "url": "https://aws.amazon.com/blogs/machine-learning/amazon-sagemaker-ai-now-announces-integration-with-aws-glue-data-catalog-and-aws-context/",
+    "fingerprint": "59d78d0fa7fdf249cf5433af2b4fa929c6422fb61f46744274641b1af15dc8fc",
+    "status": "skip",
+    "reason": "SageMaker AI 与 Glue 的集成聚焦模型、特征、评估器及数据集的资产目录和血缘，不作为 Agent 会话记忆或 MCP 规范变化收录。"
+  },
+  {
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/sdk-typescript-v0.1.50",
+    "fingerprint": "6eebdea1691f03debb1e694fdfb4eb2d2c8af181681096055cd9be666f6b9f36",
+    "status": "skip",
+    "reason": "SDK 0.1.50 发布说明列出多个 CLI 版本。已核对 npm 包的 SHA-512 和内置版本文件，CLI 0.29.9 已写入详情。"
+  },
+  {
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/desktop-v0.29.9",
+    "fingerprint": "25c24dc0779dace692e51db579022675da3d367a78bf257640d89ba1cd7995c8",
+    "status": "skip",
+    "reason": "Desktop 0.29.9 同样列出 #19731 和 #19736，后台追踪与唤醒修复随主版本并入详情。"
+  },
+  {
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.29.9",
+    "fingerprint": "a78cfa552b167999f8f0c0f6c01ad1e146888a2c3437fa594ec970c1f3df9d35",
+    "status": "skip",
+    "reason": "Managed Agent 后台追踪传播和查找追踪失败时的唤醒行为，已写入 Qwen Code 详情与观测导览。"
+  },
+  {
+    "url": "https://aws.amazon.com/blogs/machine-learning/accelerate-data-preparation-with-the-amazon-sagemaker-ai-optimizer/",
+    "fingerprint": "97b41131c28b7c0a285220765546ab184463c309ac2ab37cc95aef91ba31c5c8",
+    "status": "skip",
+    "reason": "原文讲解为微调准备商品属性训练样本和审核数据集，训练工作流不单列为 Agent 基础设施动态。"
+  },
+  {
+    "url": "https://aws.amazon.com/blogs/machine-learning/how-guess-builds-shoppable-looks-with-amazon-bedrock/",
+    "fingerprint": "a30151e17a99a766c27fd9a6004c582da0f85f9c9b828c4b0b8a4f983c159f38",
+    "status": "skip",
+    "reason": "GUESS 的服饰搭配检索和商品推荐属垂直应用，未单独提供可复用的 Agent 执行组件。"
+  },
+  {
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.7.1-canary.20261210130838-b90ad00",
+    "fingerprint": "661dbfbeb0149c9c44dc7dadf8f3ad95243217c454d215fa86dcb28c3af3d334",
+    "status": "skip",
+    "reason": "Desktop 1.7.1 构建 b90ad00 未列具体行为变化，后续同一目标版本已有更新构建，集中跟进最新一条。"
+  },
+  {
+    "url": "https://aws.amazon.com/blogs/machine-learning/introducing-training-model-deployment-and-observability-capabilities-for-sagemaker-hyperpod-eks-in-sagemaker-studio/",
+    "fingerprint": "4ec627e69fcbd89f8d15a7661747b347998a2802c7851609c1ef2e77071367d2",
+    "status": "skip",
+    "reason": "HyperPod EKS 在 Studio 中的训练、模型部署与集群观测属于通用模型运维，未说明 Agent 任务级恢复或评估机制。"
+  },
+  {
+    "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.335",
+    "fingerprint": "6701c5804788d44b915669ac040876c77dcc0dc3f3931a352c01a48a87567a59",
+    "status": "skip",
+    "reason": "12 月 3 日的 Interrupt 钩子和远程 MCP 连接器等终端扩展属较早版本，现有 Hooks、MCP 接入说明仍适用，不补列旧版动态。"
+  },
+  {
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.29.2",
+    "fingerprint": "62ca415f23b2b3ee840777f4d4da369d7d3fc1f56f58727b5cc6f0365d65e33c",
+    "status": "skip",
+    "reason": "0.29.2 的 Managed Agent ACP 接入与拉取式工作池已有后续变动，详情已说明 0.29.4 调度迁移与 0.29.7 ACP 扩展。"
+  },
+  {
+    "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.334",
+    "fingerprint": "9c43f0da551a886ba066768d9b13712e39ba9059fbfcd67b68da1ac89f029273",
+    "status": "skip",
+    "reason": "12 月 1 日的目录级 REVIEW.md、模型选择和费用字段等旧版变化，不改变现有 SDK 接入说明。"
+  },
+  {
+    "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.333",
+    "fingerprint": "88ef2ada04a3000f6027977ef1df1f055b78f8140597fdc979cfdefa281e549f",
+    "status": "skip",
+    "reason": "11 月 30 日版本涉及工作流中单个 Agent 停止和本地评审规则，当前详情按 2.1.345 说明工作流恢复，不追补旧版终端动态。"
+  },
+  {
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.29.1",
+    "fingerprint": "1a6585cd6e1e5ad54ae08f7c16cdc28808da8cc1f47a00f01b1e08c061409c3a",
+    "status": "skip",
+    "reason": "0.29.1 中可选的工作进程拉取任务机制已由 0.29.4 的统一拉取模式取代，迁移已收录。"
+  },
+  {
+    "url": "https://www.langchain.com/blog/ai-governance-iso-iec-42001-langsmith",
+    "fingerprint": "cdb5dd2b620e1b29b191a9a12f8d7ccd22e9c7d1f837b080b4da702e8327efac",
+    "status": "skip",
+    "reason": "11 月 24 日文章介绍 LangChain 自身的管理体系认证与取证实践，不能作为使用 LangSmith 的应用已获认证的依据。"
+  },
+  {
+    "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.332",
+    "fingerprint": "28ace959384cccd3715ef378195f1c4ec3f8375ff2dc3594f33ca6bfa92e7053",
+    "status": "skip",
+    "reason": "11 月 25 日版本中的 MCP 技能测试功能和命令执行前钩子未改变现有 SDK 的通用扩展说明，不追补旧版动态。"
+  },
+  {
+    "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.331",
+    "fingerprint": "5d461bccc57fd8130a745fa92ff1c486806b52b4b11ea07029e909366027d545",
+    "status": "skip",
+    "reason": "11 月 23 日的终端 Code Mode 支持范围和模型请求遥测字段属旧版增量，本期以 2.1.346 的失败状态变化为准。"
+  },
+  {
+    "url": "https://aws.amazon.com/blogs/machine-learning/new-in-aws-quick-more-capable-flows-an-updated-web-experience-and-agents-that-work-together/",
+    "fingerprint": "fc49cb1028f0cec159c92f97c6979dc005dcd4ac6de42cb1e748b9f4768cc821",
+    "status": "skip",
+    "reason": "11 月 20 日的 Quick 产品月报介绍多 Agent 协作和网页入口，本期采用 12 月 7 日详述调度、审批与恢复机制的架构原文。"
+  },
+  {
+    "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.330",
+    "fingerprint": "ebcea43971479dc33ae950c965ef4d7adeda6e57683ed6457c5a44cdb810b15a",
+    "status": "skip",
+    "reason": "11 月 20 日的自托管运行器启动指标与登录体验等旧版更新，不影响当前 SDK 的程序化接入说明。"
+  },
+  {
+    "url": "https://aws.amazon.com/blogs/machine-learning/how-standard-bank-group-automates-ai-risk-assessment-for-generative-ai/",
+    "fingerprint": "02a2913b40385619dc69f5d30e33176706d9ca0ff8330ff957d11c7809ab5c29",
+    "status": "skip",
+    "reason": "11 月 20 日为 Standard Bank 既有风险审核流程的取证与测试案例，未作为通用 Agent 运行期授权机制收录。"
+  },
+  {
+    "url": "https://www.langchain.com/blog/agent-governance-observability",
+    "fingerprint": "d44bd339ed3e7b3da8e155d3acb1f51d80f6d528759c416602948d844ac1a90b",
+    "status": "skip",
+    "reason": "11 月 19 日文章主张通过追踪复核预防措施并补充回归测试，观测导览已涵盖从执行记录到回归样例的流程。"
+  },
+  {
+    "url": "https://aws.amazon.com/blogs/machine-learning/amazon-sagemaker-inference-2026-launches-in-review-part-2/",
+    "fingerprint": "4aa22ff02b4946a7e20a942cab26638ea5eea6c600b59ba6df8c3d5eddaf9b96",
+    "status": "skip",
+    "reason": "原文为 11 月 19 日的 SageMaker 托管端点和 HyperPod Inference 年度发布汇总，不将汇总日期作为新功能发布日期。"
+  },
+  {
+    "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.329",
+    "fingerprint": "ff8039dc6b34f6931257423177ac010a9dd1d56082fbea106f58a0f953261a83",
+    "status": "skip",
+    "reason": "11 月 19 日的任务列表、钩子提示和工具展示等旧版终端更新，不改变已收录的会话和权限机制。"
+  },
+  {
+    "url": "https://aws.amazon.com/blogs/machine-learning/how-jamf-built-an-agentic-ai-assistant-with-amazon-bedrock-agentcore/",
+    "fingerprint": "67ec47b51389f37135f351b2d09a2c48bcf66d49d50443887327e507f6b88514",
+    "status": "skip",
+    "reason": "Jamf 的设备管理助手沿用用户会话权限进行只读查询，属于 Strands 编排和 AgentCore 托管的行业应用，未改变两者的能力分工。"
+  },
+  {
+    "url": "https://aws.amazon.com/blogs/machine-learning/how-databox-built-personalization-into-genie-with-amazon-bedrock-agentcore-memory/",
+    "fingerprint": "4a716a6d8ee1743d671e45f4701eb40bc5161d79274dea3581ca2205be398eec",
+    "status": "skip",
+    "reason": "Databox 对工作区和用户归属的检查、清空提取结果与原始事件的做法已写入记忆与上下文导览。"
+  },
+  {
+    "url": "https://aws.amazon.com/blogs/machine-learning/high-performance-document-and-image-search-using-a-multi-tiered-cache-with-amazon-bedrock-agentcore-and-amazon-elasticache/",
+    "fingerprint": "491d104dee750c5699ab026d4f2fcab7faae28b190b39a301974a4193822a4f5",
+    "status": "skip",
+    "reason": "按文档内容哈希复用解析结果的案例已并入推理与模型服务，区分文档处理和模型前缀缓存。"
+  },
+  {
+    "url": "https://aws.amazon.com/blogs/machine-learning/how-to-use-prompt-caching-for-llms-on-amazon-sagemaker-ai/",
+    "fingerprint": "030b973ed32fc5375d90658d76b2f424f46dbd3594eeb294850d5aedc167382a",
+    "status": "skip",
+    "reason": "SageMaker 上的 SGLang 前缀缓存对照实验与副本路由条件已并入推理与模型服务，不泛化特定负载的性能数字。"
+  },
+  {
+    "url": "https://aws.amazon.com/blogs/machine-learning/build-a-governed-generative-ai-inference-solution-on-amazon-bedrock/",
+    "fingerprint": "7f1b7dbc2c38fd77b3df3b92e2c86718821891d450563a3414c7c06cb71bd396",
+    "status": "skip",
+    "reason": "该 Bedrock 示例的统一登录和可选预算检查依赖所配置的凭据入口，不能视为所有列举的 Coding Agent 自带的模型治理能力。"
+  },
+  {
+    "url": "https://aws.amazon.com/blogs/machine-learning/scale-your-existing-agent-cli-with-aws-batch-and-amazon-bedrock/",
+    "fingerprint": "1f9ba8a405f124b7f3546bd797a84adcb7c55b64a52bd6a1d797a78244571e3d",
+    "status": "skip",
+    "reason": "AWS Batch 按输入项运行 CLI、检查终态与登记产物的做法已写入部署与调度。"
+  },
+  {
+    "url": "https://aws.amazon.com/blogs/machine-learning/how-telia-scales-team-owned-ai-agents-on-amazon-bedrock-agentcore/",
+    "fingerprint": "ed4d6535a2ee03b5eb8ecc5ff58701bf1e5f87385b264d034feb52d668de9ef9",
+    "status": "skip",
+    "reason": "Telia 在应用代码中落实生产数据写入前的人工审批，安全与治理主题已涵盖敏感操作审批及服务端执行职责。"
+  },
+  {
+    "url": "https://aws.amazon.com/blogs/machine-learning/introducing-the-amazon-bedrock-trusted-access-api-with-anthropics-enterprise-frontier-safeguards-and-enterprise-data-controls/",
+    "fingerprint": "5edb92d86144792df9c088c4c474f456dfb00ee4a3c2956fa8104b9820071e6f",
+    "status": "skip",
+    "reason": "11 月 23 日公布的是 Bedrock 模型访问计划的申请接口，首批两项 Claude 控制仍以预览介绍，未作为 Claude Agent SDK 或托管 Agent 的默认能力收录。"
+  },
+  {
+    "url": "https://aws.amazon.com/blogs/machine-learning/how-the-bmw-group-governs-hundreds-of-agents-across-thousands-of-developers/",
+    "fingerprint": "7944fde49f7885b0dffba37b894dfc5768f427b00574989e07ca9bcd6ae575ef",
+    "status": "skip",
+    "reason": "11 月 19 日 BMW 案例将治理放在集成层并按风险区分人工审批范围，现有安全与治理主题已区分策略决策、网关执行和人工审批。"
   }
 ]

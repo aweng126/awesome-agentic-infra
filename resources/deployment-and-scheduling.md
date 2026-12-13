@@ -10,6 +10,8 @@
 
 选型时先确认是否需要自带代码、独立执行环境、跨会话状态、异步任务恢复及按事件伸缩，再结合自托管运维成本、功能状态、地域和数据治理要求比较。
 
+对能独立完成的批量任务，可按输入项调度已有 CLI。[AWS Batch 示例](https://aws.amazon.com/blogs/machine-learning/scale-your-existing-agent-cli-with-aws-batch-and-amazon-bedrock/)为每项输入启动一个 Fargate 容器。工作进程先查 DynamoDB，跳过已进入终态的任务，执行后把结果写入 S3，再登记状态和费用。评估重试行为时，应测试结果已写入、状态尚未登记时发生中断的情况，并核对重试是否重复触发外部操作。
+
 <!-- resources:start -->
 
 ## Projects & Platforms

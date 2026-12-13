@@ -57,3 +57,7 @@ Python SDK 仓库源码采用 MIT；TypeScript SDK 仓库注明使用受 Anthrop
 Claude Code 2.1.337 修复了创建会话分支后会话内周期任务重复运行，以及云端和自托管会话重启后误报工作流丢失的问题。依赖相关运行形态的应用应对照实际执行程序版本，并测试会话分支和重启后的任务交付行为。[Claude Code 2.1.337 发布说明](https://github.com/anthropics/claude-code/releases/tag/v2.1.337)
 
 后续 2.1.339 修复工作树在刚保存改动或仍运行任务时被错误清理、定时任务恢复后漏跑等问题；2.1.340 修复进程在回复期间被终止后恢复会话时遗漏消息；2.1.341 进一步修复后台会话重启时重复首条提示或工具调用、定时任务跨会话重复运行或漏跑。应用不能仅凭会话恢复成功认定外部操作恰好执行一次，仍需在应用层核对任务与产物，并按实际执行版本测试。[2.1.339](https://github.com/anthropics/claude-code/releases/tag/v2.1.339) · [2.1.340](https://github.com/anthropics/claude-code/releases/tag/v2.1.340) · [2.1.341](https://github.com/anthropics/claude-code/releases/tag/v2.1.341)
+
+在 Claude Code 2.1.345 的终端界面中，可在 `/workflows` 按 `p` 恢复失败或手动停止的工作流，已完成的 Agent 会被跳过。2.1.346 修复了删除后台会话时误删其他会话仍在使用的工作树，以及 Agent SDK、`claude -p` 和云端会话中超时设置超过 10 分钟的命令提前结束的问题。[2.1.345 发布说明](https://github.com/anthropics/claude-code/releases/tag/v2.1.345) · [2.1.346 发布说明](https://github.com/anthropics/claude-code/releases/tag/v2.1.346)
+
+使用 OpenTelemetry 时，2.1.346 将失败回合的状态标为错误，并在 Span 中补充错误类型、请求设置和工具名称。终端和 SDK 会话默认关闭 `OTEL_LOG_SYSTEM_PROMPTS`。开启后会记录自定义及追加的系统提示，应先检查这些内容能否进入追踪后端。[2.1.346 遥测变更](https://github.com/anthropics/claude-code/releases/tag/v2.1.346)

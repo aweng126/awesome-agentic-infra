@@ -41,6 +41,8 @@ flowchart TB
 
 对于模型与工具调用的通用表达，可阅读 [OpenTelemetry GenAI 语义约定](../resources/items/opentelemetry-genai-semantic-conventions.md)。约定中的字段及稳定性随规范发展，应核对 SDK、Collector 和后端采用的版本；它并不规定一套完整的 Agent 业务状态或记忆系统。
 
+排查异步任务时，先用任务标识查执行结果，再看追踪是否完整。[Qwen Code 0.29.9](https://github.com/QwenLM/qwen-code/releases/tag/v0.29.9) 的 Managed Agent 在唤醒时即使查不到原追踪记录，也会继续恢复会话。比较升级前后的错误率时，还要核对哪些回合被计为错误。例如 [Claude Code 2.1.346](https://github.com/anthropics/claude-code/releases/tag/v2.1.346) 开始把失败回合的 Span 状态标为错误，按该字段统计的告警数量可能随版本变化。
+
 ## 观测与评估方案对比
 
 | 方案 | 主要职责 | 交付方式与注意事项 |
@@ -67,6 +69,8 @@ flowchart TB
 | 耗时与资源 | 端到端耗时、步骤数量、Token 用量与费用 | 同时报告成功、失败与超时，避免只统计成功样例 |
 
 对于有明确业务状态的任务，优先使用可验证的状态或产物作为评价依据。语言模型评估器适合辅助判断摘要质量等开放式结果，但仍需对评分偏差、漏判和误判进行人工校验。测试集应既包含正常流程，也包含空结果、缺少信息、工具暂不可用等合法业务边界。
+
+比较模型时，可以在同类任务中再区分用户给出了多少线索。比如「修复指定函数的边界条件」和「解决间歇性超时」都属于修复缺陷，后者还需要定位问题。[LangChain 的 Robin 案例](https://www.langchain.com/blog/second-frontier-of-intelligence)按请求的开放程度分组，结合工具调用记录评估完成情况，并检查用户要花多少精力纠正助手。若任务涉及代码改动，除了统计合并率，还应单独检查补丁质量。
 
 领域知识不一定掌握在 Agent 的工程团队手里。LangChain 的 [Citizen Evaluator 实践](https://www.langchain.com/blog/citizen-evaluator-developer) 介绍金融助手团队如何由合规和法律专家定义业务边界并标注测试样例，由工程师把这些定义转化为数据集与评价流程。评价结果仍需要定期校准，业务专家的反馈、自动评分和独立的结果核验各有职责。
 

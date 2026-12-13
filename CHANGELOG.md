@@ -4,8 +4,11 @@
 
 ## 2026-12-13
 
+- [Qwen Code](resources/items/qwen-code.md) 补充会话唤醒、追踪关联和两版 SDK 内置的 CLI 版本。[Claude Agent SDK](resources/items/claude-agent-sdk.md) 补充工作流恢复、命令超时修复和遥测变化。
+- [运行时导览](notes/agent-runtime-landscape.md#agent-harness-与-coding-agent)区分 Quick 的任务调度与 Strands AI Functions 的本地协作，[安全与治理](resources/security-and-governance.md)补充双网关核验版本审批的原型。
 - [Claude Managed Agents 详情](resources/items/claude-managed-agents.md)与[托管运行时导览](notes/managed-agent-runtime-landscape.md#托管-harness-与综合构建平台)补充 Bedrock 预览的会话托管与工具执行边界。
-- [推理与模型服务](resources/inference-and-model-serving.md)加入 Infire 参考实现，[观测与评估导览](notes/observability-evaluation-landscape.md#持续改进的落地顺序)补充按问题标识追踪故障的案例。[本期行业动态](INDUSTRY.md#industry-2026-12-13)收录三条进展。
+- [部署与调度](resources/deployment-and-scheduling.md)补充按输入项重试批量任务的案例，[记忆与上下文导览](notes/memory-context-landscape.md#记忆生命周期保存读取更新删除)说明跨工作区读取和清空记忆时的检查要点。
+- [推理与模型服务](resources/inference-and-model-serving.md)加入 Infire 参考实现，区分文档解析缓存与推理前缀缓存，[观测与评估导览](notes/observability-evaluation-landscape.md)补充异步追踪、模型路由评估和按问题标识追踪故障的案例。[本期行业动态](INDUSTRY.md#industry-2026-12-13)收录八条进展。
 
 ## 2026-12-10
 
