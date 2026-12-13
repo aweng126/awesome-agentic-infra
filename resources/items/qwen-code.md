@@ -31,6 +31,9 @@ capabilities:
   - id: execution-events
     scope: SDK 提供分类的消息与结果流，供宿主显示交互进展；不等同于持久审计。
     source: https://qwenlm.github.io/qwen-code-docs/en/developers/sdk-typescript/
+  - id: human-review
+    scope: TypeScript SDK 可用 canUseTool 处理需要确认的操作，自动获准的调用不经过这一回调。
+    source: https://qwenlm.github.io/qwen-code-docs/en/developers/sdk-typescript/
 ---
 
 ## 背景与目标
@@ -55,6 +58,28 @@ CLI 承担工作区中的 Agent 执行，SDK 将提示、模型选择、权限�
 - **运行位置**。区分本地 CLI、封装 CLI 的 SDK 和部署在工作进程池中的 Hosted Harness。先记录实际执行程序版本，再检查控制面和客户端支持的接口。
 - **中断恢复**。测试切换会话、工作进程失去租约、追踪断开三种情况。对有外部写入的任务，恢复前先核对目标系统中的结果。
 - **执行边界**。受限 Shell、分布式追踪等设置有各自的适用范围。上线前分别核对工具权限、运行环境和记录内容。
+
+## 把非交互运行接入作业系统
+
+假设已有定时作业负责拉取仓库和运行测试，只想增加一步解释失败日志。先确定下游究竟消费一份最终结果，还是要在任务进行时展示进度。两种消费者需要不同的输出处理方式。[非交互模式](https://qwenlm.github.io/qwen-code-docs/en/users/features/headless/)
+
+下面是按官方参数编写的命令示例。需要已配置的 Qwen Code 和模型访问权限，运行可能产生费用。请在空的临时目录中使用合成数据。本站核对了参数说明，未调用模型。
+
+```sh
+qwen -p "解释日期测试错误：2 月没有 31 日。只返回文字说明。" --output-format json
+```
+
+一次性消费者等进程结束，分开读取标准输出、错误输出和退出码。需要过程信息时，按所用版本的 `stream-json` 契约解析事件，区分片段、完成事件和错误。模型给出的解释可以附在报告里，测试是否真的通过仍取决于测试执行器。
+
+| 注入条件 | 应保存的证据 | 可接受的恢复动作 |
+| --- | --- | --- |
+| 最后一个事件前进程退出 | 已收到的事件、退出码、未完结标记 | 核对任务记录，避免把部分文本当结论 |
+| 操作需要确认 | 请求标识、触发时间、用户决定 | 有交互入口时转交用户，无法确认时停止该步 |
+| 运行环境升级 | SDK、实际 CLI 版本、输出样本 | 重放解析测试，检查字段含义和取消行为 |
+
+TypeScript SDK 的 `canUseTool` 可以处理需要确认的工具操作。已自动获准的动作可能跳过回调，不能依靠回调次数统计所有工具调用。[SDK 权限选项](https://qwenlm.github.io/qwen-code-docs/en/developers/sdk-typescript/)
+
+如果使用下方的版本对照表，先确认应用加载的是内置 CLI，还是自行指定的执行文件。记录一次实际执行用到的版本，比只保存依赖声明更适合复现解析问题。
 
 ## TypeScript SDK 与内置 CLI 对照
 
