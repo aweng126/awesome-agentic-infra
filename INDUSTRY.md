@@ -2,6 +2,14 @@
 
 从官方项目、工程博客与研究资料中筛选值得关注的 Agent 基础设施进展。日期分为原文发布日期和本站核验收录日期；文章中的产品声明与观点不等同于本站的独立测评。候选信息源的更新日期不直接作为原文发布日期。
 
+## 2026-12-13
+
+- [AWS 详解 Claude Managed Agents for Amazon Bedrock 预览](https://aws.amazon.com/blogs/machine-learning/introducing-claude-managed-agents-for-amazon-bedrock-preview/) · 2026-12-11 · [部署与调度](resources/deployment-and-scheduling.md) — AWS 托管 Agent 循环和会话历史，内置工具的执行进程可运行在接入方账户中的 AgentCore Runtime 或自行管理的计算环境里。选型时需分别核对预览地域、工具权限以及会话和记忆的保留设置。
+  - [Claude Managed Agents](resources/items/claude-managed-agents.md)
+  - [Amazon Bedrock AgentCore Runtime](resources/items/amazon-bedrock-agentcore-runtime.md)
+- [Cloudflare 开源 Rust 推理引擎 Infire](https://blog.cloudflare.com/open-sourcing-infire/) · 2026-12-11 · [推理与模型服务](resources/inference-and-model-serving.md) — Cloudflare 以 Apache 2.0 许可发布研究用参考实现，展示多 GPU 推理、KV 缓存管理和 Prefill 与 Decode 分离的实验。原文中的吞吐对比对应特定模型、硬件与并发条件，可作为设计实验的参考。
+- [AWS 为 AgentCore Evaluations 增加持续故障分析](https://aws.amazon.com/blogs/machine-learning/track-agent-failures-with-continuous-insights-in-amazon-bedrock-agentcore/) · 2026-12-10 · [可观测性与评估](resources/observability-and-evaluation.md) — 对经过 Failure Analysis 评估的线上会话，服务会将重复故障归到已有问题，保留稳定的标识、受影响会话数和样例。跨版本比较时，可以据此追踪同类故障，再结合被评估会话的覆盖范围判断修复效果。
+
 ## 2026-12-10
 
 - [LangChain 发布 LangSmith Managed Agents](https://www.langchain.com/blog/langsmith-managed-agents) · 2026-12-09 · [部署与调度](resources/deployment-and-scheduling.md) — 将 Deep Agents Harness 与 LangSmith Agent Server 组合，内置会话持久化、定时任务、事件触发、记忆与身份管理。团队可以从 Studio 原型导出代码项目继续开发，官方提供云托管、BYOC 和自托管部署选项。选型时仍需核对运行状态、数据落点与权限边界。

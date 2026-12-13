@@ -2,6 +2,11 @@
 
 按日期记录新增资源、内容更新与站点改进，最新记录在前。点击条目链接可直接阅读相关内容。
 
+## 2026-12-13
+
+- [Claude Managed Agents 详情](resources/items/claude-managed-agents.md)与[托管运行时导览](notes/managed-agent-runtime-landscape.md#托管-harness-与综合构建平台)补充 Bedrock 预览的会话托管与工具执行边界。
+- [推理与模型服务](resources/inference-and-model-serving.md)加入 Infire 参考实现，[观测与评估导览](notes/observability-evaluation-landscape.md#持续改进的落地顺序)补充按问题标识追踪故障的案例。[本期行业动态](INDUSTRY.md#industry-2026-12-13)收录三条进展。
+
 ## 2026-12-10
 
 - [Managed Agent Runtime 导览](notes/managed-agent-runtime-landscape.md#托管-harness-与综合构建平台) 增加 LangSmith Managed Agents 的交付方式、Harness 与运行平台关系，并补充持续型任务的验收要点。

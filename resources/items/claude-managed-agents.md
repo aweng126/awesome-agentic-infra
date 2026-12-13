@@ -62,3 +62,5 @@ Agent 定义模型、指令和扩展配置；Environment 定义任务环境；Se
 ## 使用场景与接入方式
 
 适合持续的文档工作、业务助手和受控的自动化任务。可通过 API 或官方 SDK 与会话交互。除 Claude API 外，官方还记录了不同云平台上的接入方式；2026 年 12 月 1 日新增 Amazon Bedrock 的 Beta 支持，各平台具体能力可能不同。接入前应按所选部署方式核对权限、数据处理与服务可用范围。[快速开始](https://platform.claude.com/docs/en/managed-agents/quickstart) · [平台更新记录](https://platform.claude.com/docs/en/release-notes/overview)
+
+在 Bedrock 预览方案中，AWS 负责执行循环、模型调用及会话历史。内置工具通过接入方账户中的 AgentCore Runtime 或自行管理的执行进程运行，应用提供的自定义工具仍由应用执行。会话历史、事件和显式挂接的跨会话记忆可分别纳入数据保留评估。[AWS 预览说明](https://aws.amazon.com/blogs/machine-learning/introducing-claude-managed-agents-for-amazon-bedrock-preview/)

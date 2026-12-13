@@ -58,6 +58,8 @@ flowchart TB
 | [阿里云 AgentCore](../resources/items/alibaba-cloud-agentcore.md) | 可配置托管 Harness，也支持高代码与已有 Agent 纳管 | Workspace 管理资源、模型、技能、工具、团队与身份；不同接入方式的职责需分别确认 |
 | [LangSmith Managed Agents](https://www.langchain.com/blog/langsmith-managed-agents) | 组合 Deep Agents Harness 与 LangSmith Agent Server | 官方提供 LangSmith Cloud、BYOC 与自托管方案，内置持久线程、触发器及记忆；需按部署方式核对职责与数据位置 |
 
+Claude Managed Agents 的 Bedrock 预览进一步提供 AWS 托管循环与客户控制的工具执行环境。使用 AgentCore Runtime 时，工具容器在接入方账户内启动，会话历史由 AWS 托管服务保存。评估数据边界时，可分别记录这两处的权限、留存和删除责任。[Bedrock 预览架构](https://aws.amazon.com/blogs/machine-learning/introducing-claude-managed-agents-for-amazon-bedrock-preview/)
+
 **自有执行环境不等于自托管 Agent 服务。** 例如，模型与工具循环和会话存储可以仍在托管服务端，只有文件处理或命令执行发生在使用方控制的沙箱。要确认实际数据边界，需要分别审查 Agent loop、模型请求、工具调用、记忆存储、事件与日志、文件产物的处理位置。
 
 若希望自己控制执行系统，可阅读 [Claude Agent SDK](../resources/items/claude-agent-sdk.md)、[Codex](../resources/items/codex.md)、[LangGraph](../resources/items/langgraph.md) 等；若要自建工作负载控制面，可阅读 [Google AX](../resources/items/google-ax.md)、[Agent Sandbox](../resources/items/agent-sandbox.md) 和 [Ray Serve](../resources/items/ray-serve.md)。这些是不同层次的组件，不应当作与托管 Harness 一一对应的整套服务。
