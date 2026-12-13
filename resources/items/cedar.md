@@ -22,6 +22,7 @@ links:
 maintainer: Cedar 项目维护者与社区
 form: 开源授权策略语言与评估库
 license: Apache-2.0
+updatedAt: '2026-12-14'
 reviewedAt: '2026-12-03'
 capabilities:
   - id: policy-decision
@@ -53,3 +54,52 @@ Schema 用于定义应用认可的类型和动作，主要服务于策略验证�
 在 Agent 系统中，可以把调用方、工具操作和目标对象映射为 Cedar 的主体、动作和资源，由工具服务在执行前查询授权结果。这是将通用授权组件接入 Agent 的一种应用方式，身份识别与实际操作执行仍由应用承担。[应用接入模式](https://docs.cedarpolicy.com/)
 
 项目提供 Rust 实现及命令行工具，可从定义实体模型、编写少量策略和测试授权请求开始。也有使用 Cedar 的托管授权服务；策略语言、开源评估库与托管服务是不同的交付层次。[代码与工具](https://github.com/cedar-policy/cedar) · [服务关系](https://docs.cedarpolicy.com/#services-that-use-cedar)
+
+### 用同一张单据解释两种拒绝
+
+假设审核员 Mei 仅能复核 E7 的第 3 版，已经关闭的单据一律禁止操作。把下面的代码保存为 `decision.cjs`。示例采用 [Cedar 官方 WebAssembly 包的 Node.js 入口](https://github.com/cedar-policy/cedar/tree/main/cedar-wasm)，仅用内存中的合成数据计算授权结果。
+
+```js
+const cedar = require("@cedar-policy/cedar-wasm/nodejs");
+const policies = {
+  staticPolicies: {
+    review: 'permit(principal == User::"mei", action == Action::"review", resource == Expense::"E7") when { context.version == 3 };',
+    closed: 'forbid(principal, action, resource) when { context.closed };'
+  }
+};
+
+for (const [version, closed] of [[3, false], [4, false], [3, true]]) {
+  const answer = cedar.isAuthorized({
+    principal: { type: "User", id: "mei" },
+    action: { type: "Action", id: "review" },
+    resource: { type: "Expense", id: "E7" },
+    context: { version, closed },
+    policies, entities: []
+  });
+  if (answer.type !== "success") throw Error(JSON.stringify(answer.errors));
+  const { decision, diagnostics } = answer.response;
+  if (diagnostics.errors.length) throw Error("检查策略求值错误");
+  console.log(version, closed, decision, diagnostics.reason.join(","));
+}
+```
+
+在空的练习目录执行。安装包需要联网，判定在本地执行。本站用 Node.js 24.22.0 和以下版本验证。
+
+```bash
+npm install --ignore-scripts @cedar-policy/cedar-wasm@4.15.0
+node decision.cjs
+```
+
+| 单据 | 实际决定 | 参与决定的规则 |
+| --- | --- | --- |
+| 第 3 版，未关闭 | allow | review |
+| 第 4 版，未关闭 | deny | 空，未命中允许规则 |
+| 第 3 版，已关闭 | deny | closed，即使允许条件也成立 |
+
+按[授权求值规则](https://docs.cedarpolicy.com/auth/authorization.html)，命中的禁止规则优先。没有匹配的允许规则也会拒绝。这解释了表里两次拒绝的区别。例子单独检查了求值错误，方便将输入异常与正常业务拒绝分开调查。
+
+### 接入前还差哪些工作
+
+这里把版本与关闭状态直接放入测试上下文。真实应用应从可信业务记录取得这些值，写入时再次确认版本没有变化，并由实际执行操作的服务落实决定。还要为策略提供实体模型与 [Schema 验证](https://docs.cedarpolicy.com/policies/validation.html)。本例没有连接审批服务，也不覆盖运行时的并发更新。
+
+实验结束可以移除练习目录。若想把同样三组输入写成自动回归测试，再看 [OPA 的 Rego 示例](open-policy-agent-opa.md)如何增加“缺少字段”这一项。

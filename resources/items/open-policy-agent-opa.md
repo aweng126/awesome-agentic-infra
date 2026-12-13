@@ -26,6 +26,7 @@ status:
   label: CNCF 毕业项目
   source: https://www.openpolicyagent.org/docs
   checked: 2026-12-03
+updatedAt: '2026-12-14'
 reviewedAt: '2026-12-03'
 capabilities:
   - id: policy-decision
@@ -60,3 +61,60 @@ Input 是本次请求携带的数据，Policy 是 Rego 编写的规则，Data �
 在 Agent 场景中，工具网关可以把用户身份、工具名称、目标资源及请求参数组织为输入，交给 OPA 判断调用范围。OPA 官方已有专门的 [Agent Tool Calling](https://www.openpolicyagent.org/docs/agent-tool-calling) 指南，介绍使用 Rego 对结构化工具调用做授权判断。这是对通用策略接口的应用示例，所需输入和规则仍要由业务系统定义，不能由模型自行决定授权结果。[接口模式](https://www.openpolicyagent.org/docs/integration)
 
 可以先用命令行或在线 Playground 验证 Rego 规则，再将评估入口接入业务服务，并为允许、拒绝和缺少字段等输入建立测试。项目属于 CNCF 毕业项目，代码采用 Apache-2.0。[项目入口](https://github.com/open-policy-agent/opa) · [测试指南](https://www.openpolicyagent.org/docs/policy-testing)
+
+### 用四个测试保护一条复核规则
+
+沿用 [Cedar 的费用复核](cedar.md)。只有 Mei 可以复核 E7 的第 3 版，且必须明确知道单据仍处于打开状态。下面两份文件放在同一空目录，使用 [OPA 命令行](https://www.openpolicyagent.org/docs)运行，无需启动服务或调用业务接口。
+
+将规则保存为 `expense.rego`。`default` 给出没有规则成立时的返回值。这里要求 `closed` 确实等于布尔值 `false`，缺少这个字段时，允许条件不能成立。
+
+```rego
+package expense
+
+import rego.v1
+
+default allow := false
+
+allow if {
+  input.user == "mei"
+  input.action == "review"
+  input.expense == "E7"
+  input.version == 3
+  input.closed == false
+}
+```
+
+将测试保存为 `expense_test.rego`。固定申请人和单据，每次只改变一个条件，判断回归来自版本、关闭状态还是输入不完整。
+
+```rego
+package expense_test
+
+import rego.v1
+import data.expense.allow
+
+sample := {"user": "mei", "action": "review", "expense": "E7",
+           "version": 3, "closed": false}
+
+test_current if { allow with input as sample }
+test_changed if {
+  not allow with input as object.union(sample, {"version": 4})
+}
+test_closed if {
+  not allow with input as object.union(sample, {"closed": true})
+}
+test_incomplete if {
+  not allow with input as object.remove(sample, {"closed"})
+}
+```
+
+```bash
+opa test expense.rego expense_test.rego -v
+```
+
+在 OPA 1.23.2、Rego v1 下运行得到 `PASS: 4/4`。测试间的输出次序和耗时可以不同。按[策略测试指南](https://www.openpolicyagent.org/docs/policy-testing)继续补一项反例，将 `user` 改成另一位测试用户，应当得到拒绝。结束后可移除两份练习文件。
+
+### 从测试通过到真实执行
+
+这四项测试说明规则怎样对输入求值。接入服务还要确认三件事。发起人的身份来自可信连接，版本和单据状态来自业务系统，执行端只在取得有效允许决定时继续。特别要区分引擎返回 `false`、查询路径错误没有结果、引擎不可用三个情况，分别记录原因并验证异常处理。
+
+如果需要向审计人员解释决定，可将业务请求标识与[决策日志](https://www.openpolicyagent.org/docs/management-decision-logs)关联，按数据范围处理敏感字段。再查业务系统是否真的完成复核，避免把“可以做”写成“已经做完”。
