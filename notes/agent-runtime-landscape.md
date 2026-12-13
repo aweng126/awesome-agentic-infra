@@ -31,6 +31,8 @@ flowchart TD
 
 ## 开源框架与项目
 
+先看自己需要保留哪种状态。如果从旧项目迁移，可以在本地[回放 AutoGen 对话](../resources/items/autogen.md#实验迁移前固定一份对话状态)，再用[两路复核汇总](../resources/items/microsoft-agent-framework.md#两路复核怎样汇成一次提交)检查新流程。多实例应用可以对照 [VeADK 会话查找](../resources/items/veadk.md#从同一会话的两次调用定位状态丢失)与 [Strands 会话持久化](../resources/items/strands-agents.md#先验证会话恢复再选择持久化方式)。
+
 这一组面向开发者，提供构建 Agent 应用所需的代码组件。既有专注流程编排的框架，也有覆盖工具接入、多 Agent 协作和应用服务的开发工具包。
 
 | 项目 | 维护方 | 一句话定位 | 主要特点 | 官方入口 |
@@ -104,6 +106,8 @@ AX 当前接口为 `v1alpha1`，核心概念与规范仍在演进，见 [项目�
 
 ## 上层协作平台
 
+同一任务可能经历多次运行。用 [Paperclip 的三个标识](../resources/items/paperclip.md#一张任务卡跨了两次运行进度接在哪里)区分组织分工、每次执行和外部会话，检查上一轮产物能否交给另一位成员。
+
 这一组以组织、目标和任务为管理对象，通过已有 Agent Runtime 执行具体工作，提供团队分工、任务委派与交付管理能力。按主要职责，这里将其归入 [运行时与编排](../resources/runtime-and-orchestration.md) 中的组织级多 Agent 协作。
 
 | 项目 | 维护方 | 一句话定位 | 主要特点 | 官方入口 |
@@ -124,6 +128,15 @@ Paperclip 也可通过 [Sandbox Provider 插件](https://docs.paperclip.ing/refe
 | [LightVela](../resources/items/lightvela.md) | 腾讯轻量云团队 | 基于 Hermes Agent 的托管云端个人助理 | 云端常驻、长期记忆、定时任务与 Skills；通过网页配置并连接微信、QQ、企业微信、飞书或钉钉 | [官网](https://lightvela.com/) · [产品文档](https://lightvela.com/docs/overview) |
 
 这些产品提供完整的任务使用入口，底层执行组件各有分工：Muse 内置 Secure VM；Cue 与 Manus 共用基础设施，Manus 将 Cascade 称为内部 Harness；Dots 可委派 Work 或 Codex；LightVela 托管 Hermes Agent。各产品介绍分别说明运行方式、使用入口和公开的扩展方式。
+
+### 第一次试用时怎样检查改动范围
+
+先保留一份初稿，再只改动一个条件。根据想观察的行为选取下面的练习，全部使用虚构资料，不需要真实发送、预订或付款。
+
+- **两个任务互不影响**。给 [Dots 的一份简报](../resources/items/openai-dots.md#两项工作并行时只改其中一项)补一条更正，另一份议程应保持原样。
+- **多个交付物同步更新**。提高 [Cue 的场地报价](../resources/items/manus-cue.md#改过报价后演示稿还在推荐原来的场地吗)，看筛选表和演示稿能否一起改对。
+- **临时要求到期**。将 [LightVela 的周报顺序](../resources/items/lightvela.md#一次临时要求会变成下周的默认偏好吗)只改一次，下周从另一个通道再试。
+- **收件人变了**。在 [Muse 的草稿](../resources/items/meta-muse.md#改了收件人后怎样复核待发送的内容)里核对称呼、预算和拟附材料，再取消其中一项。
 
 ## 参考清单与延伸阅读
 

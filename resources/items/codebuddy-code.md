@@ -24,6 +24,7 @@ links:
 maintainer: 腾讯
 form: 本地 Coding Agent CLI，配套 TypeScript 与 Python SDK
 license: MIT（TypeScript Agent SDK 包）；CLI 与云端服务按腾讯服务条款
+updatedAt: '2026-12-14'
 reviewedAt: '2026-09-28'
 capabilities:
   - id: execution-events
@@ -52,3 +53,17 @@ SDK 驱动 CLI 执行任务，把消息和工具结果交回应用。应用通�
 适合自动代码检查、测试修复和企业研发工具集成。可安装 CLI 后登录，再通过命令行或 SDK 使用；接入时需选择对应的国内、国际或企业服务认证方式。[安装与认证](https://www.codebuddy.cn/docs/cli/quickstart)
 
 TypeScript SDK 包标注 MIT；这不代表 CLI、模型及云端服务整体开源，其使用仍应分别查看包内许可和腾讯服务条款。[SDK 包](https://www.npmjs.com/package/@tencent-ai/agent-sdk)、[服务条款](https://www.codebuddy.cn/document/term)
+
+### 流式用量为什么会算出两份成本？
+
+一个看板同时消费进度事件和最终结果。假设一次会话分两轮，各产生 300 和 200 个 Token，结束时返回累计 500 个 Token。如果把三条记录当作三笔新增量，看板会错误显示 1000。
+
+按[无头执行文档](https://www.codebuddy.cn/docs/cli/headless)核对实际使用版本的 `stream-json` 消息。`usage_update` 可用于显示阶段用量，`result.usage` 表达会话累计 Token。下面是本站用于测试看板的简化数据，并非原始报文。
+
+| 时刻 | 测试输入 | 界面应显示 |
+| --- | --- | --- |
+| 第一轮结束 | 本轮 300 | 300，尚在执行 |
+| 第二轮结束 | 本轮 200 | 500，等待最终结果 |
+| 收到本次完整会话的结果 | 累计 500 | 500，已经核对 |
+
+若连接中断导致阶段事件丢失，先标记“尚未核完”，用终态记录对账。若任务从已有会话接续，先明确统计的是整段会话还是本次新增。积分与 Token 也要分列保存，避免把一个单位直接折算成另一个。

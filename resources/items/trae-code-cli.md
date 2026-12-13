@@ -23,6 +23,7 @@ links:
     url: https://docs.trae.cn/cli_agent-client-protocol
 maintainer: 字节跳动 TRAE 团队
 form: 商业编程产品的本地 CLI 与 ACP 服务端
+updatedAt: '2026-12-14'
 reviewedAt: '2026-09-28'
 status:
   label: CLI 2.0 限企业版旗舰版套餐客户
@@ -61,3 +62,17 @@ TraeCode CLI 将 TRAE 的编程 Agent 能力带到本地终端，围绕项目代
 适用于代码修复、测试与评审任务、研发流水线和编辑器集成。安装后在项目目录运行 `traecli`，脚本使用 `traecli exec`，ACP 客户端使用 `traecli acp serve`。[快速开始](https://docs.trae.cn/cli_get-started-with-trae-cli) · [ACP 接入](https://docs.trae.cn/cli_agent-client-protocol)
 
 官方文档当前将 CLI 2.0 的使用范围限定为 TRAE 企业版旗舰版套餐客户；接入前需确认账号权限。本条介绍 CLI 的执行能力，TRAE 的 IDE 和插件属于同一产品体系的其他入口。[使用范围](https://docs.trae.cn/cli_about-trae-code-cli-2#使用限制)
+
+### 让 CI 分别收下过程、结论和证据
+
+准备一个故意缺少日期边界测试的小仓库。希望任务结束时拿到两样东西，供人阅读的修改解释，以及可以独立复跑的测试。按 [TRAE CLI 命令行参数](https://docs.trae.cn/cli_command-line-parameters)先决定保存什么。
+
+| 输出 | 适合交给谁 | 不能单凭它判断什么 |
+| --- | --- | --- |
+| `exec --json` 的 JSONL 事件 | 进度面板和排查脚本 | 某条消息说通过，未必覆盖最后一次改动 |
+| `--output-last-message` 保存的最后一条消息 | 评审者 | 一段说明不能还原真实差异 |
+| `--output-schema` 约束的最终结构 | 后续读取程序 | 结构正确仍可能引用不存在的测试 |
+
+给验收程序一个反例，准备一份符合结构的结果，其中声称新增了一个测试，工作区却没有对应差异。验收程序应当指出缺少证据。再换成真正修改过的工作区，由 CI 在相同基线上独立复跑，匹配用例名称、退出状态和提交版本。
+
+使用 `--ephemeral` 的一次性任务还要单独保存本次必要产物，不能依赖事后重新打开本地会话。保存过程日志前检查是否含有不应进入构建产物的内容。

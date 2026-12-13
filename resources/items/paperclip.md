@@ -24,6 +24,7 @@ links:
 maintainer: Paperclip Labs 与社区
 form: 开源组织级 Agent 协作平台
 license: MIT
+updatedAt: '2026-12-14'
 reviewedAt: '2026-12-03'
 capabilities:
   - id: human-review
@@ -63,3 +64,17 @@ Adapter 在运行前检查环境，启动或调用实际执行端，传递任务
 ## 使用场景与接入方式
 
 适合把多个编程或业务 Agent 组织为持续协作团队，也可用于需要审批和费用可见性的自动化工作。安装服务后，创建 Company、配置成员及其 Adapter，设置目标与预算，再从任务板发起工作；官方入门示例从创建组织和首位负责协调的 Agent 开始。[快速开始](https://docs.paperclip.ing/guides/getting-started/five-minute-path/)
+
+### 一张任务卡跨了两次运行，进度接在哪里？
+
+编辑员负责把两份材料整理成草稿，复核员只能给意见。第一次运行只处理完材料 A，第二次运行收到“材料 B 已补齐”的事件。调试时同时记录三种标识。
+
+| 标识 | 例子 | 回答的问题 |
+| --- | --- | --- |
+| 组织中的任务 | 稿件 17 | 谁承担交付责任、完成条件是什么 |
+| 执行记录 | 运行 1 与运行 2 | 哪次被唤醒、用了多久、产出了什么 |
+| 外部会话与产物 | 编辑会话 S、草稿 v1 | 运行时可以接着读什么，成果在哪里 |
+
+[Adapter 的职责说明](https://docs.paperclip.ing/reference/adapters/overview/)包括启动运行、收集结果、会话状态与用量。不同适配器能保留的上下文不同。准备两次演练，一次保留外部会话，一次只交给新的运行一份可读草稿和剩余清单。
+
+两条路径都要保留材料 A，补齐 B 后只生成一个待复核版本。若复核员驳回，再看原因能否回到同一任务。平台的[审批入口](https://docs.paperclip.ing/guides/day-to-day/approvals/)与这份稿件具体采用的业务复核流程要分别确认，避免把一次运行成功当成审批已经完成。

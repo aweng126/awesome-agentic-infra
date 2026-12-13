@@ -22,6 +22,7 @@ links:
 maintainer: Microsoft 与社区
 form: 开源 Agent 与工作流开发框架
 license: MIT
+updatedAt: '2026-12-14'
 reviewedAt: '2026-12-03'
 capabilities:
   - id: workflow-definition
@@ -60,3 +61,18 @@ Microsoft Agent Framework 为单个 Agent 和多 Agent 工作流提供公共开�
 可用于混合业务代码与模型决策的流程、带人工审批的 Agent 应用，以及多角色协作。先安装对应 SDK、配置模型客户端和工具，再选择直接运行 Agent 或把它嵌入工作流；需要托管时，可以结合 Microsoft Foundry 等部署方式。[仓库示例](https://github.com/microsoft/agent-framework)
 
 框架本身负责应用开发与执行组织，托管服务则负责承载部署后的应用。已有 AutoGen 项目可按官方映射迁移 Agent、工具、消息与状态，而不必把历史组件名称直接套到新框架上。[迁移指南](https://learn.microsoft.com/en-us/agent-framework/migration-guide/from-autogen/)
+
+### 两路复核怎样汇成一次提交
+
+报销单 E7 的第 3 版要同时经过金额与发票检查。任一失败都应停在复核阶段，不能只看最后到达的消息。可以按[工作流文档](https://learn.microsoft.com/en-us/agent-framework/concepts/workflows/)把两项检查画成并行分支，再用一个汇总步骤决定是否请求人工确认。
+
+给汇总步骤一个明确约定。结果至少带单据号、单据版本、检查类型、结论和依据。按“单据号、版本、类型”对齐，不能以收到两条消息作为完成条件。
+
+| 到达顺序 | 应有的状态 |
+| --- | --- |
+| 金额通过，发票未返回 | 等待发票检查 |
+| 同一笔金额结果又到一次 | 仍缺发票，不能推进 |
+| 发票通过，但对应第 2 版 | 记录过期结果，继续等待第 3 版 |
+| 两项均为第 3 版且通过 | 生成一次待确认请求 |
+
+这是应用需要实现的汇总规则。若从 [AutoGen](autogen.md#实验迁移前固定一份对话状态)迁移，先保存一组原有对话和工具事件，把这四条用例送进新流程。以最终业务状态和请求次数判断迁移结果，保留旧系统的消息顺序供排查。

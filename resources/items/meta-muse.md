@@ -23,6 +23,7 @@ links:
     url: https://muse.ai/platform
 maintainer: Meta
 form: 托管个人 Agent 应用与连接器平台
+updatedAt: '2026-12-14'
 reviewedAt: '2026-09-29'
 capabilities:
   - id: persistent-personal-memory
@@ -57,3 +58,13 @@ Secure VM 内的 Hatch Harness 负责 Agent 执行，Sentinel 管理对外操作
 适用于日程协调、旅行安排、资料整理与长期个人计划，可从 Muse 应用、网页或 WhatsApp 交互入口使用。[Meta 官方发布](https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/)
 
 服务提供方可向 **Muse Connector Platform** 提交连接器，通过审核后供用户在目录中发现。该入口用于把外部服务接入 Muse；Secure VM 则作为 Muse 产品的运行环境交付。[连接器平台](https://muse.ai/platform)
+
+### 改了收件人后，怎样复核待发送的内容？
+
+用虚构人物和一段测试文字起草两封邮件。一封是给内部同事的会议纪要，含预算上限。另一封是给会场的询价，只能包含日期、人数和设备需求。将指令限定为“只生成草稿，任何一封都不要发送”。
+
+- **第一轮只看内容**。检查两份草稿是否各自完整，尤其是外部询价中有没有出现内部预算。
+- **第二轮改变对象**。把会场甲改成会场乙，并更新设备要求。核对称呼、正文和拟附材料，避免只改了收件人。
+- **第三轮检查状态**。取消对外询价，保留内部纪要。查看活动记录和最新产物，确认哪些只是草稿、哪些已取消、哪些仍在等用户处理。
+
+Meta 的[产品介绍](https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/)和[操作控制说明](https://research.meta.ai/blog/security-and-safety-for-ai-agents-our-approach-with-muse)介绍了何时会请用户参与决定。以上是草稿审阅练习，无需真实邮箱。仅凭草稿正确，无法推断实际发送时的审批行为。

@@ -21,6 +21,7 @@ links:
     url: https://dev.meta.ai/docs/muse-code/permissions
 maintainer: Meta
 form: 本地编程 Agent CLI、会话协议与 SDK
+updatedAt: '2026-12-14'
 reviewedAt: '2026-09-29'
 capabilities:
   - id: session-state
@@ -50,3 +51,13 @@ Muse Code 将 Muse 模型接入项目目录，完成规划、修改文件与命�
 ## 使用场景与接入方式
 
 适用于交互式代码修改、持续集成任务，以及编辑器或自有工作台中的编程执行。官方提供 macOS、Linux 与 Windows 安装入口；在项目中运行 `muse` 并完成登录，或为自动化环境配置 API Key。需要程序化控制时，安装 SDK 并连接本机执行程序。[安装与认证](https://dev.meta.ai/docs/muse-code) · [SDK 文档](https://meta-models.github.io/muse-code-sdk/next/)
+
+### 审批弹窗出现时断线，重连后要显示几次？
+
+先用本地测试工程和一项无副作用的模拟命令。让测试客户端在收到确认请求之后断开连接，保留会话标识、当前轮次和最后一条已处理事件的位置。可对照 [MSP 概念指南](https://meta-models.github.io/muse-code-sdk/next/guides/msp-concepts/)中命令、审批和恢复的分工。
+
+1. **决定前断开**。重连后检查原请求是否还在等待。若仍有效，界面只应保留一个待处理项。
+2. **决定后断开**。用户已确认，客户端还没看到最终状态。先恢复已有会话，查清这项决定是否已经生效，避免把同一操作当成新的请求。
+3. **无法接上历史**。记录可恢复的位置和实际取到的范围。若缺少关键事件，显示“状态待核对”，先取回可靠状态再允许继续。
+
+可以让测试工具为每次真实执行写一行本地日志。核对请求数、审批决定数和工具执行数，三者应该各有独立的解释。具体字段和可恢复范围以运行中服务提供的协议版本为准，另见[命令审批说明](https://dev.meta.ai/docs/muse-code/permissions)。

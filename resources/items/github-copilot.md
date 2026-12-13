@@ -28,6 +28,7 @@ status:
   label: SDK 已正式发布
   source: https://github.com/microsoft/copilot-sdk#is-the-sdk-production-ready
   checked: '2026-09-28'
+updatedAt: '2026-12-14'
 reviewedAt: '2026-09-28'
 capabilities:
   - id: session-state
@@ -59,3 +60,13 @@ SDK 采用 MIT 许可；CLI 使用独立的产品许可，接入的模型与服�
 ## 使用场景与接入方式
 
 适合内部开发助手、后台自动化和带工具的业务应用。安装对应语言 SDK，完成认证后创建会话；模型访问可使用 Copilot 账户，也可按 BYOK 配置支持的模型提供方。仅需一次性脚本任务时，可直接使用 CLI 的程序化模式。[SDK 接入](https://github.com/microsoft/copilot-sdk) · [CLI 使用方式](https://docs.github.com/en/copilot/concepts/agents/copilot-cli/about-copilot-cli)
+
+### 流式回答结束时，补丁算完成了吗？
+
+要在编辑器里显示代码助手的工作过程，可以先做一个只读的失败测试解释，再尝试生成补丁。按 [SDK 入门的流式示例](https://github.com/microsoft/copilot-sdk/blob/main/docs/getting-started.md)接收 `assistant.message_delta` 和 `session.idle`，分别记录增量文本和会话进入空闲的时刻。
+
+- **渲染**。把“缺少”“时区”“判断”作为三段模拟增量依次交给界面，最终应只有一条完整回答。若还消费了完整消息，检查内容是否被追加了第二遍。
+- **结束**。让界面在收到空闲事件后停止显示生成指示。同时保留错误和取消结果，避免所有结束状态都显示为“成功”。
+- **验收**。补丁任务另外记录基线提交、实际差异和独立测试退出状态。若没有文件改动，即使回答是“已修好”，界面也应显示未取得可验收补丁。
+
+一个有用的对照是同一份只读输入分别走等待最终结果和流式路径。检查两种界面对同一组录制事件能否给出一致的完成状态。若重新调用了真实模型，则把内容生成差异与界面拼接错误分开排查。

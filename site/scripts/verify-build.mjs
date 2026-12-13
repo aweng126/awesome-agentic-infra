@@ -796,7 +796,7 @@ assert.ok(inflateSync(Buffer.concat(compressedImage)).length > 0, 'PNG image dat
 const guideIndex = documents.get(path.join(root, 'notes/index.html'));
 assert.ok(guideIndex?.querySelector('h1')?.textContent.includes('知识导览'), 'The existing notes address remains the resource-guide index');
 const exercisePaths = [...guideIndex.querySelectorAll('[data-local-example]')].map(link => link.getAttribute('href'));
-assert.ok(exercisePaths.length >= 10 && exercisePaths.length === new Set(exercisePaths).size);
+assert.ok(exercisePaths.length >= 12 && exercisePaths.length === new Set(exercisePaths).size);
 assert.ok(searchItems.some(item => item.url === base + 'notes/#local-examples'));
 for (const href of exercisePaths) {
   const [route, id] = href.split('#');

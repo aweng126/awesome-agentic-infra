@@ -99,6 +99,8 @@ flowchart TD
 
 ## 两次会话之间交接什么
 
+从 [Pi 的会话树实验](../resources/items/pi.md#实验同一段对话的两个分支)可以看到，历史记录条数不变，下一轮选中的路径仍能改变。接着用 [ZCode 的仓库版本对照](../resources/items/zcode.md#让会话记录和仓库版本各自可追溯)检查当前文件是否仍符合上次讨论的前提。
+
 [Anthropic 的长任务案例](../resources/items/long-running-harnesses.md)把初始化和后续开发分开。交接时写一份下一轮可以验证的进度记录。下面是本站示例，字段和值用于说明交接语义。
 
 ```json
@@ -156,5 +158,11 @@ print(f"{len(cases)} checks passed")
 | 交付中断 | 目标已收到补丁，客户端未收到回执 | 核对已有记录，避免重复交付 |
 
 分开报告通过任务数、尝试次数、人工介入次数、总耗时和产生重复结果的任务数。提前规定一次任务可以重试几次。十个任务中有两个各失败三次再成功，按任务计可能是十个全通过，按执行次数看却花了十六次尝试。两种数字放在一起，才能解释使用体验和实际成本。
+
+### 用同一份补丁核对三个环节
+
+1. **恢复工作**。按 [Kimi Code 的上下文检查](../resources/items/kimi-code.md#压缩上下文后如何验证仍在修同一个问题)核对顺延规则和文件范围。假如修复需要确认，参考 [Muse Code 的断线案例](../resources/items/muse-code.md#审批弹窗出现时断线重连后要显示几次)，在确认前后各断开一次。
+2. **验收产物**。让检查程序分别收到一次执行错误和一次明确指出缺陷的完整报告。[Gemini CLI 的退出状态](../resources/items/gemini-cli.md#脚本怎么判断这次运行能否交付)能帮助区分这两种情况。[TRAE 的输出选项](../resources/items/trae-code-cli.md#让-ci-分别收下过程结论和证据)则说明如何让同一结果供人和脚本分别使用。
+3. **汇总成本**。取一轮可核算的短会话，比较阶段用量之和与最终累计值。按 [CodeBuddy 的对账例子](../resources/items/codebuddy-code.md#流式用量为什么会算出两份成本)检查，看板不能把两者再相加。
 
 继续阅读[工具与协议](tools-protocols.md)，了解一次工具调用与委派一项长任务的差别。要检查哪一步耗时，转到[观测与评估](observability-evaluation-landscape.md)。

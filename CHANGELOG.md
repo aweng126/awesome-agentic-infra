@@ -4,9 +4,11 @@
 
 ## 2026-12-14
 
-- 补充 18 个项目的操作案例，包括并发请求、会话恢复、工作负载身份与资料修订。新增 [Docker 文件保留](resources/items/docker-engine.md)、[Playwright MCP 本机页面](resources/items/playwright-mcp.md)和 [OpenLLMetry 父子追踪](resources/items/openllmetry.md)三个实跑示例，[本地实验](https://blog.kingwen.cn/awesome-agentic-infra/notes/#local-examples)现有十项。
+- 为 18 个框架、编码工具和协作产品补充实践案例，可跟随[补丁验收](notes/agent-harness.md#用同一份补丁核对三个环节)与[个人助理试用](notes/agent-runtime-landscape.md#第一次试用时怎样检查改动范围)核对实际产物。新增 [Pi 会话分支](resources/items/pi.md)和 [AutoGen 状态恢复](resources/items/autogen.md)，[本地实验](https://blog.kingwen.cn/awesome-agentic-infra/notes/#local-examples)增至十二项。
 
-- 从[本地实验](https://blog.kingwen.cn/awesome-agentic-infra/notes/#local-examples)直达七段可运行的代码。新增[重复试验演练](https://blog.kingwen.cn/awesome-agentic-infra/notes/observability-evaluation-landscape/#exercise)，对照每次成功与至少一次成功的差别。手机阅读长文时可从页眉打开目录，跳到当前小节、其他章节或页首。
+- 补充 18 个项目的操作案例，包括并发请求、会话恢复、工作负载身份与资料修订。新增 [Docker 文件保留](resources/items/docker-engine.md)、[Playwright MCP 本机页面](resources/items/playwright-mcp.md)和 [OpenLLMetry 父子追踪](resources/items/openllmetry.md)三个实跑示例。
+
+- 新增[重复试验演练](https://blog.kingwen.cn/awesome-agentic-infra/notes/observability-evaluation-landscape/#exercise)，对照每次成功与至少一次成功的差别。手机阅读长文时可从页眉打开目录，跳到当前小节、其他章节或页首。
 
 - [行业动态](INDUSTRY.md)为覆盖八个主题的 16 条进展补充影响范围与复测建议。可[只看有复测建议的动态](https://blog.kingwen.cn/awesome-agentic-infra/industry/?practice=1)，或从搜索结果直达对应条目。
 

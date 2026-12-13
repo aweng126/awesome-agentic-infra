@@ -26,6 +26,7 @@ status:
   label: 官方仓库已归档，新项目建议使用 Microsoft Agent Framework
   source: https://github.com/microsoft/autogen
   checked: 2026-12-03
+updatedAt: '2026-12-14'
 reviewedAt: '2026-12-03'
 capabilities:
   - id: human-review
@@ -57,3 +58,44 @@ AgentChat 建立在 Core 上，使用 Agent 表达角色，使用 Team 表达协
 ## 使用场景与接入方式
 
 适合阅读已有多 Agent 应用、维护基于 AutoGen 的系统，或了解消息驱动的协作编程方式。Python 应用通常安装 `autogen-agentchat` 和所需的 `autogen-ext` 扩展；需要底层消息控制时使用 Core。已有应用迁移时，可对照官方指南中的 Agent、工具、状态与工作流映射逐步替换。[迁移指南](https://learn.microsoft.com/en-us/agent-framework/migration-guide/from-autogen/)
+
+### 实验：迁移前固定一份对话状态
+
+维护旧应用时，先用一条已知的会话检查保存和恢复。下面用 [ReplayChatCompletionClient](https://microsoft.github.io/autogen/stable/reference/python/autogen_ext.models.replay.html) 返回预先写好的文本，再把 [AssistantAgent 的状态](https://microsoft.github.io/autogen/stable/user-guide/agentchat-user-guide/tutorial/state.html)经过一次 JSON 序列化，交给新的对象。
+
+将代码放在独立虚拟环境的工作目录，保存为 `restore.py`。安装需要联网，运行不调用外部模型。此例仅用于维护已有项目，演示原框架内的状态传递。
+
+```python
+import asyncio
+import json
+from autogen_agentchat.agents import AssistantAgent
+from autogen_ext.models.replay import ReplayChatCompletionClient
+
+async def main():
+    source = ReplayChatCompletionClient(["待复核"])
+    target = ReplayChatCompletionClient(["下一轮"])
+    try:
+        before = AssistantAgent("reviewer", model_client=source)
+        await before.run(task="检查 E7 第 3 版")
+        frozen = json.loads(json.dumps(await before.save_state()))
+        after = AssistantAgent("reviewer", model_client=target)
+        print("恢复前", (await after.save_state()) == frozen)
+        await after.load_state(frozen)
+        print("恢复后", (await after.save_state()) == frozen)
+        result = await after.run(task="继续")
+        print("新一轮", result.messages[-1].content)
+    finally:
+        await source.close()
+        await target.close()
+
+asyncio.run(main())
+```
+
+```sh
+python -m pip install autogen-agentchat==0.7.5 autogen-ext==0.7.5
+python restore.py
+```
+
+在 Python 3.12.13 和这组包版本中，依次看到 `恢复前 False`、`恢复后 True`、`新一轮 下一轮`。前两行比较实际保存的状态。最后一行来自第二个客户端的预设回复，只能说明下一次调用能继续，不能用它判断模型是否理解了上一轮。
+
+示例只在内存中工作，实验结束可以移除虚拟环境。若准备切换框架，把样例的原始输入、已确认版本、工具调用记录和期待的下一步单独列出，再按[迁移指南](https://learn.microsoft.com/en-us/agent-framework/migration-guide/from-autogen/)核对。不要假设另一套框架可以直接读取这份状态对象。
