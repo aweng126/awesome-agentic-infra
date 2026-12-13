@@ -25,6 +25,7 @@ status:
   label: Agent Engine 已更名为 Agent Runtime
   source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/release-notes
   checked: '2026-12-03'
+updatedAt: '2026-12-14'
 reviewedAt: '2026-12-03'
 capabilities:
   - id: managed-app-deployment
@@ -64,3 +65,24 @@ Revision 记录一次运行版本的配置。预览中的版本管理功能支�
 适合已使用 Google Cloud、准备将 ADK 或其他框架应用发布为在线服务的团队，也适合需要自定义容器环境的 Agent。通常先完成本地运行，再准备云项目、权限与依赖，按部署指南创建 Runtime，通过客户端调用已部署的 Agent，并接入观测服务。
 
 阅读时可将它与 Google ADK 配合理解：ADK 提供应用开发抽象，Agent Runtime 提供云端部署载体；模型推理由相应模型服务承担。2026 年的官方更名公告还列出了最长 7 天的长任务支持；实际使用仍需按所选操作和部署配置核对限制。[发布说明](https://docs.cloud.google.com/gemini-enterprise-agent-platform/release-notes)
+
+### 灰度发布为什么要保留一条旧会话
+
+假设费用助手 V1 将待审核的单据号存在一个字符串里，V2 还需要版本号和审批范围。新会话从空状态起步，能够走完流程。真正容易遗漏的是一条在 V1 下发起、等到 V2 已经发布才收到确认的请求。
+
+[修订版与流量管理文档](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/manage-revisions-and-traffic)将 Revision 定义为不可变快照，允许在活跃版本间分配流量，并说明所用 API 版本。调整流量时，应用要另外核对会话实际命中的版本、读取的状态和业务写入。
+
+| 测试路径 | 先准备什么 | 要查的结果 |
+| --- | --- | --- |
+| V1 开始，继续走 V1 | 已等待确认的单据 | 原有流程仍然成立 |
+| V2 新建 | 完整的新字段 | 记录的版本和范围正确 |
+| V2 读取旧数据 | 仅有旧单据号的记录 | 明确迁移或重新请求确认 |
+| 旧代码读取新版状态 | V2 已写入的新记录 | 能兼容读取或停止处理，保留原记录 |
+
+这是应用兼容性测试矩阵。用可控测试请求或离线样本覆盖每个组合，不能假定按比例分流就一定能碰到所有路径。若一个请求跨越切换时刻，先从日志确认实际版本。
+
+### 切回旧版本能恢复什么
+
+切回流量能改变后续的服务选择，已经写入的单据版本、已发出的通知和外部存储不会因此自动回到旧值。发布前给样本记录关联修订版、任务标识与工具回执，并按[部署文档](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/deploy-an-agent)核对运行身份对必要资源的访问范围。
+
+建议先跑 [ADK 的内存会话练习](google-adk.md)，再换用实际部署的状态服务，分别测试两个副本和两版代码。本文没有在云端更改流量。

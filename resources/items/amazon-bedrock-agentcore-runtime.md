@@ -25,6 +25,7 @@ status:
   label: Runtime 正式可用（GA）
   source: https://aws.amazon.com/about-aws/whats-new/2025/10/amazon-bedrock-agentcore-available/
   checked: 2026-12-03
+updatedAt: '2026-12-14'
 reviewedAt: '2026-12-03'
 capabilities:
   - id: managed-app-deployment
@@ -69,3 +70,22 @@ Runtime 可承载交互式助手、长任务 Agent，以及需要通过 MCP 或 
 AgentCore CLI 可以辅助创建项目、准备部署资源并发布应用。完成部署后，通过 Runtime 的调用接口访问 Agent，再按业务需要配置身份、网络和观测能力。[CLI 快速开始](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-get-started-cli.html)
 
 AWS 于 2026 年 12 月介绍了 AgentCore CLI 对 Strands Box 的部署支持。该方案在会话 microVM 内增加采用 Dogwood 策略的进程与工具访问限制，由 microVM 外的 AgentCore Gateway 持有工具凭据，也可选用私有 VPC 限制网络路径。它是需要选择和配置的组合部署方式，不代表所有 Runtime 应用默认具备这些策略。[分层隔离部署说明](https://aws.amazon.com/blogs/machine-learning/deploy-ai-agents-with-layered-policy-governed-isolation-using-strands-box-on-amazon-bedrock-agentcore-runtime/)
+
+### 暂停一份尚未完成的周报
+
+假定 Agent 已下载订单明细，完成前四天汇总并等待人工确认。重开页面时，用户只关心能不能从周五继续。工程上要把“继续”拆成四件可检查的事。
+
+| 对象 | 暂停前留下的标记 | 恢复时查什么 |
+| --- | --- | --- |
+| 会话 | 服务返回的会话标识 | 本次请求关联到了哪次工作 |
+| 工作文件 | 周一至周四汇总的文件路径与摘要 | 挂载位置和恢复后的内容是否一致 |
+| 应用进度 | 已处理的最后一日和源数据版本 | 能否决定下一日从哪里开始 |
+| 外部报告 | 上传回执或尚未交付的状态 | 交付目标是否已有同一版报告 |
+
+先按 [Runtime 计算类型](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agents-tools-runtime.html)选择测试环境，按[文件系统配置](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-filesystem-configurations.html)确认持久化目录。microVM 的会话存储与 Instances 的卷有各自的适用范围。将测试文件放入明确挂载的目录，另放一份普通临时文件，核对停止后恢复同一会话、再开启不同会话时两者的可见性。共享存储还需额外核对访问范围。
+
+### 一个容易误判的成功结果
+
+即使能重新读到四天的汇总文件，内存里的处理游标仍可能没有恢复。检查任务记录是否已推进，源数据有没有修订，再决定继续周五或重新计算。若报告已上传但本地没写完成，先查询交付回执，避免重复发出。可在[长任务恢复演练](../../notes/durable-execution.md)重现这个分支。
+
+这是接入验收设计，未在 AWS 创建实例。使用真实账户测试前应明确存储保留和费用范围，测试后检查会话、计算资源与持久化文件是否按计划处理。

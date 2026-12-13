@@ -22,6 +22,7 @@ links:
 maintainer: Ray 团队与社区
 form: 开源 Python 分布式服务框架
 license: Apache-2.0
+updatedAt: '2026-12-14'
 reviewedAt: '2026-12-03'
 capabilities:
   - id: service-composition
@@ -55,3 +56,31 @@ Ray Serve 根据服务请求量调整副本，Ray 集群层根据这些副本所
 接入时安装 Ray Serve，在 Python 类上声明 Deployment，通过 `bind` 组合应用，再使用 `serve.run` 或部署命令启动。官方入门从单机 HTTP 服务开始，后续可以配置副本、资源并部署到 Ray 集群。[快速开始](https://docs.ray.io/en/latest/serve/getting_started.html)
 
 Ray 官方文档还提供基于 MCP 服务组合的示例，可按各组件不同的资源需求与请求压力设置容量。需要把 Agent、模型与工具拆成服务时，可继续阅读本站收录的 [Ray 官方 Agent 部署教程](build-a-tool-using-agent.md)。
+
+### 高峰期先给哪个组件增加副本
+
+设想客服应用每秒收到 12 次天气咨询。每次咨询都经过入口，平均发起两次模型请求，其中四分之一还会查询一次天气工具。若没有缓存和重试，三个组件每秒面对的请求量分别是 12、24 和 3。不能把入口流量直接填成每个后端的容量目标。
+
+| 组件 | 主要观察点 | 可以先尝试的对照 |
+| --- | --- | --- |
+| 对话入口 | 正在等待的连接和排队时长 | 保留同样的流式返回，换用固定后端 |
+| 模型 | 每个副本并行处理量、首个 Token 时间 | 输入不变，比较冷副本和已预热副本 |
+| 天气工具 | 外部接口耗时、错误与限流 | 将外部返回换成同结构的本地数据 |
+
+以上是容量推演。模型的输入长度、输出长度和批处理方式会改变单个请求占用资源的时间。工具每秒请求数最少，也可能因为等待外部服务而成为最长的一段。
+
+### 两个容易混淆的配置
+
+[自动伸缩指南](https://docs.ray.io/en/latest/serve/autoscaling-guide.html)区分每个副本希望维持的平均在途请求数 `target_ongoing_requests` 和允许的上限 `max_ongoing_requests`。上限影响请求进入副本的节奏，目标影响伸缩决策。下例只摘出一个 Deployment 的配置关系，省略应用路径和资源规格，数值用于演示。
+
+```yaml
+max_ongoing_requests: 5
+autoscaling_config:
+  min_replicas: 1
+  max_replicas: 4
+  target_ongoing_requests: 2
+```
+
+逐级增加持续流量，记录期望副本数首次改变、实际副本创建、模型就绪、排队恢复正常的时刻。若期望值已调高但实际副本一直没就绪，继续查集群资源供给、镜像和模型加载。若副本都就绪，只有工具请求慢，回到外部接口。不要同时更改模型并发、实例规格和伸缩目标，否则难以定位差异。
+
+在 [Ray 的 Agent 部署案例](build-a-tool-using-agent.md)里，还可以给后续问题换一个实例，检查对话状态是否仍在。处理独立的异步批任务时，另看 [KEDA 的队列模型](keda.md)。
