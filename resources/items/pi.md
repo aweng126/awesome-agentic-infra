@@ -7,18 +7,18 @@ aliases: ["Pi", "pi-mono", "pi-coding-agent", "pi-agent-core"]
 keywords: ["Agent Harness", "Coding Agent", "会话管理", "上下文压缩", "SDK", "RPC"]
 role: agent-harness
 delivery: library
-url: https://pi.dev/docs/latest
+url: https://docs.pi.dev/latest
 anchor: resource-pi
 order: 20
 links:
   - label: 官网与文档
-    url: https://pi.dev/docs/latest
+    url: https://docs.pi.dev/latest
   - label: 代码仓库
     url: https://github.com/earendil-works/pi
   - label: SDK 文档
-    url: https://pi.dev/docs/latest/sdk
+    url: https://docs.pi.dev/latest/sdk
   - label: RPC 文档
-    url: https://pi.dev/docs/latest/rpc
+    url: https://docs.pi.dev/latest/rpc
 maintainer: Earendil 与社区
 form: 开源 Agent Harness、终端 CLI 与可嵌入 SDK
 license: MIT
@@ -41,19 +41,19 @@ Pi 将模型、工具和会话组合成可扩展的 Agent 执行系统。用户�
 
 - **工具与模型**：提供文件和命令工具，支持多种模型提供方，并允许通过扩展加入工具与自定义行为。
 - **会话与上下文**：保存会话历史，支持继续、分支和上下文压缩；SDK 可订阅消息、工具调用及运行生命周期事件。
-- **扩展资源**：通过技能、提示词模板和扩展定制任务执行与交互方式。[功能概览](https://pi.dev/docs/latest) · [SDK 文档](https://pi.dev/docs/latest/sdk)
+- **扩展资源**：通过技能、提示词模板和扩展定制任务执行与交互方式。[功能概览](https://docs.pi.dev/latest) · [SDK 文档](https://docs.pi.dev/latest/sdk)
 
 ## 核心概念与工作方式
 
-`pi-agent-core` 提供有状态的 Agent 循环、工具执行与事件流；`pi-coding-agent` 在其上组合终端交互、会话和扩展资源。SDK 的 `AgentSession` 管理一次会话中的模型、工具、消息与上下文状态，应用通过提交输入和监听事件驱动执行。[Agent Core](https://github.com/earendil-works/pi/blob/main/packages/agent/README.md) · [会话生命周期](https://pi.dev/docs/latest/sdk)
+`pi-agent-core` 提供有状态的 Agent 循环、工具执行与事件流；`pi-coding-agent` 在其上组合终端交互、会话和扩展资源。SDK 的 `AgentSession` 管理一次会话中的模型、工具、消息与上下文状态，应用通过提交输入和监听事件驱动执行。[Agent Core](https://github.com/earendil-works/pi/blob/main/packages/agent/README.md) · [会话生命周期](https://docs.pi.dev/latest/sdk)
 
 ## 使用场景与接入方式
 
-可用于编码自动化、自定义 Agent 界面及后台任务。TypeScript SDK 将 Pi 嵌入 Node.js 或 Bun 进程；其他语言可通过 RPC 控制常驻子进程，以标准输入输出交换 JSONL 命令和事件。两种方式分别面向进程内集成与跨语言控制，工作目录、工具和会话存储由接入方配置。[SDK 接入](https://pi.dev/docs/latest/sdk) · [RPC 接入](https://pi.dev/docs/latest/rpc)
+可用于编码自动化、自定义 Agent 界面及后台任务。TypeScript SDK 将 Pi 嵌入 Node.js 或 Bun 进程；其他语言可通过 RPC 控制常驻子进程，以标准输入输出交换 JSONL 命令和事件。两种方式分别面向进程内集成与跨语言控制，工作目录、工具和会话存储由接入方配置。[SDK 接入](https://docs.pi.dev/latest/sdk) · [RPC 接入](https://docs.pi.dev/latest/rpc)
 
 ### 实验：同一段对话的两个分支
 
-用户先要求生成报表，后来分别考虑 CSV 和 PDF。保存过三条消息，为什么模型下一轮可能只收到其中两条？可以直接观察 [SessionManager](https://pi.dev/docs/latest/sdk) 的会话树及其选中的路径。
+用户先要求生成报表，后来分别考虑 CSV 和 PDF。保存过三条消息，为什么模型下一轮可能只收到其中两条？可以直接观察 [SessionManager](https://docs.pi.dev/latest/sdk) 的会话树及其选中的路径。
 
 把代码保存为 `branches.mjs`，放到新建的空目录。安装需要联网，运行只操作内存中的三条消息，不请求模型。
 

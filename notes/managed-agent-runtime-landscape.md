@@ -40,7 +40,7 @@ flowchart TB
 | 方案 | 部署对象 / 特点 | 会话及配套能力 |
 | --- | --- | --- |
 | [Amazon Bedrock AgentCore Runtime](../resources/items/amazon-bedrock-agentcore-runtime.md) | 多框架 Agent 与工具；microVM 或 Instances 计算类型 | 会话关联、文件持久化配置、Identity 与配套 Memory；[官方文档](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agents-tools-runtime.html) |
-| [Google Cloud Agent Runtime](../resources/items/google-cloud-agent-runtime.md) | 自带 Agent 框架或应用容器，原名 Agent Engine | Sessions、Memory Bank、Feedback Service 与观测；[平台文档](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale) |
+| [Google Cloud Agent Runtime](../resources/items/google-cloud-agent-runtime.md) | 自带 Agent 框架或应用容器，原名 Agent Engine | Sessions、Memory Bank、Feedback Service 与观测；[平台文档](https://docs.cloud.google.com/gemini/platform/scale) |
 | [Microsoft Foundry Hosted Agents](../resources/items/microsoft-foundry-hosted-agents.md) | 自带代码和容器镜像；Foundry 提供服务端点 | 会话文件、Conversation、独立 State Store 与 Agent 身份；[产品文档](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/hosted-agents) |
 | [阿里云 AgentRun](../resources/items/alibaba-cloud-agentrun.md) | 函数计算基础上的 Serverless 应用托管，可组合运行、沙箱及模型代理组件 | 会话亲和、伸缩、版本管理及观测；长期业务状态需另行设计 |
 | [火山引擎 AgentKit Runtime](../resources/items/volcengine-agentkit-runtime.md) | 代码与容器镜像部署，集成 VeADK 等框架 | 会话、记忆、工具网关、身份和观测组件按应用配置 |
