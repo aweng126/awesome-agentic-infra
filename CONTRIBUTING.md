@@ -2,6 +2,8 @@
 
 欢迎补充 Agentic Infra 资源、纠正事实或修复链接。请先阅读 [Agentic Infra 领域导览](notes/agentic-infra-overview.md#三个基础设施领域) 及下方的收录标准。
 
+维护主题、专题和深度资源时，参阅[工程知识库编辑指南](docs/content-depth.md)，核对示例、来源和关联页面。
+
 ## What to Include
 
 - 资源能够解释或实现一种与 Agent 执行、状态、工具、部署、模型调用、观测、评估或治理有关的基础设施能力。
