@@ -53,6 +53,16 @@ export const localExercises = [
     result: '对比重载前后返回的文档标识和退货条款。',
   },
   {
+    slug: 'docker-engine', section: '实验换一个容器报告还在吗', name: 'Docker Engine',
+    tool: 'Docker + POSIX shell', title: '换一个容器验收报告',
+    result: '比较挂载卷和临时目录，核实哪些文件仍可用。',
+  },
+  {
+    slug: 'playwright-mcp', section: '实验从快照找到按钮再验证变化', name: 'Playwright MCP',
+    tool: 'Node.js + Chrome', title: '让工具点击一个本地按钮',
+    result: '从页面快照读取引用，点击后再检查状态变化。',
+  },
+  {
     slug: 'cedar', section: '用同一张单据解释两种拒绝', name: 'Cedar',
     tool: 'Node.js + Cedar WASM', title: '查清同一张单据被拒的原因',
     result: '对照未命中允许规则与命中禁止规则的结果。',

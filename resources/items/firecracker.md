@@ -26,6 +26,7 @@ links:
 maintainer: AWS Firecracker 团队与社区
 form: 开源微虚拟机监控器与隔离底座
 license: Apache-2.0
+updatedAt: '2026-12-14'
 reviewedAt: '2026-12-03'
 capabilities:
   - id: execution-isolation
@@ -58,3 +59,17 @@ Jailer 是启动 Firecracker 的配套工具，负责准备受限的宿主执行
 适合需要自行管理隔离环境的平台团队，例如把用户代码、模型生成脚本或函数任务放入独立客户机执行。它在本仓库中属于沙箱与执行环境的基础组件，上层可据此构建面向 Agent 的会话和代码执行 API。
 
 入门需要具备 KVM 的 Linux 主机、对 `/dev/kvm` 的访问权限，以及客户机内核和根文件系统镜像。官方教程演示下载二进制、配置 microVM 和启动客户机；实际部署还需按宿主配置文档设置运行环境。[快速开始](https://github.com/firecracker-microvm/firecracker/blob/main/docs/getting-started.md)、[宿主配置](https://github.com/firecracker-microvm/firecracker/blob/main/docs/prod-host-setup.md)
+
+### 给恢复点做一份清单
+
+假设原任务处理到第 80 行，已经把前 80 行写到数据盘，内存里记着“下一行 81”。运维拿到了同一次导出的内存和设备状态，却挂回昨天只写到第 60 行的磁盘。即使客户机正常恢复，结果也可能直接跳过 20 行。
+
+[Firecracker 快照说明](https://github.com/firecracker-microvm/firecracker/blob/main/docs/snapshotting/snapshot-support.md)把客户机内存、microVM 状态和由使用方管理的磁盘文件分开列出。建议在测试环境为同一个恢复点留一行索引。
+
+| 核对对象 | 样例记录 | 恢复前检查 |
+| --- | --- | --- |
+| 内存与 microVM 状态 | 同属检查点 C8 | 生成批次、配置及版本兼容性一致 |
+| 应用数据盘 | 数据版本 D8，末行 80 | 文件摘要与清单匹配，写入已经完成 |
+| 外部进度 | 批次 B8，已交付到第 75 行 | 恢复后先核对 76 至 80 行的交付情况 |
+
+这些编号是本站的测试数据。用一份完整清单做正例，再将记录中的磁盘版本换成 D6，检查编排层能否在启动前拒绝错误组合。验证恢复耗时时还要量到应用完成第一笔有效处理，记录加载调用返回时间和重新开始工作的时间差。

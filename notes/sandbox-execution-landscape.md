@@ -91,6 +91,8 @@ AWS 的 [Strands Box 与 AgentCore Runtime 分层部署](https://aws.amazon.com/
 
 ## 一个可复用的恢复实验
 
+本地装有 Docker 时，可以先[换一个容器读取报告](../resources/items/docker-engine.md#实验换一个容器报告还在吗)。要保留更完整的运行状态，再对照 [Firecracker 的恢复点清单](../resources/items/firecracker.md#给恢复点做一份清单)。浏览器任务则用[显示偏好和向导页码](../resources/items/browserbase.md#用一项显示偏好验证跨会话保留)验证，实现不同，检查的对象也会变。
+
 假设团队准备为代码助手选择远程环境。工程师上午跑完依赖安装，午休前留下一次失败的测试。下午重新接入时，既要读到旧代码，又要确认正在运行的索引服务是否继续。用一个“恢复成功”复选框很难解释真实体验。
 
 | 检验对象 | 上午保存什么 | 下午如何核对 |

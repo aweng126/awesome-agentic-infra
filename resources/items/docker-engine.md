@@ -26,6 +26,7 @@ links:
 maintainer: Docker 与开源社区
 form: 开源容器引擎与执行环境管理组件
 license: Apache-2.0（Docker Engine）；Docker Desktop 使用独立产品条款
+updatedAt: '2026-12-14'
 reviewedAt: '2026-12-03'
 capabilities:
   - id: execution-isolation
@@ -34,6 +35,9 @@ capabilities:
   - id: resource-limits
     scope: 使用 Linux 控制组计量并限制工作负载资源消耗；资源配额本身不代替访问控制。
     source: https://docs.docker.com/engine/security/
+  - id: filesystem-persistence
+    scope: 挂载 Docker 卷后，在容器移除时保留卷内的数据，后续容器需显式挂载同一个卷。
+    source: https://docs.docker.com/engine/storage/volumes/
 ---
 
 ## 背景与目标
@@ -59,3 +63,28 @@ Engine 可在 Linux 上单独安装，也可随 Docker Desktop 提供。Desktop 
 可用于自建 Agent 的代码运行、工具进程和测试环境，由上层程序组织任务与环境回收。接入从受支持的 Linux 安装方式开始，再通过 CLI、API 或 SDK 管理环境。[安装指南](https://docs.docker.com/engine/install/) · [API 文档](https://docs.docker.com/reference/api/engine/)
 
 需要组合其他隔离机制时，官方快速开始提供将 [gVisor](gvisor.md) 的 `runsc` 配置为 Docker 运行时的方式。[gVisor 接入说明](https://gvisor.dev/docs/user_guide/quick_start/docker/) 面向 Agent 的本地与云沙箱产品则见 [Docker Sandboxes](docker-sandboxes.md)。
+
+### 实验：换一个容器，报告还在吗？
+
+报告生成器留下了两份文件，正式结果写到挂载卷，排版草稿写进容器自己的临时目录。现在移除生成器，用另一个容器验收。先预测哪份文件还在，再运行这组命令。
+
+在可运行 Linux 容器的本地 Docker 环境使用 POSIX shell，将下面整段保存为 `volume.sh`，执行 `sh volume.sh`。需要使用 Docker 引擎的权限。首次获取镜像需要联网。脚本使用全新卷，不挂载宿主机的工作目录，两次容器运行均禁用网络。
+
+```sh
+set -eu
+image=busybox@sha256:a46257e06c82ad85242d0d38077d0a52d9896389ca60a1a59d3463db586e5fa4
+volume=$(docker volume create)
+trap 'docker volume rm "$volume" >/dev/null' EXIT
+
+docker run --rm --network none \
+  --mount "type=volume,src=$volume,dst=/work" "$image" \
+  sh -ec 'echo report-v3 >/work/result; echo scratch >/tmp/attempt'
+
+docker run --rm --network none --read-only \
+  --mount "type=volume,src=$volume,dst=/work,readonly" "$image" \
+  sh -ec 'cat /work/result; test ! -e /tmp/attempt; echo scratch-absent'
+```
+
+在 Docker Engine 29.9.1、Linux arm64 和 BusyBox 1.38.0 上，第二个容器依次输出 `report-v3` 和 `scratch-absent`。第二次把同一个卷以只读方式挂入，检验方无法改写报告。`--rm` 移除容器，脚本退出时再移除本次新建的卷。预先获取的镜像仍留在本机。
+
+这里验证了[卷的生命周期](https://docs.docker.com/engine/storage/volumes/)。如果第一步在报告写到一半时退出，下一个容器仍可能读到半份文件。生产任务可以先写临时文件，校验内容后再发布最终版本，交付记录中保留版本与摘要。若还要恢复正在排版的进程，继续看 [gVisor 的检查点实验设计](gvisor.md#程序能运行和程序能恢复要分开测)。
