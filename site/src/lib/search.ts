@@ -19,8 +19,10 @@ export function matchesQuery(text: string, query: string): boolean {
 
 /** Rank names ahead of incidental mentions, keeping the original order for ties. */
 export function searchRank(title: string, query: string): number {
-  const name = normalize(title);
-  const needle = normalize(query);
+  return rankNormalized(normalize(title), normalize(query));
+}
+
+function rankNormalized(name: string, needle: string) {
   if (!needle) return 0;
   if (name === needle) return 3;
   if (name.startsWith(needle)) return 2;
@@ -53,50 +55,124 @@ export function isSearchItem(value: unknown): value is SearchItem {
 const searchMetadata = (item: SearchItem) =>
   [item.title, ...(item.aliases ?? []), item.keywords, item.description, item.category].join(' ');
 
-/** Match all terms, then prefer exact titles and aliases to incidental body mentions. */
-export function searchItemScore(item: SearchItem, query: string): number | null {
-  const needle = normalize(query);
-  if (!needle) return 0;
-  const terms = needle.split(/\s+/u).filter(Boolean);
+function prepare(item: SearchItem) {
+  const title = normalize(item.title);
+  const aliases = (item.aliases ?? []).map(normalize);
   const fields = [
-    [normalize(item.title), 50],
-    [normalize((item.aliases ?? []).join(' ')), 40],
+    [title, 50],
+    [aliases.join(' '), 40],
     [normalize(item.keywords), 25],
     [normalize(item.description), 15],
     [normalize(item.category), 10],
     [normalize(item.body ?? ''), 1],
   ] as const;
-  let score = 0;
-  for (const term of terms) {
-    const best = fields.find(([value]) => value.includes(term));
-    if (best) score += best[1];
-    else if (variants(term).some(token=>fields.some(([value])=>value.includes(token)))) score += 0.5;
+  return { item, title, aliases, fields };
+}
+
+function queryTerms(query: string) {
+  const needle = normalize(query);
+  return { needle, groups: needle.split(/\s+/u).filter(Boolean).map(variants) };
+}
+
+/** Match all terms, then prefer exact titles and aliases to incidental body mentions. */
+function score(entry: ReturnType<typeof prepare>, query: ReturnType<typeof queryTerms>): number | null {
+  const { needle, groups } = query;
+  if (!needle) return 0;
+  let sum = 0;
+  for (const [term, ...alternatives] of groups) {
+    const best = entry.fields.find(([value]) => value.includes(term));
+    if (best) sum += best[1];
+    else if (alternatives.some(token => entry.fields.some(([value]) => value.includes(token)))) sum += 0.5;
     else return null;
   }
-  const titleRank = searchRank(item.title, needle);
-  const aliasRank = Math.max(0, ...(item.aliases ?? []).map(alias => searchRank(alias, needle)));
-  // Whole-name matches outweigh individual token contributions.
-  return score / terms.length + Math.max(titleRank * 100, aliasRank * 100 - 10);
+  const titleRank = rankNormalized(entry.title, needle);
+  const aliasRank = Math.max(0, ...entry.aliases.map(alias => rankNormalized(alias, needle)));
+  return sum / groups.length + Math.max(titleRank * 100, aliasRank * 100 - 10);
+}
+
+export function searchItemScore(item: SearchItem, query: string): number | null {
+  return score(prepare(item), queryTerms(query));
+}
+
+/** The static search index is immutable for this visit. Fold each field just once. */
+export function prepareSearch(items: readonly SearchItem[]) {
+  const entries = items.map(prepare);
+  return (query: string): SearchItem[] => {
+    const terms = queryTerms(query);
+    if (!terms.needle) return [...items];
+    const matches: { item: SearchItem; rating: number }[] = [];
+    for (const entry of entries) {
+      const rating = score(entry, terms);
+      if (rating !== null) matches.push({ item: entry.item, rating });
+    }
+    return matches.sort((a, b) => b.rating - a.rating).map(({ item }) => item);
+  };
 }
 
 export function searchItemsForQuery(items: readonly SearchItem[], query: string): SearchItem[] {
-  return items.flatMap(item => {
-    const score = searchItemScore(item, query);
-    return score === null ? [] : [{ item, score }];
-  }).sort((a,b) => b.score - a.score).map(({item}) => item);
+  return prepareSearch(items)(query);
+}
+
+let graphemes: Intl.Segmenter | undefined;
+function segmenter() {
+  return graphemes ??= new Intl.Segmenter(undefined, { granularity: 'grapheme' });
+}
+
+/** Produce non-overlapping text ranges, keeping punctuation literal and the displayed text intact. */
+export function searchHighlights(query: string) {
+  const { groups } = queryTerms(query);
+  const tokens = [...new Set(groups.flat())].filter(word => word.length > 1 || /\p{Script=Han}/u.test(word));
+  return (original: string) => {
+    const normalized = original.normalize('NFKC').toLocaleLowerCase();
+    const ranges: [number, number][] = [];
+    for (const token of tokens) {
+      let from = 0;
+      while (from < normalized.length) {
+        const start = normalized.indexOf(token, from);
+        if (start < 0) break;
+        from = start + token.length;
+        ranges.push([start, from]);
+      }
+    }
+    // An ellipsis folds to three dots, and a ligature may span multiple letters.
+    // Map only the affected labels back to grapheme boundaries in the original text.
+    if (ranges.length && normalized.length !== original.length) {
+      if (typeof Intl.Segmenter === 'undefined') return [];
+      const offsets: number[] = [];
+      for (const { segment, index } of segmenter().segment(original)) {
+        const length = segment.normalize('NFKC').toLocaleLowerCase().length;
+        for (let i = 0; i < length; i++) offsets.push(index);
+      }
+      if (offsets.length !== normalized.length) return [];
+      offsets.push(original.length);
+      for (const range of ranges) {
+        range[0] = offsets[range[0]];
+        while (offsets[range[1] - 1] === offsets[range[1]]) range[1]++;
+        range[1] = offsets[range[1]];
+      }
+    }
+    const merged: [number, number][] = [];
+    for (const range of ranges.sort(([a], [b]) => a - b)) {
+      const last = merged.at(-1);
+      if (last && range[0] <= last[1]) last[1] = Math.max(last[1], range[1]);
+      else merged.push(range);
+    }
+    return merged;
+  };
 }
 
 export function searchResultExcerpt(item: SearchItem, query: string): { text: string; bodyMatch: boolean; section?: string } {
-  if (!item.body || matchesQuery(searchMetadata(item), query)) return { text: item.description, bodyMatch: false };
+  if (!item.body) return { text: item.description, bodyMatch: false };
   const metadata = normalize(searchMetadata(item));
-  const term = normalize(query).split(/\s+/u).find(word => word && !metadata.includes(word));
+  const terms = queryTerms(query).groups.find(group => !group.some(token => metadata.includes(token)));
+  if (!terms) return { text: item.description, bodyMatch: false };
   // Normalize the displayed snippet too, so offsets match full-width and compatibility characters.
   const body = item.body.normalize('NFKC');
   const normalizedBody = body.toLocaleLowerCase();
-  const hit = term && variants(term).find(token=>normalizedBody.includes(token));
+  const hit = terms.find(token => normalizedBody.includes(token));
   const at = hit ? normalizedBody.indexOf(hit) : -1;
   if (at < 0) return { text: item.description, bodyMatch: false };
-  const start = Math.max(0, at - 35);
+  const start = Math.max(0, at - 18);
   const end = Math.min(body.length, at + hit!.length + 100);
   const section = item.sections?.findLast(([offset]) => offset <= at)?.[1];
   return { text: `${start > 0 ? '…' : ''}${body.slice(start, end)}${end < body.length ? '…' : ''}`, bodyMatch: true, ...(section ? {section} : {}) };

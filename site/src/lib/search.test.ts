@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { matchesQuery, matchesResource, searchRank, searchItemsForQuery, searchResultExcerpt, createSearchIndexLoader, isSearchItem, type SearchItem } from './search';
+import { matchesQuery, matchesResource, searchRank, prepareSearch, searchHighlights, searchItemsForQuery, searchResultExcerpt, createSearchIndexLoader, isSearchItem, type SearchItem } from './search';
 import { getResources, markdownSearchText } from './content';
 import { getSearchIndex, indexedProse } from './search-index';
 
@@ -115,4 +115,31 @@ test('body results land on the matching rendered section, without indexing diagr
   assert.equal(searchResultExcerpt(item,'模拟回执').section,'two');
   assert.equal(isSearchItem({...item,sections:[[0,null]]}),false);
   assert.equal(searchResultExcerpt(item,'Example').section,undefined);
+});
+
+test('prepared search keeps stable ties, aliases and related terms across consecutive queries', () => {
+  const common = { url: '/example/', category: '实验', description: '人工审批', keywords: '' };
+  const first = { ...common, title: 'A', body: '如何在另一个进程继续', aliases: ['MCP'] };
+  const second = { ...common, title: '工具', body: 'MCP 测试' };
+  const find = prepareSearch([second, first]);
+  assert.deepEqual(find('  ｍＣＰ '), [first, second]);
+  assert.deepEqual(find('人工介入 进程'), [first]);
+  assert.deepEqual(find('人工介入'), [second, first]);
+  assert.deepEqual(find(''), [second, first]);
+  const match = searchResultExcerpt(first, '人工介入 进程');
+  assert.equal(match.bodyMatch, true);
+  assert.match(match.text, /进程/);
+});
+
+test('highlight ranges respect full-width text, literal punctuation, synonyms and original character boundaries', () => {
+  function marks(original: string, query: string) {
+    return searchHighlights(query)(original).map(([from, to]) => original.slice(from, to));
+  }
+  assert.deepEqual(marks('…请阅读 ＭＣＰ 和 MCP…','mcp'), ['ＭＣＰ', 'MCP']);
+  assert.deepEqual(marks('…🙂任务恢复与检查点…','恢复 任务恢复'), ['任务恢复', '检查点']);
+  assert.deepEqual(marks('C++ [.*] and <img>', 'C++ [.*] <img>'), ['C++', '[.*]', '<img>']);
+  assert.deepEqual(marks('表情 🌿 ﬃ，Cafe\u0301', 'ff café'), ['ﬃ', 'Cafe\u0301']);
+  assert.deepEqual(marks('ABCD', 'A'), []);
+  assert.deepEqual(marks('一张图', '图'), ['图']);
+  assert.deepEqual(marks('MCP', ' '), []);
 });
