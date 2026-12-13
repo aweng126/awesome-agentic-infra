@@ -1,4 +1,5 @@
 ---
+import { localExercises } from '../lib/guide-exercises';
 import Scenarios from '../components/Scenarios.astro';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import Icon from '../components/Icon.astro';
@@ -84,6 +85,10 @@ const additionalGuides = notes.filter((note) => !featuredGuides.some((featured) 
         <a class="inline-link" href={sitePath('compare/')}>方案对比 <Icon name="arrow" size={17}/></a>
       </div>
       <Scenarios/>
+      <a class="practice-link" href={sitePath('notes/#local-examples')}>
+        <strong>在本地跑一遍 <span>→</span></strong>
+        <span>{localExercises.length} 个可复现实验 · Python、Node.js、Docker 与 OPA · 无需模型密钥</span>
+      </a>
     </section>
     <section id="guides">
       <div class="section-heading">
@@ -103,6 +108,9 @@ const additionalGuides = notes.filter((note) => !featuredGuides.some((featured) 
   </main>
 </SiteLayout>
 <style>
+  .practice-link{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 18px;padding:18px 0;border-bottom:1px solid var(--line);font-size:13px;color:var(--muted)}
+  .practice-link strong{font-size:15px;color:var(--accent)}
+  .practice-link:hover strong{text-decoration:underline;text-underline-offset:4px}
   .front{padding-bottom:84px}
   .cover{display:grid;grid-template-columns:1fr 1.05fr;gap:6%;align-items:center;padding:44px 0 48px}
   .intro{min-width:0}
