@@ -37,7 +37,7 @@ if (explorer) {
   const more=explorer.querySelector<HTMLButtonElement>('[data-more]');
   const density=explorer.querySelector<HTMLButtonElement>('.density');
   const batch=16;
-  let limit=more ? Math.min(cards.length, Math.max(batch, Number(params.get('shown')) || batch)) : Infinity;
+  let limit=more ? Math.min(cards.length, Math.max(batch, Math.floor(Number(params.get('shown'))) || batch)) : Infinity;
   let lastFilter='';
   let compact=params.get('view')==='compact';
   if(density){
@@ -160,7 +160,10 @@ if (explorer) {
     update();
     list?.querySelectorAll<HTMLElement>('.resource-card:not([hidden]) h2 a')[start]?.focus();
   });
-  if(more) window.addEventListener('hashchange',update);
+  if(more) window.addEventListener('hashchange',()=>{
+    update();
+    cards.find(card=>'#'+card.id===location.hash && !card.hidden)?.scrollIntoView({block:'start'});
+  });
   favoriteFilter?.addEventListener('click',()=>{favoriteOnly=!favoriteOnly;update();});
   favorites.subscribe(()=>{
     const focusedCard = document.activeElement?.closest<HTMLElement>('.resource-card');

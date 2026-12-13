@@ -69,6 +69,7 @@ const navigation = [
       </nav>
     </header>
     <slot />
+    <a href="#main-content" class="top-return" hidden aria-label="回到页面顶部" title="回到顶部"><Icon name="arrow" size={20}/></a>
     <footer class="site-footer"><div class="footer-inner"><div><a class="footer-brand" href={sitePath()}>Agentic Infra<span> / </span>发现项目，了解方案。</a><p>汇集 Agent 基础设施资源，提供中文项目介绍与官方资料入口。</p></div><div class="footer-links"><a href={sitePath('sources/')}>信息源</a><a href={sitePath('changelog/')}>更新日志</a><a href={sitePath('feed.xml')}>RSS 订阅</a><a href={sitePath('contributing/')}>参与贡献</a><a href={`${repoUrl}/blob/main/LICENSE`}>CC BY 4.0</a><a href={repoUrl}>GitHub ↗</a></div></div></footer>
     <dialog id="search-dialog" aria-labelledby="search-title" data-search-index={sitePath('search-index.json')}>
       <div class="search-dialog-head"><Icon name="search" size={21}/><label id="search-title" class="sr-only" for="global-search">全站搜索</label><input id="global-search" type="search" placeholder="搜索项目、主题、文章和动态…" autocomplete="off"/><button class="icon-button" type="button" data-search-close aria-label="关闭搜索"><Icon name="close" size={19}/></button></div>
@@ -83,6 +84,8 @@ const navigation = [
 </html>
 
 <style>
+  .top-return { position:fixed; right:16px; bottom:calc(20px + env(safe-area-inset-bottom)); z-index:15; display:grid; place-items:center; width:44px; height:44px; background:var(--surface); color:var(--accent); border:1px solid var(--line); border-radius:50%; box-shadow:0 3px 16px #12372118; transform:rotate(-90deg) }
+
   @media (min-width: 901px) and (max-width: 1150px) {
     .header-inner { gap: 18px; }
     .desktop-nav { gap: 13px; font-size: 13px; }

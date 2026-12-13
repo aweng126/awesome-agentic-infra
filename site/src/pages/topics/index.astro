@@ -41,7 +41,7 @@ const defaultPath=sitePath('topics/runtime-and-orchestration/');
     </section>)}
   </main>
   <script id="topic-redirect" is:inline define:vars={{defaultPath}}>
-    if (location.hash && !['#agent-core','#cross-cutting','#related-infrastructure','#main-content'].includes(location.hash))
+    if (location.hash && !document.getElementById(location.hash.slice(1)))
       location.replace(defaultPath+location.search+location.hash);
   </script>
 </SiteLayout>

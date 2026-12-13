@@ -140,6 +140,8 @@ const additionalGuides = notes.filter((note) => !featuredGuides.some((featured) 
   .grid a{height:100%;min-height:0;padding:19px}
   .grid a div,.additional-guides a{justify-content:space-between}
   .grid .serving{border-style:dashed;background:var(--surface-alt)}
+  .guides-grid{grid-template-columns:1fr 1fr}
+  .additional-guides{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
   .guide-card span,.log{font-size:13px;color:var(--accent)}
   .additional-guides a{padding:10px 4px;border-bottom:1px solid var(--line);font-size:14px}
   .log{margin-top:16px}
@@ -154,8 +156,8 @@ const additionalGuides = notes.filter((note) => !featuredGuides.some((featured) 
     h1{font-size:clamp(29px,9.4vw,47px);margin:16px 0}.deck br{display:none}
     .metrics{margin-top:14px;font-size:12px}.metrics strong{font-size:17px}.finder{padding:12px;margin-top:20px;font-size:14px}
     .intro .eyebrow{font-size:10px}.quick{gap:0 12px}.briefing{padding-top:24px}
-    .section-heading{margin-bottom:14px;flex-direction:row;align-items:end}.section-heading h2{font-size:21px}.section-heading .inline-link{font-size:12px}
-    .industry-preview-list,.guides-grid,.recent-update{grid-template-columns:1fr;gap:10px}
+    .section-heading{display:flex;margin-bottom:14px;flex-direction:row;align-items:end}.section-heading h2{font-size:21px}.section-heading .inline-link{font-size:12px}
+    .industry-preview-list,.guides-grid,.recent-update{grid-template-columns:1fr;gap:10px}.additional-guides{grid-template-columns:1fr}
     .industry-preview-list a p{display:none}.finder kbd{display:none}.industry-preview-list h3{margin:7px 0 0;font-size:16px}
     .grid{gap:10px}.grid a{padding:14px}.grid a p{font-size:13px}.grid h3{font-size:15px;margin-top:12px}
     section+section{margin-top:36px}.recent-update-summary{padding-left:16px}

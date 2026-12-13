@@ -10,7 +10,13 @@ function selectGroup(scroll=false) {
   for(const group of groups) {
     group.hidden=!all && group!==current;
     const link=nav?.querySelector(`a[href="#${group.id}"]`);
-    if(!all && group===current) link?.setAttribute('aria-current','true');
+    if(!all && group===current && link) {
+      link.setAttribute('aria-current','true');
+      const strip=link.closest('ul');
+      if(strip && strip.scrollWidth>strip.clientWidth) {
+        strip.scrollLeft+=link.getBoundingClientRect().left-strip.getBoundingClientRect().left-8;
+      }
+    }
     else link?.removeAttribute('aria-current');
   }
   if(toggle) {

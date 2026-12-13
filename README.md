@@ -6,9 +6,9 @@ Agent 基础设施资源导航，汇集开源项目、云平台、论文与技�
 
 <a id="where-to-start"></a>
 
-**[在线阅读](https://blog.kingwen.cn/awesome-agentic-infra/)** · [资源库](https://blog.kingwen.cn/awesome-agentic-infra/resources/) · [领域导览](notes/agentic-infra-overview.md) · [专题导览](notes/README.md) · [行业动态](INDUSTRY.md)
+**[在线阅读](https://blog.kingwen.cn/awesome-agentic-infra/)** · [资源库](https://blog.kingwen.cn/awesome-agentic-infra/resources/) · [技术主题](https://blog.kingwen.cn/awesome-agentic-infra/topics/) · [方案对比](https://blog.kingwen.cn/awesome-agentic-infra/compare/) · [领域导览](notes/agentic-infra-overview.md) · [专题导览](notes/README.md) · [行业动态](INDUSTRY.md)
 
-[![Agentic Infra 首页概览与三领域基础设施关系图](assets/awesome-agentic-infra-page.jpg)](https://blog.kingwen.cn/awesome-agentic-infra/)
+[![Agentic Infra 首页与交互式基础设施地图](assets/awesome-agentic-infra-page.jpg)](https://blog.kingwen.cn/awesome-agentic-infra/)
 
 <a id="topics"></a>
 

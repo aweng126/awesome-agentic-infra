@@ -19,3 +19,15 @@ themeButton?.addEventListener('click',()=>{
 
 initGlobalSearch(document);
 initMobileNavigation(document, window);
+
+const topReturn = document.querySelector<HTMLAnchorElement>('.top-return');
+if (topReturn) {
+  const update = () => { topReturn.hidden = window.scrollY < window.innerHeight; };
+  update();
+  window.addEventListener('scroll', update, { passive:true });
+  topReturn.addEventListener('click',event=>{
+    event.preventDefault();
+    document.getElementById('main-content')?.focus({preventScroll:true});
+    window.scrollTo({top:0});
+  });
+}

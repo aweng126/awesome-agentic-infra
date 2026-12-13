@@ -182,3 +182,17 @@
 .search-result p,.search-dialog-meta,.search-result-category{font-size:12px}
 .footer-links{flex-wrap:wrap}
 @media(max-width:360px){.header-inner{padding-inline:12px}.brand{font-size:16px;gap:6px}.brand small{letter-spacing:1px}.header-actions{gap:0}}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition-duration:0s!important;animation-duration:0s!important}
+}
+@media(min-width:901px) and (max-width:1000px){
+  .header-inner{padding-inline:20px}
+  .header-actions{gap:5px}
+  .search-trigger>span{display:none}
+}
+@media(max-width:520px){
+  .footer-links{gap:12px 20px;font-size:13px}
+  .search-scopes{flex-wrap:wrap}
+}

@@ -167,10 +167,10 @@ assert.deepEqual(new Set([...directory.querySelectorAll('.directory-row h3 a')].
 const redirectScript = directory.querySelector('#topic-redirect')?.textContent;
 for (const hash of ['', '#agent-core', '#cross-cutting', '#related-infrastructure']) {
   if (hash) assert.ok(directory.querySelector(hash));
-  runInNewContext(redirectScript, { location: { hash, replace: () => assert.fail('Keep directory sections on page') } });
+  runInNewContext(redirectScript, { document:directory, location: { hash, replace: () => assert.fail('Keep directory sections on page') } });
 }
 let preservedDestination;
-runInNewContext(redirectScript, { location: { hash: '#resource-langgraph', search: '?from=bookmark', replace: url => { preservedDestination = url; } } }, { timeout: 1000 });
+runInNewContext(redirectScript, { document:directory, location: { hash: '#resource-langgraph', search: '?from=bookmark', replace: url => { preservedDestination = url; } } }, { timeout: 1000 });
 assert.equal(preservedDestination, `${defaultTopicPath}?from=bookmark#resource-langgraph`, 'Compatibility navigation preserves query parameters and content anchors');
 const home = documents.get(path.join(root, 'index.html'));
 assert.ok(home, 'Homepage must be generated');

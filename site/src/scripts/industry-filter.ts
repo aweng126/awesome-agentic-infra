@@ -30,6 +30,9 @@ export function initIndustryFilter(root: HTMLElement, browser: Window = window) 
         if (!item.hidden) editionCount++;
       }
       section.hidden = editionCount === 0;
+      const archive=section.querySelector('details');
+      if(archive) archive.open=section===sections[0] || topic!=='all' || !!query?.value ||
+        (!!month && month.value!=='all') || (!!kind && kind.value!=='all');
       const link = links.find(link => link.dataset.industryEditionLink === section.id);
       if (link) link.hidden = section.hidden;
       for (const counter of [section, link]) {
@@ -82,8 +85,10 @@ export function initIndustryFilter(root: HTMLElement, browser: Window = window) 
       clearExtra();
       render(topic);
     }
+    const archive=targetSection?.querySelector('details');
+    if(archive) archive.open=true;
     replace(topic);
-    if (wasHidden && target && !target.closest('[hidden]')) target.scrollIntoView({ block: 'start' });
+    if ((wasHidden || archive) && target && !target.closest('[hidden]')) target.scrollIntoView({ block: 'start' });
   }
 
   function clearExtra(){
@@ -96,6 +101,10 @@ export function initIndustryFilter(root: HTMLElement, browser: Window = window) 
     control.disabled=false;
     control.addEventListener(key==='q'?'input':'change',()=>{render(select.value);replace(select.value,true);});
   }
+  for (const link of links) link.addEventListener('click',()=>{
+    const archive=sections.find(s=>s.id===link.dataset.industryEditionLink)?.querySelector('details');
+    if(archive) archive.open=true;
+  });
   select.disabled = false;
   select.addEventListener('change', () => {
     const topic = validTopics.has(select.value) ? select.value : 'all';

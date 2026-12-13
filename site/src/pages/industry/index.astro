@@ -42,11 +42,12 @@ const topicCounts = new Map(topics.map(topic => [topic.slug, items.filter(item =
       <strong>按收录日期</strong>
       {digest.editions.map(edition => <a href={`#${edition.id}`} data-industry-edition-link={edition.id}>{edition.date} · <span data-industry-edition-count>{edition.items.length}</span> 条</a>)}
     </nav>
-    {digest.editions.map(edition => <section class="industry-edition" id={edition.id} aria-labelledby={`title-${edition.id}`}>
-      <div class="edition-heading">
+    {digest.editions.map((edition,i) => <section class="industry-edition" id={edition.id} aria-labelledby={`title-${edition.id}`}>
+      <details open={i===0}>
+      <summary class="edition-heading">
         <h2 id={`title-${edition.id}`}><time datetime={edition.date}>{edition.date}</time></h2>
         <span>本站核验收录 · <span data-industry-edition-count>{edition.items.length}</span> 条</span>
-      </div>
+      </summary>
       <div class="industry-items">
         {edition.items.map(item => <article class="industry-item" id={item.id} data-industry-topic={item.topic} data-month={edition.date.slice(0,7)} data-kind={kind(item.source)} data-host={new URL(item.source).hostname}>
           <div class="industry-item-meta">
@@ -68,6 +69,7 @@ const topicCounts = new Map(topics.map(topic => [topic.slug, items.filter(item =
           </div>
         </article>)}
       </div>
+      </details>
     </section>)}
     <div class="empty-state industry-empty" data-industry-empty hidden>
       <Icon name="book" size={30}/>
@@ -126,4 +128,10 @@ const topicCounts = new Map(topics.map(topic => [topic.slug, items.filter(item =
     .industry-item > p{font-size:14px}
     .industry-edition-index{padding:8px 12px}
   }
+  .edition-heading{cursor:pointer;padding-block:10px}
+  .edition-heading:after{content:'展开 ＋';margin-left:auto;color:var(--accent);font-size:13px}
+  details[open]>.edition-heading:after{content:'收起 −'}
+  .industry-edition{border-top:1px solid var(--line);padding-top:10px;margin-top:16px}
+  .edition-heading::-webkit-details-marker{display:none}
+  @media(max-width:480px){.edition-heading{gap:6px}.edition-heading h2{font-size:16px}.edition-heading:after{font-size:12px}}
 </style>

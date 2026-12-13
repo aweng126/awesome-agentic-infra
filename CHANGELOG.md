@@ -2,6 +2,13 @@
 
 按日期记录新增资源、内容更新与站点改进，最新记录在前。点击条目链接可直接阅读相关内容。
 
+## 2026-12-14
+
+- 从[技术主题总览](README.md#topics)进入八个技术方向，在[知识导览](notes/README.md)按阅读路径查阅专题。首页增加交互地图和搜索，近期动态移到首屏附近。
+- 新增 [Agent Harness](notes/agent-harness.md)、[长任务恢复](notes/durable-execution.md)、[工具与协议](notes/tools-protocols.md)、[安全与治理](notes/security-governance.md)、[推理与模型服务](notes/inference-serving.md)五篇专题。
+- 新增 [ReAct](resources/items/react-paper.md)、[SGLang](resources/items/sglang-paper.md) 两篇论文导读和 [Anthropic 长任务工程案例](resources/items/long-running-harnesses.md)。[Qwen Code](resources/items/qwen-code.md) 增加 SDK 与内置 CLI 对照表。
+- 资源库支持分批浏览和紧凑模式，同类方案可按具体能力查阅核验范围。行业动态支持关键词、类型和月份筛选，专题与项目详情可沿引用双向查阅。
+
 ## 2026-12-13
 
 - [Qwen Code](resources/items/qwen-code.md) 补充会话唤醒、追踪关联和两版 SDK 内置的 CLI 版本。[Claude Agent SDK](resources/items/claude-agent-sdk.md) 补充工作流恢复、命令超时修复和遥测变化。
