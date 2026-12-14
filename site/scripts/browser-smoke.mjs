@@ -479,6 +479,17 @@ try {
   const tables = await evaluate(`[...document.querySelectorAll('.prose-table-scroll')].map(t=>({focus:t.tabIndex,width:t.clientWidth,scroll:t.scrollWidth,columns:[...t.querySelectorAll('thead th')].every(c=>c.scope==='col')}))`);
   assert.ok(tables.length && tables.every(t => t.focus === 0 && t.columns), 'Markdown tables have native header semantics and focusable regions');
   assert.ok(tables.some(t => t.scroll > t.width), 'A wide table scrolls within its own region');
+  await click('.prose a[href*="/retrieval-evaluation/#"]');
+  await waitFor(() => evaluate("document.querySelector('.prose h2:target')?.textContent.includes('四道题')"), 'check answers against source text');
+  await noOverflow('document citation examples');
+  await click(`.prose a[href*="/rag-paper/#${encodeURIComponent('实验')}"]`);
+  await waitFor(() => evaluate("document.querySelector('.prose h3:target ~ pre code.language-python')?.textContent.includes('gold =')"), 'open citation lab');
+  await noOverflow('citation lab');
+  await navigate('resources/e2b/');
+  await click('[data-lab-shortcut]');
+  await waitFor(() => evaluate("document.querySelector('.prose h2:target ~ pre code.language-python')?.textContent.includes('Counter(original)')"), 'open CSV audit');
+  await noOverflow('CSV audit');
+  report.push('order policy evidence and CSV lab');
   await navigate('compare/');
   await noOverflow('comparison tables');
   await evaluate('document.querySelector(".skip-link").focus()');

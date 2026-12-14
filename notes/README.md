@@ -11,6 +11,7 @@
 | [Agent Runtime 全景：框架、Harness、平台与产品](agent-runtime-landscape.md) | 汇总开发框架、Coding Agent 执行系统、运行平台与通用 Agent 产品，介绍定位、特点和接入入口 |
 | [Sandbox & Execution 全景：隔离底座、执行服务与状态管理](sandbox-execution-landscape.md) | 区分隔离、编排、执行服务与环境状态，按场景查阅代表方案 |
 | [Memory & Context 全景：会话、长期记忆与检索](memory-context-landscape.md) | 区分上下文、执行状态、长期记忆与外部知识，比较代表性方案及评估维度 |
+| [文档问答：检索命中了，为什么引用还会错](retrieval-evaluation.md) | 用四道题区分检索命中、引用支持和证据不足，再核对六条预设回答。 |
 | [Managed Agent Runtime 全景：托管边界、会话与应用上线](managed-agent-runtime-landscape.md) | 比较自带代码、托管 Harness 与综合构建平台，明确会话与执行责任 |
 | [Observability & Evaluation 全景：执行追踪、任务评估与持续改进](observability-evaluation-landscape.md) | 区分遥测规范、插桩、观测平台与研究基准。[重复试验演练](https://blog.kingwen.cn/awesome-agentic-infra/notes/observability-evaluation-landscape/#exercise) |
 | [Agent Harness 全景：用一次代码修改看懂执行循环](agent-harness.md) | 从一次代码修复理解工具循环、宿主职责和工作交接。 |

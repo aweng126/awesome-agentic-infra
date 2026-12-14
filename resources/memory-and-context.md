@@ -43,6 +43,7 @@ flowchart TD
 - 希望下次会话仍能用到稳定偏好，比较 [Mem0](items/mem0.md) 的记忆管理和 [Letta](items/letta-letta-code.md) 的有状态 Agent。
 - 团队文档很多却找不到相关段落，先检查 [LlamaIndex](items/llamaindex-oss.md) 的资料接入和检索流程。追踪关系随时间变化时再看 [Graphiti](items/graphiti.md)。
 - 想降低重复长输入的计算开销，去看[推理与模型服务](inference-and-model-serving.md)。要理解有限窗口内如何搬移资料，读 [MemGPT 论文](items/memgpt-towards-llms-as-operating-systems.md)。
+- 查到的片段似乎相关，引用却对不上，先用 [RAG 原论文](items/rag-paper.md)区分检索与生成，再核对模型实际读取了哪些内容。
 
 ### 如何验证更正确实生效
 
@@ -60,11 +61,13 @@ flowchart TD
 ## Papers
 
 - <a id="resource-memgpt-towards-llms-as-operating-systems"></a> [MemGPT: Towards LLMs as Operating Systems](https://arxiv.org/abs/2310.08560)（2023，arXiv 预印本；2024 年修订）— 借鉴操作系统的分层存储思想，在有限上下文窗口内管理不同层级的记忆，提出虚拟上下文管理、记忆层间数据移动和流程中断机制。 [论文导读](items/memgpt-towards-llms-as-operating-systems.md)
+- <a id="resource-rag-paper"></a> [Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks](https://arxiv.org/abs/2005.11401)（2020，NeurIPS；2021 年修订）— 将外部文档检索和文本生成联合训练，比较整段回答与逐个 Token 使用检索证据的两种方法。可用来理解答案正确与出处可靠之间的差距。 [论文导读](items/rag-paper.md)
 
 <!-- resources:end -->
 
 ## 方案总览
 
 - [Memory & Context 全景：会话、长期记忆与检索](../notes/memory-context-landscape.md) — 了解短期会话、长期记忆、检索和缓存的边界，比较方案及上下文评估问题。
+- [文档问答：检索命中了，为什么引用还会错](../notes/retrieval-evaluation.md) — 用一组新旧条款检查候选、模型输入、答案和出处。
 
 [返回首页](../README.md)

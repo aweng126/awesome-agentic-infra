@@ -108,6 +108,8 @@ AWS 的 [Strands Box 与 AgentCore Runtime 分层部署](https://aws.amazon.com/
 
 最后故意让外部评审系统收到了补丁，却让调用者丢掉回执。即使前面三项全部通过，交付仍然可能重复。接上[长任务恢复演练](durable-execution.md)，检查哪些步骤可以自动继续、哪些需要人工核对。
 
+如果交付的是文件，换成[三行表格实验](../resources/items/e2b.md#实验行数和总额都对表格还能错在哪里)。让宿主持有原始输入，在沙箱外比对实际记录，再检查接收人和文件版本。
+
 ## 继续阅读
 
 - [沙箱与执行环境资源](../resources/sandbox-and-execution.md)：项目、论文及官方入口。
