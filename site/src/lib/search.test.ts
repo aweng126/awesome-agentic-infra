@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { matchesQuery, matchesResource, searchRank, prepareSearch, searchHighlights, searchItemsForQuery, searchResultExcerpt, createSearchIndexLoader, isSearchItem, type SearchItem } from './search';
 import { getResources, markdownSearchText } from './content';
+import { exercises } from './guide-exercises';
 import { getSearchIndex, indexedProse } from './search-index';
 
 test('search supports Chinese, case-insensitive text, full-width and multiple terms', () => {
@@ -94,7 +95,8 @@ test('topic prose, guide sections and common engineering expressions are discove
   assert.ok(searchItemsForQuery(items,'Infire').some(i=>i.url.endsWith('/topics/inference-and-model-serving/')));
   assert.equal(searchItemsForQuery(items,'记忆与上下文')[0].category,'技术主题');
   assert.ok(searchItemsForQuery(items,'核心概念速查')[0].url.includes('/#'));
-  assert.equal(searchItemsForQuery(items,'交互演练').filter(i=>i.url.endsWith('/#exercise')).length, 3);
+  assert.equal(searchItemsForQuery(items,'交互演练').filter(i=>i.url.endsWith('/#exercise')).length, exercises.length);
+  assert.ok(searchItemsForQuery(items,'交互演练 冷启动')[0].url.endsWith('deployment-capacity/#exercise'));
   assert.ok(searchItemsForQuery(items,'交互演练 可靠性')[0].url.endsWith('observability-evaluation-landscape/#exercise'));
   assert.ok(searchItemsForQuery(items,'本地实验 Python')[0].url.endsWith('notes/#local-examples'));
   assert.ok(searchItemsForQuery(items,'本地实验 工作树').some(i => i.url.endsWith('/qwen-code/#实验对照提交暂存区和两个工作目录')));

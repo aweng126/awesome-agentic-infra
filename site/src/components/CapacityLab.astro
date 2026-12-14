@@ -1,0 +1,141 @@
+---
+import { initialLoad, type Load } from '../lib/capacity';
+const fields: { id: keyof Load; label: string; unit: string; min: number; max: number; step: number }[] = [
+  { id: 'arrivals', label: '每分钟到达', unit: '份', min: 10, max: 70, step: 5 },
+  { id: 'slots', label: '就绪后执行槽', unit: '个', min: 2, max: 20, step: 1 },
+  { id: 'warmup', label: '启动等待', unit: '分钟', min: 0, max: 4, step: 1 },
+  { id: 'limit', label: '下游每分钟上限', unit: '份', min: 20, max: 100, step: 5 },
+];
+---
+<p>已有 100 份积压，每个执行槽处理一份用 12 秒。分别试试冷启动和下游限流。两次清空时间相同，第 2 分钟还剩多少？</p>
+<form hidden data-capacity>
+  <div class="panel">
+    <div aria-live="polite" aria-atomic="true">
+      <div class="headline"><span>消化积压</span><strong data-drain></strong></div>
+      <p data-throughput></p>
+      <div class="checkpoints"><span>第 2 分钟剩 <b data-two></b></span><span>第 10 分钟剩 <b data-ten></b></span></div>
+    </div>
+    <div class="chart" aria-hidden="true">
+      <div class="ticks"><span data-max></span><span data-mid></span><span>0</span></div>
+      <svg viewBox="0 0 400 120" preserveAspectRatio="none">
+        <path class="grid" d="M0 0H400M0 60H400M0 120H400M80 0V120M200 0V120"/>
+        <path data-area/>
+        <polyline data-original/>
+        <polyline data-backlog/>
+      </svg>
+      <div class="times"><span>0</span><span>2</span><span>5</span><span>10 分钟</span></div>
+    </div>
+    <div class="key" aria-hidden="true"><span>当前积压（份）</span><span data-original-label>原始条件</span></div>
+  </div>
+  <div class="presets">
+    <button type="button" data-case="cold">冷启动 2 分钟</button>
+    <button type="button" data-case="cap">下游限 40 份/分</button>
+    <button type="button" data-case="flat">只留 6 个槽</button>
+    <button type="reset">恢复原值</button>
+  </div>
+  <div class="controls">
+    {fields.map(({id, label, unit, min, max, step}) =>
+      <div>
+        <label for={'load-' + id}>{label}</label>
+        <output for={'load-' + id} aria-live="off">{initialLoad[id]} {unit}</output>
+        <input id={'load-' + id} data-unit={unit} name={id} type="range" {min} {max} {step} value={initialLoad[id]}/>
+      </div>
+    )}
+  </div>
+  <div class="goal"><span>5 分钟目标</span><b data-budget></b></div>
+  <p class="caption">预设按钮从原始条件开始。拖动滑块或用方向键微调，可叠加不同条件。图中只显示前 10 分钟。</p>
+</form>
+<noscript>原始条件下积压在第 5 分钟消化完。冷启动和下游限流两组都要 10 分钟，第 2 分钟各剩 160 份和 80 份。只有 6 个槽时积压维持在 100 份。</noscript>
+<p class="caption">按均匀流量估算，启动期间全部执行槽都在等待。每份占用一次下游配额，忽略重试、调度波动和任务耗时差异。</p>
+<script>
+  import { estimate, initialLoad, minutesShown, type Load } from '../lib/capacity';
+  const lab = document.querySelector<HTMLFormElement>('[data-capacity]');
+  if (lab) {
+    const inputs = [...lab.querySelectorAll('input')];
+    const original = estimate(initialLoad);
+    const presets = {
+      cold: { ...initialLoad, warmup: 2 },
+      cap: { ...initialLoad, limit: 40 },
+      flat: { ...initialLoad, slots: 6 },
+    };
+    const update = () => {
+      const settings = { ...initialLoad };
+      for (const input of inputs) {
+        settings[input.name as keyof Load] = input.valueAsNumber;
+        const value = input.value + ' ' + input.dataset.unit;
+        input.setAttribute('aria-valuetext', value);
+        lab.querySelector<HTMLOutputElement>('output[for="' + input.id + '"]')!.value = value;
+      }
+      const { potential, throughput, spare, drainTime, remaining, points } = estimate(settings);
+      const bottleneck = potential === settings.limit ? '两端能力相同' :
+        potential > settings.limit ? '受下游限额约束' : '受执行槽数量约束';
+      const change = spare === 0 ? '积压保持不变' : (spare > 0 ? '清空前积压每分钟减少' : '积压每分钟增加') + Math.abs(spare) + ' 份';
+      lab.querySelector('[data-drain]')!.textContent = drainTime === null ? '无法清空' :
+        (Number.isInteger(drainTime) ? drainTime : '约 ' + drainTime.toFixed(1)) + ' 分钟';
+      lab.querySelector('[data-throughput]')!.textContent =
+        '就绪后每分钟最多处理 ' + throughput + ' 份，' + bottleneck + '。' + change + '。';
+      lab.querySelector('[data-two]')!.textContent = remaining(2) + ' 份';
+      lab.querySelector('[data-ten]')!.textContent = remaining(minutesShown) + ' 份';
+
+      const outstanding = remaining(5);
+      lab.querySelector('[data-budget]')!.textContent = outstanding ? '还剩 ' + outstanding + ' 份' : '按时消化积压';
+
+      const max = Math.ceil(Math.max(...points.map(p => p.files)) / 20) * 20;
+      const line = (series: typeof points) => series.map(({ minute, files }) =>
+        (400 * minute / minutesShown) + ',' + (120 - 120 * files / max)).join(' ');
+      lab.querySelector('[data-max]')!.textContent = String(max);
+      lab.querySelector('[data-mid]')!.textContent = String(max / 2);
+      const unchanged = line(points) === line(original.points);
+      lab.querySelector<HTMLElement>('[data-original-label]')!.hidden = unchanged;
+      lab.querySelector('[data-original]')!.setAttribute('points', unchanged ? '' : line(original.points));
+      lab.querySelector('[data-backlog]')!.setAttribute('points', line(points));
+      lab.querySelector('[data-area]')!.setAttribute('d', 'M' + line(points) + ' L400,120 L0,120 Z');
+    };
+    for (const button of lab.querySelectorAll<HTMLButtonElement>('[data-case]')) {
+      button.addEventListener('click', () => {
+        const preset = presets[button.dataset.case as keyof typeof presets];
+        for (const input of inputs) input.valueAsNumber = preset[input.name as keyof Load];
+        update();
+      });
+    }
+    lab.addEventListener('input', update);
+    lab.addEventListener('reset', () => requestAnimationFrame(update));
+    window.addEventListener('pageshow', update);
+    update();
+    lab.hidden = false;
+  }
+</script>
+<style>
+  form {margin:18px 0 8px;display:grid;gap:15px;font-size:14px;font-variant-numeric:tabular-nums;line-height:1.6}
+  .panel {background:var(--surface-alt);border-radius:10px;padding:clamp(14px,3vw,22px)}
+  .headline,.checkpoints,.presets,.key {display:flex;align-items:baseline;gap:4px 12px;flex-wrap:wrap}
+  .headline {font-weight:600;color:var(--accent)}
+  .headline strong {font-size:25px;letter-spacing:-.02em}
+  .checkpoints {margin-top:6px;gap:2px 20px}
+  .checkpoints b,output {color:var(--accent);font-weight:650}
+  .chart {position:relative;margin:22px 0 0 30px;padding-bottom:26px;color:var(--muted);font-size:12px}
+  svg {display:block;overflow:visible;width:100%;height:110px}
+  path,polyline {vector-effect:non-scaling-stroke;fill:none}
+  .grid {stroke:var(--muted);opacity:.24}
+  [data-area] {fill:var(--accent);opacity:.1}
+  [data-original] {stroke:var(--muted);stroke-width:2;stroke-dasharray:5 4}
+  [data-backlog] {stroke:var(--accent);stroke-width:3;stroke-linejoin:round}
+  .ticks {position:absolute;right:calc(100% + 9px);top:0;height:110px;display:flex;flex-direction:column;justify-content:space-between;line-height:0}
+  .times {position:relative;margin-top:6px}
+  .times span {position:absolute;transform:translateX(-50%)}
+  .times span:nth-child(2) {left:20%}
+  .times span:nth-child(3) {left:50%}
+  .times span:last-child {right:0;transform:none}
+  .key {font-size:12px;color:var(--muted);justify-content:center}
+  .key span::before {content:'';display:inline-block;width:18px;margin-right:5px;vertical-align:middle;border-top:3px solid var(--accent)}
+  .key span+span::before {border-top:2px dashed currentColor}
+  .presets {gap:8px}
+  button {padding:8px 12px;border:1px solid var(--line);border-radius:7px;background:var(--bg);color:var(--accent)}
+  button:hover {border-color:var(--accent)}
+  .controls {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px 24px}
+  .controls div {display:grid;grid-template-columns:1fr auto;align-items:center}
+  input {grid-column:1/-1;accent-color:var(--accent);width:100%;margin:0;cursor:pointer;height:32px}
+  .goal {display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 10px;color:var(--accent);padding:10px 14px;background:var(--accent-soft);border-radius:7px}
+  .caption {color:var(--muted);font-size:13px}
+  @media(max-width:500px){.presets{display:grid;grid-template-columns:1fr 1fr;gap:6px}button{font-size:13px;padding:8px 3px;min-height:42px}}
+</style>
