@@ -30,7 +30,7 @@ export function indexedProse(html: string) {
     if (block.id && /^h[23]$/u.test(block.localName)) section = block.id;
     if (block.matches('.milestones, .year-summaries')) {
       for (const row of block.children) {
-        row.querySelector('.milestone-news')?.remove();
+        row.querySelectorAll('.milestone-news, .milestone-year').forEach(link => link.remove());
         append(row, row.id);
       }
     } else append(block, section);

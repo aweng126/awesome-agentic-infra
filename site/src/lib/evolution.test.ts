@@ -57,6 +57,7 @@ test('shared editorial sources link both ways at the exact dated event', async (
     const row = document.getElementById(event.id)!;
     const href = row.querySelector('.milestone-source')!.getAttribute('href');
     const report = news.find(item => item.source === href);
+    assert.equal(row.querySelector('.milestone-year')?.getAttribute('href'), '#year-' + event.date.slice(0, 4));
     const back = row.querySelector('.milestone-news');
     if (!report) { assert.equal(back, null); continue; }
     assert.equal(report.sourceDate, event.date);

@@ -138,7 +138,11 @@ const count = years.reduce((n, entry) => n + entry.milestones.length, 0);
   .prose .milestone-meta a { text-decoration: none; }
   .prose .milestone-meta a:hover { text-decoration: underline; }
   .milestone-source { font-weight: 650; }
-  .milestone-news { margin-inline-start: auto; }
+  /* The return path appears at the destination reached via a year, search or news. */
+  .milestones li:not(:target) .milestone-year { display: none; }
+  .milestone-year,.milestone-news { margin-inline-start: auto; }
+  .milestones li:target .milestone-meta { row-gap: 3px; }
+  .milestones li:target .milestone-meta a { display:inline-flex;align-items:center;min-height:32px; }
   @media(max-width: 560px) {
     .prose .milestones { padding-left: 6px; }
     .prose .milestones li { padding-inline: 17px 3px; }
