@@ -41,7 +41,9 @@
     "referencedBy": [],
     "firstSeenAt": "2026-12-08T11:51:24.658Z",
     "changedAt": "2026-12-08T11:51:24.658Z",
-    "fingerprint": "1778681a87f18c425f5c8fbd63754f5e75234e04618af1f9705c44588ca59528"
+    "fingerprint": "1778681a87f18c425f5c8fbd63754f5e75234e04618af1f9705c44588ca59528",
+    "publishedEdition": "2026-12-13",
+    "publishedFingerprint": "1778681a87f18c425f5c8fbd63754f5e75234e04618af1f9705c44588ca59528"
   },
   {
     "title": "Amazon Bedrock AgentCore harness adds Strands harness defaults, built-in tools, and lifecycle hooks",
@@ -305,9 +307,11 @@
     ],
     "resourceHints": [],
     "referencedBy": [],
+    "publishedEdition": "2026-12-13",
     "firstSeenAt": "2026-12-11T16:21:46.991Z",
     "changedAt": "2026-12-11T16:21:46.991Z",
-    "fingerprint": "0a1b6c207050cd6d9ce721952ec98704ba76f665d5417dbc28580a05d5a74e00"
+    "fingerprint": "0a1b6c207050cd6d9ce721952ec98704ba76f665d5417dbc28580a05d5a74e00",
+    "publishedFingerprint": "0a1b6c207050cd6d9ce721952ec98704ba76f665d5417dbc28580a05d5a74e00"
   },
   {
     "title": "Get transcripts in seconds with the new Amazon Transcribe synchronous API",
@@ -1097,7 +1101,9 @@
       "claude-code"
     ],
     "resourceHints": [],
-    "referencedBy": [],
+    "referencedBy": [
+      "claude-agent-sdk"
+    ],
     "firstSeenAt": "2026-12-11T16:21:46.991Z",
     "changedAt": "2026-12-11T16:21:46.991Z",
     "fingerprint": "eb05873459b8fdf781842e6eb7800332dda0b8dddf8f68ff546190cd6288b046"
@@ -1111,10 +1117,14 @@
       "claude-code"
     ],
     "resourceHints": [],
-    "referencedBy": [],
+    "referencedBy": [
+      "claude-agent-sdk"
+    ],
+    "publishedEdition": "2026-12-13",
     "firstSeenAt": "2026-12-12T15:34:41.654Z",
     "changedAt": "2026-12-12T15:34:41.654Z",
-    "fingerprint": "47bc73b5f44d80a064ce5d645caf8f48081cd6fb845e55b90feb20b4200693b3"
+    "fingerprint": "47bc73b5f44d80a064ce5d645caf8f48081cd6fb845e55b90feb20b4200693b3",
+    "publishedFingerprint": "47bc73b5f44d80a064ce5d645caf8f48081cd6fb845e55b90feb20b4200693b3"
   },
   {
     "title": "Kimi Code CLI 2.10.0",
@@ -1215,6 +1225,22 @@
     "firstSeenAt": "2026-12-11T16:21:46.991Z",
     "changedAt": "2026-12-11T16:21:46.991Z",
     "fingerprint": "b4ec9f45f415fba30deef5804800899e4c1a5f64e91002873ab2353ffae6ecff"
+  },
+  {
+    "title": "Kimi Code CLI 2.11.0-canary.20261214020135-e793797",
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/%40moonshot-ai%2Fkimi-code%402.11.0-canary.20261214020135-e793797",
+    "date": "2026-12-14T02:18:19.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "kimi-code"
+    ],
+    "resourceHints": [
+      "kimi-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-14T02:43:08.003Z",
+    "changedAt": "2026-12-14T02:43:08.003Z",
+    "fingerprint": "33f6d09c9e8df4f8349aef4a65c8124b62ceac9f5f443054568777ed485388b6"
   },
   {
     "title": "Kimi Code CLI 2.9.0",
@@ -1835,6 +1861,22 @@
     "fingerprint": "25c24dc0779dace692e51db579022675da3d367a78bf257640d89ba1cd7995c8"
   },
   {
+    "title": "Qwen Code Desktop v0.30.0",
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/desktop-v0.30.0",
+    "date": "2026-12-13T20:01:25.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "qwen-code"
+    ],
+    "resourceHints": [
+      "qwen-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-14T02:43:08.003Z",
+    "changedAt": "2026-12-14T02:43:08.003Z",
+    "fingerprint": "124e6ee69bcbf90b833e6bfa7caed5848ae0536bfbade3f74e1b960dcbd2c89e"
+  },
+  {
     "title": "SDK TypeScript Release v0.1.43",
     "url": "https://github.com/QwenLM/qwen-code/releases/tag/sdk-typescript-v0.1.43",
     "date": "2026-12-02T08:13:35.000Z",
@@ -1983,6 +2025,22 @@
     "fingerprint": "189ab8c880517ec806daa6255e000ddf16504084b4e985f5baf94af46d3a05ea"
   },
   {
+    "title": "SDK TypeScript Release v0.1.52",
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/sdk-typescript-v0.1.52",
+    "date": "2026-12-13T19:42:07.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "qwen-code"
+    ],
+    "resourceHints": [
+      "qwen-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-14T02:43:08.003Z",
+    "changedAt": "2026-12-14T02:43:08.003Z",
+    "fingerprint": "382030dd27b3bc566559a754ab82ee11f4a88df7058baaa690577a3576b52587"
+  },
+  {
     "title": "Release v0.29.0-nightly.20261129.d038c00f",
     "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.29.0-nightly.20261129.d038c00f",
     "date": "2026-11-29T22:46:19.000Z",
@@ -2057,10 +2115,14 @@
     "resourceHints": [
       "qwen-code"
     ],
-    "referencedBy": [],
+    "referencedBy": [
+      "qwen-code"
+    ],
+    "publishedEdition": "2026-12-13",
     "firstSeenAt": "2026-12-12T15:34:41.654Z",
     "changedAt": "2026-12-12T15:34:41.654Z",
-    "fingerprint": "254c61a1c1c8d3855bf80e5fcddd7bae8eda39c905cece2b9f4f5e2a0121d09a"
+    "fingerprint": "254c61a1c1c8d3855bf80e5fcddd7bae8eda39c905cece2b9f4f5e2a0121d09a",
+    "publishedFingerprint": "254c61a1c1c8d3855bf80e5fcddd7bae8eda39c905cece2b9f4f5e2a0121d09a"
   },
   {
     "title": "Release v0.29.2",
@@ -2345,10 +2407,28 @@
     "resourceHints": [
       "qwen-code"
     ],
-    "referencedBy": [],
+    "referencedBy": [
+      "qwen-code"
+    ],
     "firstSeenAt": "2026-12-11T16:21:46.991Z",
     "changedAt": "2026-12-11T16:21:46.991Z",
     "fingerprint": "a78cfa552b167999f8f0c0f6c01ad1e146888a2c3437fa594ec970c1f3df9d35"
+  },
+  {
+    "title": "Release v0.30.0",
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.30.0",
+    "date": "2026-12-13T19:23:19.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "qwen-code"
+    ],
+    "resourceHints": [
+      "qwen-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-14T02:43:08.003Z",
+    "changedAt": "2026-12-14T02:43:08.003Z",
+    "fingerprint": "e14ebc5b0c5d7748dc8ec9632d4d09947ec5f791265d4a5bbdd98d8cd313514e"
   },
   {
     "title": "Why agent governance starts with observability",
@@ -2540,9 +2620,11 @@
     ],
     "resourceHints": [],
     "referencedBy": [],
+    "publishedEdition": "2026-12-13",
     "firstSeenAt": "2026-12-13T09:26:44.006Z",
     "changedAt": "2026-12-13T09:26:44.006Z",
-    "fingerprint": "339b39be251641178c405ebbba15972d1879fbcdd3848b0be659f2144926045d"
+    "fingerprint": "339b39be251641178c405ebbba15972d1879fbcdd3848b0be659f2144926045d",
+    "publishedFingerprint": "339b39be251641178c405ebbba15972d1879fbcdd3848b0be659f2144926045d"
   },
   {
     "title": "LangChain Raises $300M Series C at $3B Valuation",
