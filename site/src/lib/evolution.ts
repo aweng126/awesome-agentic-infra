@@ -108,7 +108,11 @@ export function prepareEvolution(html: string, news: IndustryItem[], industryPat
       permalink.append(time);
       const category = document.createElement('span');
       category.textContent = kind;
-      meta.append(permalink, ' ', category);
+      const context = document.createElement('a');
+      context.className = 'milestone-year';
+      context.href = '#year-' + year.year;
+      context.textContent = '回看 ' + year.year + ' 年 ↑';
+      meta.append(permalink, ' ', category, context);
       if (item) {
         const story = document.createElement('a');
         story.className = 'milestone-news';

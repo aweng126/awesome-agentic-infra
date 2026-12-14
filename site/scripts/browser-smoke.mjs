@@ -687,6 +687,8 @@ try {
   await click('#year-2022 .events a');
   await waitFor(() => evaluate(`location.hash === ${JSON.stringify(milestoneHash)} &&
     document.querySelector('.milestones li:target')?.getBoundingClientRect().top < innerHeight`), 'dated source in view');
+  await click('.milestones li:target .milestone-year');
+  await waitFor(() => evaluate("location.hash === '#year-2022' && document.querySelector('#year-2022').open"), 'return to source year');
   await evaluate("location.hash = '#year-2025'");
   await waitFor(() => evaluate(`document.querySelector('#year-2025').open &&
     document.querySelector('[data-year="2025"][aria-current]').getBoundingClientRect().top > 0 &&
