@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { matchesQuery, matchesResource, searchRank, prepareSearch, searchHighlights, searchItemsForQuery, searchResultExcerpt, createSearchIndexLoader, isSearchItem, type SearchItem } from './search';
-import { getResources, markdownSearchText } from './content';
+import { guidePaths, scenarios } from './guide-paths';
+import { getResources, getNotes, sitePath, markdownSearchText } from './content';
 import { exercises } from './guide-exercises';
 import { getSearchIndex, indexedProse } from './search-index';
 
@@ -150,4 +151,18 @@ test('highlight ranges respect full-width text, literal punctuation, synonyms an
   assert.deepEqual(marks('ABCD', 'A'), []);
   assert.deepEqual(marks('一张图', '图'), ['图']);
   assert.deepEqual(marks('MCP', ' '), []);
+});
+
+test('visible scenario and guide labels lead to their original chapter or guide', async () => {
+  const find = prepareSearch(await getSearchIndex());
+  for (const [, label,, anchor] of scenarios) {
+    assert.equal(find(label)[0]?.url, sitePath('notes/agentic-infra-reference-architecture/#' + anchor), label);
+  }
+  for (const group of guidePaths(await getNotes())) {
+    for (const { label, slug } of group.guides) {
+      const first = find(label)[0];
+      assert.equal(first?.url, sitePath('notes/' + slug + '/'), label);
+      assert.equal(searchResultExcerpt(first, label).section, undefined);
+    }
+  }
 });

@@ -42,3 +42,11 @@ export function guidePaths(notes: readonly Note[]) {
   }
   return sections;
 }
+
+// One source for the home page, guide directory and search destinations.
+export const scenarios=[
+  ['book','让问答助手标注出处','检索范围、用户权限与引用校验','场景一有出处的文档问答'],
+  ['sandbox','让 Agent 处理表格','执行环境、文件权限与产物交付','场景二受控表格整理与文件产物'],
+  ['runtime','让长任务在中断后继续','进度保存、重复执行与人工审批','场景三需要跨时间运行的业务任务'],
+  ['tools','从失败测试到代码评审','补丁交接、独立验证与提交回执','场景四从失败测试到代码评审'],
+] as const;

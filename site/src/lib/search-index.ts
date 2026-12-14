@@ -4,6 +4,7 @@ import { parseHTML } from 'linkedom';
 import { comparableGroups } from './resource-comparison';
 import { comparisonCase } from './comparison-cases';
 import { exercises, localExercises } from './guide-exercises';
+import { scenarios, guidePaths } from './guide-paths';
 import type { SearchItem } from './search';
 
 // Keep one record per page. Link excerpts to rendered headings, including
@@ -41,6 +42,8 @@ export async function getSearchIndex(): Promise<SearchItem[]> {
   const [resources, notes, sources, industry, topics, profiles] = await Promise.all([
     getResources(), getNotes(), getSources(), getIndustry(), getTopics(), getResourceProfiles(),
   ]);
+  const guideLabels = new Map(guidePaths(notes).flatMap(group => group.guides.map(n => [n.slug, n.label] as const)));
+  const scenarioLabels = new Map<string, string>(scenarios.map(([, label,, anchor]) => [anchor, label]));
   const bodies = new Map(profiles.map(r => [r.slug, indexedProse(r.html)]));
   return [
     {title:'资源库', description:'按主题、类型、角色与能力查找项目、论文、协议和文章。', category:'站点导航', url:sitePath('resources/'), keywords:'项目 全部资料 筛选 library'},
@@ -80,6 +83,8 @@ export async function getSearchIndex(): Promise<SearchItem[]> {
     })),
     ...notes.flatMap(n => n.headings.filter(h=>h.depth===2).map(h=>({
       title:h.text, category:'专题章节', description:n.title, keywords:'',
+      ...(n.slug === 'agentic-infra-reference-architecture' && scenarioLabels.has(h.id)
+        ? { aliases: [scenarioLabels.get(h.id)!] } : {}),
       url:sitePath(`notes/${n.slug}/#${h.id}`),
     }))),
     ...resources.map(r => ({
@@ -92,7 +97,7 @@ export async function getSearchIndex(): Promise<SearchItem[]> {
     ...notes.map(n => ({
       title:n.title, description:n.description, category:resourceGuideLabel(n.slug),
       url:sitePath(`notes/${n.slug}/`), keywords:'资源导览 方案总览 guide',
-      ...(n.evolution ? { aliases: ['时间线', '技术演进', '发展历程', '技术史', '里程碑', '演变', 'timeline', 'evolution'] } : {}),
+      aliases: [guideLabels.get(n.slug)!, ...(n.evolution ? ['时间线', '技术演进', '发展历程', '技术史', '里程碑', '演变', 'timeline', 'evolution'] : [])],
       ...indexedProse(n.html),
     })),
     ...industry.editions.flatMap(edition => edition.items.map(item => ({
