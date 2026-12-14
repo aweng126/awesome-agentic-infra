@@ -52,7 +52,7 @@ export async function getSearchIndex(): Promise<SearchItem[]> {
     {title:'知识导览', description:'从领域划分了解基础设施，通过方案全景浏览开发框架、Agent Harness、运行平台与 Agent 产品。', category:'站点导航', url:sitePath('notes/'), keywords:'领域 概览 全景 方案 总览 导览 guides landscape'},
     {
       title: '本地实验', category: '站点导航', url: sitePath('notes/#local-examples'),
-      description: '核对发布包版本，用合成样例验证任务恢复、会话查询、索引重载、授权和评分。可直达代码与预期结果。',
+      description: '核对发布包版本，用合成样例验证推理耗时、队列积压、任务恢复、会话查询、索引重载、授权和评分。可直达代码与预期结果。',
       keywords: ['动手实践 示例代码 脚本 无需密钥 代码示例', ...new Set(localExercises.map(lab => lab.tool.split(' ')[0]))].join(' '),
     },
     ...localExercises.map(({slug,section,name,title,tool,result}) => ({

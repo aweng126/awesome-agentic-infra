@@ -40,6 +40,16 @@ export function guideLevel(slug: string) {
 /** Publication gate: each destination must still be a real section containing runnable code. */
 export const localExercises = [
   {
+    slug: 'vllm', section: '实验首个词元快了报告呢', name: 'vLLM 导读',
+    tool: 'Python 标准库', title: '拆解首个词元和报告总耗时',
+    result: '在四条记录中找出首个词元早到 400 毫秒、最终交付时间却没变的原因。',
+  },
+  {
+    slug: 'keda', section: '实验队列空了还有几份报告', name: 'KEDA 导读',
+    tool: 'Python 标准库', title: '队列空了，还有几份报告？',
+    result: '复用首个词元实验的记录，分别统计等待、执行中、已完成和已通过验收的任务。',
+  },
+  {
     slug: 'tau-bench', section: '用四次试验算一遍', name: 'τ-bench',
     tool: 'Python 标准库', title: '计算重复运行的成功率',
     result: '枚举六种组合，复核交互演练里的 50% 和 100%。',

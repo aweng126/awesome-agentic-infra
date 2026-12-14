@@ -3,11 +3,13 @@ import { guidePaths } from '../../lib/guide-paths';
 import { guideLevel, localExercises } from '../../lib/guide-exercises';
 import Scenarios from '../../components/Scenarios.astro';
 import SiteLayout from '../../layouts/SiteLayout.astro';
-import { getNotes, resourceGuideLabel, sitePath } from '../../lib/content';
+import { getNotes, getTopics, resourceGuideLabel, sitePath } from '../../lib/content';
 
-const notes = await getNotes();
+const [notes, topics] = await Promise.all([getNotes(), getTopics()]);
+const topicFor = new Map(topics.flatMap(topic => topic.entries.map(item => [item.slug, topic] as const)));
 const labs = localExercises.map(example => ({
   ...example,
+  topic: topicFor.get(example.slug)!,
   group: example.tool.startsWith('Python') ? 'python' : example.tool.startsWith('Node.js') ? 'node' : 'other',
 }));
 const labGroups = [
@@ -42,8 +44,12 @@ const paths = guidePaths(notes);
     <Scenarios/>
     <section aria-labelledby="local-examples">
       <h2 class="path" id="local-examples">05 / 在本地跑一遍</h2>
-      <p class="examples-intro">这 {labs.length} 个实验使用合成样例或公开发布包，无需模型密钥。只想快速试一下，可以从 τ-bench 或 Phoenix 开始，两者都只用 Python 标准库。每项都附代码与预期结果。</p>
-      <div class="lab-filter" role="group" aria-label="按实验所需工具筛选" hidden>
+      <p class="examples-intro">这 {labs.length} 个实验覆盖 {topics.length} 个技术主题，无需模型密钥。想先试试 Python 标准库，可以用同一组请求拆解首个词元耗时，再计算排队中的任务数。每项都附代码与预期结果。</p>
+      <div class="lab-filter" role="group" aria-label="按主题和实验所需工具筛选" hidden>
+        <select aria-label="实验所属主题" aria-controls="lab-list" id="lab-topic">
+          <option value="all">全部主题</option>
+          {topics.map(topic => <option value={topic.slug}>{topic.zhTitle} · {labs.filter(lab => lab.topic.slug === topic.slug).length}</option>)}
+        </select>
         {labGroups.filter(group => group.count).map(group =>
           <button type="button" data-lab-filter={group.value} aria-pressed={group.value === 'all'} aria-controls="lab-list">
             {group.label} <span>{group.count}</span>
@@ -51,9 +57,9 @@ const paths = guidePaths(notes);
       </div>
       <p id="lab-status" class="sr-only" role="status"></p>
       <ul class="example-list" id="lab-list">
-        {labs.map(example => <li data-lab-group={example.group}>
+        {labs.map(example => <li data-lab-group={example.group} data-lab-topic={example.topic.slug}>
           <a href={sitePath(`resources/${example.slug}/#${example.section}`)} data-local-example>
-            <span><b>{example.name}</b><small>{example.tool}</small></span>
+            <span><b>{example.name}</b><small>{example.topic.zhTitle} · {example.tool}</small></span>
             <span><strong>{example.title}</strong><small>{example.result}</small></span>
             <span aria-hidden="true">→</span>
           </a>
@@ -67,18 +73,39 @@ const paths = guidePaths(notes);
 <script>
   const toolbar = document.querySelector<HTMLElement>('.lab-filter');
   const status = document.querySelector<HTMLElement>('#lab-status');
-  if (toolbar && status) {
+  const topic = document.querySelector<HTMLSelectElement>('#lab-topic');
+  if (toolbar && status && topic) {
     const buttons = [...toolbar.querySelectorAll<HTMLButtonElement>('[data-lab-filter]')];
     const samples = [...document.querySelectorAll<HTMLElement>('[data-lab-group]')];
     const apply = () => {
-      const value = new URL(location.href).searchParams.get('tool');
-      const selected = buttons.find(button => button.dataset.labFilter === value) ?? buttons[0];
+      const params = new URL(location.href).searchParams;
+      const requested = params.get('topic');
+      topic.value = [...topic.options].find(option => option.value === requested)?.value ?? 'all';
+      const relevant = samples.filter(sample => topic.value === 'all' || sample.dataset.labTopic === topic.value);
+      for (const button of buttons) {
+        const count = button.dataset.labFilter === 'all' ? relevant.length :
+          relevant.filter(sample => sample.dataset.labGroup === button.dataset.labFilter).length;
+        button.querySelector('span')!.textContent = String(count);
+        button.disabled = count === 0;
+      }
+      const selected = buttons.find(button => !button.disabled && button.dataset.labFilter === params.get('tool')) ?? buttons[0];
       buttons.forEach(button => button.setAttribute('aria-pressed', String(button === selected)));
       for (const sample of samples) {
-        sample.hidden = selected.dataset.labFilter !== 'all' && sample.dataset.labGroup !== selected.dataset.labFilter;
+        sample.hidden = !relevant.includes(sample) || (selected.dataset.labFilter !== 'all' && sample.dataset.labGroup !== selected.dataset.labFilter);
       }
       status.textContent = `显示 ${samples.filter(item => !item.hidden).length} 个本地实验`;
     };
+    topic.addEventListener('change', () => {
+      const url = new URL(location.href);
+      if (topic.value === 'all') url.searchParams.delete('topic');
+      else url.searchParams.set('topic', topic.value);
+      // A topic switch can leave no experiments for the previously selected tool.
+      if (!samples.some(row => (topic.value === 'all' || row.dataset.labTopic === topic.value)
+        && row.dataset.labGroup === url.searchParams.get('tool'))) url.searchParams.delete('tool');
+      url.hash = 'local-examples';
+      history.replaceState(history.state, '', url);
+      apply();
+    });
     for (const button of buttons) button.addEventListener('click', () => {
       const url = new URL(location.href);
       const tool = button.dataset.labFilter;
@@ -105,11 +132,16 @@ const paths = guidePaths(notes);
   .guides-header nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
   .path[id] { scroll-margin-top: 42px; }
   .examples-intro { max-width: 50em; font-size: 14px; color: var(--muted); line-height: 1.9; }
-  .lab-filter { margin-top: 14px; display: flex; gap: 8px; }
+  .lab-filter { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .lab-filter select { font: inherit; font-size: 16px; min-height: 44px; padding: 5px 11px; color: var(--text); background: var(--surface); border: 1px solid var(--line); border-radius: 9px; max-width: 100%; }
+  .lab-filter button:disabled { opacity: .55; cursor: default; }
   .lab-filter button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-size: 14px; min-height: 44px; padding: 5px 16px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); color: var(--text); }
-  .lab-filter button:hover { border-color: var(--accent); }
+  .lab-filter button:enabled:hover { border-color: var(--accent); }
   .lab-filter button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--surface); font-weight: 600; }
   .lab-filter span { font: 12px var(--font-mono); }
+  @media (max-width: 760px) {
+    .lab-filter select { grid-column: 1 / -1; width: 100%; }
+  }
   @media (max-width: 530px) {
     .lab-filter { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .lab-filter button { padding-inline: 4px; }

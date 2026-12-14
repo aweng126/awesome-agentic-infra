@@ -73,6 +73,46 @@ vLLM 可用于自建模型 API、Agent 多轮交互和离线批量生成。启�
 
 在[自动前缀缓存](https://docs.vllm.ai/en/latest/features/automatic_prefix_caching/)启用与关闭的情况下分开测量。第一组先让引擎完成模型加载，避免混入加载权重的开销。每组记录排队、首个 Token 时间、输出 Token 数和完成时间。如果只看到首个 Token 更快，最后一句的到达时间变化很小，检查输出长度和逐个生成的耗时。
 
+### 实验：首个词元快了，报告呢
+
+一份年报先排队，随后启动任务、发起推理，收到首个词元后继续生成，最后写完报告。A、B 是两次独立运行，分别从零计时，每次处理 r1、r2 两份报告。先猜一猜，首个词元早到 400 毫秒，两份报告能提前交付吗？
+
+把下面的合成记录保存为 `latency.py`，用 `python3 latency.py` 运行。只需 Python 3 标准库。六个时间点依次是到达、入队、启动、发起推理、首个词元、结束，单位为毫秒。最后一列记录报告是否通过内容验收。
+
+```python
+from collections import namedtuple
+
+Row = namedtuple("Row", "run doc arrived queued started sent first end valid")
+rows = [
+    Row("A", "r1",   0,  50,  100,  250, 1050, 2250, True),
+    Row("A", "r2", 100, 150, 2300, 2500, 3300, 4500, False),
+    Row("B", "r1",   0,  50,  100,  250,  650, 2250, True),
+    Row("B", "r2", 100, 150, 2300, 2500, 2900, 4500, False),
+]
+
+for r in rows:
+    wait = r.started - r.queued
+    ttft = r.first - r.sent
+    tail = r.end - r.first
+    total = r.end - r.arrived
+    print(r.run, r.doc, wait, ttft, tail, total)
+```
+
+输出依次为批次、报告、排队时长、首个词元耗时（TTFT）、收到首个词元到任务结束的时长、全程耗时。
+
+```text
+A r1 50 800 1200 2250
+A r2 2150 800 1200 4400
+B r1 50 400 1600 2250
+B r2 2150 400 1600 4400
+```
+
+看 r1。发起推理前的 250 毫秒包含了 50 毫秒排队，不能再加一次。A 的全程是 250 + 800 + 1200，B 是 250 + 400 + 1600。两次都用了 2250 毫秒。把 B 的 r1 结束时刻从 2250 改为 1850 再运行，确认 TTFT 仍为 400，全程才缩短到 1850。
+
+这组数据没有运行 vLLM。按[自动前缀缓存的适用条件](https://docs.vllm.ai/en/latest/features/automatic_prefix_caching/)，复用共同前缀减少的是输入计算。最后一段还可能包含生成、核验和写入，单凭这四行无法认定缓存命中或定位尾段变慢的原因。可用[任务时间线](../../notes/inference-serving.md#从一条任务时间线开始)继续拆分。
+
+再看 r2。它在队列里等了 2150 毫秒。拿原始记录去做[队列实验](keda.md#实验队列空了还有几份报告)，看看任务离开队列时，读者能拿到几份合格的报告。
+
 ### 对结构与事实分别打分
 
 例如从同一份年报中抽取币种。下面是按 [vLLM 结构化输出文档](https://docs.vllm.ai/en/latest/features/structured_outputs/)编写的请求参数片段，需与模型、消息等字段一起使用。旧客户端若仍发送 `guided_choice`，应检查与当前接口的兼容性。
