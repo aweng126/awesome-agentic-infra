@@ -677,6 +677,10 @@ try {
   assert.ok(await evaluate("document.querySelector('#role-sandbox-service table').clientWidth>innerWidth"));
   await click('[data-all-roles]');
   await waitFor(()=>evaluate("document.querySelectorAll('.comparison-group[hidden]').length===0"),'all role groups shown');
+  await navigate('resources/codebuddy-code/');
+  await click('[data-lab-shortcut]');
+  await waitFor(() => evaluate("document.querySelector('.prose h3:target ~ pre code.language-python')?.textContent.includes('package/cli/package.json')"), 'verify both published manifests');
+  await noOverflow('SDK verification example');
   await navigate('resources/qwen-code/');
   await noOverflow('version matrix');
   const matrixToggle = '#typescript-sdk-与内置-cli-对照 ~ .reading-table-tools:not([hidden]) button';

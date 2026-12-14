@@ -74,6 +74,11 @@ export const localExercises = [
     result: '对照 HEAD、暂存区、父目录和新工作树里的四次读取。',
   },
   {
+    slug: 'codebuddy-code', section: '实验核对-sdk-包里的-cli-版本', name: 'CodeBuddy Code',
+    tool: 'Python 3.8+ · 联网', title: '查出 SDK 包里的 CLI 版本',
+    result: '校验约 76 MB 的 npm 发布包，比对两份清单，无需安装或登录。',
+  },
+  {
     slug: 'pi', section: '实验同一段对话的两个分支', name: 'Pi',
     tool: 'Node.js + Pi SDK', title: '切换同一段对话的分支',
     result: '保留三个历史条目，分别读出两条导出路线。',

@@ -42,7 +42,7 @@ const paths = guidePaths(notes);
     <Scenarios/>
     <section aria-labelledby="local-examples">
       <h2 class="path" id="local-examples">05 / 在本地跑一遍</h2>
-      <p class="examples-intro">这 {labs.length} 个实验都用合成数据，无需模型密钥。只想快速试一下，可以从 τ-bench 或 Phoenix 开始，两者都只用 Python 标准库。每项都附代码与预期结果。</p>
+      <p class="examples-intro">这 {labs.length} 个实验使用合成样例或公开发布包，无需模型密钥。只想快速试一下，可以从 τ-bench 或 Phoenix 开始，两者都只用 Python 标准库。每项都附代码与预期结果。</p>
       <div class="lab-filter" role="group" aria-label="按实验所需工具筛选" hidden>
         {labGroups.filter(group => group.count).map(group =>
           <button type="button" data-lab-filter={group.value} aria-pressed={group.value === 'all'} aria-controls="lab-list">
