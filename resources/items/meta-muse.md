@@ -16,15 +16,15 @@ links:
   - label: 官方发布
     url: https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/
   - label: 产品设计说明
-    url: https://introducing.muse.ai/
+    url: https://muse.ai/blog/how-we-designed-muse
   - label: 运行环境与安全说明
-    url: https://research.meta.ai/blog/security-and-safety-for-ai-agents-our-approach-with-muse
+    url: https://muse.ai/blog/security-and-safety-for-ai-agents-our-approach-with-muse
   - label: 连接器平台
-    url: https://muse.ai/platform
+    url: https://platform.muse.ai/
 maintainer: Meta
 form: 托管个人 Agent 应用与连接器平台
 updatedAt: '2026-12-14'
-reviewedAt: '2026-09-29'
+reviewedAt: '2026-12-14'
 capabilities:
   - id: persistent-personal-memory
     scope: 个人 Agent 产品支持跨对话记忆，并提供查看和编辑记忆文件的入口；这不是面向开发者的通用记忆存储 API。
@@ -43,21 +43,21 @@ Muse 是 Meta 于 2026 年 9 月发布的个人 Agent，面向日常事务与长
 
 ## 核心能力
 
-- **持续任务**：同时处理多个目标，按计划或相关事件继续工作，在需要输入或有新进展时通知用户。[产品设计说明](https://introducing.muse.ai/)
-- **记忆与产物**：保留跨对话记忆，生成文档、网页等产物，并提供目标进度和活动记录。[产品设计说明](https://introducing.muse.ai/)
-- **跨应用操作**：通过连接器、浏览器和终端执行任务，用户控制授权范围及敏感操作。[运行环境与安全说明](https://research.meta.ai/blog/security-and-safety-for-ai-agents-our-approach-with-muse)
+- **持续任务**：同时处理多个目标，按计划或相关事件继续工作，在需要输入或有新进展时通知用户。[产品设计说明](https://muse.ai/blog/how-we-designed-muse)
+- **记忆与产物**：保留跨对话记忆，生成文档、网页等产物，并提供目标进度和活动记录。[产品设计说明](https://muse.ai/blog/how-we-designed-muse)
+- **跨应用操作**：通过连接器、浏览器和终端执行任务，用户控制授权范围及敏感操作。[运行环境与安全说明](https://muse.ai/blog/security-and-safety-for-ai-agents-our-approach-with-muse)
 
 ## 核心概念与工作方式
 
 **Muse** 是面向用户的完整产品；**Muse Spark** 是支持其推理与行动的模型；**Muse Secure VM** 是承载 Agent、数据和工具的专属云端环境。[Meta 官方发布](https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/)
 
-Secure VM 内的 Hatch Harness 负责 Agent 执行，Sentinel 管理对外操作权限，凭据保存在与执行环境隔离的服务中。这些组件共同支撑 Muse 的托管运行。[运行环境与安全说明](https://research.meta.ai/blog/security-and-safety-for-ai-agents-our-approach-with-muse)
+Secure VM 内的 Hatch Harness 负责 Agent 执行，Sentinel 管理对外操作权限，凭据保存在与执行环境隔离的服务中。这些组件共同支撑 Muse 的托管运行。[运行环境与安全说明](https://muse.ai/blog/security-and-safety-for-ai-agents-our-approach-with-muse)
 
 ## 使用场景与接入方式
 
-适用于日程协调、旅行安排、资料整理与长期个人计划，可从 Muse 应用、网页或 WhatsApp 交互入口使用。[Meta 官方发布](https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/)
+适用于日程协调、旅行安排、资料整理与长期个人计划。Meta 发布时说明 iOS、Android 和网页端先在美国逐步开放，也介绍了通过 WhatsApp 交互的方式。试用前需查看所在地区与账号实际可用的入口。[Meta 官方发布](https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/)
 
-服务提供方可向 **Muse Connector Platform** 提交连接器，通过审核后供用户在目录中发现。该入口用于把外部服务接入 Muse；Secure VM 则作为 Muse 产品的运行环境交付。[连接器平台](https://muse.ai/platform)
+服务提供方可向 **Muse Connector Platform** 提交连接器，通过审核后供用户在目录中发现。该入口用于把外部服务接入 Muse；Secure VM 则作为 Muse 产品的运行环境交付。[连接器平台](https://platform.muse.ai/)
 
 ### 改了收件人后，怎样复核待发送的内容？
 
@@ -67,4 +67,4 @@ Secure VM 内的 Hatch Harness 负责 Agent 执行，Sentinel 管理对外操作
 - **第二轮改变对象**。把会场甲改成会场乙，并更新设备要求。核对称呼、正文和拟附材料，避免只改了收件人。
 - **第三轮检查状态**。取消对外询价，保留内部纪要。查看活动记录和最新产物，确认哪些只是草稿、哪些已取消、哪些仍在等用户处理。
 
-Meta 的[产品介绍](https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/)和[操作控制说明](https://research.meta.ai/blog/security-and-safety-for-ai-agents-our-approach-with-muse)介绍了何时会请用户参与决定。以上是草稿审阅练习，无需真实邮箱。仅凭草稿正确，无法推断实际发送时的审批行为。
+Meta 的[产品介绍](https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/)和[操作控制说明](https://muse.ai/blog/security-and-safety-for-ai-agents-our-approach-with-muse)介绍了何时会请用户参与决定。以上是草稿审阅练习，无需真实邮箱。仅凭草稿正确，无法推断实际发送时的审批行为。

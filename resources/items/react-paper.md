@@ -14,8 +14,10 @@ updatedAt: '2026-12-14'
 links:
   - label: 作者论文
     url: https://arxiv.org/abs/2210.03629
-  - label: 会议论文
-    url: https://openreview.net/pdf?id=WE_vluYUL-X
+  - label: ICLR 2023 会议页
+    url: https://iclr.cc/virtual/2023/poster/11003
+  - label: 作者项目页
+    url: https://react-lm.github.io/
 ---
 
 ## 研究问题
@@ -72,4 +74,6 @@ WebShop 的 500 条测试指令要求找到满足条件的商品。ReAct 的得�
 
 ## 论文与实现
 
-[ICLR 2023 版本](https://openreview.net/pdf?id=WE_vluYUL-X)适合阅读研究设计和实验条件。落地时，工具权限、失败重试和跨进程恢复需要在应用中另行设计。参阅 [Agent Harness 导览](../../notes/agent-harness.md)。
+通过 [ICLR 2023 会议页](https://iclr.cc/virtual/2023/poster/11003)核对论文题名和作者。要对照上面的数据，可直接打开[作者上传的 PDF](https://arxiv.org/pdf/2210.03629#page=5)。[项目页](https://react-lm.github.io/)提供示例和代码入口。读代码时，先确认示例用了什么工具、最多允许几次操作以及如何判定结束，再比较最终结果。
+
+落地时，工具权限、失败重试和跨进程恢复需要在应用中另行设计。参阅 [Agent Harness 导览](../../notes/agent-harness.md)。
