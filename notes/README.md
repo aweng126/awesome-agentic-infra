@@ -13,7 +13,7 @@
 | [Sandbox & Execution 全景：隔离底座、执行服务与状态管理](sandbox-execution-landscape.md) | 区分隔离、编排、执行服务与环境状态，按场景查阅代表方案 |
 | [Memory & Context 全景：会话、长期记忆与检索](memory-context-landscape.md) | 区分上下文、执行状态、长期记忆与外部知识，比较代表性方案及评估维度 |
 | [文档问答：检索命中了，为什么引用还会错](retrieval-evaluation.md) | 用四道题区分检索命中、引用支持和证据不足，再核对六条预设回答。 |
-| [工具与协议：调用一个工具，还是委派一项任务](tools-protocols.md) | 对照 MCP 工具接入与 A2A 任务委派。 |
+| [工具与协议：调用一个工具，还是委派一项任务](tools-protocols.md) | 沿订单周报对照 MCP 工具接入与 A2A 任务委派，检查[两份报告的进度与版本](../resources/items/a2a.md#实验让两份报告各归其位)。 |
 | [Managed Agent Runtime 全景：托管边界、会话与应用上线](managed-agent-runtime-landscape.md) | 比较自带代码、托管 Harness 与综合构建平台，明确会话与执行责任 |
 | [部署与调度：多开几个执行槽，积压能快多少](deployment-capacity.md) | 从到达率和实际吞吐反推并行度，比较启动时间与下游限额。[积压演练](https://blog.kingwen.cn/awesome-agentic-infra/notes/deployment-capacity/#exercise) |
 | [推理与模型服务：为什么首个 Token 更快，任务却仍然很慢](inference-serving.md) | 按任务时间线定位推理延迟，设计前缀缓存对照实验。[耗时实验](https://blog.kingwen.cn/awesome-agentic-infra/notes/inference-serving/#exercise) |

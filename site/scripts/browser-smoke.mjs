@@ -677,6 +677,12 @@ try {
   assert.ok(await evaluate("document.querySelector('#role-sandbox-service table').clientWidth>innerWidth"));
   await click('[data-all-roles]');
   await waitFor(()=>evaluate("document.querySelectorAll('.comparison-group[hidden]').length===0"),'all role groups shown');
+  await navigate('notes/tools-protocols/#把一次查询和两份报告对上');
+  await waitFor(() => evaluate("document.querySelector('.prose h2:target')?.textContent.includes('两份报告')"), 'order handoff checklist');
+  await noOverflow('order handoff checklist');
+  await click(`.prose a[href*="/a2a/#${encodeURIComponent('实验')}"]`);
+  await waitFor(() => evaluate("document.querySelector('.prose h3:target ~ pre code.language-python')?.textContent.includes('def collect(events)')"), 'open A2A report example');
+  await noOverflow('A2A report example');
   await navigate('resources/codebuddy-code/');
   await click('[data-lab-shortcut]');
   await waitFor(() => evaluate("document.querySelector('.prose h3:target ~ pre code.language-python')?.textContent.includes('package/cli/package.json')"), 'verify both published manifests');

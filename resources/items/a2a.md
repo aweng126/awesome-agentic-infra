@@ -9,7 +9,7 @@ url: https://a2a-protocol.org/latest/specification/
 anchor: resource-a2a
 order: 4
 updatedAt: '2026-12-14'
-reviewedAt: '2026-09-27'
+reviewedAt: '2026-12-14'
 links:
   - label: 协议规范
     url: https://a2a-protocol.org/latest/specification/
@@ -83,6 +83,58 @@ sequenceDiagram
 ### 最小互操作测试
 
 先只用发送和查询完成一轮，保留两项任务的结果。再在服务声明支持的情况下开启流式更新，收到 T2 的第一段产物后断开。重新查询 T2 时核对终态和完整产物，同时确认 T3 没有被提前标为完成。对照两次结果，确认应用不依赖每条临时进度事件都能送达。
+
+### 实验：让两份报告各归其位
+
+假设重新连接时，先收到了退款报告，接着才看到一条“退款调查中”的旧进度。此时手续费报告还在路上。界面该让用户下载哪一份？把下面的代码存成 `reports.py`，用 `python3 reports.py` 离线运行，观察三次快照。
+
+本例只核对同一授权范围、同一个服务里的两项已知任务。每行依次给出上下文、任务、状态简写和报告版本。双方约定每项调查只交付一份定稿，每个版本的内容固定。
+
+```python
+def collect(events):
+    reports = {"T2": set(), "T3": set()}
+    for context, task, state, version in events:
+        if context != "C7" or task not in reports:
+            raise ValueError("请先核对任务归属")
+        if state == "working":
+            continue
+        if state != "completed" or not version:
+            raise ValueError("请查询完整任务和产物")
+        reports[task].add(version)
+
+    for task, versions in reports.items():
+        if not versions:
+            print(task, "等待")
+        elif len(versions) == 1:
+            print(task, next(iter(versions)))
+        else:
+            print(task, "版本冲突，暂停交付")
+
+events = [
+    ("C7", "T3", "working", None),
+    ("C7", "T2", "completed", "R2-v1"),
+    ("C7", "T2", "working", None),        # 迟到的进度
+    ("C7", "T2", "completed", "R2-v1"),  # 同一份结果重放
+    ("C7", "T3", "completed", "R3-v1"),
+]
+collect(events[:4])
+collect(events)
+collect(events + [("C7", "T2", "completed", "R2-v2")])
+```
+
+| 读取哪些记录 | 退款调查 T2 | 手续费调查 T3 |
+| --- | --- | --- |
+| 前四行 | R2-v1 | 等待 |
+| 全部五行 | R2-v1 | R3-v1 |
+| 再加入冲突的定稿 | 版本冲突，暂停交付 | R3-v1 |
+
+集合把重复收到的同一版本合并，迟到的进度也不会清空定稿。如果两份不同的定稿都声称属于 T2，单靠到达顺序无法判断哪份有效。先向报告来源核对 T2，T3 仍可独立查看。
+
+**换成真实消息时**，按 [A2A 规范](https://a2a-protocol.org/latest/specification/)从 Task 读取 `contextId`、`id`、`status.state` 和 `artifacts`，在补充消息中用 `taskId` 指向任务。`artifactId` 标识产物，`R2-v1` 是双方另行约定的业务版本。
+
+这段代码只处理工作中和已完成的快照，假设报告已完整取回。真实接入还要分别处理等待输入、取消、失败和拒绝，按[任务生命周期](https://a2a-protocol.org/latest/topics/life-of-a-task/)确认终态。分段产物尚未收齐时，不能直接拿片段做版本判定。
+
+本站用 Python 3.12.15 验证了这三次输出。脚本不联网，运行结束后可删除 `reports.py`。回到[两项调查的交接记录](../../notes/tools-protocols.md#把一次查询和两份报告对上)，检查哪一步仍缺少业务复核。
 
 ## 阅读与接入
 
