@@ -71,6 +71,23 @@ AgentCore CLI 可以辅助创建项目、准备部署资源并发布应用。完
 
 AWS 于 2026 年 12 月介绍了 AgentCore CLI 对 Strands Box 的部署支持。该方案在会话 microVM 内增加采用 Dogwood 策略的进程与工具访问限制，由 microVM 外的 AgentCore Gateway 持有工具凭据，也可选用私有 VPC 限制网络路径。它是需要选择和配置的组合部署方式，不代表所有 Runtime 应用默认具备这些策略。[分层隔离部署说明](https://aws.amazon.com/blogs/machine-learning/deploy-ai-agents-with-layered-policy-governed-isolation-using-strands-box-on-amazon-bedrock-agentcore-runtime/)
 
+### 什么时候开始默认使用新版平台
+
+拿东京区域的两个 microVM Runtime 做一次纸面推演。假设旧环境一直显式使用 V1，新环境创建时未指定 `platformVersion`。
+
+| 材料 | 能判断什么 |
+| --- | --- |
+| [2026-09-18 正式发布公告](https://aws.amazon.com/about-aws/whats-new/2026/09/new-agentcore-runtime-generally-available/) | 东京等五个区域可以在创建或更新时选用 V2。仅凭正式发布日，无法判断当时省略参数会选中哪一版。 |
+| [2026-11-12 默认值公告](https://aws.amazon.com/about-aws/whats-new/2026/11/new-agentcore-runtime-default/) | 东京在这批切换范围内。公告称当地新建环境默认用 V2，已有环境保留原版。其他区域要单独查。 |
+| [平台版本指南](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-how-it-works.html) | 截至 2026-12-14，指南仍将 V1 写为默认值，与上面按区域发布的公告存在差异。 |
+
+因此，按 11 月公告预期，切换后新建的环境会用 V2，旧环境仍用 V1。要判断一次实际请求由什么平台承接，保留区域、Runtime 标识、端点名与观测时间，再核对两个只读接口。
+
+1. 从 [GetAgentRuntimeEndpoint](https://docs.aws.amazon.com/bedrock-agentcore-control/latest/APIReference/API_GetAgentRuntimeEndpoint.html) 读 `liveVersion` 和 `targetVersion`。例如当前部署为 `7`、目标为 `8`，此刻要先核对版本 `7`。
+2. 用同一 Runtime 标识和 `agentRuntimeVersion=7` 调用 [GetAgentRuntime](https://docs.aws.amazon.com/bedrock-agentcore-control/latest/APIReference/API_GetAgentRuntime.html)，查看返回的 `platformVersion`。这个字段标明平台版本。应用版本号 `7` 本身没有这个含义。
+
+如果排查的是上周的请求，还要查当时的部署记录。今天查询到的端点状态只能说明当前指向。更多例子见[部署与调度的技术演进](../../notes/agentic-infra-evolution.md#部署与调度)。
+
 ### 暂停一份尚未完成的周报
 
 假定 Agent 已下载订单明细，完成前四天汇总并等待人工确认。重开页面时，用户只关心能不能从周五继续。工程上要把“继续”拆成四件可检查的事。

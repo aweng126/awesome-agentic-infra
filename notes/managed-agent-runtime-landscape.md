@@ -78,6 +78,8 @@ Claude Managed Agents 的 Bedrock 预览进一步提供 AWS 托管循环与客�
 
 LangChain 在 [Building Persistent Agents](https://www.langchain.com/blog/building-persistent-agents) 中将跨多次运行的目标、事件唤醒、反馈改进与跨端协作归纳为持续型 Agent 的特征。针对这类系统，验收需覆盖等待期间的状态、恢复后的责任归属、人工交接和权限约束，并明确目标达成的可测量条件。该分类来自厂商的工程观点，可作为评估维度。
 
+正式可用、成为默认值、当前流量真正用到新版，可能发生在三个不同的时间。用 [AgentCore 的两份公告和端点示例](../resources/items/amazon-bedrock-agentcore-runtime.md#什么时候开始默认使用新版平台)核对这三件事，再把区域、应用版本与执行平台版本分开记录。
+
 ## 一次带在途任务的发布演练
 
 以下是可在团队测试环境执行的检查设计，未在各云平台做横向实测。先限定测试资源的使用时长和容量，结束后核对常驻实例与残留数据。
