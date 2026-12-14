@@ -677,6 +677,17 @@ try {
   assert.ok(await evaluate("document.querySelector('#role-sandbox-service table').clientWidth>innerWidth"));
   await click('[data-all-roles]');
   await waitFor(()=>evaluate("document.querySelectorAll('.comparison-group[hidden]').length===0"),'all role groups shown');
+  await navigate('resources/manus-cue/');
+  await click('.profile-capabilities [data-capability="account-connection"] .capability-compare');
+  await waitFor(() => evaluate("document.querySelector('#role-agent-product [data-dimension]')?.value==='account-connection'"), 'compare connected accounts');
+  assert.ok(await evaluate("document.querySelectorAll('#role-agent-product li:not([hidden]) .scope:not([hidden])').length >= 2"));
+  await click('#role-agent-product .comparison-case summary');
+  await click('#role-agent-product [data-check="execution-environment-choice"]');
+  await waitFor(() => evaluate("location.search.includes('dimension=execution-environment-choice')"), 'compare execution computers');
+  await noOverflow('personal assistant comparison');
+  await click('#role-agent-product .case-conclusion a');
+  await waitFor(() => evaluate("document.querySelector('.prose h3:target')?.textContent.includes('同一份周报')"), 'open the weekly report walkthrough');
+  await noOverflow('weekly report walkthrough');
   await navigate('notes/tools-protocols/#把一次查询和两份报告对上');
   await waitFor(() => evaluate("document.querySelector('.prose h2:target')?.textContent.includes('两份报告')"), 'order handoff checklist');
   await noOverflow('order handoff checklist');

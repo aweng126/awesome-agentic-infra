@@ -31,14 +31,16 @@ const cases: Partial<Record<ResourceRole, ComparisonCase>> = {
     outcome: '让另一名评审者只读交接记录，复述改了哪里、验证了哪个版本、还缺谁的确认。',
   },
   'agent-product': {
-    question: '助手能记住周报偏好，同时把本次特例留在本次任务吗？',
-    guide: ['notes/memory-context-landscape/', '检查偏好与临时例外'],
+    question: '换个入口写周报，助手还记得偏好、读得到正确的公告吗？',
+    guide: ['notes/agent-runtime-landscape/#同一份周报换入口还是换助手', '检查同一份周报的偏好与出处'],
     checks: [
-      ['persistent-personal-memory', '设定周报默认用中文。本次改用英文，新建一次任务后检查默认语言。'],
-      ['task-activity-view', '让两份周报同时生成。离开再返回，检查可否分别看到进度、结果和接收方。'],
-      ['human-review', '把收件人换成测试邮箱，在发送前拒绝一次，并从测试收件箱核对实际投递。'],
+      ['persistent-personal-memory', '默认先写风险，仅本周先写进展。下一次用同一个助手换入口，看能否恢复默认顺序。'],
+      ['account-connection', '核对公告来源的账号和助手使用权限。给两份测试公告标上 A17 和 A18，草稿应引用较新的 A18。'],
+      ['execution-environment-choice', '另备一份只存于本机的修订稿。核对任务实际在哪台电脑执行，不能访问时应标明材料缺失。'],
+      ['task-activity-view', '离开后再回来，分别查看提纲和附件核对的进度，找出尚未完成的一项。'],
+      ['human-review', '只允许起草。在测试邮箱核对收件人、草稿和已发送记录，确认没有投递。'],
     ],
-    outcome: '把用户可见的控制范围和需要管理员配置的部分分开记录。长任务还要核对额度用尽时的处理方式。',
+    outcome: '分别记录周报顺序、公告编号、附件版本和草稿状态。用虚构资料即可，无需发送邮件。',
   },
   'sandbox-service': {
     question: '暂停环境再回来，文件、进程和工具回执各能留下什么？',
