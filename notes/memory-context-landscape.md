@@ -109,6 +109,8 @@ AWS 的 [AgentCore Memory 跨 Agent 示例](https://aws.amazon.com/blogs/machine
 
 准备三份不同的检查材料。用[两条通知偏好](../resources/items/mem0.md#保存一个偏好时先规定它能用多久)检查用户范围，用[补录的月报](../resources/items/graphiti.md#同一位客户两份都正确的记录)区分事实生效与系统收到的时间，用[两张说明卡](../resources/items/llamaindex-oss.md#动手做一次索引重载)确认索引重载后仍能找到原文。
 
+用 [MemGPT 的四天时间线](../resources/items/memgpt-towards-llms-as-operating-systems.md#用时间线检验一次更正)比较最近几轮、历史摘要和按需查阅三种策略。遇到外部知识的版本冲突时，换用[文档问答的四道题](retrieval-evaluation.md#用四道题分别验收)，分别核对按日期生效的规则和原文落点。
+
 ## 如何构建上下文评估清单
 
 两种容易被忽略的错误值得专门留样。用 [Letta Code 的测试命令迁移](../resources/items/letta-letta-code.md#让助手记住变更又能解释旧决定)区分当前规则和历史决定，再用 [Cloudflare Agents 的两个窗口](../resources/items/cloudflare-agents.md#两个浏览器窗口应当看见同一份进度吗)检查同步数据的可见范围。前者检验时间，后者检验共享边界。

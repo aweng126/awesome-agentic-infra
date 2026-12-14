@@ -116,4 +116,6 @@ python reload.py
 | 能召回，但排在前面的是旧条款 | 数据版本、生效日期、更新流程 | 命中的片段和来源版本 |
 | 检索结果正确，回答仍然出错 | 片段是否进入最终上下文，提示词如何表述 | 检索结果与答案逐条对照 |
 
+如果取回了正确版本，读者点开的却是旧条款，沿[七月订单的引用路径](../../notes/retrieval-evaluation.md#从错误引用往回查)核对模型输入与页面链接。上面的重载实验只验证了索引能找回文档。
+
 按 [VectorStoreIndex 指南](https://developers.llamaindex.ai/python/framework/module_guides/indexing/vector_store_index/)和[保存与加载文档](https://developers.llamaindex.ai/python/framework/module_guides/storing/save_load/)核对实际存储后端。若问题转为“上个月客户归属哪个团队”，还要表示关系随时间变化的过程，可对照 [Graphiti](graphiti.md)。

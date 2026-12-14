@@ -14,7 +14,7 @@ const labGroups = [
   { value: 'node', label: 'Node.js' }, { value: 'other', label: '其他工具' },
 ].map(group => ({ ...group, count: labs.filter(lab => group.value === 'all' || group.value === lab.group).length }));
 const overview=['agentic-infra-overview','agentic-infra-reference-architecture'];
-const core=['agent-runtime-landscape','agent-harness','sandbox-execution-landscape','memory-context-landscape','tools-protocols'];
+const core=['agent-runtime-landscape','agent-harness','sandbox-execution-landscape','memory-context-landscape','retrieval-evaluation','tools-protocols'];
 const paths=[
   {name:'01 / 建立全局认识', guides:overview.map(id=>notes.find(n=>n.slug===id)!)},
   {name:'02 / 理解执行系统', guides:core.map(id=>notes.find(n=>n.slug===id)!)},

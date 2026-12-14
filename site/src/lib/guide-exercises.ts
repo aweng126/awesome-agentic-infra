@@ -38,6 +38,11 @@ export const localExercises = [
     result: '用五组输入检查分与元的转换，区分空值和零。',
   },
   {
+    slug: 'rag-paper', section: '实验答案正确时再查一遍引用', name: 'RAG 论文',
+    tool: 'Python 标准库', title: '答案正确时再查一遍引用',
+    result: '检查六条文档问答，辨别错引、缺少依据和恰当的暂缓。',
+  },
+  {
     slug: 'google-adk', section: '不调用模型检查一个会话的作用范围', name: 'Google ADK',
     tool: 'Python + google-adk', title: '换一个用户还能读到会话吗？',
     result: '分别更换用户和内存服务，比较三个查询结果。',
