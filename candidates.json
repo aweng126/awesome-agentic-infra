@@ -909,6 +909,44 @@
     "publishedFingerprint": "f5de59b8f177593427e819a3fde0b9c8c2b02725eebc08e134f883dc9e18e138"
   },
   {
+    "title": "How 21st Starts Build Sandboxes in as Little as 0.2 Seconds with E2B",
+    "url": "https://e2b.dev/customers/21st",
+    "date": "2026-12-08T00:00:00.000Z",
+    "dateKind": "published",
+    "sources": [
+      "e2b-resources"
+    ],
+    "resourceHints": [
+      "e2b"
+    ],
+    "referencedBy": [
+      "e2b"
+    ],
+    "firstSeenAt": "2026-12-14T15:36:29.134Z",
+    "changedAt": "2026-12-14T15:36:29.134Z",
+    "fingerprint": "da4609a6d2656783ef68e15ac3ffab1ca36571728314034478558f703e1c79f2"
+  },
+  {
+    "title": "Which sandbox can pause and resume a coding agent with its state preserved?",
+    "url": "https://e2b.dev/resources/which-sandbox-can-pause-and-resume-a-coding-agent",
+    "date": "2026-12-07T00:00:00.000Z",
+    "dateKind": "published",
+    "sources": [
+      "e2b-resources"
+    ],
+    "resourceHints": [
+      "e2b"
+    ],
+    "referencedBy": [
+      "e2b"
+    ],
+    "publishedEdition": "2026-12-14",
+    "firstSeenAt": "2026-12-14T15:36:29.134Z",
+    "changedAt": "2026-12-14T15:36:29.134Z",
+    "fingerprint": "362fa70ecbb6533d3f91ef3c2449df765c2d76aa66ddee92e43bb444351017b1",
+    "publishedFingerprint": "362fa70ecbb6533d3f91ef3c2449df765c2d76aa66ddee92e43bb444351017b1"
+  },
+  {
     "title": "v2.1.329",
     "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.329",
     "date": "2026-11-19T22:14:41.000Z",
@@ -1127,6 +1165,44 @@
     "publishedFingerprint": "47bc73b5f44d80a064ce5d645caf8f48081cd6fb845e55b90feb20b4200693b3"
   },
   {
+    "title": "v1.0.13",
+    "url": "https://github.com/kubernetes-sigs/agent-sandbox/releases/tag/v1.0.13",
+    "date": "2026-12-03T22:44:32.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "agent-sandbox"
+    ],
+    "resourceHints": [
+      "agent-sandbox"
+    ],
+    "referencedBy": [
+      "agent-sandbox"
+    ],
+    "firstSeenAt": "2026-12-14T15:36:29.134Z",
+    "changedAt": "2026-12-14T15:36:29.134Z",
+    "fingerprint": "e1a7f936d8ede3d5e946ab5b40050614e7339a6244c731923c6d9f65a5b949b4"
+  },
+  {
+    "title": "v1.0.14",
+    "url": "https://github.com/kubernetes-sigs/agent-sandbox/releases/tag/v1.0.14",
+    "date": "2026-12-10T20:08:52.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "agent-sandbox"
+    ],
+    "resourceHints": [
+      "agent-sandbox"
+    ],
+    "referencedBy": [
+      "agent-sandbox"
+    ],
+    "publishedEdition": "2026-12-14",
+    "firstSeenAt": "2026-12-14T15:36:29.134Z",
+    "changedAt": "2026-12-14T15:36:29.134Z",
+    "fingerprint": "55a38c0fe7619ef38f9be8bdd5dec0ba4378ea3cbd1167be4d54173355645de3",
+    "publishedFingerprint": "55a38c0fe7619ef38f9be8bdd5dec0ba4378ea3cbd1167be4d54173355645de3"
+  },
+  {
     "title": "Kimi Code CLI 2.10.0",
     "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/%40moonshot-ai%2Fkimi-code%402.10.0",
     "date": "2026-12-10T08:40:17.000Z",
@@ -1241,6 +1317,22 @@
     "firstSeenAt": "2026-12-14T02:43:08.003Z",
     "changedAt": "2026-12-14T02:43:08.003Z",
     "fingerprint": "33f6d09c9e8df4f8349aef4a65c8124b62ceac9f5f443054568777ed485388b6"
+  },
+  {
+    "title": "Kimi Code CLI 2.11.0-canary.20261214061335-a6d782f",
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/%40moonshot-ai%2Fkimi-code%402.11.0-canary.20261214061335-a6d782f",
+    "date": "2026-12-14T06:59:16.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "kimi-code"
+    ],
+    "resourceHints": [
+      "kimi-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-14T15:36:29.134Z",
+    "changedAt": "2026-12-14T15:36:29.134Z",
+    "fingerprint": "730586cc26adb5a67d3aaa3491b09a6ebc01cd3998718c5a83762164a03982fa"
   },
   {
     "title": "Kimi Code CLI 2.9.0",
@@ -1797,6 +1889,22 @@
     "fingerprint": "b99910d0595dba9fce2441a1250d9e68ac1110e1184c4fc89e2c12706302a3d3"
   },
   {
+    "title": "Kimi Code Desktop 1.7.1-canary.20261214032530-02c538c",
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.7.1-canary.20261214032530-02c538c",
+    "date": "2026-12-14T03:43:25.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "kimi-code"
+    ],
+    "resourceHints": [
+      "kimi-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-14T15:36:29.134Z",
+    "changedAt": "2026-12-14T15:36:29.134Z",
+    "fingerprint": "a8a0553725de26e256d3234a08e90864efd548c1adeb7646050dd803829e5244"
+  },
+  {
     "title": "Qwen Code Desktop v0.29.10",
     "url": "https://github.com/QwenLM/qwen-code/releases/tag/desktop-v0.29.10",
     "date": "2026-12-12T06:09:45.000Z",
@@ -2035,7 +2143,9 @@
     "resourceHints": [
       "qwen-code"
     ],
-    "referencedBy": [],
+    "referencedBy": [
+      "qwen-code"
+    ],
     "firstSeenAt": "2026-12-14T02:43:08.003Z",
     "changedAt": "2026-12-14T02:43:08.003Z",
     "fingerprint": "382030dd27b3bc566559a754ab82ee11f4a88df7058baaa690577a3576b52587"
@@ -2425,10 +2535,180 @@
     "resourceHints": [
       "qwen-code"
     ],
-    "referencedBy": [],
+    "referencedBy": [
+      "qwen-code"
+    ],
+    "publishedEdition": "2026-12-14",
     "firstSeenAt": "2026-12-14T02:43:08.003Z",
     "changedAt": "2026-12-14T02:43:08.003Z",
-    "fingerprint": "e14ebc5b0c5d7748dc8ec9632d4d09947ec5f791265d4a5bbdd98d8cd313514e"
+    "fingerprint": "e14ebc5b0c5d7748dc8ec9632d4d09947ec5f791265d4a5bbdd98d8cd313514e",
+    "publishedFingerprint": "e14ebc5b0c5d7748dc8ec9632d4d09947ec5f791265d4a5bbdd98d8cd313514e"
+  },
+  {
+    "title": "Day 0 support for Amazon Ergo on vLLM",
+    "url": "https://vllm.ai/blog/2026-12-01-amazon-ergo",
+    "date": "2026-12-01T00:00:00.000Z",
+    "dateKind": "published",
+    "sources": [
+      "vllm-blog"
+    ],
+    "resourceHints": [
+      "vllm"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-14T15:36:29.134Z",
+    "changedAt": "2026-12-14T15:36:29.134Z",
+    "fingerprint": "f49cdaf17699391b5f0cf7c3ada6e2e6e884c5781a3d5418496b647ccf95b689"
+  },
+  {
+    "title": "Inferact and Red Hat AI bring speculative decoding to Kimi K3.1 Pro and Muse Spark Open",
+    "url": "https://vllm.ai/blog/2026-12-01-inferact-redhat-speculative-decoding",
+    "date": "2026-12-01T00:00:00.000Z",
+    "dateKind": "published",
+    "sources": [
+      "vllm-blog"
+    ],
+    "resourceHints": [
+      "vllm"
+    ],
+    "referencedBy": [
+      "vllm"
+    ],
+    "firstSeenAt": "2026-12-14T15:36:29.134Z",
+    "changedAt": "2026-12-14T15:36:29.134Z",
+    "fingerprint": "41ff7959daa5e9cc14d02713ea428cbe54224716ec57461e4084bd87351eec22"
+  },
+  {
+    "title": "vLLM Semantic Router v0.5 Ariadne: Routing the World's Intelligence",
+    "url": "https://vllm.ai/blog/2026-12-02-v0.5-vllm-sr-ariadne-release",
+    "date": "2026-12-02T00:00:00.000Z",
+    "dateKind": "published",
+    "sources": [
+      "vllm-blog"
+    ],
+    "resourceHints": [
+      "vllm"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-14T15:36:29.134Z",
+    "changedAt": "2026-12-14T15:36:29.134Z",
+    "fingerprint": "367f8513fdbaf35f981c2e0b0c7f687920e7afac8224c784f227ed7c9f11837e"
+  },
+  {
+    "title": "Qwen4-35B-A3B on vLLM: Day-0 Support",
+    "url": "https://vllm.ai/blog/2026-12-04-qwen4-35b-a3b",
+    "date": "2026-12-04T00:00:00.000Z",
+    "dateKind": "published",
+    "sources": [
+      "vllm-blog"
+    ],
+    "resourceHints": [
+      "vllm"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-14T15:36:29.134Z",
+    "changedAt": "2026-12-14T15:36:29.134Z",
+    "fingerprint": "6f5404408b705848366951623d774827009989e11b0174ecbab94a6fa7435f1b"
+  },
+  {
+    "title": "MixFusion in vLLM-Omni: Mixed-Resolution Batching for Diffusion Serving",
+    "url": "https://vllm.ai/blog/2026-12-07-mixfusion",
+    "date": "2026-12-07T00:00:00.000Z",
+    "dateKind": "published",
+    "sources": [
+      "vllm-blog"
+    ],
+    "resourceHints": [
+      "vllm"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-14T15:36:29.134Z",
+    "changedAt": "2026-12-14T15:36:29.134Z",
+    "fingerprint": "50b4b6b627a268950cd928bb59f7f39020ccc14cf347643a8c46ed8781058a83"
+  },
+  {
+    "title": "vLLM Sleep Now Gives the Trainer the Whole GPU, Leaving Just 3 MiB",
+    "url": "https://vllm.ai/blog/2026-12-07-sleep-whole-gpu",
+    "date": "2026-12-07T00:00:00.000Z",
+    "dateKind": "published",
+    "sources": [
+      "vllm-blog"
+    ],
+    "resourceHints": [
+      "vllm"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-14T15:36:29.134Z",
+    "changedAt": "2026-12-14T15:36:29.134Z",
+    "fingerprint": "fd4c494fb3e803fd84669b6e4ec1f65000fe2c022d6b3e8ce1bf493b1b378f8c"
+  },
+  {
+    "title": "How vLLM and NVIDIA NIM Accelerate Open Model Inference",
+    "url": "https://vllm.ai/blog/2026-12-09-vllm-nvidia-nim-open-model-inference",
+    "date": "2026-12-09T00:00:00.000Z",
+    "dateKind": "published",
+    "sources": [
+      "vllm-blog"
+    ],
+    "resourceHints": [
+      "vllm"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-14T15:36:29.134Z",
+    "changedAt": "2026-12-14T15:36:29.134Z",
+    "fingerprint": "b04cadb33c988e2214f7226371d00dac959bcbcd7dfdedb794fbfdbcfff2ffc1"
+  },
+  {
+    "title": "Optimizing Kimi K3.1 Pro on NVIDIA Vera Rubin: Up to 8× the Throughput of GB300",
+    "url": "https://vllm.ai/blog/2026-12-10-kimi-k31-pro-vera-rubin",
+    "date": "2026-12-10T00:00:00.000Z",
+    "dateKind": "published",
+    "sources": [
+      "vllm-blog"
+    ],
+    "resourceHints": [
+      "vllm"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-14T15:36:29.134Z",
+    "changedAt": "2026-12-14T15:36:29.134Z",
+    "fingerprint": "93a48e941da49afb9b6a4b5dc8d46c21d6ac9600e62447f4bc3b1ce9b00a53d3"
+  },
+  {
+    "title": "ZAYA1.5-8B-Diffusion on vLLM: Drafting and Verifying in One Forward Pass",
+    "url": "https://vllm.ai/blog/2026-12-10-zaya1.5-8b-diffusion",
+    "date": "2026-12-10T00:00:00.000Z",
+    "dateKind": "published",
+    "sources": [
+      "vllm-blog"
+    ],
+    "resourceHints": [
+      "vllm"
+    ],
+    "referencedBy": [
+      "vllm"
+    ],
+    "publishedEdition": "2026-12-14",
+    "firstSeenAt": "2026-12-14T15:36:29.134Z",
+    "changedAt": "2026-12-14T15:36:29.134Z",
+    "fingerprint": "dbe15f625a7550ffcc7b26d91cbd744804d2642d74c6496bf753ed2732032303",
+    "publishedFingerprint": "dbe15f625a7550ffcc7b26d91cbd744804d2642d74c6496bf753ed2732032303"
+  },
+  {
+    "title": "Serving DeepSeek-V4.1-Flash on Atlas 950 SuperPoD with vLLM Ascend",
+    "url": "https://vllm.ai/blog/2026-12-14-atlas-950-superpod-deepseek-v41-flash",
+    "date": "2026-12-14T00:00:00.000Z",
+    "dateKind": "published",
+    "sources": [
+      "vllm-blog"
+    ],
+    "resourceHints": [
+      "vllm"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-14T15:36:29.134Z",
+    "changedAt": "2026-12-14T15:36:29.134Z",
+    "fingerprint": "c930f4bae93e031030cac8c5e6ff31159905dd48eb7aeac2cdf4433e4c0eccf9"
   },
   {
     "title": "Why agent governance starts with observability",
@@ -2517,6 +2797,22 @@
     "fingerprint": "f1d09aebfee2e155e020fb9b9d29869d0d50f0d6a31a46da17f0af4790808f61"
   },
   {
+    "title": "",
+    "url": "https://www.langchain.com/blog/evaluation-of-agentic-products-powered-by-langsmith-at-expedia-group",
+    "date": "2026-12-12T22:31:59.000Z",
+    "dateKind": "published",
+    "sources": [
+      "langchain-blog"
+    ],
+    "resourceHints": [],
+    "referencedBy": [],
+    "publishedEdition": "2026-12-14",
+    "firstSeenAt": "2026-12-14T15:36:29.134Z",
+    "changedAt": "2026-12-14T15:36:29.134Z",
+    "fingerprint": "d100aa8dd2ea10be23365d44c1843a799710aaf08b525d1612b5c4a489339890",
+    "publishedFingerprint": "d100aa8dd2ea10be23365d44c1843a799710aaf08b525d1612b5c4a489339890"
+  },
+  {
     "title": "Fine-tuning an open model on our docs agent's traces",
     "url": "https://www.langchain.com/blog/fine-tuning-an-open-model-on-our-docs-agents-traces",
     "date": "2026-12-03T16:34:26.000Z",
@@ -2547,6 +2843,20 @@
     "changedAt": "2026-12-10T13:02:03.971Z",
     "fingerprint": "015b6682b6ff1c7fdc4059106a46140eeb048838c32d4b21258f0f049c436593",
     "publishedFingerprint": "fb5ddde4effd95a2afe73b26587d25fe3fbf3217ba37c00fe565cbeb1c9d984c"
+  },
+  {
+    "title": "",
+    "url": "https://www.langchain.com/blog/how-cogent-security-is-building-the-first-ai-native-cyber-defense-factory-with-langsmith",
+    "date": "2026-12-09T11:33:07.000Z",
+    "dateKind": "published",
+    "sources": [
+      "langchain-blog"
+    ],
+    "resourceHints": [],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-14T15:36:29.134Z",
+    "changedAt": "2026-12-14T15:36:29.134Z",
+    "fingerprint": "ee7afaaff52f4a202df47151f25116954d624e4a5928722154e0a717845dbd00"
   },
   {
     "title": "How to build a knowledge factory for AI agents",
