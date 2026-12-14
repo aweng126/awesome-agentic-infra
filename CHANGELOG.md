@@ -4,6 +4,7 @@
 
 ## 2026-12-14
 
+- [订单周报案例](notes/tools-protocols.md#把一次查询和两份报告对上)串起一次工具查询和两份调查。补齐 [MCP 新版成功响应](resources/items/mcp.md#何时能读取净额)的 `resultType`，对照[追踪中的两个编号](resources/items/opentelemetry-genai-semantic-conventions.md#为什么同一个工具有两个编号)。可在本地[打乱回执顺序](resources/items/a2a.md#实验让两份报告各归其位)，检验同一份报告重放和定稿冲突的处理。
 - [CodeBuddy 发布包实验](resources/items/codebuddy-code.md#实验核对-sdk-包里的-cli-版本)核对 SDK 与内附 CLI 的版本。[AgentScope](resources/items/agentscope.md#用哪一版文档核对运行行为)补充正式版和开发版文档的区别。[ReAct](resources/items/react-paper.md#论文与实现)提供会议页、论文与代码入口，更新 [Muse](resources/items/meta-muse.md) 和 [Claude](SOURCES.md) 的官方资料地址。
 - [知识导览](notes/README.md)、首页补充阅读和文章侧栏按同一条路线排列。正文表格超出屏幕宽度时，可选择“逐行阅读”，同时查看[问答结果与判定](notes/retrieval-evaluation.md#用四道题分别验收)。切回原表可继续横向比较。
 - [部署与调度专题](notes/deployment-capacity.md)用 100 份表格演算清空时间。[交互演练](https://blog.kingwen.cn/awesome-agentic-infra/notes/deployment-capacity/#exercise)可调启动时间、到达速度、执行槽和限额，比较两种同样耗时的原因。

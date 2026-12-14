@@ -9,7 +9,7 @@ url: https://modelcontextprotocol.io/specification/latest
 anchor: resource-mcp
 order: 3
 updatedAt: '2026-12-14'
-reviewedAt: '2026-09-27'
+reviewedAt: '2026-12-14'
 links:
   - label: 协议规范
     url: https://modelcontextprotocol.io/specification/latest
@@ -85,6 +85,7 @@ MCP 为 AI 应用连接工具、数据和上下文服务提供统一接口。应
   "jsonrpc": "2.0",
   "id": 18,
   "result": {
+    "resultType": "complete",
     "content": [
       {"type": "text", "text": "{\"netFen\":8000,\"currency\":\"CNY\"}"}
     ],
@@ -93,6 +94,21 @@ MCP 为 AI 应用连接工具、数据和上下文服务提供统一接口。应
   }
 }
 ```
+
+### 何时能读取净额
+
+按 [2026-07-28 基础协议](https://modelcontextprotocol.io/specification/2026-07-28/basic)判断响应。匹配请求 `18` 后先看顶层是 `error` 还是 `result`。若有 `result`，它必须包含 `resultType`。再按[工具调用规范](https://modelcontextprotocol.io/specification/2026-07-28/server/tools)区分以下分支。
+
+| 本次读到的字段 | 应用如何处理 |
+| --- | --- |
+| `resultType: "input_required"` | 本次交互还需输入。补齐输入后带上 `inputResponses` 再请求，若服务端给了 `requestState` 也一并带回，暂不展示金额 |
+| `resultType: "complete"` 且 `isError: true` | 已得到工具的失败结果，显示失败原因，不能把错误文本当成金额 |
+| `resultType: "complete"` 且 `isError: false` | 可以开始核对字段、币种、时间范围和单位 |
+| 缺少 `resultType` 或者无法识别其值 | 先查协议版本、客户端和双方启用的扩展，不猜测调用成功 |
+
+有两个容易混淆的默认值。按[调用结果的字段定义](https://modelcontextprotocol.io/specification/2026-07-28/schema)，完成结果省略 `isError` 时按 `false` 处理。只有在兼容没有 `resultType` 的早期协议时，客户端才把缺少这个字段的结果当作 `complete`。
+
+工具查询已经完成，随后委派给财务助手的调查仍可能在等输入。参见[两项调查的交接记录](../../notes/tools-protocols.md#把一次查询和两份报告对上)。
 
 ### 用三份回执验收客户端
 

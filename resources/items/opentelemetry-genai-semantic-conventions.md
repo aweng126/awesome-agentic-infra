@@ -9,7 +9,7 @@ url: https://github.com/open-telemetry/semantic-conventions-genai
 anchor: resource-opentelemetry-genai-semantic-conventions
 order: 6
 updatedAt: '2026-12-14'
-reviewedAt: '2026-09-27'
+reviewedAt: '2026-12-14'
 links:
   - label: 规范仓库
     url: https://github.com/open-telemetry/semantic-conventions-genai
@@ -67,7 +67,27 @@ OpenTelemetry GenAI Semantic Conventions 为模型、Agent、工具与 MCP 操�
 
 本次输入共 800 个 Token，其中 500 个命中缓存。做用量统计时不要再加一次 500。要算费用还需知道该模型如何计价。如果提供方没有返回命中数量，保留未知值，避免把未知记成零命中。
 
-核对[工具执行约定](https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/execute-tool.md)时，查 `gen_ai.tool.name` 和适用条件下的 `gen_ai.tool.call.id`。前者描述工具，后者关联模型或提供方给出的调用标识。同一工具可以重试多次，业务订单号、模型给出的调用标识和每次执行的 Span ID 各有用途。
+### 为什么同一个工具有两个编号
+
+在上面的 350–510 毫秒里，假设模型生成了一次 `orders_total` 调用，宿主通过 MCP 发出[订单查询](mcp.md#同一笔订单查询新版怎样发送)。在工具执行的 Span 上，可能同时看到以下三个属性。
+
+```json
+{
+  "gen_ai.tool.name": "orders_total",
+  "gen_ai.tool.call.id": "call_A",
+  "jsonrpc.request.id": "18"
+}
+```
+
+按[工具执行约定](https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/execute-tool.md)，仅在模型或提供方给出调用编号时才记录 `gen_ai.tool.call.id`。模型和提供方都没有给编号时，省略这个字段。
+
+按 [MCP 客户端约定](https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/mcp.md#client)，`jsonrpc.request.id` 记录请求编号的字符串形式，原消息中的数字 `18` 在这里写成 `"18"`。
+
+假设把这次只读查询改成超时演练，宿主沿用 `call_A`，重试时发出请求 `19`。此时模型提出过一次工具调用，客户端发了两次请求，服务端实际完成几次还得查执行记录。
+
+同一次发送也可能同时被框架和协议库观察到。MCP 插桩若能可靠识别外层已经追踪本次工具执行，规范建议把协议属性补到已有 Span 上，避免重复创建。
+
+[Trace ID 和 Span ID](https://opentelemetry.io/docs/specs/otel/trace/api/)帮助定位一次追踪和其中的操作。要回答“哪份报告可以交付”，还需要核对[财务调查的任务和版本](../../notes/tools-protocols.md#把一次查询和两份报告对上)。
 
 ### 迁移插桩库前保留一个样本
 
