@@ -66,13 +66,19 @@ export async function getSearchIndex(): Promise<SearchItem[]> {
     {title:'信息源', description:sources.description, category:'站点导航', url:sitePath('sources/'), keywords:'博客 常读 关注 来源 动态 研究 releases blog sources'},
     {title:'行业动态', description:industry.description, category:'站点导航', url:sitePath('industry/'), keywords:'行业动态 技术进展 原文 核验 industry'},
     {title:'更新日志', description:'查看最近新增的资源、内容更新与站点改进。', category:'站点导航', url:sitePath('changelog/'), keywords:'更新 最近更新 新增 changelog updates'},
+    {
+      title: '自建和托管的交付成本', category: '成本演练', url: sitePath('compare/#delivery-cost'),
+      description: '试算每份合格报告的成本，调整任务量、迁移投入、运维和验收率。',
+      keywords: '自建与托管 成本测算 单位成本 交付成本 迁移成本 选型 计算器',
+    },
     ...comparableGroups(resources).flatMap(({role, label, resources: members}) => {
       const example = comparisonCase(role);
       if (!example) return [];
       return [{
         title: label + '对比', description: example.question, category: '方案对比',
         url: sitePath('compare/#role-' + role),
-        keywords: ['同类 验证 选型', ...example.checks.map(([id]) => capabilityLabels[id]), ...members.map(r => r.name)].join(' '),
+        body: [example.baseline, example.trigger, example.migration, example.outcome].join(' '),
+        keywords: ['同类 验证 选型 迁移', ...example.checks.map(([id]) => capabilityLabels[id]), ...members.map(r => r.name)].join(' '),
       }];
     }),
     ...exercises.map(({slug,title,description,keywords}) => ({

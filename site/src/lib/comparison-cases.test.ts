@@ -14,6 +14,11 @@ test('every comparison walks through a task using distinct dimensions backed by 
     assert.ok(practice, role + ' needs an editorial walkthrough');
     assert.ok(!examples.has(practice.question));
     examples.add(practice.question);
+    assert.ok(practice.baseline && practice.trigger && practice.migration);
+    const entry = search.find(item => item.url.endsWith('/compare/#role-' + role));
+    for (const note of [practice.baseline, practice.trigger, practice.migration]) {
+      assert.ok(entry?.body?.includes(note), role + ' missing decision context');
+    }
     const ids = practice.checks.map(([id]) => id);
     assert.ok(ids.length >= 2 && new Set(ids).size === ids.length);
     for (const id of ids) {
