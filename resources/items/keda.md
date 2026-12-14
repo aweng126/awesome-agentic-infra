@@ -72,6 +72,47 @@ Scaler 负责读取某种外部事件源的指标；ScaledObject 指定需要伸
 
 这是没有重试、按可见消息计数的合成例子。真实队列可能将处理中消息计入某些指标，先查所用 Scaler 和消息系统的口径。将队列指标同消费者的在途计数、报告记录对齐，再决定缩容条件。
 
+### 实验：队列空了，还有几份报告
+
+沿用[首个词元实验](vllm.md#实验首个词元快了报告呢)的四行合成数据。两个批次独立计时，一次只看一个。假定任务启动时离开等待队列，每份报告只执行一次，写完后还要检查内容。先估计第 2500 毫秒时，能否仅凭队列清空就停掉执行进程。
+
+把以下代码保存为 `queue_state.py`，运行 `python3 queue_state.py`。只需 Python 3 标准库。六个时刻依次为到达、入队、启动、发起推理、收到首个词元和结束。`valid` 表示结果通过验收。
+
+```python
+from collections import namedtuple
+
+Row = namedtuple("Row", "run doc arrived queued started sent first end valid")
+rows = [
+    Row("A", "r1",   0,  50,  100,  250, 1050, 2250, True),
+    Row("A", "r2", 100, 150, 2300, 2500, 3300, 4500, False),
+    Row("B", "r1",   0,  50,  100,  250,  650, 2250, True),
+    Row("B", "r2", 100, 150, 2300, 2500, 2900, 4500, False),
+]
+
+batch = [r for r in rows if r.run == "A"]
+for t in (1000, 2250, 2500, 4500):
+    waiting = sum(r.queued <= t < r.started for r in batch)
+    running = sum(r.started <= t < r.end for r in batch)
+    done = [r for r in batch if r.end <= t]
+    passed = sum(r.valid for r in done)
+    print(t, waiting, running, len(done), passed)
+```
+
+输出依次为观察时刻（毫秒）、等待数、执行中、已完成、已完成且通过验收的数量。
+
+```text
+1000 1 1 0 0
+2250 1 0 1 1
+2500 0 1 1 1
+4500 0 0 2 1
+```
+
+在 2250 毫秒这一刻，r1 刚好结束，计入已完成。到了 2500 毫秒，r2 已经启动，等待数为零，立即停止进程可能打断它。等到 4500 毫秒，两份都写完了，r2 却没有通过内容验收。把筛选条件换为 `r.run == "B"`，四行计数保持不变。两次运行改变的是首个词元时刻。
+
+这个实验没有连接集群。以 [KEDA 2.21 的 Temporal Scaler](https://keda.sh/docs/2.21/scalers/temporal/) 为例，开启 `includeRunningWorkflowCount` 可以让积压清空后仍在运行的工作流影响活跃判断，上报的指标值仍是积压数。运行工作流的计数来自可能滞后的可见性查询，不能据此认定报告已经交付。活动和工作流分开排队时，还要核对 `workflowTaskQueueForCount` 指向哪条工作流队列。
+
+在[积压演练](https://blog.kingwen.cn/awesome-agentic-infra/notes/deployment-capacity/#exercise)里调节容量之前，先选定要缩短的是领取等待、处理时间，还是从提交到拿到合格报告的总时长。
+
 ### 选择持续消费者还是独立 Job
 
 长驻消费者可以复用加载好的模型或连接池，按[副本伸缩机制](https://keda.sh/docs/latest/concepts/scaling-deployments/)检查事件唤醒、HPA 和缩容。若单份报告耗时很长、每次需要独立分配资源，按 [ScaledJob 指南](https://keda.sh/docs/latest/concepts/scaling-jobs/)检查新 Job 的创建方式和已运行 Job 如何计数。实际完成数量仍要从处理结果核对。
