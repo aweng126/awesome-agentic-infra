@@ -908,6 +908,16 @@ for (const button of guideIndex.querySelectorAll('[data-lab-filter]')) {
   assert.ok(matches > 0);
   assert.equal(Number(button.querySelector('span').textContent), matches);
 }
+for (const slug of [...primarySlugs, servingSlug]) {
+  const topic = documents.get(path.join(root, 'topics', slug, 'index.html'));
+  const count = guideIndex.querySelectorAll('[data-lab-topic="' + slug + '"]').length;
+  assert.ok(count > 0, 'Every topic has a runnable experiment: ' + slug);
+  const entry = topic.querySelector('[data-topic-labs]');
+  assert.equal(entry?.getAttribute('href'), base + 'notes/?topic=' + slug + '#local-examples');
+  assert.ok(entry.textContent.includes('· ' + count + ' 项'));
+  assert.ok(guideIndex.querySelector('#lab-topic option[value="' + slug + '"]'));
+}
+const reportInputs = [];
 for (const href of exercisePaths) {
   const [route, id] = href.split('#');
   const page = documents.get(path.join(root, route.slice(base.length), 'index.html'));
@@ -917,7 +927,14 @@ for (const href of exercisePaths) {
   let sibling = heading.nextElementSibling;
   while (sibling && !sibling.matches('h2, h3, pre')) sibling = sibling.nextElementSibling;
   assert.ok(sibling?.matches('pre') && sibling.querySelector('code'), href + ' must still contain sample code');
+  if (/\/resources\/(vllm|keda)\/$/u.test(route)) {
+    const rows = sibling.querySelector('code').textContent.split('\n').filter(line => line.trim().startsWith('Row('));
+    assert.ok(rows.length > 0, href + ' must include the report sample');
+    reportInputs.push(rows);
+  }
 }
+assert.equal(reportInputs.length, 2);
+assert.deepEqual(reportInputs[0], reportInputs[1], 'The two report experiments use identical request data');
 const noteFiles = (await readdir('../notes')).filter(file => file.endsWith('.md') && file.toLowerCase() !== 'readme.md');
 const notePaths = new Set(noteFiles.map(file => `${base}notes/${file.slice(0, -3)}/`));
 const guideIndexLinks = [...guideIndex.querySelectorAll('.guide-list h2 a')].map(link => link.getAttribute('href'));

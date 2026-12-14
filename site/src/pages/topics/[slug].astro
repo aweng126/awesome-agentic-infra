@@ -5,6 +5,7 @@ import Icon from '../../components/Icon.astro';
 import ResourceLinks from '../../components/ResourceLinks.astro';
 import ResourceMeta from '../../components/ResourceMeta.astro';
 import { getTopics, getIndustry, groupTopics, sitePath, resourcePath, repoUrl, topicScopeLabels, type Resource } from '../../lib/content';
+import { localExercises } from '../../lib/guide-exercises';
 import { roleLabels } from '../../lib/resource-taxonomy';
 
 export async function getStaticPaths() {
@@ -18,6 +19,7 @@ const { topic } = Astro.props;
 const [topics, industry] = await Promise.all([getTopics(), getIndustry()]);
 const industryCount = industry.editions.flatMap(edition => edition.items).filter(item => item.topic === topic.slug).length;
 const topicGroups = groupTopics(topics);
+const labCount = localExercises.filter(lab => topic.entries.some(item => item.slug === lab.slug)).length;
 const isRelated = topic.scope === 'serving';
 const sectionLabel = isRelated ? '关联基础设施' : '技术主题';
 const editUrl = `${repoUrl}/edit/main/${topic.sourcePath}`;
@@ -76,6 +78,7 @@ const resourceGroups = resourceTypes.map((kind) => {
         {industryCount > 0 && <a class="topic-industry-link" data-topic-industry-count={industryCount} href={sitePath(`industry/?topic=${topic.slug}`)}>阅读相关行业动态 · {industryCount} 条 <Icon name="arrow" size={14}/></a>}
         <div class="topic-paths">
           <a href="#reference-materials">直达资源清单 · {topic.entries.length} 条 ↓</a>
+          {labCount > 0 && <a data-topic-labs href={sitePath('notes/?topic=' + topic.slug + '#local-examples')}>本地实验 · {labCount} 项 →</a>}
           {topic.learningNotes.map(note => <a href={sitePath(`notes/${note.slug}/`)}>读专题 · {note.title.split('：')[0]} →</a>)}
           <a href={sitePath(`resources/?topic=${topic.slug}`)}>筛选本主题资源 →</a>
         </div>
