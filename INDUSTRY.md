@@ -2,6 +2,13 @@
 
 追踪 Agent 基础设施的官方发布与工程实践。展开复测建议，查看受影响的团队和验证方法。
 
+## 2026-12-14
+
+- [Qwen Code 0.30.0 支持为本地子会话单独检出工作树](https://github.com/QwenLM/qwen-code/releases/tag/v0.30.0) · 2026-12-13 · [运行时与编排](resources/runtime-and-orchestration.md) — 启用这一选项时，新工作树从父会话已提交的 HEAD 开始，尚未提交的补丁需要另行交接。同一版的 qwen serve 还把活跃会话分配到多个 ACP 子进程，默认每个子进程容纳 8 个会话。
+  - **影响范围** 让多个子会话并行改代码或独立复核补丁的团队
+  - **复测建议** 在临时仓库里准备已提交、已暂存和仍在编辑的三份文件内容。让新子会话读出自己的工作目录、提交号和文件内容，再检查它实际测试的是哪一版。独立检出只验证文件基线，进程隔离需另测。
+  - [Qwen Code](resources/items/qwen-code.md)
+
 ## 2026-12-13
 
 - [Qwen Code 0.29.10 修复切换会话后循环任务不再唤醒的问题](https://github.com/QwenLM/qwen-code/releases/tag/v0.29.10) · 2026-12-12 · [运行时与编排](resources/runtime-and-orchestration.md) — 循环任务安排好下一次唤醒后，即使用户切换会话或关闭 Web Shell 标签页，守护进程也会保留相应会话。升级后可以用这两种操作测试下一轮是否按计划启动。

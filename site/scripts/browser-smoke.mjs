@@ -591,6 +591,9 @@ try {
   await waitFor(()=>evaluate("document.querySelectorAll('.comparison-group[hidden]').length===0"),'all role groups shown');
   await navigate('resources/qwen-code/');
   await noOverflow('version matrix');
+  await click('[data-lab-shortcut]');
+  await waitFor(() => evaluate("document.querySelector('h3:target')?.textContent.includes('暂存区')"), 'Git handoff experiment');
+  assert.ok(await evaluate("document.querySelector('.prose h3:target ~ pre code.language-sh')?.textContent.includes('git worktree add')"));
   assert.ok(await evaluate("document.querySelectorAll('.profile-facts time').length>=2"));
   await navigate('notes/agent-harness/');
   await noOverflow('Harness guide');

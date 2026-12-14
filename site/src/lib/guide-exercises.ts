@@ -53,6 +53,11 @@ export const localExercises = [
     result: '对比重载前后返回的文档标识和退货条款。',
   },
   {
+    slug: 'qwen-code', section: '实验对照提交暂存区和两个工作目录', name: 'Qwen Code 导读',
+    tool: 'Git + Shell', title: '子会话能读到未提交的补丁吗？',
+    result: '对照 HEAD、暂存区、父目录和新工作树里的四次读取。',
+  },
+  {
     slug: 'pi', section: '实验同一段对话的两个分支', name: 'Pi',
     tool: 'Node.js + Pi SDK', title: '切换同一段对话的分支',
     result: '保留三个历史条目，分别读出两条导出路线。',
