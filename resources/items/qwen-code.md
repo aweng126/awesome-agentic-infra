@@ -81,9 +81,64 @@ TypeScript SDK 的 `canUseTool` 可以处理需要确认的工具操作。已自
 
 如果使用下方的版本对照表，先确认应用加载的是内置 CLI，还是自行指定的执行文件。记录一次实际执行用到的版本，比只保存依赖声明更适合复现解析问题。
 
+## 子会话读到的是哪一版代码
+
+假设主会话刚修好日期计算，另开一个会话独立跑测试。两个会话都说自己在同一个仓库里，测试却仍然失败。可以先看子会话拿到的提交和文件内容，再排查测试环境。
+
+[Qwen Code 0.30.0](https://github.com/QwenLM/qwen-code/releases/tag/v0.30.0) 的新建本地子会话可选 `isolation: "worktree"`。按[实现说明](https://github.com/QwenLM/qwen-code/pull/20130)，检出起点是父会话已经提交的 `HEAD`。父目录里未提交的修改不会随之带过去。成功完成一轮后可以按返回的路径检查工作树。若在提示被受理前启动失败，准备好的工作树会被清理。
+
+### 实验：对照提交、暂存区和两个工作目录
+
+同一份文件先后写三个版本。`v1` 已提交，`v2` 只进了暂存区，`v3` 只在父目录里。猜一猜，从 `HEAD` 开出的新目录会读到哪个版本？
+
+在 macOS 或 Linux 的一个普通终端运行整段命令，只需要 Git 和 Shell。示例使用一次性仓库，退出时自动清理。本站用 Git 2.50.1 验证了 [Git 工作树](https://git-scm.com/docs/git-worktree)的起点，未启动 Qwen 服务或调用模型。
+
+```sh
+(
+  set -eu
+  tmp=$(mktemp -d /tmp/agent-worktree.XXXXXXXX)
+  trap 'rm -rf -- "$tmp"' EXIT
+  git init -q "$tmp/parent"
+  cd "$tmp/parent"
+  printf 'v1\n' > rule.txt
+  git add rule.txt
+  git -c user.name=Demo -c user.email=demo@example.invalid \
+      -c commit.gpgSign=false commit -qm baseline
+  printf 'v2\n' > rule.txt
+  git add rule.txt
+  printf 'v3\n' > rule.txt
+  git worktree add -q --detach ../child HEAD
+  printf 'HEAD    '; git --no-pager show HEAD:rule.txt
+  printf 'index   '; git --no-pager show :rule.txt
+  printf 'parent  '; cat rule.txt
+  printf 'child   '; cat ../child/rule.txt
+)
+```
+
+| 读取位置 | 实测 | 如何解释 |
+| --- | --- | --- |
+| HEAD | v1 | 提交里只有第一个版本 |
+| index | v2 | 暂存区准备了下一次提交 |
+| parent | v3 | 父目录继续编辑了同一文件 |
+| child | v1 | 新目录从指定提交检出 |
+
+再做一次对照。在 `git worktree add` 前插入下面这一行。它提交已经暂存的 `v2`，不会顺带保存父目录中刚写的 `v3`。
+
+```sh
+git -c user.name=Demo -c user.email=demo@example.invalid -c commit.gpgSign=false commit -qm staged
+```
+
+这次四处依次读到 `v2、v2、v3、v2`。交接时，可以给出一个经确认的提交，或用基线加补丁重建再核对文件摘要。需要限制进程使用的端口、缓存或计算资源时，还要另行选择[执行环境](../../notes/sandbox-execution-landscape.md)。
+
+### 会话上限和单个进程的负载
+
+同一版的 `qwen serve` 将活跃会话分配到多个 ACP 子进程，默认每个子进程容纳 8 个会话，可用 `--max-sessions-per-child` 调整。守护进程对每个工作区的并发活跃会话默认上限则从 32 提到 128，已有显式配置优先。[进程分配](https://github.com/QwenLM/qwen-code/pull/19983) · [工作区上限](https://github.com/QwenLM/qwen-code/pull/20100)
+
+两个数字回答不同的问题。要验证第九个会话如何分配，先在同一工作区保持前八个会话活跃，记录实际配置、进程标识与会话归属。要估算能同时完成多少任务，还需测工具耗时和模型端点的可用容量。工作区上限无法给出吞吐量。
+
 ## TypeScript SDK 与内置 CLI 对照
 
-部分 SDK 发布说明保留了多个历史版本段落。下表保留本站此前核对的对应关系，0.1.45 至 0.1.51 的版本号取自发布包中的 `dist/BUNDLED_CLI_VERSION`。
+部分 SDK 发布说明保留了多个历史版本段落。下表保留本站此前核对的对应关系，0.1.45 至 0.1.52 的版本号取自发布包中的 `dist/BUNDLED_CLI_VERSION`。
 
 | SDK | 内置 CLI | 核对依据 |
 | --- | --- | --- |
@@ -95,6 +150,7 @@ TypeScript SDK 的 `canUseTool` 可以处理需要确认的工具操作。已自
 | 0.1.49 | 0.29.8 | [npm 发布包](https://registry.npmjs.org/@qwen-code/sdk/-/sdk-0.1.49.tgz) |
 | 0.1.50 | 0.29.9 | [npm 发布包](https://registry.npmjs.org/@qwen-code/sdk/-/sdk-0.1.50.tgz) |
 | 0.1.51 | 0.29.10 | [npm 发布包](https://registry.npmjs.org/@qwen-code/sdk/-/sdk-0.1.51.tgz) |
+| 0.1.52 | 0.30.0 | [发布说明](https://github.com/QwenLM/qwen-code/releases/tag/sdk-typescript-v0.1.52) · [npm 发布包](https://registry.npmjs.org/@qwen-code/sdk/-/sdk-0.1.52.tgz) |
 
 ## Managed Agent 兼容性记录
 
