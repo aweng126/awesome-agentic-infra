@@ -47,5 +47,26 @@
     "feedUrl": "https://blog.modelcontextprotocol.io/index.xml",
     "entryPathPrefix": "/posts/",
     "resourceSlugs": ["mcp"]
+  },
+  {
+    "id": "e2b-resources",
+    "sourceUrl": "https://e2b.dev/resources",
+    "feedUrl": "https://e2b.dev/rss.xml",
+    "entryPathPrefix": "/",
+    "resourceSlugs": ["e2b"]
+  },
+  {
+    "id": "agent-sandbox",
+    "sourceUrl": "https://github.com/kubernetes-sigs/agent-sandbox/releases",
+    "feedUrl": "https://github.com/kubernetes-sigs/agent-sandbox/releases.atom",
+    "entryPathPrefix": "/kubernetes-sigs/agent-sandbox/releases/tag/",
+    "resourceSlugs": ["agent-sandbox"]
+  },
+  {
+    "id": "vllm-blog",
+    "sourceUrl": "https://vllm.ai/blog",
+    "feedUrl": "https://vllm.ai/blog/rss.xml",
+    "entryPathPrefix": "/blog/",
+    "resourceSlugs": ["vllm"]
   }
 ]

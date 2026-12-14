@@ -50,6 +50,7 @@
 - **2025-11-07** 发布 · [Kubernetes Agent Sandbox 0.1.0](https://github.com/kubernetes-sigs/agent-sandbox/releases/tag/v0.1.0)　用控制器管理有状态的独立环境，并提供预热池来缩短领取环境的等待时间。程序能访问什么仍取决于底层运行时和配置。
 - **2026-05-21** 论文 · [DeltaBox](https://arxiv.org/abs/2605.22781)　研究怎样利用相邻检查点之间的差异，降低反复保存和回退文件、进程状态的开销，面向需要频繁探索分支的任务。
 - **2026-06-22** 发布 · [Lambda MicroVMs](https://aws.amazon.com/about-aws/whats-new/2026/06/aws-lambda-microvms/)　将隔离环境的创建、暂停和恢复交给调用方控制。应用可以把一次试算放进独立环境，稍后接续。
+- **2026-12-07** 案例 · [E2B 的暂停与恢复指南](https://e2b.dev/resources/which-sandbox-can-pause-and-resume-a-coding-agent)　希望自动保存完整环境，实际却可能只留下磁盘。指南给出从暂停事件确认实际模式的办法。进程是否延续与外部连接是否仍在，要分别取证。
 - **2026-12-08** 案例 · [Strands Box 与 AgentCore](https://aws.amazon.com/blogs/machine-learning/deploy-ai-agents-with-layered-policy-governed-isolation-using-strands-box-on-amazon-bedrock-agentcore-runtime/)　演示如何在会话虚拟机中再限制程序行为，把工具凭据交给外部网关。要逐层确认具体部署启用了哪些限制。
 
 两种快照要分清。提前保存一个装好依赖的起点，可以拿来启动许多次试算。要找回昨天刚填到第 37 行的表格，得另有保存那次工作进度的记录。两者都管不到已经发出的退款。
@@ -104,6 +105,7 @@
 - **2024-01-18** 论文 · [DistServe](https://arxiv.org/abs/2401.09670)　让处理输入的预填充和逐个生成词元的解码在不同设备上执行。两阶段能分别配置资源，也引入了传输成本。
 - **2024-03-04** 论文 · [Sarathi-Serve](https://arxiv.org/abs/2403.02310)　把长输入的预填充分成小块，与已有请求的解码一起调度。一次送入长条款时，观察其他工单的输出会不会突然停顿。
 - **2026-11-20** 案例 · [AWS 的分布式缓存实践](https://aws.amazon.com/blogs/machine-learning/cut-self-hosted-llm-cost-and-latency-with-the-distributed-kv-caching-agent-skill/)　把共享 KV 缓存接入自托管推理服务。短前缀可能读缓存比重算更慢，值得先看真实请求中的重复长度。
+- **2026-12-10** 案例 · [vLLM 上的单次前向自推测解码](https://vllm.ai/blog/2026-12-10-zaya1.5-8b-diffusion)　ZAYA1.5-8B-Diffusion 让同一套权重在一轮计算中验证已有草稿并起草下一组。与早期双模型方案相比，省去了单独的起草模型，仍要核对每轮耗时和实际写入数。
 - **2026-12-11** 发布 · [Cloudflare 开源 Infire](https://blog.cloudflare.com/open-sourcing-infire/)　研究用参考实现把多 GPU、缓存管理和预填充与解码分离放到同一套代码里，便于追踪数据怎样移动。
 
 先[手算一次块分配](../resources/items/pagedattention.md#手算一次块分配)，再让同一批模拟工单分别使用固定开头、每轮开头都变化的提示词。固定模型、输入输出长度和并发，分开记录冷启动与预热后的首个词元耗时。参照[前缀复用实验](../resources/items/sglang-paper.md#做一个能区分原因的实验)，确认缓存命中确实发生。

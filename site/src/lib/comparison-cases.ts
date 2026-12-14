@@ -61,9 +61,9 @@ const cases: Partial<Record<ResourceRole, ComparisonCase>> = {
     question: '暂停环境再回来，文件、进程和工具回执各能留下什么？',
     guide: ['notes/sandbox-execution-landscape/', '复核工作区与执行状态'],
     checks: [
-      ['environment-lifecycle', '记录环境标识，分别测试重连同一环境、暂停后恢复与新建环境。'],
+      ['environment-lifecycle', '记录环境标识，分别测试原环境重连、暂停后恢复与新建。自动暂停时，对照原配置和事件记录的实际保存模式。'],
       ['filesystem-persistence', '在工作目录与持久化目录各写一份测试文件，核对恢复后的路径和内容摘要。'],
-      ['execution-state-preservation', '保留一个只存在于内存的计数器。恢复后检查计数值，另查模拟工具的回执数量。'],
+      ['execution-state-preservation', '在原进程内保存随机标记。恢复后重新连接，再核对标记与外部工具的模拟回执，区分断线、进程重建和业务重做。'],
       ['execution-isolation', '为两个测试任务分别分配新环境，确认各自只看到预期的工作文件。'],
     ],
     outcome: '用环境标识、文件摘要、进程计数和业务回执四列记结果。批量一次性任务和长期工作区可能需要不同的保证。',
@@ -124,7 +124,7 @@ const cases: Partial<Record<ResourceRole, ComparisonCase>> = {
   'workload-orchestration': {
     baseline: '任务量稳定、环境相同时，可先用固定数量的工作进程和一个队列。看等待时间与闲置成本能否同时满足目标。',
     trigger: '高峰积压反复出现时，先排查下游限额。若主要时间花在等待环境就绪，再比较按需创建与预热池，记录预留资源的空闲时长。',
-    migration: '保存环境规格、镜像、资源预算和清理条件。在第二个环境小批回放，核对放弃任务是否回收、重投是否重复执行。',
+    migration: '保存环境规格、镜像、客户端版本和清理条件。升级时分开验证新建工作区和接续旧任务，再检查放弃后能否回收、重投是否重复执行。',
     question: '同时交付一批临时工作区，怎样确认它们可用并按期清理？',
     guide: ['topics/deployment-and-scheduling/', '了解容量与调度'],
     checks: [
