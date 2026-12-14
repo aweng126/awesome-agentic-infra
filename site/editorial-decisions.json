@@ -898,5 +898,11 @@
     "fingerprint": "a8a0553725de26e256d3234a08e90864efd548c1adeb7646050dd803829e5244",
     "status": "skip",
     "reason": "Desktop 1.7.1 的 12 月 14 日 canary 只给出来源提交 02c538c，继续用已有跟进项等待正式版行为说明。"
+  },
+  {
+    "url": "https://www.langchain.com/blog/how-cogent-security-is-building-the-first-ai-native-cyber-defense-factory-with-langsmith",
+    "fingerprint": "ee7afaaff52f4a202df47151f25116954d624e4a5928722154e0a717845dbd00",
+    "status": "skip",
+    "reason": "已从空标题订阅回查原文，正文日期为 12 月 8 日。将线上失败样本加入回归集的做法已由现有评估专题覆盖，未重复收录行业个案。"
   }
 ]

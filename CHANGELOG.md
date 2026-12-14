@@ -4,6 +4,7 @@
 
 ## 2026-12-14
 
+- 用[一组周报交叉评分](notes/observability-evaluation-landscape.md#两次都是满分究竟改对了什么)拆开程序改动与评分规则改动。对照两次满分，找出漏报数据缺页的旧规则。
 - 新增[自动暂停的状态判断](resources/items/e2b.md#自动暂停后进程为什么不见了)、[快照客户端升级检查](resources/items/agent-sandbox.md#控制器升级后原来的快照客户端还能用吗)和[三轮推测解码手算](resources/items/vllm.md#起草七个词元这一轮实际写出几个)。[行业动态](INDUSTRY.md)可查看原文与复测建议，[信息源](SOURCES.md)新增这三个项目的官方入口。
 - [同类方案对比](https://blog.kingwen.cn/awesome-agentic-infra/compare/)补充 11 类方案的起步条件、升级信号和迁移验证。用[成本演练](https://blog.kingwen.cn/awesome-agentic-infra/compare/#delivery-cost)比较自建与托管，检查账单下降后每份合格报告是否更省。
 - 沿一份[售后周报 R-17](notes/agentic-infra-reference-architecture.md#交接一六月的订单该引哪一版)推演四次交接。核对引用、文件版本、迟到回执和待审补丁，比较十二种处理方式的后果。

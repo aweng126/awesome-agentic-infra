@@ -8,6 +8,9 @@
   - **影响范围** 让多个子会话并行改代码或独立复核补丁的团队
   - **复测建议** 在临时仓库里准备已提交、已暂存和仍在编辑的三份文件内容。让新子会话读出自己的工作目录、提交号和文件内容，再检查它实际测试的是哪一版。独立检出只验证文件基线，进程隔离需另测。
   - [Qwen Code](resources/items/qwen-code.md)
+- [Expedia 把同一套评估函数用于本地、提交检查与线上抽样](https://www.langchain.com/blog/evaluation-of-agentic-products-powered-by-langsmith-at-expedia-group) · 2026-12-11 · [可观测性与评估](resources/observability-and-evaluation.md) — 各团队根据产品选择评估标准，约定统一的输入、输出和评分说明。该团队使用 LangSmith 管理数据集、实验和反馈。需要模型判断时，模型负责标注，计数交给代码，便于复查分数从何而来。
+  - **影响范围** 同时修改应用逻辑、评分规则或评估数据集的团队
+  - **复测建议** 保存相同样例在新旧应用中的原始输出。两组输出各用两版规则评分，逐条核对改判原因。线上抽样还要写清样本来源和分母。
 - [Agent Sandbox 1.0.14 调整服务选择器，旧版快照客户端需先升级](https://github.com/kubernetes-sigs/agent-sandbox/releases/tag/v1.0.14) · 2026-12-10 · [部署与调度](resources/deployment-and-scheduling.md) — 控制器管理的 Service 改按沙箱 UID 选择 Pod，沙箱状态选择器同时包含名称哈希和 UID。使用 GKE 快照的旧版 Python 客户端可能无法解析两个条件，官方要求先升到 1.0.0 或更高版本。
   - **影响范围** 使用 GKE 快照、缓存选择器或自行解析沙箱状态的 Kubernetes 平台团队
   - **复测建议** 在测试集群留一份升级前的环境记录。按官方顺序升级并刷新客户端缓存，分别检查原环境重连、新环境创建和一次快照恢复。三次都读回各自的标记文件。

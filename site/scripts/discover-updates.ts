@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { getSources, getIndustry } from '../src/lib/content';
 import { loadResourceCatalog } from '../src/lib/resource-catalog';
 import { auditResource } from '../src/lib/resource-audit';
-import { collectCandidates, parseUpdateFeed, renderDiscoveryMarkdown, summarizeDiscovery, validateFeedConfigs, type FeedResult } from '../src/lib/update-discovery';
+import { collectCandidates, discoveryLink, parseUpdateFeed, renderDiscoveryMarkdown, summarizeDiscovery, validateFeedConfigs, type FeedResult } from '../src/lib/update-discovery';
 import { readOfficialFeed } from '../src/lib/feed-transport';
 import { randomUUID } from 'node:crypto';
 import { classifyCandidate, indexDecisions, type Decision } from '../src/lib/editorial-review';
@@ -92,7 +92,7 @@ for (const status of ['元数据有变化，待复核', '新增', '待跟进', '
       const context = [date, row.updatedAt && '订阅更新 ' + row.updatedAt.slice(0,10),
         row.referencedBy.length && '已有引用 ' + row.referencedBy.join('、'),
         row.publishedEdition && '收录于 ' + row.publishedEdition, row.reason && '审阅记录 ' + escapeText(row.reason)].filter(Boolean);
-      lines.push(`- [${escapeText(row.title)}](<${row.url}>) · ${context.join(' · ')}`);
+      lines.push(`- ${discoveryLink(row)} · ${context.join(' · ')}`);
     }
     lines.push('');
   }

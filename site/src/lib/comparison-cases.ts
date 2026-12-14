@@ -143,7 +143,7 @@ const cases: Partial<Record<ResourceRole, ComparisonCase>> = {
     checks: [
       ['trace-analysis', '从错误回复向上查找模型输入和工具结果，标记“分”这一单位第一次消失的位置。'],
       ['dataset-experiments', '冻结 8,000 分、零和空值三份样本，分别运行旧版与新版格式化逻辑。'],
-      ['evaluation-scoring', '对数值、缺失状态和展示格式分别评分，逐项检查新错和修复，保留关联的追踪记录。'],
+      ['evaluation-scoring', '对数值、缺失状态和格式分别评分。保存输出与追踪记录，再换一版评分规则复算，核对改判原因。'],
     ],
     outcome: '两版都答对两题也可能有新故障。检查能否回到具体样本、评分规则和调用步骤。',
   },

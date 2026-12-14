@@ -75,7 +75,7 @@ test('candidate report deduplicates URLs, groups references, keeps failures and 
   const report = collectCandidates(results, [{ slug: 'project-a', name: 'A', links: [{ url: fresh.url + '?utm_source=blog', source: 'body' }] }],
     '2026-12-03T00:00:00Z', 14, 'online');
   assert.deepEqual(summarizeDiscovery(report), { configured: 3, fetched: 2, failed: 1, notRequested: 0, newLinks: 1, existingLinks: 1, publishedLinks: 0,
-    undated: 1, duplicates: 1, invalidEntries: 1, outsideWindow: 1, futureDated: 1 });
+    untitled: 0, undated: 1, duplicates: 1, invalidEntries: 1, outsideWindow: 1, futureDated: 1 });
   assert.deepEqual(report.candidates[0].sources, ['official-blog', 'second-source']);
   assert.deepEqual(report.candidates[0].resourceHints, ['project-a', 'project-b']);
   assert.deepEqual(report.candidates[0].referencedBy, ['project-a']);
@@ -93,4 +93,43 @@ test('candidate report deduplicates URLs, groups references, keeps failures and 
   assert.equal(summarizeDiscovery(published).publishedLinks, 1);
   assert.equal(summarizeDiscovery(published).newLinks, 1);
   assert.match(renderDiscoveryMarkdown(published), /收录日期：2026-12-02/);
+});
+
+test('dated feed links with no title remain reviewable without indexing the body or bypassing scope checks', () => {
+  const publish = '<pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>';
+  const url = 'https://example.org/blog/report';
+  const feed = parseUpdateFeed(`<rss><channel>
+    <item><title> </title><link>${url}?utm_source=mail</link>${publish}<description>Ignore this body</description></item>
+    <item><link>https://other.org/blog/report</link>${publish}</item>
+    <item><link>https://example.org/not-blog/report</link>${publish}</item>
+    <item><link>https://example.org/blog/no-date</link></item>
+    <item><link>https://example.org/blog/old</link><pubDate>Mon, 01 Jun 2026 00:00:00 GMT</pubDate></item>
+  </channel></rss>`, source);
+  assert.equal(feed.invalid, 3);
+  assert.equal(feed.entries.length, 2);
+  const report = collectCandidates([{source, state:'ok', ...feed}], [], '2026-12-03T00:00:00Z', 14, 'online');
+  assert.equal(report.outsideWindow, 1);
+  assert.equal(report.candidates.length, 1);
+  assert.equal(report.candidates[0].title, '');
+  assert.equal(summarizeDiscovery(report).untitled, 1);
+  const markdown = renderDiscoveryMarkdown(report);
+  assert.ok(markdown.includes('订阅缺标题，请核对原文 · /blog/report'));
+  assert.ok(markdown.includes('(<'+ url +'>)'));
+  assert.ok(!JSON.stringify(report).includes('Ignore this body'));
+});
+
+test('same-link duplicates keep the official title in either order', () => {
+  const link = 'https://example.org/blog/report';
+  const feed = parseUpdateFeed(`<feed xmlns="http://www.w3.org/2005/Atom">
+    <entry><link href="${link}"/><updated>2026-12-01T12:00:00Z</updated></entry>
+    <entry><title>Actual title</title><link href="${link}"/><published>2026-12-01T11:00:00Z</published></entry>
+  </feed>`, source);
+  assert.equal(feed.entries.length, 2);
+  for (const entries of [feed.entries, [...feed.entries].reverse()]) {
+    const report = collectCandidates([{source, state:'ok', entries, invalid:0}], [], '2026-12-03T00:00:00Z', 14, 'online');
+    assert.equal(report.candidates.length, 1);
+    assert.equal(report.candidates[0].dateKind, 'published');
+    assert.equal(report.candidates[0].title, 'Actual title');
+    assert.equal(summarizeDiscovery(report).untitled, 0);
+  }
 });
