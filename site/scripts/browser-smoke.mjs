@@ -556,6 +556,18 @@ try {
   await viewport(375, 720);
   await navigate('notes/agentic-infra-reference-architecture/');
   await noOverflow('reference architecture');
+  const handoffs = await evaluate(`[...document.querySelectorAll('[data-report-trail] a')].map(a => a.hash)`);
+  assert.equal(handoffs.length, 4);
+  for (const [i, hash] of handoffs.entries()) {
+    await click('[data-report-trail] a:nth-child(' + (i + 1) + ')');
+    await waitFor(() => evaluate('location.hash===' + JSON.stringify(hash)), 'R-17 chapter');
+    await evaluate(`document.querySelector('h3:target + p + ol summary').focus()`);
+    for (const type of ['keyDown','keyUp']) await command('Input.dispatchKeyEvent', {type,key:'Enter',code:'Enter',text:type === 'keyDown' ? '\r' : '',windowsVirtualKeyCode:13});
+    await waitFor(() => evaluate(`!!document.querySelector('h3:target + p + ol details[open]')`), 'compare the consequences');
+    await noOverflow('R-17 scenario ' + (i + 1));
+  }
+  await waitFor(() => evaluate(`document.querySelector('[data-report-trail] [role=status]').textContent.includes('4 / 4')`), 'viewed all handoffs');
+  await navigate('notes/agentic-infra-reference-architecture/');
   const tables = await evaluate(`[...document.querySelectorAll('.prose-table-scroll')].map(t=>({focus:t.tabIndex,width:t.clientWidth,scroll:t.scrollWidth,columns:[...t.querySelectorAll('thead th')].every(c=>c.scope==='col')}))`);
   assert.ok(tables.length && tables.every(t => t.focus === 0 && t.columns), 'Markdown tables have native header semantics and focusable regions');
   assert.ok(tables.some(t => t.scroll > t.width), 'A wide table scrolls within its own region');

@@ -5,6 +5,8 @@ import { exercises } from '../../lib/guide-exercises';
 import CapacityLab from '../../components/CapacityLab.astro';
 import ReliabilityLab from '../../components/ReliabilityLab.astro';
 import LatencyLab from '../../components/LatencyLab.astro';
+import ReportTrail from '../../components/ReportTrail.astro';
+import { architectureSlug } from '../../lib/report-steps';
 import RefundLab from '../../components/RefundLab.astro';
 import RecoveryLab from '../../components/RecoveryLab.astro';
 import DocumentView from '../../components/DocumentView.astro';
@@ -52,7 +54,10 @@ const resourceLink = relatedTopic
     previous={{ href: sitePath('notes/'), title: '知识导览', label: '返回导览' }}
     next={resourceLink}
   >
-    <Fragment slot="introduction">{note.evolution && <EvolutionIndex evolution={note.evolution}/>}</Fragment>
+    <Fragment slot="introduction">
+      {note.evolution && <EvolutionIndex evolution={note.evolution}/>}
+      {note.slug === architectureSlug && <ReportTrail headings={note.headings}/>}
+    </Fragment>
     {Lab && <Lab/>}
   </DocumentView>
   {note.html.includes('class="article-diagram"') && <DiagramViewer/>}
