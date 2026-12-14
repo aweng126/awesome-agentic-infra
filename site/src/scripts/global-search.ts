@@ -104,7 +104,7 @@ export function initGlobalSearch(document: Document, fetchIndex: typeof fetch = 
       }
       const category = document.createElement('span');
       category.className = 'search-result-category';
-      category.textContent = excerpt.bodyMatch ? `${item.category} · 正文命中` : item.category;
+      category.textContent = item.suggested ? '相关章节 · 按问题推荐' : excerpt.bodyMatch ? `${item.category} · 正文命中` : item.category;
       const title = document.createElement('strong');
       writeMatch(title, item.title);
       if (item.external) {
@@ -118,7 +118,8 @@ export function initGlobalSearch(document: Document, fetchIndex: typeof fetch = 
       link.append(category, title, description);
       results!.append(link);
     });
-    status!.textContent = filtered.length ? `找到 ${filtered.length} 条结果${filtered.length > shown.length ? ` · 显示前 ${shown.length} 条` : ''}` : '没有匹配结果，试试其他关键词';
+    status!.textContent = shown[0]?.suggested ? '没有直接命中，试试相关章节'
+      : filtered.length ? `找到 ${filtered.length} 条结果${filtered.length > shown.length ? ` · 显示前 ${shown.length} 条` : ''}` : '没有匹配结果，试试其他关键词';
     if (filtered.length > shown.length) {
       const more = document.createElement('button');
       more.type = 'button';
@@ -135,7 +136,7 @@ export function initGlobalSearch(document: Document, fetchIndex: typeof fetch = 
     if (!shown.length) {
       const message = document.createElement('p');
       message.className = 'search-empty';
-      message.textContent = '可以试试「沙箱」「memory」或「MCP」。';
+      message.textContent = '试试更短的关键词，如「沙箱」「memory」「MCP」，或问「任务中断后怎么继续」。';
       results!.append(message);
     }
   }

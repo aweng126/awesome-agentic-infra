@@ -4,6 +4,7 @@ import { parseHTML } from 'linkedom';
 import { comparableGroups } from './resource-comparison';
 import { comparisonCase } from './comparison-cases';
 import { exercises, localExercises } from './guide-exercises';
+import { guideQuestion } from './guide-questions';
 import { scenarios, guidePaths } from './guide-paths';
 import type { SearchItem } from './search';
 
@@ -74,7 +75,7 @@ export async function getSearchIndex(): Promise<SearchItem[]> {
       }];
     }),
     ...exercises.map(({slug,title,description,keywords}) => ({
-      title, description, category: '专题章节', keywords: '交互演练 动手实验 ' + keywords,
+      title, description, category: '专题章节', question: guideQuestion(slug, 'exercise'), keywords: '交互演练 动手实验 ' + keywords,
       url: sitePath(`notes/${slug}/#exercise`),
     })),
     ...topics.map(t => ({
@@ -82,7 +83,7 @@ export async function getSearchIndex(): Promise<SearchItem[]> {
       aliases:[t.title], keywords:t.learningNotes.map(n=>n.title).join(' '), ...indexedProse(t.introHtml),
     })),
     ...notes.flatMap(n => n.headings.filter(h=>h.depth===2).map(h=>({
-      title:h.text, category:'专题章节', description:n.title, keywords:'',
+      title:h.text, category:'专题章节', description:n.title, keywords:'', question:guideQuestion(n.slug, h.id),
       ...(n.slug === 'agentic-infra-reference-architecture' && scenarioLabels.has(h.id)
         ? { aliases: [scenarioLabels.get(h.id)!] } : {}),
       url:sitePath(`notes/${n.slug}/#${h.id}`),

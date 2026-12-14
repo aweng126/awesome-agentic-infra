@@ -36,6 +36,7 @@ export type SearchItem = {
   url: string;
   keywords: string;
   aliases?: readonly string[];
+  question?: { groups: string[][]; hint: string };
   body?: string;
   sections?: readonly [number, string][];
   external?: boolean;
@@ -46,6 +47,10 @@ export function isSearchItem(value: unknown): value is SearchItem {
   const item = value as Partial<SearchItem>;
   return [item.title, item.description, item.category, item.url, item.keywords].every(field => typeof field === 'string')
     && (item.external === undefined || typeof item.external === 'boolean')
+    && (item.question === undefined || (item.question != null && typeof item.question.hint === 'string'
+      && Array.isArray(item.question.groups) && item.question.groups.length >= 2
+      && item.question.groups.every(group => Array.isArray(group) && group.length > 0
+        && group.every(token => typeof token === 'string' && token.trim().length > 0))))
     && (item.body === undefined || typeof item.body === 'string')
     && (item.sections === undefined || (Array.isArray(item.sections) && item.sections.every(pair =>
       Array.isArray(pair) && Number.isSafeInteger(pair[0]) && pair[0] >= 0 && typeof pair[1] === 'string')))
@@ -97,13 +102,20 @@ export function searchItemScore(item: SearchItem, query: string): number | null 
 /** The static search index is immutable for this visit. Fold each field just once. */
 export function prepareSearch(items: readonly SearchItem[]) {
   const entries = items.map(prepare);
-  return (query: string): SearchItem[] => {
+  const suggestions = items.filter(item => item.question && !item.external);
+  return (query: string): (SearchItem & { suggested?: boolean })[] => {
     const terms = queryTerms(query);
     if (!terms.needle) return [...items];
     const matches: { item: SearchItem; rating: number }[] = [];
     for (const entry of entries) {
       const rating = score(entry, terms);
       if (rating !== null) matches.push({ item: entry.item, rating });
+    }
+    if (!matches.length) {
+      const text = terms.needle.replace(/\s+/gu, '');
+      return suggestions.filter(item => item.question!.groups.every(group =>
+        group.some(token => text.includes(token))))
+        .map(item => ({ ...item, suggested: true, description: item.question!.hint }));
     }
     return matches.sort((a, b) => b.rating - a.rating).map(({ item }) => item);
   };
