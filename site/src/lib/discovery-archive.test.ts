@@ -31,3 +31,16 @@ test('current publications apply immediately and a revision to an already publis
   const handled = indexDecisions([{url:item.url, fingerprint:persisted[0].fingerprint, status:'skip', reason:'Revision reviewed'}]);
   assert.deepEqual(pendingDiscoveries(persisted, published, handled), []);
 });
+
+test('a missing title stays empty in the archive and a supplied title reopens the same link', () => {
+  const blank = { ...item, title: '', date: start, dateKind: 'published' as const };
+  const archive = mergeDiscoveryArchive([], [blank], start, new Map());
+  assert.equal(archive[0].title, '');
+  const reviewed = indexDecisions([{ url: item.url, fingerprint: archive[0].fingerprint, status: 'skip', reason: 'Checked the original' }]);
+  assert.equal(pendingDiscoveries(archive, new Map(), reviewed).length, 0);
+  const revised = mergeDiscoveryArchive(archive, [{ ...blank, title: 'Official title' }], later, new Map());
+  assert.equal(revised.length, 1);
+  assert.equal(revised[0].firstSeenAt, start);
+  assert.equal(revised[0].title, 'Official title');
+  assert.match(pendingDiscoveries(revised, new Map(), reviewed)[0].status, /元数据有变化/);
+});
