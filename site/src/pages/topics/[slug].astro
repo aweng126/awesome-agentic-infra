@@ -133,8 +133,12 @@ const resourceGroups = resourceTypes.map((kind) => {
 
 <script>
   import { initCodeSamples } from '../../scripts/code-samples';
+  import { initReadingTables } from '../../scripts/reading-tables';
   const intro = document.querySelector<HTMLElement>('.topic-intro');
-  if (intro) initCodeSamples(intro);
+  if (intro) {
+    initCodeSamples(intro);
+    initReadingTables(intro);
+  }
   const menu = document.querySelector<HTMLDetailsElement>('.topic-menu');
   const desktop = window.matchMedia('(min-width: 960px)');
   const syncMenu = () => { if (menu) menu.open = desktop.matches; };

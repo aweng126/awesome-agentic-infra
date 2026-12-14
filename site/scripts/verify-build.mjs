@@ -862,9 +862,13 @@ const additionalGuidePaths = [...home.querySelectorAll('.additional-guides a')].
 const expectedAdditionalGuides = new Set([...notePaths].filter(href => !featuredPaths.has(href)));
 assert.equal(additionalGuidePaths.length, expectedAdditionalGuides.size, 'Homepage supplementary guides have no duplicates');
 assert.deepEqual(new Set(additionalGuidePaths), expectedAdditionalGuides, 'New guides are automatically exposed on the homepage');
+assert.deepEqual(additionalGuidePaths, guideIndexLinks.filter(href => !featuredPaths.has(href)), 'Homepage follows the directory order');
 for (const href of notePaths) {
   const guide = documents.get(path.join(root, href.slice(base.length), 'index.html'));
   assert.ok(guide, `${href}: guide page must be generated`);
+  const chapterLinks = [...guide.querySelectorAll('.guide-nav-group .note-link')];
+  assert.deepEqual(chapterLinks.map(link => link.getAttribute('href')), guideIndexLinks, 'Article navigation follows the directory order');
+  assert.deepEqual(chapterLinks.filter(link => link.getAttribute('aria-current') === 'page').map(link => link.getAttribute('href')), [href]);
   const searchMatches = searchItems.filter(item => item.url === href);
   assert.equal(searchMatches.length, 1, `${href}: global search includes each guide once`);
   assert.equal(searchMatches[0].title, guide.querySelector('h1').textContent, `${href}: search title matches the article`);

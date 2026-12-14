@@ -1,5 +1,6 @@
 ---
 import ReadingMenu from './ReadingMenu.astro';
+import { guidePaths } from '../lib/guide-paths';
 import { guideLevel } from '../lib/guide-exercises';
 import { topics, getNotes, groupTopics, resourceGuideLabel, sitePath, repoUrl } from '../lib/content';
 
@@ -28,7 +29,7 @@ const {
   title, subtitle, kind, slug, html, headings,
   sourcePath, itemCount, previous, next, readingMinutes, exercise,
 } = Astro.props;
-const notes = [...await getNotes()].sort((left, right) => Number(right.slug === 'agentic-infra-overview') - Number(left.slug === 'agentic-infra-overview'));
+const sections = guidePaths(await getNotes());
 const topicGroups = groupTopics(topics);
 const toc = headings.filter((heading) => heading.depth <= 3);
 if (exercise) toc.push({ depth: 2, id: 'exercise', text: exercise });
@@ -48,16 +49,19 @@ const editUrl = `${repoUrl}/edit/main/${sourcePath}`;
         </a>
         <div class="guide-nav-group">
           <p class="sidebar-label category-label"><a class="guide-index-link" href={sitePath('notes/')} aria-label="查看全部知识导览">知识导览 <span aria-hidden="true">→</span></a></p>
-          {notes.map((note) => (
-            <a
-              href={sitePath(`notes/${note.slug}/`)}
-              class:list={['chapter-link', 'note-link', { selected: kind === 'note' && note.slug === slug }]}
-              aria-current={kind === 'note' && note.slug === slug ? 'page' : undefined}
-            >
-              <span class="note-mark" aria-hidden="true">↳</span>
-              <span>{note.title}</span>
-            </a>
-          ))}
+          {sections.map(section => <div class="guide-group">
+            <p class="guide-path">{section.name}</p>
+            {section.guides.map(note => (
+              <a
+                href={sitePath(`notes/${note.slug}/`)}
+                class:list={['chapter-link', 'note-link', { selected: kind === 'note' && note.slug === slug }]}
+                title={note.title}
+                aria-current={kind === 'note' && note.slug === slug ? 'page' : undefined}
+              >
+                <span>{note.label}</span>
+              </a>
+            ))}
+          </div>)}
         </div>
         {topicGroups.map((group) => <div class="topic-nav-group" data-topic-group={group.id}>
         <p class="sidebar-label category-label">{group.title}</p>
@@ -183,6 +187,13 @@ const editUrl = `${repoUrl}/edit/main/${sourcePath}`;
   .chapter-number { font: 11px/1.6 var(--font-mono); }
   .note-mark { width: 13px; flex-shrink: 0; text-align: center; }
   .guide-index-link { display: flex; align-items: center; justify-content: space-between; color: var(--accent); text-decoration: none; }
+  .guide-path { color: var(--muted); font-size: 11px; margin: 15px 12px 5px; letter-spacing: .03em; }
+  .guide-group .note-link { padding: 7px 12px; font-size: 13px; }
+  @media (max-width: 959px) {
+    .guide-group { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,174px),1fr)); }
+    .guide-path { grid-column: 1 / -1; }
+    .guide-group .note-link { padding-block: 11px; }
+  }
   .guide-index-link:hover { text-decoration: underline; text-underline-offset: 3px; }
   .sidebar-source { display: flex; justify-content: space-between; border-top: 1px solid var(--line); padding: 20px 12px 0; margin-top: 30px; font-size: 11px; text-decoration: none; color: var(--muted); }
   .sidebar-source:hover { color: var(--accent); }

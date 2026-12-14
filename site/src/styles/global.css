@@ -243,6 +243,21 @@ main[data-reading-page] .prose, main.topic-shell .topic-intro .prose { font-size
 .prose :is(td, th) { vertical-align: top; line-height: 1.75; }
 .prose-table-scroll { border-radius: 7px; }
 .prose-table-scroll tbody tr:hover { background: var(--surface-alt); }
+.reading-table-tools { display:flex; justify-content:space-between; align-items:center; gap:4px 12px; flex-wrap:wrap; color:var(--muted); font-size:12px; }
+.reading-table-tools button { border:1px solid var(--line); border-radius:7px; background:var(--surface); color:var(--accent); padding:6px 12px; font-size:13px; font-weight:550; min-height:38px; }
+.reading-table-tools button:hover { background:var(--accent-soft); }
+.reading-table-tools:not([hidden]) + .prose-table-scroll { margin-top:8px; }
+.reading-field { display:none; }
+.prose-table-scroll[data-rows] { overflow:visible; }
+.prose-table-scroll[data-rows] table { display:block; position:relative; }
+.prose-table-scroll[data-rows] thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+.prose-table-scroll[data-rows] tbody { display:grid; grid-template-columns:minmax(0,1fr); gap:12px; }
+.prose-table-scroll[data-rows] tbody tr { display:block; background:var(--surface); border:1px solid var(--line); border-radius:9px; }
+.prose-table-scroll[data-rows] td { display:grid; grid-template-columns:min(30%,9em) minmax(0,1fr); gap:12px; padding:10px 12px; min-width:0; border:0; text-align:left; overflow-wrap:anywhere; }
+.prose-table-scroll[data-rows] td + td { border-top:1px solid var(--line); }
+.prose-table-scroll[data-rows] td:first-child { background:var(--surface-alt); border-radius:8px 8px 0 0; font-weight:600; }
+.prose-table-scroll[data-rows] .reading-field { display:block; font-size:12px; color:var(--muted); font-weight:500; padding-top:2px; }
+.prose-table-scroll[data-rows] td code { white-space:normal; overflow-wrap:anywhere; }
 .prose .code-tools { display:flex; gap:8px; align-items:center; justify-content:space-between; padding:3px 12px 3px 18px; background:var(--surface); border:1px solid var(--line); border-radius:8px 8px 0 0; }
 .code-tools span { font:12px var(--font-mono); text-transform:uppercase; color:var(--muted); }
 .code-tools button,.diagram-zoom { color:var(--accent); font-size:13px; padding:6px 10px; border:0; background:transparent; border-radius:6px; }
