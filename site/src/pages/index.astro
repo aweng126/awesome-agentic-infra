@@ -1,4 +1,5 @@
 ---
+import { guidePaths } from '../lib/guide-paths';
 import { localExercises } from '../lib/guide-exercises';
 import Scenarios from '../components/Scenarios.astro';
 import SiteLayout from '../layouts/SiteLayout.astro';
@@ -14,7 +15,7 @@ const projectProfileCount = resources.filter((resource) => resource.type === 'pr
 const topicGroups = groupTopics(topics);
 const primaryTopics = topicGroups.find((group) => group.id === 'primary')?.topics ?? [];
 const relatedTopics = topicGroups.find((group) => group.id === 'related')?.topics ?? [];
-const notes = await getNotes();
+const notes = guidePaths(await getNotes()).flatMap(section => section.guides);
 const featuredGuides = [
   { slug: 'agentic-infra-overview', description: '了解 Agentic、Serving 与 Training 的职责，以及各个基础设施主题之间的关系。' },
   { slug: 'agent-runtime-landscape', description: '浏览开发框架、Coding Agent 执行系统、运行平台与通用 Agent 产品，了解代表方案的定位和接入入口。' },
@@ -101,7 +102,7 @@ const additionalGuides = notes.filter((note) => !featuredGuides.some((featured) 
           <h3>{g.title}</h3><p>{g.description}</p>
         </a>)}
         <div class="additional-guides">
-          {additionalGuides.map(g=><a href={sitePath('notes/'+g.slug+'/')}>{g.title.split('：')[0]} <Icon name="arrow" size={16}/></a>)}
+          {additionalGuides.map(g=><a href={sitePath('notes/'+g.slug+'/')} title={g.title}>{g.label} <Icon name="arrow" size={16}/></a>)}
         </div>
       </div>
     </section>

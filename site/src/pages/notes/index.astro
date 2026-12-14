@@ -1,4 +1,5 @@
 ---
+import { guidePaths } from '../../lib/guide-paths';
 import { guideLevel, localExercises } from '../../lib/guide-exercises';
 import Scenarios from '../../components/Scenarios.astro';
 import SiteLayout from '../../layouts/SiteLayout.astro';
@@ -13,13 +14,7 @@ const labGroups = [
   { value: 'all', label: '全部' }, { value: 'python', label: 'Python' },
   { value: 'node', label: 'Node.js' }, { value: 'other', label: '其他工具' },
 ].map(group => ({ ...group, count: labs.filter(lab => group.value === 'all' || group.value === lab.group).length }));
-const overview=['agentic-infra-overview','agentic-infra-reference-architecture'];
-const core=['agent-runtime-landscape','agent-harness','sandbox-execution-landscape','memory-context-landscape','retrieval-evaluation','tools-protocols'];
-const paths=[
-  {name:'01 / 建立全局认识', guides:overview.map(id=>notes.find(n=>n.slug===id)!)},
-  {name:'02 / 理解执行系统', guides:core.map(id=>notes.find(n=>n.slug===id)!)},
-  {name:'03 / 上线、恢复与治理', guides:notes.filter(n=>!overview.includes(n.slug)&&!core.includes(n.slug))},
-];
+const paths = guidePaths(notes);
 ---
 
 <SiteLayout title="知识导览" description="从 Agent 基础设施分工出发，读懂具体场景中的组件协作，动手做交互演练和本地代码实验。" active="guides">
