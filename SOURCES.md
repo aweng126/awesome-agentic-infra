@@ -12,6 +12,8 @@
 
 ## 工程博客
 
+- [E2B 技术指南与案例](https://e2b.dev/resources) — 跟进远程代码环境的暂停方式、状态保留和断线后重连。阅读客户案例时核对负载与测量起点。
+- [vLLM Blog](https://vllm.ai/blog) — 阅读推理引擎的实现分析，核对模型版本、硬件条件和测量口径。
 - [Modal Blog](https://modal.com/blog) — 关注 Agent 沙箱、弹性计算和大规模任务执行的实现经验。
 - [Cloudflare AI Blog](https://blog.cloudflare.com/tag/ai/) — 了解 Workers 上的 Agent、工具协议接入、模型网关与访问控制。
 - [Anyscale Blog](https://www.anyscale.com/blog) — 关注 Ray 的分布式执行、隔离环境与 Agent 工作负载扩展。
@@ -19,6 +21,7 @@
 
 ## 产品与版本更新
 
+- [Kubernetes Agent Sandbox 发布记录](https://github.com/kubernetes-sigs/agent-sandbox/releases) — 核对沙箱控制器、客户端与快照功能的版本依赖和升级顺序。
 - [Claude Code 更新记录](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md) — 查看 CLI 的功能变更、行为调整与修复，了解升级对现有工作流的影响。
 - [ZCode 更新日志](https://zcode.z.ai/cn/changelog) — 跟进智谱编程 Agent 的任务执行、工具扩展和工作台功能变化。
 - [Qwen Code Releases](https://github.com/QwenLM/qwen-code/releases) — 查看 Qwen Code 的版本说明，关注 CLI、SDK 与开发工具集成的变化。
