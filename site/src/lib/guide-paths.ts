@@ -5,6 +5,7 @@ const paths = [
   { name: '01 / 建立全局认识', entries: [
     ['agentic-infra-overview', '基础设施分工'],
     ['agentic-infra-reference-architecture', '四种场景的参考架构'],
+    ['agentic-infra-evolution', '技术演进脉络'],
   ] },
   { name: '02 / 理解执行系统', entries: [
     ['agent-runtime-landscape', '运行时与开发框架'],

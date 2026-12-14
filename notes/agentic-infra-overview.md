@@ -2,6 +2,8 @@
 
 本篇介绍 Agentic Infra、LLM Serving Infra 与 LLM Training Infra 的职责与关系，并提供七个主要主题及关联基础设施的资源入口。
 
+想了解这些分工是怎样形成的，可以沿着[一张退货工单的处理过程](agentic-infra-evolution.md)回看论文、协议和工程实践的演进。
+
 ## 三个基础设施领域
 
 本仓库按主要职责组织内容：Agentic Infra 关心任务如何持续、可靠地完成，Serving 关心模型请求如何高效、稳定地执行，Training 关心模型如何训练与更新。

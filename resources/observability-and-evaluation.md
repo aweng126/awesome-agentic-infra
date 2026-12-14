@@ -46,6 +46,8 @@ flowchart TD
 
 试着只记录任务号、模型与工具版本、输入批次、每步耗时、结果摘要及失败类型。若仍无法解释关键错误，再在授权范围内增加必要字段。把敏感正文换成可控的测试样本，用相同评分规则比较两版实现。详细对照见[观测与评估全景](../notes/observability-evaluation-landscape.md)，针对生成延迟可继续读[推理专题](../notes/inference-serving.md)。
 
+延伸阅读 · [技术演进：从核对引用到检查交易记录与重复执行](../notes/agentic-infra-evolution.md#可观测性与评估)
+
 <!-- resources:start -->
 
 ## Projects & Platforms

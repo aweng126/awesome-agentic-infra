@@ -26,7 +26,7 @@ export const exercises = [
 ] as const;
 
 export function guideLevel(slug: string) {
-  if (['agentic-infra-overview', 'agentic-infra-reference-architecture'].includes(slug)) return '入门';
+  if (['agentic-infra-overview', 'agentic-infra-reference-architecture', 'agentic-infra-evolution'].includes(slug)) return '入门';
   if (['inference-serving', 'deployment-capacity', 'durable-execution', 'managed-agent-runtime-landscape'].includes(slug)) return '进阶';
   return '实践';
 }

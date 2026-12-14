@@ -52,6 +52,8 @@ flowchart TD
 
 想画清组件关系，先读[沙箱全景](../notes/sandbox-execution-landscape.md)。需要处理服务端已收到补丁、本地却没有交付回执的情况，转到[长任务恢复](../notes/durable-execution.md)。准备选型时，带着上面四次观察去看各个项目的适用范围。
 
+延伸阅读 · [技术演进：从轻量虚拟机到可回退的试算环境](../notes/agentic-infra-evolution.md#沙箱与执行环境)
+
 <!-- resources:start -->
 
 ## Projects & Platforms

@@ -52,6 +52,8 @@ flowchart TD
 
 业务问题集中在任务等待和状态保存时，先读[托管运行平台](../notes/managed-agent-runtime-landscape.md)。要比较容量控制，可对照 [KEDA 的事件来源](https://keda.sh/docs/latest/concepts/scaling-deployments/)和 [Ray Serve 的副本伸缩](https://docs.ray.io/en/latest/serve/autoscaling-guide.html)。需要隔离每次执行的文件和进程时，转到[沙箱主题](sandbox-and-execution.md)。
 
+延伸阅读 · [技术演进：从任务调度到托管会话，什么在占用执行槽](../notes/agentic-infra-evolution.md#部署与调度)
+
 <!-- resources:start -->
 
 ## Projects & Platforms
