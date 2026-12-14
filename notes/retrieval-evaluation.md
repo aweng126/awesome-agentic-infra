@@ -73,6 +73,8 @@ flowchart TD
 
 如需追查一次变更的影响，可在[执行追踪](observability-evaluation-landscape.md)中关联请求编号、索引快照、候选编号、引用和评测结果。练习使用合成内容。真实系统保留最少必要的记录，避免将订单全文或无权访问的片段写入共享日志。
 
+将核验结果交给下一位时，试着只给他答案和一个链接，再给他订单日期、适用版本与原文位置。比较两次能否独立判断[周报里六月订单的出处](agentic-infra-reference-architecture.md#交接一六月的订单该引哪一版)。
+
 ## 继续阅读
 
 - [记忆与上下文全景](memory-context-landscape.md)讨论地址更正和历史偏好的读写范围。

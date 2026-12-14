@@ -110,6 +110,8 @@ AWS 的 [Strands Box 与 AgentCore Runtime 分层部署](https://aws.amazon.com/
 
 如果交付的是文件，换成[三行表格实验](../resources/items/e2b.md#实验行数和总额都对表格还能错在哪里)。让宿主持有原始输入，在沙箱外比对实际记录，再检查接收人和文件版本。
 
+如果文件要交给别人审阅，还可以[把两份同名周报放进下载目录](agentic-infra-reference-architecture.md#交接二哪个文件能发给审核员)，检查审阅、下载和恢复后取到的是哪一版。
+
 ## 继续阅读
 
 - [沙箱与执行环境资源](../resources/sandbox-and-execution.md)：项目、论文及官方入口。
