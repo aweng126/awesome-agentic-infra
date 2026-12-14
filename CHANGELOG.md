@@ -4,9 +4,10 @@
 
 ## 2026-12-14
 
+- [部署与调度专题](notes/deployment-capacity.md)用 100 份表格演算清空时间。[交互演练](https://blog.kingwen.cn/awesome-agentic-infra/notes/deployment-capacity/#exercise)可调启动时间、到达速度、执行槽和限额，比较两种同样耗时的原因。
 - [四个参考场景](notes/agentic-infra-reference-architecture.md)串联版本、交付与审批检查。[文档问答](notes/retrieval-evaluation.md)用同一批问题核对检索、答案和引用。新收录 [RAG 原论文](resources/items/rag-paper.md)，可在本地[复核六条回答](resources/items/rag-paper.md#实验答案正确时再查一遍引用)和[检查三份等额表格](resources/items/e2b.md#实验行数和总额都对表格还能错在哪里)。
 - [Qwen Code 0.30.0](INDUSTRY.md#industry-2026-12-14) 支持用新工作树交接任务。运行[本地 Git 实验](resources/items/qwen-code.md#实验对照提交暂存区和两个工作目录)，检查子会话实际能读到哪一版补丁。[版本表](resources/items/qwen-code.md#typescript-sdk-与内置-cli-对照)补入 TypeScript SDK 0.1.52。
-- 全站搜索打开后即可进入[我的收藏](https://blog.kingwen.cn/awesome-agentic-infra/resources/?favorites=1)、本地实验和三项交互演练。试着搜“任务恢复”，查看标题和正文中高亮的匹配词，点击结果可跳到相应小节。手机键盘弹出时，分类按钮可横向滑动。
+- 全站搜索打开后即可进入[我的收藏](https://blog.kingwen.cn/awesome-agentic-infra/resources/?favorites=1)、本地实验和交互演练。试着搜“任务恢复”，查看标题和正文中高亮的匹配词，点击结果可跳到相应小节。手机键盘弹出时，分类按钮可横向滑动。
 - 25 张图随正文一起显示，附读图说明和可展开的源码。打开[执行循环](notes/agent-harness.md#五个组件如何分工)或[回执丢失示意图](notes/durable-execution.md#请求成功了为什么还会重做)，点击图示可放大、缩小或适应窗口，关闭后回到阅读位置。
 
 - 首页和项目详情可直达[本地代码实验](https://blog.kingwen.cn/awesome-agentic-infra/notes/#local-examples)。按 [Python](https://blog.kingwen.cn/awesome-agentic-infra/notes/?tool=python#local-examples)、[Node.js](https://blog.kingwen.cn/awesome-agentic-infra/notes/?tool=node#local-examples) 或其他工具筛选，返回列表保留选择。站内搜索可直接定位每一段实验代码。

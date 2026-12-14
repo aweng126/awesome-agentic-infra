@@ -12,6 +12,12 @@ export const exercises = [
     keywords: '延迟 推理耗时 TTFT 端到端',
   },
   {
+    slug: 'deployment-capacity',
+    title: '100 份积压多久能清空？',
+    description: '调节启动耗时和下游限额，对照积压曲线。',
+    keywords: '部署与调度 排队 任务队列 冷启动 扩容 吞吐量 堆积 弹性伸缩 KEDA Ray Serve',
+  },
+  {
     slug: 'observability-evaluation-landscape',
     title: '四次里成功三次，够可靠吗？',
     description: '改变试验结果，对照至少一次和每次都成功。',
@@ -21,7 +27,7 @@ export const exercises = [
 
 export function guideLevel(slug: string) {
   if (['agentic-infra-overview', 'agentic-infra-reference-architecture'].includes(slug)) return '入门';
-  if (['inference-serving', 'durable-execution', 'managed-agent-runtime-landscape'].includes(slug)) return '进阶';
+  if (['inference-serving', 'deployment-capacity', 'durable-execution', 'managed-agent-runtime-landscape'].includes(slug)) return '进阶';
   return '实践';
 }
 

@@ -251,7 +251,9 @@ assert.deepEqual(new Set([...home.querySelectorAll('.scenarios a')].map(a => a.g
   new Set(scenarios.map(h => `${base}notes/agentic-infra-reference-architecture/#${h.id}`)), 'Each architecture scenario has an entry');
 const searchItems = JSON.parse(await readFile(path.join(root, 'search-index.json'), 'utf8'));
 const practiceLinks = [...home.querySelectorAll('.practice a[href$="#exercise"]')].map(link => link.getAttribute('href'));
-assert.equal(new Set(practiceLinks).size, 3);
+assert.ok(practiceLinks.length >= 4 && new Set(practiceLinks).size === practiceLinks.length);
+const indexedExercises = searchItems.filter(item => item.url.endsWith('/#exercise')).map(item => item.url);
+assert.deepEqual([...practiceLinks].sort(), indexedExercises.sort(), 'The search index and homepage offer the same exercises');
 for (const href of practiceLinks) {
   assert.ok(searchItems.some(entry => entry.url === href && entry.category === '专题章节'), href + ' is searchable');
 }
@@ -824,6 +826,8 @@ assert.ok(imageEnd && compressedImage.length, 'PNG contains image data and its t
 assert.ok(inflateSync(Buffer.concat(compressedImage)).length > 0, 'PNG image data can be decompressed');
 const guideIndex = documents.get(path.join(root, 'notes/index.html'));
 assert.ok(guideIndex?.querySelector('h1')?.textContent.includes('知识导览'), 'The existing notes address remains the resource-guide index');
+assert.deepEqual([...guideIndex.querySelectorAll('.practice a[href$="#exercise"]')].map(a => a.getAttribute('href')),
+  practiceLinks, 'The guide directory and homepage list the same exercises in order');
 const exercisePaths = [...guideIndex.querySelectorAll('[data-local-example]')].map(link => link.getAttribute('href'));
 assert.ok(exercisePaths.length >= 12 && exercisePaths.length === new Set(exercisePaths).size);
 assert.ok(searchItems.some(item => item.url === base + 'notes/#local-examples'));
