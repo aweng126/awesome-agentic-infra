@@ -4,6 +4,7 @@
 
 ## 2026-12-14
 
+- [CodeBuddy 发布包实验](resources/items/codebuddy-code.md#实验核对-sdk-包里的-cli-版本)核对 SDK 与内附 CLI 的版本。[AgentScope](resources/items/agentscope.md#用哪一版文档核对运行行为)补充正式版和开发版文档的区别。[ReAct](resources/items/react-paper.md#论文与实现)提供会议页、论文与代码入口，更新 [Muse](resources/items/meta-muse.md) 和 [Claude](SOURCES.md) 的官方资料地址。
 - [知识导览](notes/README.md)、首页补充阅读和文章侧栏按同一条路线排列。正文表格超出屏幕宽度时，可选择“逐行阅读”，同时查看[问答结果与判定](notes/retrieval-evaluation.md#用四道题分别验收)。切回原表可继续横向比较。
 - [部署与调度专题](notes/deployment-capacity.md)用 100 份表格演算清空时间。[交互演练](https://blog.kingwen.cn/awesome-agentic-infra/notes/deployment-capacity/#exercise)可调启动时间、到达速度、执行槽和限额，比较两种同样耗时的原因。
 - [四个参考场景](notes/agentic-infra-reference-architecture.md)串联版本、交付与审批检查。[文档问答](notes/retrieval-evaluation.md)用同一批问题核对检索、答案和引用。新收录 [RAG 原论文](resources/items/rag-paper.md)，可在本地[复核六条回答](resources/items/rag-paper.md#实验答案正确时再查一遍引用)和[检查三份等额表格](resources/items/e2b.md#实验行数和总额都对表格还能错在哪里)。

@@ -4,7 +4,7 @@
 
 ## 常读
 
-- [Claude Code 博客](https://claude.com/blog-category/claude-code) — 了解 Claude Code 的开发工作流、使用实践与团队落地案例。
+- [Claude 官方文章](https://claude.com/resources/articles) — 查看 Claude Code、团队协作与开发工作流的实践文章。核对特定 CLI 版本时，可查下方的 Claude Code 更新记录。
 - [Anthropic Engineering](https://www.anthropic.com/engineering) — 阅读 Agent 执行、上下文管理、工具设计与评估的工程经验。
 - [OpenAI Developer Blog](https://developers.openai.com/blog) — 关注 Codex、Agent Harness、工具接入与开发工作流的官方实践。
 - [LangChain Blog](https://www.langchain.com/blog) — 跟进 LangGraph、Agent Harness、LangSmith 观测与评估的设计和实践。
