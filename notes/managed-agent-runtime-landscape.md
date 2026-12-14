@@ -110,6 +110,8 @@ LangChain 在 [Building Persistent Agents](https://www.langchain.com/blog/buildi
 
 最后关闭测试客户端、替换执行实例、发布新版本，分别记录会话、文件、进程、审批和交付回执是否仍可定位。可结合[长任务恢复](durable-execution.md)中的工单示例与[部署调度的容量估算](../resources/deployment-and-scheduling.md)一起验收。
 
+若切换版本时还有一批等待中的任务，先记录旧版停止接单和新版开始处理的时刻，再用[积压案例](deployment-capacity.md#同样花十分钟为什么处理办法不同)估算追平时间。分批就绪时按每段实际可用的容量计算。
+
 ## 上线选型与验收问题
 
 不按厂商品牌或功能数量排名，而按工作负载和责任边界筛选。

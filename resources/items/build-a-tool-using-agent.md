@@ -48,6 +48,8 @@ reviewedAt: '2026-12-03'
 
 原示例在 Anyscale 上部署，准备工作包括可发布服务的账户权限、模型所需的 L4 GPU，以及运行 Agent 与工具的 CPU 资源。按教程核对镜像、模型访问条件和服务间连接，再用一条天气请求检查工具发现、模型调用、工具结果与流式回复。复现实验可分别记录各阶段耗时，再决定调整哪个服务的副本数。[教程与环境配置](https://docs.ray.io/en/latest/_collections/ray-overview/examples/langchain_agent_ray_serve/content/README.html) · [服务文档](https://docs.anyscale.com/services)
 
+若工具响应最慢，可以先对照[在线请求的三个时刻](../../notes/deployment-capacity.md#在线调用先定位哪一段在等待)，再决定要增加工具服务副本还是协调外部接口配额。
+
 ### 如何判断已经具备多副本条件
 
 教程使用 `MemorySaver` 保存对话状态。尝试先问一个城市的天气，再只问“明天呢”。对照同一实例连续命中、不同实例处理后续请求、实例重启后三种结果。确认请求携带相同的会话标识，再查看第二轮是否读到了第一轮的城市。若系统承诺跨实例接续，还需验证状态存储和读写一致性。可参考 [LangGraph 持久化示例](langgraph.md)。
