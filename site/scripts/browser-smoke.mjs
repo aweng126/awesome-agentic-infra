@@ -500,6 +500,10 @@ try {
   await viewport(375, 720);
   await navigate('topics/sandbox-and-execution/');
   await noOverflow('sandbox field guide');
+  const rowToggle = '.reading-table-tools:not([hidden]) button';
+  await click(rowToggle);
+  assert.ok(await evaluate("document.querySelector('.topic-intro [data-rows] td .reading-field')?.textContent"));
+  await click(rowToggle);
   await evaluate('document.querySelector(".intro-paths a").click()');
   await waitFor(() => evaluate('document.querySelector(".topic-intro h3:target") !== null'), 'intro section anchor');
   await evaluate(`document.querySelector('.topic-paths a[href="#reference-materials"]').click()`);
@@ -511,9 +515,50 @@ try {
   const tables = await evaluate(`[...document.querySelectorAll('.prose-table-scroll')].map(t=>({focus:t.tabIndex,width:t.clientWidth,scroll:t.scrollWidth,columns:[...t.querySelectorAll('thead th')].every(c=>c.scope==='col')}))`);
   assert.ok(tables.length && tables.every(t => t.focus === 0 && t.columns), 'Markdown tables have native header semantics and focusable regions');
   assert.ok(tables.some(t => t.scroll > t.width), 'A wide table scrolls within its own region');
+  const tableLinks = () => evaluate("[...document.querySelectorAll('.prose table a')].map(link => link.href)");
+  const originalLinks = await tableLinks();
+  assert.ok(originalLinks.length);
+  const originalOffset = await evaluate(`(() => {
+    const button = document.querySelector('${rowToggle}');
+    const table = document.getElementById(button.getAttribute('aria-controls'));
+    table.scrollLeft = 60;
+    button.focus();
+    return table.scrollLeft;
+  })()`);
+  assert.ok(originalOffset > 0);
+  // Native buttons activate on a synthesized keypress. CDP needs its text on keyDown.
+  for (const type of ['keyDown','keyUp']) await command('Input.dispatchKeyEvent', {
+    type, key:'Enter', code:'Enter', windowsVirtualKeyCode:13, text:type === 'keyDown' ? '\r' : '',
+  });
+  assert.ok(await evaluate("document.activeElement.textContent.includes('查看原表')"));
+  assert.ok(await evaluate(`(() => {
+    const table = document.querySelector('.prose-table-scroll[data-rows]');
+    const cols = [...table.querySelectorAll('th')].map(th => th.textContent);
+    return table.scrollWidth <= table.clientWidth + 1 && table.scrollLeft === 0
+      && [...table.querySelectorAll('td')].every(cell =>
+        cell.querySelector('.reading-field[aria-hidden=true]')?.textContent === cols[cell.cellIndex]);
+  })()`));
+  assert.deepEqual(await tableLinks(), originalLinks);
+  for (const type of ['keyDown','keyUp']) await command('Input.dispatchKeyEvent', {
+    type, key:' ', code:'Space', windowsVirtualKeyCode:32, text:type === 'keyDown' ? ' ' : '',
+  });
+  assert.ok(await evaluate("document.activeElement.textContent.includes('逐行阅读')"));
+  assert.equal(await evaluate(`document.getElementById(document.querySelector('${rowToggle}').getAttribute('aria-controls')).scrollLeft`), originalOffset);
+  assert.deepEqual(await tableLinks(), originalLinks);
   await click('.prose a[href*="/retrieval-evaluation/#"]');
   await waitFor(() => evaluate("document.querySelector('.prose h2:target')?.textContent.includes('四道题')"), 'check answers against source text');
   await noOverflow('document citation examples');
+  const answerTable = '.prose h2:target ~ .reading-table-tools button';
+  await click(answerTable);
+  assert.equal(await evaluate("document.querySelector('[data-rows] tbody tr:nth-child(2) td:last-child .reading-field')?.textContent"), '判定');
+  await viewport(1280, 800);
+  await waitFor(() => evaluate("document.querySelectorAll('.prose .reading-table-tools:not([hidden])').length === 1"), 'only the chosen row view remains open on desktop');
+  await evaluate(`document.querySelector('${answerTable}').focus()`);
+  await click(answerTable);
+  assert.ok(await evaluate("document.activeElement.matches('.prose-table-scroll') && !document.querySelector('.prose .reading-table-tools:not([hidden])')"));
+  await viewport(375, 720);
+  await waitFor(() => evaluate("document.querySelectorAll('.prose .reading-table-tools:not([hidden])').length >= 2"), 'wide table tools return on narrow screens');
+  report.push('row reading, native table links, keyboard and resize');
   await click(`.prose a[href*="/rag-paper/#${encodeURIComponent('实验')}"]`);
   await waitFor(() => evaluate("document.querySelector('.prose h3:target ~ pre code.language-python')?.textContent.includes('gold =')"), 'open citation lab');
   await noOverflow('citation lab');
@@ -634,6 +679,10 @@ try {
   await waitFor(()=>evaluate("document.querySelectorAll('.comparison-group[hidden]').length===0"),'all role groups shown');
   await navigate('resources/qwen-code/');
   await noOverflow('version matrix');
+  const matrixToggle = '#typescript-sdk-与内置-cli-对照 ~ .reading-table-tools:not([hidden]) button';
+  await click(matrixToggle);
+  assert.ok(await evaluate("!!document.querySelector('.profile-body [data-rows] td a[href]')"));
+  await click(matrixToggle);
   await click('[data-lab-shortcut]');
   await waitFor(() => evaluate("document.querySelector('h3:target')?.textContent.includes('暂存区')"), 'Git handoff experiment');
   assert.ok(await evaluate("document.querySelector('.prose h3:target ~ pre code.language-sh')?.textContent.includes('git worktree add')"));

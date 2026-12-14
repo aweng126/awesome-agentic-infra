@@ -1,3 +1,4 @@
+import { initReadingTables } from './reading-tables';
 import { initReadingMenu } from './reading-menu';
 import { initCodeSamples } from './code-samples';
 import { activeReadingSection, markReadingSection, tocFragment } from '../lib/reading-toc';
@@ -5,6 +6,7 @@ import { activeReadingSection, markReadingSection, tocFragment } from '../lib/re
 const root = document.querySelector<HTMLElement>('[data-reading-page]');
 if (root) {
   initCodeSamples(root);
+  initReadingTables(root);
   // Mobile and desktop contents share the same ordered anchors. Resolve each target once.
   const ids = [...new Set([...root.querySelectorAll<HTMLAnchorElement>('[data-reading-toc] a[href^="#"]')]
     .map(link => tocFragment(link.getAttribute('href'))).filter((id): id is string => Boolean(id)))];
