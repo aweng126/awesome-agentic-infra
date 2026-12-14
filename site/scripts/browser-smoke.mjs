@@ -357,6 +357,25 @@ try {
   assert.equal(await evaluate('performance.getEntriesByType("resource").some(item => /mermaid|elk-|fonts[.]googleapis/.test(item.name))'), false);
   report.push('prebuilt charts, source, theme, keyboard zoom and return to article tested');
 
+  await viewport(320, 680);
+  await navigate('notes/agentic-infra-evolution/#exercise');
+  await waitFor(() => evaluate("!!document.querySelector('[data-book][aria-pressed=true]')"), 'refund cases');
+  const current = '[data-refund] .book:not([hidden])';
+  for (const [i, allowed] of [false,true,false,false].entries()) {
+    await click('[data-book]:nth-child('+(i+1)+')');
+    assert.equal(await evaluate(`document.querySelector('`+current+` .feedback').hidden`), true);
+    await click(current+' [data-answer="'+allowed+'"]');
+    assert.match(await evaluate(`document.querySelector('`+current+` .feedback').textContent`), /判断正确/);
+    await noOverflow('refund ledger ' + (i + 1));
+  }
+  await click('[data-book]');
+  await click(current+' [data-answer=true]');
+  assert.match(await evaluate(`document.querySelector('`+current+` .feedback').textContent`), /再看记录.*退款 2 次/s);
+  assert.match(await evaluate(`document.querySelector('[data-progress]').textContent`), /4 \/ 4/);
+  await click('[data-reset]');
+  assert.match(await evaluate(`document.querySelector('[data-progress]').textContent`), /0 \/ 4/);
+  assert.equal(await evaluate(`document.querySelectorAll('[data-refund] .feedback:not([hidden])').length`),0);
+  await viewport(375, 528);
   await navigate('notes/durable-execution/');
   await noOverflow('recovery exercise');
   await waitFor(() => evaluate('!!document.querySelector("[data-recovery]:not([hidden])")'), 'interactive recovery scenario');

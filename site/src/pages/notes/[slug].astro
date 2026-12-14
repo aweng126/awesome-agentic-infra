@@ -5,6 +5,7 @@ import { exercises } from '../../lib/guide-exercises';
 import CapacityLab from '../../components/CapacityLab.astro';
 import ReliabilityLab from '../../components/ReliabilityLab.astro';
 import LatencyLab from '../../components/LatencyLab.astro';
+import RefundLab from '../../components/RefundLab.astro';
 import RecoveryLab from '../../components/RecoveryLab.astro';
 import DocumentView from '../../components/DocumentView.astro';
 import EvolutionIndex from '../../components/EvolutionIndex.astro';
@@ -24,6 +25,7 @@ export async function getStaticPaths() {
 const { note, relatedTopics } = Astro.props;
 const exercise = exercises.find(entry => entry.slug === note.slug);
 const labs = {
+  'agentic-infra-evolution': RefundLab,
   'durable-execution': RecoveryLab,
   'inference-serving': LatencyLab,
   'deployment-capacity': CapacityLab,

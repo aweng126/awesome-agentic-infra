@@ -4,6 +4,7 @@
 
 ## 2026-12-14
 
+- 在[技术演进专题](notes/agentic-infra-evolution.md#回到工单-r42)加入[退款账本演练](https://blog.kingwen.cn/awesome-agentic-infra/notes/agentic-infra-evolution/#exercise)。核对工单 R42 的四份模拟记录，找出重复退款、冲正和审批版本变化。
 - 全站搜索支持按首页场景和[导览简称](notes/README.md)直达原文。输入“任务中断后怎么继续”等问题，找不到原句时可以转到[对应的排查步骤](notes/durable-execution.md#用故障位置决定恢复路径)。
 - [技术演进脉络](notes/agentic-infra-evolution.md)从一张退货工单串起八个主题。按[年份](https://blog.kingwen.cn/awesome-agentic-infra/notes/agentic-infra-evolution/#timeline)回看论文、规范和产品发布，从引用同一原文的行业动态跳到对应节点。[AgentCore 的两份公告](resources/items/amazon-bedrock-agentcore-runtime.md#什么时候开始默认使用新版平台)说明如何核对默认值、区域和实际运行版本。
 - [个人助手的周报练习](notes/agent-runtime-landscape.md#同一份周报换入口还是换助手)比较记忆、账号与执行位置。按现行帮助文档修正 [Cue](resources/items/manus-cue.md) 的注册和号码说明，补充 [Dots 的本地与云端任务](resources/items/openai-dots.md#关掉电脑哪份周报还能继续)、[LightVela 的共用连接](resources/items/lightvela.md#能收到-qq-消息就能读-qq-邮箱吗)和 [Muse 的操作权限](resources/items/meta-muse.md#已连接邮箱哪些操作仍要确认)。

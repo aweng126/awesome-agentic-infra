@@ -108,6 +108,8 @@ flowchart TD
 
 在[观测与评估](observability-evaluation-landscape.md)里把业务拒绝、等待用户、外部失败和策略服务暂不可用分别统计。正确拒绝越权请求也可以是一条通过的评估样例。若只统计“是否完成提交”，反而会奖励本应被拒绝的动作。
 
+用[退款工单 R42](https://blog.kingwen.cn/awesome-agentic-infra/notes/agentic-infra-evolution/#exercise)做一次复核。即使所有交易都带着同一个审批编号，也要逐笔比对获批的版本和金额。
+
 ## 交付前的核验清单
 
 用同一张合成单据做三项独立检查。先核对 [SPIRE 标识的是哪个调用服务](../resources/items/spire.md#服务身份通过后谁有权复核单据)，再检查 [Composio 会话选中的连接](../resources/items/composio.md#查对了记录却用了另一个账号)，最后用 [NeMo Guardrails 的错版报表](../resources/items/nvidia-nemo-guardrails.md#找到一张错版报表最早能被拦下的位置)验证在哪个步骤能阻止错误。任一项失败时，都要能解释业务记录有没有被写入。

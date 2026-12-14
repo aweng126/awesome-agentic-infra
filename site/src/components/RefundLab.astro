@@ -1,0 +1,117 @@
+---
+import { approval, auditRefund, refundCases } from '../lib/refund';
+import { sitePath } from '../lib/content';
+---
+<div class="audit" data-refund>
+  <p>四份模拟账本共用一张审批单。逐份判断能否通过，再核对理由。</p>
+  <div class="approval">
+    <span>工单 <b>{approval.ticket}</b> · 审批 <b>{approval.id}</b></span>
+    <strong>{approval.version} 版本 · 只准退一次 {approval.amount} 元</strong>
+  </div>
+  <p class="note">正数是退款，负数是冲正。重复退款即使已冲正，也要复核。</p>
+  <div class="switch" role="group" aria-label="选择模拟账本" hidden>
+    {refundCases.map((_,i) => <button type="button" data-book aria-pressed={i === 0 ? 'true' : 'false'}>账本 {i+1}</button>)}
+  </div>
+  {refundCases.map(({entries,explanation,target,lesson},i) => {
+    const { count, net, pass } = auditRefund(entries);
+    return <section class="book" data-pass={String(pass)} aria-label={'账本 ' + (i + 1)}>
+      <h3>账本 {i + 1} <span>净额 {net} 元</span></h3>
+      <ol>
+        {entries.map(tx => <li>
+          <div><strong>{tx.id} · {tx.reverses ? '冲正 ' + tx.reverses : '退款'}</strong>
+            <small>{tx.when} · 操作 {tx.operation} · {tx.version}</small></div>
+          <b>{tx.amount > 0 ? '+' : '−'}{Math.abs(tx.amount)} 元</b>
+        </li>)}
+      </ol>
+      <div class="answers" role="group" aria-label={'判断账本 ' + (i+1)} hidden>
+        <button type="button" data-answer="true" aria-pressed="false">通过验收</button>
+        <button type="button" data-answer="false" aria-pressed="false">需要复核</button>
+      </div>
+      <div aria-live="polite" aria-atomic="true">
+        <div class="feedback">
+          <strong><span data-verdict></span>{pass ? '通过验收' : '需要复核'} · 退款 {count} 次</strong>
+          <p>{explanation}</p>
+          <a href={target.startsWith('#') ? target : sitePath('notes/' + target)}>{lesson} →</a>
+        </div>
+      </div>
+    </section>;
+  })}
+  <div class="footer" hidden><span data-progress></span><button type="button" data-reset>重新判断</button></div>
+  <a class="back" href="#回到工单-r42">回看原始工单和中断时刻 ↑</a>
+</div>
+
+<script>
+  const audit = document.querySelector<HTMLElement>('[data-refund]');
+  if (audit) {
+    const selectors = [...audit.querySelectorAll<HTMLButtonElement>('[data-book]')];
+    const books = [...audit.querySelectorAll<HTMLElement>('.book')];
+    const progress = audit.querySelector<HTMLElement>('[data-progress]')!;
+    const completed = new Set<number>();
+    function selectBook(index: number) {
+      books.forEach((book, i) => {
+        book.hidden = i !== index;
+        selectors[i].setAttribute('aria-pressed', String(i === index));
+      });
+    }
+    function update() {
+      progress.textContent = '已判断 ' + completed.size + ' / ' + books.length + ' 份账本';
+    }
+    function reset() {
+      completed.clear();
+      audit!.querySelectorAll<HTMLElement>('.feedback').forEach(el => { el.hidden = true; });
+      audit!.querySelectorAll('[data-answer]').forEach(el => el.setAttribute('aria-pressed','false'));
+      update();
+      selectBook(0);
+    }
+    books.forEach((book, i) => {
+      selectors[i].addEventListener('click', () => selectBook(i));
+      const buttons = book.querySelectorAll<HTMLButtonElement>('[data-answer]');
+      buttons.forEach(button => button.addEventListener('click', () => {
+        const correct = button.dataset.answer === book.dataset.pass;
+        buttons.forEach(el => el.setAttribute('aria-pressed', String(button === el)));
+        book.querySelector('[data-verdict]')!.textContent = correct ? '判断正确 · ' : '再看记录 · ';
+        const feedback = book.querySelector<HTMLElement>('.feedback')!;
+        feedback.hidden = false;
+        feedback.scrollIntoView({ block: 'nearest' });
+        completed.add(i);
+        update();
+      }));
+    });
+    audit.querySelector('[data-reset]')!.addEventListener('click', () => { reset(); selectors[0].focus(); });
+    reset();
+    audit.querySelectorAll<HTMLElement>('.switch,.answers,.footer').forEach(el => { el.hidden = false; });
+  }
+</script>
+<style>
+  .audit {font-size:15px;line-height:1.72}
+  .approval,.footer,h3,li {display:flex;justify-content:space-between;align-items:center;gap:6px 12px;flex-wrap:wrap}
+  .approval,.feedback {margin:15px 0 10px;padding:14px 16px;border-radius:10px;background:var(--accent-soft)}
+  .approval span,.approval strong,.feedback strong,a,h3 span {color:var(--accent)}
+  .approval span,.note,.footer,small {font-size:13px}
+  .note,.footer,small {color:var(--muted)}
+  .switch,.answers {display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:20px 0}
+  .answers {grid-template-columns:repeat(2,1fr);margin:16px 0 0}
+  button {padding:8px 3px;min-height:44px;font-size:14px;border-radius:8px;border:1px solid var(--line);background:var(--surface)}
+  button:hover {border-color:var(--accent)}
+  button[aria-pressed="true"] {background:var(--accent);color:var(--surface);border-color:var(--accent)}
+  h3 {font-size:16px;margin:18px 0 10px}
+  h3 span,li b {font-variant-numeric:tabular-nums}
+  ol {padding:0}
+  li {list-style:none;padding:9px 0;border-bottom:1px solid var(--line)}
+  li:first-child {border-top:1px solid var(--line)}
+  small {display:block}
+  li b {margin-left:auto;white-space:nowrap}
+  .feedback p {margin:6px 0}
+  .footer button {border:none;background:transparent;padding:4px;color:var(--accent)}
+  a {display:inline-block;font-weight:600;font-size:14px;padding:5px 0}
+  a:hover,.footer button:hover {text-decoration:underline}
+  .back {margin-top:4px}
+  @media(max-width:460px) {
+    .switch {gap:5px;margin:14px 0}
+    .switch button {padding:6px 1px;font-size:13px}
+    .approval {gap:2px;margin-top:10px}
+    small {font-size:12px}
+    li {font-size:14px;gap:5px}
+    .approval,.feedback {padding:12px}
+  }
+</style>
