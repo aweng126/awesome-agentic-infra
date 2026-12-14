@@ -54,6 +54,11 @@ export const localExercises = [
     result: '比较三份总额相同的 CSV，查出重复行和错配的金额。',
   },
   {
+    slug: 'a2a', section: '实验让两份报告各归其位', name: 'A2A 导读',
+    tool: 'Python 标准库', title: '让两份报告各归其位',
+    result: '打乱两项调查的进度和定稿，查出重复回执与版本冲突。',
+  },
+  {
     slug: 'google-adk', section: '不调用模型检查一个会话的作用范围', name: 'Google ADK',
     tool: 'Python + google-adk', title: '换一个用户还能读到会话吗？',
     result: '分别更换用户和内存服务，比较三个查询结果。',

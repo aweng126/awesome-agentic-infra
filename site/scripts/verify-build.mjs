@@ -27,6 +27,7 @@ const directoryFile = path.join(root, 'topics/index.html');
 const defaultTopicPath = `${base}topics/runtime-and-orchestration/`;
 let checkedLinks = 0;
 const documents = new Map();
+const jsonExamples = new Map();
 for (const page of pages) documents.set(page,parseHTML(await readFile(page,'utf8')).document);
 const problems=[];
 async function verifyLocalUrl(raw, label) {
@@ -86,9 +87,11 @@ for(const [file,document] of documents){
     assert.ok(wrapper.getAttribute('aria-label'));
     assert.ok([...table.querySelectorAll('thead th')].every(cell => cell.getAttribute('scope') === 'col'));
   }
+  const examples = [];
   for (const [index, sample] of [...document.querySelectorAll('main pre > code.language-json')].entries()) {
-    assert.doesNotThrow(() => JSON.parse(sample.textContent), `${relative}: invalid JSON in example ${index + 1}`);
+    assert.doesNotThrow(() => examples.push(JSON.parse(sample.textContent)), `${relative}: invalid JSON in example ${index + 1}`);
   }
+  jsonExamples.set(file, examples);
   const ids = new Set();
   for (const element of document.querySelectorAll('[id]')) {
     const id = element.getAttribute('id');
@@ -166,6 +169,41 @@ for(const [file,document] of documents){
     checkedLinks++;
   }
 }
+// The guide and three profiles describe one worked example across protocol layers.
+function verifyOrderHandoff() {
+  const orderExamples = (...route) => jsonExamples.get(path.join(root, ...route, 'index.html')) ?? [];
+  const orderRequest = sample => sample?.method === 'tools/call' && sample.params?.name === 'orders_total';
+  const earlierOrder = orderExamples('notes', 'tools-protocols').find(orderRequest);
+  const mcpSamples = orderExamples('resources', 'mcp');
+  const currentOrder = mcpSamples.find(orderRequest);
+  assert.ok(earlierOrder && currentOrder, 'Both MCP examples show the same order query');
+  for (const request of [earlierOrder, currentOrder]) {
+    assert.equal(request.jsonrpc, '2.0');
+    assert.ok(Number.isInteger(request.id) || typeof request.id === 'string');
+  }
+  assert.deepEqual(currentOrder.params.arguments, earlierOrder.params.arguments, 'Keep business arguments fixed across revisions');
+  assert.equal(currentOrder.params._meta?.['io.modelcontextprotocol/protocolVersion'], '2026-07-28');
+  assert.deepEqual(currentOrder.params._meta['io.modelcontextprotocol/clientCapabilities'], {});
+  const orderResponse = mcpSamples.find(sample => sample?.result?.structuredContent?.netFen !== undefined);
+  assert.ok(orderResponse && orderResponse.id === currentOrder.id, 'The result must match the order request');
+  assert.equal(orderResponse.jsonrpc, '2.0');
+  assert.ok(!('error' in orderResponse), 'The success example cannot also include a protocol error');
+  assert.equal(orderResponse.result.resultType, 'complete', 'The MCP 2026-07-28 success example must be complete');
+  assert.equal(orderResponse.result.isError, false);
+  assert.deepEqual(orderResponse.result.structuredContent, { netFen: 8000, currency: 'CNY' });
+  assert.deepEqual(JSON.parse(orderResponse.result.content[0].text), orderResponse.result.structuredContent,
+    'The text fallback and structured order total must agree');
+
+  const toolSpan = orderExamples('resources', 'opentelemetry-genai-semantic-conventions')
+    .find(sample => sample?.['gen_ai.tool.name'] === currentOrder.params.name);
+  assert.equal(toolSpan?.['jsonrpc.request.id'], String(currentOrder.id), 'Trace the same RPC request as the MCP example');
+  assert.equal(toolSpan['gen_ai.tool.call.id'], 'call_A', 'Keep the model call ID separate from the JSON-RPC ID');
+  const reply = orderExamples('resources', 'a2a').find(sample => sample?.messageId === 'M3');
+  assert.equal(reply?.contextId, 'C7');
+  assert.equal(reply.taskId, 'T2', 'The clarification belongs to the refund investigation');
+}
+verifyOrderHandoff();
+
 const explorer=documents.get(path.join(root,'resources/index.html'));
 assert.ok(explorer,'Resource explorer must be generated');
 const parser = unified().use(remarkParse).use(remarkGfm);
