@@ -125,4 +125,4 @@ print(run(False), run(True))
 - **改变输入**。审批后更新报告，再送达旧审批。记录哪个版本获得授权、哪个版本最终写入。
 - **重复调度**。让两个执行器处理同一个操作键，分别记录尝试编号和目标返回值。
 
-在[观测与评估](observability-evaluation-landscape.md)中，把任务、尝试、外部请求和工单编号串起来。人工待核对、重复交付、漏交付分别统计。只看最终回复或重试成功率，最容易漏掉已经发生的重复写入。
+在[观测与评估](observability-evaluation-landscape.md)中，把任务、尝试、外部请求和工单编号串起来。人工待核对、重复交付、漏交付分别统计。只看最终回复或重试成功率，最容易漏掉已经发生的重复写入。再试试[工单 R42 的四份账本](https://blog.kingwen.cn/awesome-agentic-infra/notes/agentic-infra-evolution/#exercise)，看看重复写入被冲正后，还能从哪条记录发现它。

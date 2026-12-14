@@ -23,6 +23,12 @@ export const exercises = [
     description: '改变试验结果，对照至少一次和每次都成功。',
     keywords: 'τ-bench tau-bench pass^k pass@k 可靠性 重复运行 一致性 组合',
   },
+  {
+    slug: 'agentic-infra-evolution',
+    title: '复核 R42 的退款账本',
+    description: '四份交易记录，哪一份可以通过验收？',
+    keywords: '退款 工单 R42 重复退款 重复执行 冲正 净额 审批版本',
+  },
 ] as const;
 
 export function guideLevel(slug: string) {
