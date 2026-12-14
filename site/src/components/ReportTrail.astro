@@ -1,0 +1,68 @@
+---
+import { isHandoff } from '../lib/report-steps';
+import type { Note } from '../lib/content';
+
+interface Props { headings: Note['headings'] }
+const steps = Astro.props.headings.filter(h => h.depth === 3 && isHandoff(h.text));
+---
+
+<nav class="trail" data-report-trail aria-label="周报 R-17 四次交接">
+  <div class="trail-head">
+    <strong>接手售后周报 R-17</strong>
+    <span role="status">四次交接 · 逐项复盘</span>
+  </div>
+  <p>选择任意一步，展开处理方式，看结果能否交给下一位。</p>
+  <div class="stops">
+    {steps.map(({id,text}, i) => <a href={'#' + id}>
+      <span>0{i + 1}</span>{text.split('：')[1]}？
+    </a>)}
+  </div>
+</nav>
+
+<script>
+  const trail = document.querySelector<HTMLElement>('[data-report-trail]');
+  if (trail) {
+    const links = [...trail.querySelectorAll('a')];
+    const visited = new Set<string>();
+    for (const step of document.querySelectorAll<HTMLElement>('[data-handoff]')) {
+      const link = links.find(a => decodeURIComponent(a.hash.slice(1)) === step.dataset.handoff);
+      if (!link) continue;
+      for (const decision of step.querySelectorAll('details')) {
+        decision.addEventListener('toggle', () => {
+          if (!decision.open || visited.has(link.hash)) return;
+          visited.add(link.hash);
+          link.dataset.visited = '';
+          link.setAttribute('aria-label', link.textContent!.trim() + ' 已查看');
+          trail.querySelector('[role=status]')!.textContent = '已查看 ' + visited.size + ' / ' + links.length + ' 步';
+        });
+      }
+    }
+  }
+</script>
+
+<style>
+  .trail {margin:0 0 26px;padding:20px 22px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+  .trail-head {display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px;justify-content:space-between}
+  .trail-head strong {font-size:17px}
+  .trail-head span,p {font-size:13px;color:var(--muted)}
+  p {margin:5px 0 12px}
+  .stops {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .stops a {display:flex;align-items:center;gap:10px;min-height:46px;padding:9px 12px;background:var(--surface-alt);font-size:14px;font-weight:550;line-height:1.55;border-radius:8px;color:var(--accent)}
+  .stops span {font:12px var(--font-mono)}
+  .stops a:hover,.stops [data-visited] {background:var(--accent-soft)}
+  .stops [data-visited]::after {content:'✓';margin-left:auto}
+  @media(max-width:620px){.trail{padding:14px}.stops{grid-template-columns:1fr;gap:5px}}
+</style>
+
+<style is:global>
+  .prose .handoff-record {margin-bottom:14px}
+  .prose .handoff {list-style:none;padding:0;counter-reset:decision;margin:16px 0 20px}
+  .prose .handoff li {border:1px solid var(--line);border-radius:10px;background:var(--surface);margin:8px 0;padding:0;counter-increment:decision}
+  .prose .handoff summary {display:flex;align-items:baseline;gap:12px;cursor:pointer;list-style:none;padding:14px 16px;line-height:1.6;font-size:15px;border-radius:9px}
+  .prose .handoff summary::-webkit-details-marker {display:none}
+  .prose .handoff summary::before {content:counter(decision,decimal-leading-zero);color:var(--accent);font:600 13px var(--font-mono)}
+  .prose .handoff summary::after {content:'+';margin-left:auto;color:var(--accent);font:17px var(--font-mono)}
+  .prose .handoff details[open] summary::after {content:'−'}
+  .prose .handoff summary:hover,.prose .handoff details[open] summary {background:var(--accent-soft)}
+  .prose .handoff details p {margin:0;padding:13px 17px 16px;font-size:15px;line-height:1.85}
+</style>

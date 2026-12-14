@@ -4,6 +4,7 @@ import { parseHTML } from 'linkedom';
 import { comparableGroups } from './resource-comparison';
 import { comparisonCase } from './comparison-cases';
 import { exercises, localExercises } from './guide-exercises';
+import { architectureSlug, isHandoff } from './report-steps';
 import { guideQuestion } from './guide-questions';
 import { scenarios, guidePaths } from './guide-paths';
 import type { SearchItem } from './search';
@@ -82,9 +83,11 @@ export async function getSearchIndex(): Promise<SearchItem[]> {
       title:t.zhTitle, description:t.description, category:'技术主题', url:sitePath(`topics/${t.slug}/`),
       aliases:[t.title], keywords:t.learningNotes.map(n=>n.title).join(' '), ...indexedProse(t.introHtml),
     })),
-    ...notes.flatMap(n => n.headings.filter(h=>h.depth===2).map(h=>({
-      title:h.text, category:'专题章节', description:n.title, keywords:'', question:guideQuestion(n.slug, h.id),
-      ...(n.slug === 'agentic-infra-reference-architecture' && scenarioLabels.has(h.id)
+    ...notes.flatMap(n => n.headings.filter(h => h.depth === 2 || (n.slug === architectureSlug && isHandoff(h.text))).map(h=>({
+      title:h.text, category:'专题章节', description:n.title,
+      keywords: isHandoff(h.text) ? '售后周报 R-17 R17 交接 复盘' : '',
+      question:guideQuestion(n.slug, h.id),
+      ...(n.slug === architectureSlug && scenarioLabels.has(h.id)
         ? { aliases: [scenarioLabels.get(h.id)!] } : {}),
       url:sitePath(`notes/${n.slug}/#${h.id}`),
     }))),

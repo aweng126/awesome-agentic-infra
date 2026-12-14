@@ -14,6 +14,7 @@ import { topics } from './topic-metadata';
 import siteConfig from '../../site.config.json';
 import changelogLegacy from './changelog-legacy.json';
 import { parseIndustry } from './industry';
+import { architectureSlug, prepareReport } from './report-steps';
 import { evolutionSlug, prepareEvolution, type Evolution } from './evolution';
 import { renderDiagrams } from './diagram-renderer';
 import type { ResourceRole, ResourceDelivery } from './resource-taxonomy';
@@ -605,6 +606,7 @@ async function loadNote(sourcePath: string, slug: string, titleOverride?: string
   const tree = parse(markdown);
   const h1 = tree.children.find((node) => node.type === 'heading' && node.depth === 1);
   const rendered = await renderMarkdown(markdown, sourcePath);
+  if (slug === architectureSlug) rendered.html = prepareReport(rendered.html);
   const timeline = slug === evolutionSlug
     ? prepareEvolution(rendered.html, (await getIndustry()).editions.flatMap(e => e.items), sitePath('industry/'))
     : undefined;

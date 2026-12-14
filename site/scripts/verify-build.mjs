@@ -288,6 +288,16 @@ assert.ok(scenarios.length >= 4, 'All four published reference architectures rem
 assert.deepEqual(new Set([...home.querySelectorAll('.scenarios a')].map(a => a.getAttribute('href'))),
   new Set(scenarios.map(h => `${base}notes/agentic-infra-reference-architecture/#${h.id}`)), 'Each architecture scenario has an entry');
 const searchItems = JSON.parse(await readFile(path.join(root, 'search-index.json'), 'utf8'));
+const handoffs = [...architecture.querySelectorAll('[data-handoff]')];
+assert.equal(handoffs.length, scenarios.length, 'Every scenario has a report handoff');
+assert.deepEqual([...architecture.querySelectorAll('[data-report-trail] a')].map(a => a.getAttribute('href')),
+  handoffs.map(step => '#' + step.dataset.handoff));
+for (const step of handoffs) {
+  const section = step.dataset.handoff;
+  assert.ok(searchItems.some(item => item.url === base + 'notes/agentic-infra-reference-architecture/#' + section));
+  assert.equal(step.querySelectorAll('details > summary').length, 3);
+  assert.ok([...step.querySelectorAll('details > p')].every(answer => answer.textContent.trim().length > 0));
+}
 const practiceLinks = [...home.querySelectorAll('.practice a[href$="#exercise"]')].map(link => link.getAttribute('href'));
 assert.ok(practiceLinks.length >= 4 && new Set(practiceLinks).size === practiceLinks.length);
 const indexedExercises = searchItems.filter(item => item.url.endsWith('/#exercise')).map(item => item.url);
