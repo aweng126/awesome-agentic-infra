@@ -802,5 +802,23 @@
     "fingerprint": "7944fde49f7885b0dffba37b894dfc5768f427b00574989e07ca9bcd6ae575ef",
     "status": "skip",
     "reason": "11 月 19 日 BMW 案例将治理放在集成层并按风险区分人工审批范围，现有安全与治理主题已区分策略决策、网关执行和人工审批。"
+  },
+  {
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/%40moonshot-ai%2Fkimi-code%402.11.0-canary.20261214020135-e793797",
+    "fingerprint": "33f6d09c9e8df4f8349aef4a65c8124b62ceac9f5f443054568777ed485388b6",
+    "status": "skip",
+    "reason": "CLI 2.11.0 的本次 canary 只列出桌面实验开关提示和测试代码调整，未列出对外接口变化。已有其他 canary 的接口问题继续单独跟进。"
+  },
+  {
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/desktop-v0.30.0",
+    "fingerprint": "124e6ee69bcbf90b833e6bfa7caed5848ae0536bfbade3f74e1b960dcbd2c89e",
+    "status": "skip",
+    "reason": "Desktop 0.30.0 与主发布使用同一提交 3f562bc，进程分配等共用改动已随 0.30.0 主发布收录。"
+  },
+  {
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/sdk-typescript-v0.1.52",
+    "fingerprint": "382030dd27b3bc566559a754ab82ee11f4a88df7058baaa690577a3576b52587",
+    "status": "skip",
+    "reason": "已核对官方 npm 包的 SHA-512 和 dist/BUNDLED_CLI_VERSION，SDK 0.1.52 内置 CLI 0.30.0，已补入详情的版本对照。"
   }
 ]

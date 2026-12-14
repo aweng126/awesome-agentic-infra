@@ -38,7 +38,7 @@ flowchart TD
 ### 从哪种方案开始
 
 - **要组合流程**。从 [LangGraph](items/langgraph.md) 的中断例子看节点和图状态，再对照 [Temporal](items/temporal.md) 的持久工作流。尤其留意哪些动作在恢复时会重新进入。
-- **要接管一次编码任务**。从 [Agent Harness](../notes/agent-harness.md) 看执行循环，再对照 [Codex](items/codex.md) 的分轮展示与 [OpenCode](items/opencode.md) 的实时事件订阅。
+- **要接管一次编码任务**。从 [Agent Harness](../notes/agent-harness.md) 看执行循环，再对照 [Codex](items/codex.md) 的分轮展示与 [OpenCode](items/opencode.md) 的实时事件订阅。准备把代码交给另一个会话复核时，先用 [Git 工作树实验](items/qwen-code.md#实验对照提交暂存区和两个工作目录)确认接手者读到的文件版本。
 - **要让团队部署并维护服务**。从[托管运行平台](../notes/managed-agent-runtime-landscape.md)分清是谁运行工具、谁维护会话、谁承担升级和回收。已有集群时也可阅读[部署与调度](deployment-and-scheduling.md)。
 - **要让多个角色协作**。先写明每一方拥有的输入、输出和最终决定权。同一个流程里的并行查询可以由普通任务调度完成。需要独立维护状态、协商交付或请求补充信息时，再看[工具与协议](tools-and-protocols.md)。
 

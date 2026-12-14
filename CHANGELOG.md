@@ -4,6 +4,7 @@
 
 ## 2026-12-14
 
+- [Qwen Code 0.30.0](INDUSTRY.md#industry-2026-12-14) 支持用新工作树交接任务。运行[本地 Git 实验](resources/items/qwen-code.md#实验对照提交暂存区和两个工作目录)，检查子会话实际能读到哪一版补丁。[版本表](resources/items/qwen-code.md#typescript-sdk-与内置-cli-对照)补入 TypeScript SDK 0.1.52。
 - 全站搜索打开后即可进入[我的收藏](https://blog.kingwen.cn/awesome-agentic-infra/resources/?favorites=1)、本地实验和三项交互演练。试着搜“任务恢复”，查看标题和正文中高亮的匹配词，点击结果可跳到相应小节。手机键盘弹出时，分类按钮可横向滑动。
 - 25 张图随正文一起显示，附读图说明和可展开的源码。打开[执行循环](notes/agent-harness.md#五个组件如何分工)或[回执丢失示意图](notes/durable-execution.md#请求成功了为什么还会重做)，点击图示可放大、缩小或适应窗口，关闭后回到阅读位置。
 
@@ -11,7 +12,7 @@
 
 - 修复 [Cube Sandbox](resources/items/cube-sandbox.md) 和 [AgentRun](resources/items/alibaba-cloud-agentrun.md) 的资料入口，更新七个项目的官方链接。补充[阿里云沙箱迁移对照](resources/items/alibaba-cloud-agentrun.md#旧沙箱接入该查哪份迁移指南)，分别核对 SDK、接入点与模板。
 
-- 为 18 个框架、编码工具和协作产品补充实践案例，可跟随[补丁验收](notes/agent-harness.md#用同一份补丁核对三个环节)与[个人助理试用](notes/agent-runtime-landscape.md#第一次试用时怎样检查改动范围)核对实际产物。新增 [Pi 会话分支](resources/items/pi.md)和 [AutoGen 状态恢复](resources/items/autogen.md)，[本地实验](https://blog.kingwen.cn/awesome-agentic-infra/notes/#local-examples)增至十二项。
+- 为 18 个框架、编码工具和协作产品补充实践案例，可跟随[补丁验收](notes/agent-harness.md#用同一份补丁核对三个环节)与[个人助理试用](notes/agent-runtime-landscape.md#第一次试用时怎样检查改动范围)核对实际产物。新增 [Pi 会话分支](resources/items/pi.md)和 [AutoGen 状态恢复](resources/items/autogen.md)，[本地实验](https://blog.kingwen.cn/awesome-agentic-infra/notes/#local-examples)可按所需工具筛选。
 
 - 补充 18 个项目的操作案例，包括并发请求、会话恢复、工作负载身份与资料修订。新增 [Docker 文件保留](resources/items/docker-engine.md)、[Playwright MCP 本机页面](resources/items/playwright-mcp.md)和 [OpenLLMetry 父子追踪](resources/items/openllmetry.md)三个实跑示例。
 

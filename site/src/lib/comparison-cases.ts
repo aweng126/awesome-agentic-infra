@@ -25,7 +25,7 @@ const cases: Partial<Record<ResourceRole, ComparisonCase>> = {
     guide: ['notes/agent-harness/', '跟着日期修复任务练习'],
     checks: [
       ['execution-events', '给同一份失败测试，分别保存文件变更、测试命令、退出状态和最终说明。'],
-      ['session-state', '在修改完成后重启客户端，比较工作区差异、任务进度与本轮模型取得的上下文。'],
+      ['session-state', '分别保留一个已提交和未提交的改动。重启客户端或换会话，核对测试目录、基线提交、实际文件和任务进度。'],
       ['human-review', '对模拟发布请求选择拒绝，核对已通过的测试仍可查看，外部提交数为零。'],
     ],
     outcome: '让另一名评审者只读交接记录，复述改了哪里、验证了哪个版本、还缺谁的确认。',
