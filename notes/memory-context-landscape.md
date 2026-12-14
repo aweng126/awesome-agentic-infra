@@ -128,6 +128,8 @@ AWS 的 [AgentCore Memory 跨 Agent 示例](https://aws.amazon.com/blogs/machine
 
 这些维度是选型和验收时可用的问题清单，不是对上表项目的实测结论。观测与评估的项目入口见 [可观测性与评估](../resources/observability-and-evaluation.md)。
 
+在产品里复测时，先固定助手换一个聊天入口，再固定账号换一个助手。用[周报排序的例子](agent-runtime-landscape.md#同一份周报换入口还是换助手)判断问题出在共享记忆、角色指令还是资料来源。用虚构偏好做测试，结束后检查每个涉及的助手，清理测试记录。
+
 ## 按任务需求选择阅读路径
 
 - **常见业务知识问答**：先看 LlamaIndex 的数据接入与检索链路，明确知识库与用户记忆的边界。

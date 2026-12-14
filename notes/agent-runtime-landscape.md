@@ -120,11 +120,35 @@ Paperclip 也可通过 [Sandbox Provider 插件](https://docs.paperclip.ing/refe
 | 产品 | 维护方 | 一句话定位 | 主要能力与使用入口 | 官方入口 |
 | --- | --- | --- | --- | --- |
 | [Meta Muse](../resources/items/meta-muse.md) | Meta | 在专属云端环境中持续工作的个人 Agent | 后台任务、记忆、浏览器与应用连接、操作审批；通过网页、App 与 WhatsApp 交互 | [产品介绍](https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/) · [设计概览](https://muse.ai/blog/how-we-designed-muse) |
-| [Manus Cue](../resources/items/manus-cue.md) | Manus | 具有独立身份、工作环境与协作能力的个人 Agent 产品 | 每个 Agent 拥有邮箱、电话、钱包与电脑，可围绕群聊中的共同目标分工；通过 Cue 应用使用 | [官网](https://cue.im/) · [发布说明](https://manus.im/blog/introducing-manus-2-0) |
-| [OpenAI Dots](../resources/items/openai-dots.md) | OpenAI | ChatGPT 中持续处理事务的个人 Agent | 记忆、云电脑、应用连接与后台任务；可委派 Work 或 Codex，通过 ChatGPT、Slack 或 Teams 交互 | [产品概览](https://learn.chatgpt.com/docs/dots) · [入门文档](https://learn.chatgpt.com/docs/dots/getting-started) |
-| [LightVela](../resources/items/lightvela.md) | 腾讯轻量云团队 | 基于 Hermes Agent 的托管云端个人助理 | 云端常驻、长期记忆、定时任务与 Skills；通过网页配置并连接微信、QQ、企业微信、飞书或钉钉 | [官网](https://lightvela.com/) · [产品文档](https://lightvela.com/docs/overview) |
+| [Manus Cue](../resources/items/manus-cue.md) | Manus | 面向个人与多角色协作的 Agent 应用 | 在群聊中分工，账号内共享记忆，可为每个角色单独设定指令。可选云电脑或本地 Mac | [官网](https://cue.im/) · [注册说明](https://help.cue.im/en/articles/18457300-how-can-i-sign-up-or-sign-in-to-cue) |
+| [OpenAI Dots](../resources/items/openai-dots.md) | OpenAI | ChatGPT 中持续处理事务的个人 Agent | 通过 ChatGPT 或已连接的 Slack 跟进工作。可委派本地 Work 或 Codex，也可新建云端编码任务 | [产品概览](https://learn.chatgpt.com/docs/dots) · [入门文档](https://learn.chatgpt.com/docs/dots/getting-started) |
+| [LightVela](../resources/items/lightvela.md) | 腾讯轻量云团队 | 基于 Hermes Agent 的托管云端个人助理 | 按 Bot 维护记忆和定时任务。用网页或聊天通道下达任务，另行连接可读取的外部应用 | [官网](https://lightvela.com/) · [产品文档](https://lightvela.com/docs/overview) |
 
 这些产品提供完整的任务使用入口，底层执行组件各有分工：Muse 内置 Secure VM；Cue 与 Manus 共用基础设施，Manus 将 Cascade 称为内部 Harness；Dots 可委派 Work 或 Codex；LightVela 托管 Hermes Agent。各产品介绍分别说明运行方式、使用入口和公开的扩展方式。
+
+### 同一份周报，换入口还是换助手
+
+给助手两条虚构素材“完成排版”和“样张未确认”。约定每周先列风险，今天临时要求先列进展。下周另开任务，只说“按平时习惯整理”。预期第一行是“样张未确认”。假如它先写了“完成排版”，应该去哪里查？
+
+| 只改变一项 | 按产品说明应先核对什么 |
+| --- | --- |
+| [Dots](../resources/items/openai-dots.md) 从 ChatGPT 换到 Slack | [同一个 dot](https://learn.chatgpt.com/docs/dots/tasks-and-memory)可以沿用笔记。两个入口各自显示消息，检查它保存的是长期偏好还是临时要求 |
+| [Cue](../resources/items/manus-cue.md) 从调研角色换到写作角色 | [同一账号的记忆共享](https://help.cue.im/en/articles/18457316-how-do-memory-dream-and-instructions-work-in-cue)，角色指令单独配置。先读写作角色的指令，再查共同偏好 |
+| [LightVela](../resources/items/lightvela.md) 从一个 Bot 换到另一个 Bot | [同一 Bot 换通道](https://lightvela.com/docs/configuration/memory/)可沿用记忆，换 Bot 应分别查看两边的偏好。不要靠新对话猜测保存范围 |
+
+再加一道题。两份周报第一行都写对了，但一份仍引用上周的通知。固定偏好，换成下面的两则材料。复制到测试对话就能检查版本选择。
+
+```text
+A17（上周） 样张未确认。排版完成了一半。
+A18（本周） 样张未确认。排版已完成。本通知替代 A17。
+请按平时的顺序写两行本周简报，每行附通知编号。只给草稿。
+```
+
+预期草稿是“风险 · 样张未确认（A18）”和“进展 · 排版已完成（A18）”。如果第一行引用 A17，内容碰巧相同，依据已经过期。还可以用[文档问答的核验方法](retrieval-evaluation.md#用四道题分别验收)把答案和出处分别计分。
+
+粘贴文本只能检验资料进入对话以后的处理。要验证实际取数，请在获准的测试空间里放入两则材料，只给出查询范围。用[应用连接器的账号范围](../resources/items/lightvela.md#能收到-qq-消息就能读-qq-邮箱吗)核对收件箱，再用 [Muse 的授权示例](../resources/items/meta-muse.md#已连接邮箱哪些操作仍要确认)核对允许的操作。
+
+保留三条独立的验收记录。排序看长期偏好和当次指令，出处看通知编号与来源账号，交付看是否只留下草稿。即使前两项都正确，也应按约定等待审阅。上述做法用于设计试用，未对不同账号的实际结果打分。
 
 ### 第一次试用时怎样检查改动范围
 
