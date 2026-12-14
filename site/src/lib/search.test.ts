@@ -100,6 +100,7 @@ test('topic prose, guide sections and common engineering expressions are discove
   assert.ok(searchItemsForQuery(items,'本地实验 工作树').some(i => i.url.endsWith('/qwen-code/#实验对照提交暂存区和两个工作目录')));
   assert.ok(searchItemsForQuery(items,'本地实验 RAG')[0].url.endsWith('/rag-paper/#实验答案正确时再查一遍引用'));
   assert.ok(searchItemsForQuery(items,'用四道题分别验收')[0].url.endsWith('/retrieval-evaluation/#用四道题分别验收'));
+  assert.ok(searchItemsForQuery(items,'本地实验 CSV')[0].url.includes('/e2b/#实验'));
   assert.ok(searchItemsForQuery(items,'本地实验 Pi')[0].url.includes('resources/pi/#实验'));
   assert.ok(searchItemsForQuery(items,'LangGraph 重启进程')[0].url.includes('resources/langgraph/#实验'));
   assert.ok(searchItemsForQuery(items,'本地实验 Node.js').filter(item => item.category === '本地实验').length >= 3);

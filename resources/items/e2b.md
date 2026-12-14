@@ -116,3 +116,43 @@ for step in range(2):
 重复任务只共享依赖时，模板通常比保留每位用户的整个会话更容易管理。一次预处理占用大量时间时，再比较保存状态的成本和重算成本。把暂停保留期限、主动终止和到期后的重建路径一起设计。测试结束后清理专用目录中的脚本和标记文件，核对沙箱、快照各自的留存状态。
 
 若需要在同一个实例标识下退回旧状态，可对照 [Cube Sandbox 的回滚语义](cube-sandbox.md)。如果需求是从一个起点并行创建新环境，阅读 [Daytona 的快照实验](daytona.md)。
+
+## 实验：行数和总额都对，表格还能错在哪里
+
+假设任务只允许给 CSV 重新排序，每行有一个订单号和以分计的金额，所有订单使用同一币种。沙箱作业写出文件后，宿主可以用 [E2B 文件读取接口](https://docs.e2b.dev/filesystem/download)取回内容。在允许下载前，宿主还需要用自己保存的原始输入独立验收。
+
+把以下脚本保存为 `check_rows.py`，运行 `python3 check_rows.py`。脚本只用 Python 3 标准库，直接在内存里模拟三种结果，不需要 E2B 账号，也不会创建文件或启动云环境。
+
+```python
+from collections import Counter
+from csv import reader
+from io import StringIO
+
+def rows(text):
+    return [(key, int(cents)) for key, cents in reader(StringIO(text))]
+
+original = rows("A,1200\nB,800\nC,800")
+outputs = {
+    "仅重排": "C,800\nB,800\nA,1200",
+    "重复行": "C,800\nC,800\nA,1200",
+    "错金额": "C,800\nB,1200\nA,800",
+}
+for name, text in outputs.items():
+    actual = rows(text)
+    missing = Counter(original) - Counter(actual)
+    extra = Counter(actual) - Counter(original)
+    print(name, len(actual), sum(v for _, v in actual))
+    print("缺少", sorted(missing.elements()), "多出", sorted(extra.elements()))
+```
+
+三次都显示 3 行、合计 2800 分。比较下面两列，就能看到校验结果为什么不同。
+
+| 结果 | 缺少的原始行 | 多出的行 |
+| --- | --- | --- |
+| 仅重排 | 无 | 无 |
+| 重复行 | B 的 800 分 | 另一条 C 的 800 分 |
+| 错金额 | A 的 1200 分、B 的 800 分 | A 的 800 分、B 的 1200 分 |
+
+`Counter` 把“订单号和金额”作为一对，保留每一对出现的次数。只核对编号集合，第三种结果就会漏过。把第一份输出恢复成输入顺序，两边的差集仍然为空。如果任务还要求按特定列排序，需另加顺序检查。
+
+这个例子假定 CSV 无表头、每条订单恰好两列、金额为整数。若任务要合并同类项，应该按约定的分组键从原始输入重新计算预期值。涉及多种币种时分别核算。拿到文件并通过这些检查后，还要依照[表格交付场景](../../notes/agentic-infra-reference-architecture.md#场景二受控表格整理与文件产物)确认接收人和版本。
