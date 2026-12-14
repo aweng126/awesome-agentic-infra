@@ -29,6 +29,9 @@ capabilities:
   - id: persistent-personal-memory
     scope: 个人 Agent 产品支持跨对话记忆，并提供查看和编辑记忆文件的入口；这不是面向开发者的通用记忆存储 API。
     source: https://muse.ai/blog/how-we-designed-muse
+  - id: account-connection
+    scope: 用户选择要连接的第三方服务并授权。连接器操作还要经过用户设定的权限规则，可用动作可能小于第三方账号授权范围。
+    source: https://muse.ai/blog/security-and-safety-for-ai-agents-our-approach-with-muse
   - id: task-activity-view
     scope: 产品提供目标进度与活动记录界面，用户可查看任务进展及已批准的权限；不等同于可导出的完整运行审计。
     source: https://muse.ai/blog/how-we-designed-muse
@@ -51,13 +54,17 @@ Muse 是 Meta 于 2026 年 9 月发布的个人 Agent，面向日常事务与长
 
 **Muse** 是面向用户的完整产品；**Muse Spark** 是支持其推理与行动的模型；**Muse Secure VM** 是承载 Agent、数据和工具的专属云端环境。[Meta 官方发布](https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/)
 
-Secure VM 内的 Hatch Harness 负责 Agent 执行，Sentinel 管理对外操作权限，凭据保存在与执行环境隔离的服务中。这些组件共同支撑 Muse 的托管运行。[运行环境与安全说明](https://muse.ai/blog/security-and-safety-for-ai-agents-our-approach-with-muse)
+Secure VM 内的 Hatch Harness 负责 Agent 执行，Sentinel 管理对外操作权限。第三方服务凭据保存在这台虚拟机内，由独立服务管理，主 Agent 无需直接读取。这些组件共同支撑 Muse 的托管运行。[运行环境与安全说明](https://muse.ai/blog/security-and-safety-for-ai-agents-our-approach-with-muse)
 
 ## 使用场景与接入方式
 
 适用于日程协调、旅行安排、资料整理与长期个人计划。Meta 发布时说明 iOS、Android 和网页端先在美国逐步开放，也介绍了通过 WhatsApp 交互的方式。试用前需查看所在地区与账号实际可用的入口。[Meta 官方发布](https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/)
 
 服务提供方可向 **Muse Connector Platform** 提交连接器，通过审核后供用户在目录中发现。该入口用于把外部服务接入 Muse；Secure VM 则作为 Muse 产品的运行环境交付。[连接器平台](https://platform.muse.ai/)
+
+### 已连接邮箱，哪些操作仍要确认
+
+[连接器说明](https://muse.ai/blog/security-and-safety-for-ai-agents-our-approach-with-muse)以 Gmail 为例，服务侧给予一组读取权限后，用户还能在 Muse 中进一步限制可用操作，例如排除对邮箱设置的访问。检查一份邮件草稿时，分别记录所连账号、此次允许的具体操作，以及最终产生的草稿。只核对“已连接”会漏掉后两项。
 
 ### 改了收件人后，怎样复核待发送的内容？
 

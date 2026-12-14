@@ -40,6 +40,7 @@ flowchart TD
 - **要组合流程**。从 [LangGraph](items/langgraph.md) 的中断例子看节点和图状态，再对照 [Temporal](items/temporal.md) 的持久工作流。尤其留意哪些动作在恢复时会重新进入。
 - **要接管一次编码任务**。从 [Agent Harness](../notes/agent-harness.md) 看执行循环，再对照 [Codex](items/codex.md) 的分轮展示与 [OpenCode](items/opencode.md) 的实时事件订阅。准备把代码交给另一个会话复核时，先用 [Git 工作树实验](items/qwen-code.md#实验对照提交暂存区和两个工作目录)确认接手者读到的文件版本。
 - **要让团队部署并维护服务**。从[托管运行平台](../notes/managed-agent-runtime-landscape.md)分清是谁运行工具、谁维护会话、谁承担升级和回收。已有集群时也可阅读[部署与调度](deployment-and-scheduling.md)。
+- **要直接使用个人助理**。先试一份[只生成草稿的周报](../notes/agent-runtime-landscape.md#同一份周报换入口还是换助手)。把聊天入口、记忆范围、资料账号和[执行电脑](items/openai-dots.md#关掉电脑哪份周报还能继续)分别记下来。
 - **要让多个角色协作**。先写明每一方拥有的输入、输出和最终决定权。同一个流程里的并行查询可以由普通任务调度完成。需要独立维护状态、协商交付或请求补充信息时，再看[工具与协议](tools-and-protocols.md)。
 
 ### 一次低成本试用
@@ -77,7 +78,7 @@ flowchart TD
 - <a id="resource-trae-code-cli"></a> [TraeCode CLI](https://docs.trae.cn/cli_about-trae-code-cli-2) — 字节跳动 TRAE 的本地编程 Agent，支持交互式终端、脚本与 CI 非交互执行，通过 ACP 接入编辑器，并提供会话管理、工具扩展和权限控制。 [项目介绍](items/trae-code-cli.md)
 - <a id="resource-muse-code"></a> [Muse Code](https://dev.meta.ai/docs/muse-code) — Meta 面向终端与 CI 的编程 Agent，提供本地执行、审批和沙箱，并通过会话协议及 SDK 支持应用驱动、任务控制与会话恢复。 [项目介绍](items/muse-code.md)
 - <a id="resource-meta-muse"></a> [Meta Muse](https://muse.ai/) — Meta 的托管个人 Agent，结合专属云端运行环境、长期记忆、浏览器与连接器，持续推进日常任务，并提供操作审批和活动记录。 [项目介绍](items/meta-muse.md)
-- <a id="resource-manus-cue"></a> [Manus Cue](https://cue.im/) — Manus 的托管个人 Agent 产品，为 Agent 配备邮箱、电话号码、钱包与电脑，支持独立执行任务及在群聊中围绕共同目标分工协作。 [项目介绍](items/manus-cue.md)
+- <a id="resource-manus-cue"></a> [Manus Cue](https://cue.im/) — Manus 的个人 Agent 产品。多个 Agent 可在群聊里分工，共享账号记忆，分别设置角色指令。任务可使用云电脑或获准使用的本地 Mac。 [项目介绍](items/manus-cue.md)
 - <a id="resource-openai-dots"></a> [OpenAI Dots](https://learn.chatgpt.com/docs/dots) — ChatGPT 中持续处理事务的个人 Agent，结合记忆、云电脑、应用连接与后台任务，在多轮交流之间推进工作，并可委派 ChatGPT Work 或 Codex 执行任务。 [项目介绍](items/openai-dots.md)
 - <a id="resource-lightvela"></a> [LightVela](https://lightvela.com/) — 腾讯轻量云团队的托管个人 Agent 产品，在云端持续运行 Hermes Agent，通过网页和聊天软件接收任务，支持长期记忆、技能扩展与定时执行。 [项目介绍](items/lightvela.md)
 
