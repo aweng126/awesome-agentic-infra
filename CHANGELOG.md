@@ -4,6 +4,7 @@
 
 ## 2026-12-14
 
+- 扩展[技术演进的年度对照](https://blog.kingwen.cn/awesome-agentic-infra/notes/agentic-infra-evolution/#timeline)。沿审批回调、沙箱快照、工具参数和任务评估的早期材料，理解[恢复一张工单](notes/agentic-infra-evolution.md#运行时与编排)要找回哪些证据。
 - [本地实验](https://blog.kingwen.cn/awesome-agentic-infra/notes/#local-examples)可按主题和工具筛选。用同一份模拟数据在 [vLLM 导读](resources/items/vllm.md#实验首个词元快了报告呢)拆解首个词元和总耗时，再到 [KEDA 导读](resources/items/keda.md#实验队列空了还有几份报告)统计排队、执行和验收结果。
 - 在[技术演进专题](notes/agentic-infra-evolution.md#回到工单-r42)加入[退款账本演练](https://blog.kingwen.cn/awesome-agentic-infra/notes/agentic-infra-evolution/#exercise)。核对工单 R42 的四份模拟记录，找出重复退款、冲正和审批版本变化。
 - 全站搜索支持按首页场景和[导览简称](notes/README.md)直达原文。输入“任务中断后怎么继续”等问题，找不到原句时可以转到[对应的排查步骤](notes/durable-execution.md#用故障位置决定恢复路径)。
