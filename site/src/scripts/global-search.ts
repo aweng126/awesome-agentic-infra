@@ -28,7 +28,7 @@ export function initGlobalSearch(document: Document, fetchIndex: typeof fetch = 
   let resultLimit = 12;
   const scopes = dialog.querySelector<HTMLElement>('.search-scopes');
   const group = (item:SearchItem) => item.external ? '信息源' : item.category==='站点导航' ? '导航'
-    : item.category === '本地实验' || item.url.endsWith('/#exercise') ? '实践'
+    : item.category === '本地实验' || item.category === '成本演练' || item.url.endsWith('/#exercise') ? '实践'
     : item.url.includes('/topics/') ? '主题' : item.url.includes('/notes/') ? '导览'
     : item.url.includes('/industry/') ? '动态' : item.category === '方案对比' ? '对比' : '资源';
   let scope = '全部';

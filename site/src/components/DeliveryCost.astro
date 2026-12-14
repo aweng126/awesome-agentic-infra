@@ -1,0 +1,162 @@
+---
+import { sitePath } from '../lib/content';
+import { compareBills, deliveryCost, exampleCosts, showAmount } from '../lib/delivery-cost';
+
+const tasks = 100;
+const months = 6;
+const fields = [
+  ['fixed', '每月固定投入'],
+  ['variable', '每份提交的用量成本'],
+  ['migration', '一次性迁移投入'],
+  ['accepted', '验收通过率 (%)'],
+] as const;
+const initial = exampleCosts.map(plan => deliveryCost(tasks, months, plan)!);
+const largest = Math.max(...initial.map(result => result.unit!));
+---
+<section id="delivery-cost" aria-labelledby="cost-title" tabindex="-1">
+  <p class="eyebrow">自建与托管 · 成本演练</p>
+  <h2 id="cost-title">每份合格报告要花多少？</h2>
+  <p class="intro">两种方案用同一套标准验收。固定投入包含机器和值班，每份用量包含重试。所有金额均为模拟值。</p>
+  <div class="workbench">
+    <form autocomplete="off">
+      <fieldset disabled>
+        <legend class="sr-only">两种方案的成本和负载</legend>
+        <div class="shared">
+          <label>每月提交份数<input name="tasks" type="number" min="1" step="1" required value={tasks} inputmode="numeric"/></label>
+          <label>分摊月数<input name="months" type="number" min="1" step="1" required value={months} inputmode="numeric"/></label>
+        </div>
+        <div class="plans">
+          <span></span>
+          {exampleCosts.map(({name}) => <strong>{name}</strong>)}
+          {fields.map(([key, label]) => (
+            <>
+              <span>{label}</span>
+              {exampleCosts.map(plan => <input type="number" inputmode="decimal" required min="0" step="any"
+                name={plan.key + '-' + key} aria-label={plan.name + ' · ' + label}
+                max={key === 'accepted' ? 100 : undefined} value={plan[key]}/>)}
+            </>
+          ))}
+        </div>
+        <div class="actions" hidden>
+          <button type="button" data-small>把月提交量改成 40 份</button>
+          <button type="reset">恢复示例</button>
+        </div>
+      </fieldset>
+      <noscript>启用脚本后可试算其他数字。当前显示 100 份报告、分摊 6 个月的示例。</noscript>
+    </form>
+    <div class="reading" role="status" aria-atomic="true">
+      <p data-error hidden></p>
+      <div data-results>
+        <h3>每份合格报告的成本</h3>
+        {initial.map((result, i) => (
+          <div class="bill" data-plan={exampleCosts[i].key}>
+            <div class="line"><strong>{exampleCosts[i].name}</strong><b data-unit>{showAmount(result.unit!, true)}</b></div>
+            <div class="track" aria-hidden="true"><span style={{width: (result.unit ?? 0) / largest * 100 + '%'}}></span></div>
+            <p>月总成本 <span data-total>{showAmount(result.total)}</span>　预计合格 <span data-count>{showAmount(result.count)}</span> 份</p>
+          </div>
+        ))}
+        <p data-insight>{compareBills(initial[0], initial[1])}</p>
+      </div>
+    </div>
+  </div>
+  <p class="formula">单位成本 =（每月固定投入 + 月提交份数 × 每份用量成本 + 迁移投入 ÷ 分摊月数）÷ 预计合格份数。预计合格份数按月提交量乘以验收通过率计算，可有小数。</p>
+  <p class="formula">假设当前容量足够且单价不变。试着降低提交量，再观察固定投入占比的影响。输入只在本页计算。<a href={sitePath('notes/inference-serving/#用每次成功交付的成本做取舍')}>回到推理专题，核对验收条件 ↗</a></p>
+  <a class="back" href="#comparison-index">返回角色目录 ↑</a>
+</section>
+
+<script>
+  import { compareBills, deliveryCost, exampleCosts, showAmount } from '../lib/delivery-cost';
+
+  const root = document.querySelector<HTMLElement>('#delivery-cost')!;
+  const form = root.querySelector('form')!;
+  const results = root.querySelector<HTMLElement>('[data-results]')!;
+  const error = root.querySelector<HTMLElement>('[data-error]')!;
+  const field = (key: string) => form.elements.namedItem(key) as HTMLInputElement;
+  const read = (key: string) => field(key).valueAsNumber;
+  const calculate = (key: string) => deliveryCost(read('tasks'), read('months'), {
+    fixed: read(key + '-fixed'), variable: read(key + '-variable'),
+    migration: read(key + '-migration'), accepted: read(key + '-accepted'),
+  });
+
+  function renderCosts() {
+    const [self, hosted] = exampleCosts.map(plan => calculate(plan.key));
+    const invalid = form.querySelector<HTMLInputElement>('input:invalid');
+    const label = invalid?.getAttribute('aria-label') || invalid?.labels?.[0]?.textContent.trim();
+    if (!self || !hosted || invalid) {
+      results.hidden = true;
+      error.hidden = false;
+      error.textContent = (label ? '请检查「' + label + '」。' : '数值超出可计算范围。')
+        + '提交份数和月数请填正整数，成本不能为负，验收率为 0 至 100。';
+      return;
+    }
+    error.hidden = true;
+    results.hidden = false;
+    const largest = Math.max(self.unit ?? 0, hosted.unit ?? 0);
+    for (const [i, plan] of [self, hosted].entries()) {
+      const card = results.querySelector<HTMLElement>('[data-plan="' + exampleCosts[i].key + '"]')!;
+      card.querySelector('[data-unit]')!.textContent = plan.unit === null ? '无法计算' : showAmount(plan.unit, true);
+      card.querySelector('[data-total]')!.textContent = showAmount(plan.total);
+      card.querySelector('[data-count]')!.textContent = showAmount(plan.count);
+      const track = card.querySelector<HTMLElement>('.track')!;
+      track.hidden = plan.unit === null;
+      track.querySelector('span')!.style.width = (largest ? (plan.unit ?? 0) / largest * 100 : 0) + '%';
+    }
+    results.querySelector('[data-insight]')!.textContent = compareBills(self, hosted);
+  }
+
+  form.addEventListener('input', renderCosts);
+  form.addEventListener('submit', event => event.preventDefault());
+  form.addEventListener('reset', () => queueMicrotask(renderCosts));
+  form.querySelector('[data-small]')!.addEventListener('click', () => {
+    field('tasks').value = '40';
+    renderCosts();
+  });
+  form.querySelector('fieldset')!.disabled = false;
+  form.querySelector<HTMLElement>('.actions')!.hidden = false;
+  renderCosts();
+</script>
+
+<style>
+  #delivery-cost { scroll-margin-top: 14px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 14px; line-height: 1.7; }
+  #delivery-cost:focus { outline: none; }
+  .eyebrow { color: var(--accent); font-size: 12px; font-weight: 600; }
+  h2 { font-size: clamp(21px,3.5vw,28px); margin: 6px 0; }
+  .intro { max-width: 58em; }
+  .workbench { display: grid; grid-template-columns: 1.08fr 1fr; gap: 24px; margin: 20px 0 14px; }
+  form, .reading { min-width: 0; border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(14px,2.3vw,28px); background: var(--surface); }
+  fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+  .shared { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+  label, .plans > span, .bill p, .formula { color: var(--muted); font-size: 13px; }
+  input { background: var(--bg); color: var(--text); width: 100%; min-width: 0; min-height: 42px; padding: 5px 9px; font-size: 16px; font-variant-numeric: tabular-nums; border: 1px solid var(--line); border-radius: 6px; }
+  input:invalid { outline: 2px dashed var(--accent); outline-offset: 1px; }
+  input:disabled { opacity: 1; }
+  label input { display: block; margin-top: 4px; }
+  .plans { display: grid; grid-template-columns: 1.36fr repeat(2,minmax(0,1fr)); align-items: center; gap: 10px 12px; margin: 16px 0 0; }
+  .plans strong { color: var(--accent); }
+  .actions, .line { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 6px 10px; }
+  .actions { margin-top: 18px; }
+  button { color: var(--accent); border: none; background: transparent; border-radius: 7px; font-size: 13px; padding: 8px 4px; min-height: 42px; }
+  [data-small] { background: var(--accent); color: var(--bg); padding-inline: 14px; }
+  .reading { background: var(--surface-alt); display: grid; align-items: center; overflow-wrap: anywhere; }
+  h3 { font-size: 16px; }
+  .bill { margin: 22px 0; }
+  .line b { font: 600 clamp(20px,3vw,28px)/1.3 var(--font-mono); color: var(--accent); }
+  .track { margin: 8px 0; background: var(--bg); border-radius: 10px; overflow: hidden; }
+  .track span { display: block; height: 9px; background: var(--accent); border-radius: 10px; }
+  .bill p { font-variant-numeric: tabular-nums; }
+  [data-insight] { border-top: 1px solid var(--line); padding-top: 16px; }
+  .formula { max-width: 74em; margin-top: 6px; }
+  a { color: var(--accent); }
+  a:hover, button:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .back { display: inline-block; margin-top: 18px; font-size: 13px; }
+  @media(max-width: 780px) {
+    .workbench { grid-template-columns: minmax(0,1fr); gap: 12px; }
+    .line { justify-content: flex-start; gap: 16px; }
+  }
+  @media(max-width: 420px) {
+    .plans { gap: 8px; grid-template-columns: minmax(0,1.24fr) repeat(2,minmax(0,1fr)); }
+    .plans > span { font-size: 12px; }
+    input { padding-inline: 5px; }
+    [data-small] { padding-inline: 8px; }
+  }
+</style>

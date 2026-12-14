@@ -1,11 +1,16 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { deliveryCost, exampleCosts } from './delivery-cost';
+import { compareBills, deliveryCost, exampleCosts, showAmount } from './delivery-cost';
 
 test('the smaller bill can cost more per accepted report', () => {
   const [self, hosted] = exampleCosts.map(plan => deliveryCost(100,6,plan)!);
   assert.deepEqual(self, { usage: 50, spread: 10, total: 120, count: 90, unit: 120/90 });
   assert.deepEqual(hosted, { usage: 100, spread: 5, total: 105, count: 75, unit: 105/75 });
+  assert.match(compareBills(self, hosted), /^自建的月总成本更高/);
+  assert.match(compareBills(self, { ...hosted, unit: null }), /无法比较/);
+  assert.match(compareBills(self, self), /接近/);
+  assert.equal(showAmount(0.001), '<0.01');
+  assert.equal(showAmount(0, true), '0.00');
   assert.ok(self.total > hosted.total && self.unit! < hosted.unit!);
   assert.deepEqual(exampleCosts.map(plan => deliveryCost(40,6,plan)?.unit), [2.5,1.5]);
 });

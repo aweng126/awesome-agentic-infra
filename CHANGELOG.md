@@ -4,6 +4,7 @@
 
 ## 2026-12-14
 
+- [同类方案对比](https://blog.kingwen.cn/awesome-agentic-infra/compare/)补充 11 类方案的起步条件、升级信号和迁移验证。用[成本演练](https://blog.kingwen.cn/awesome-agentic-infra/compare/#delivery-cost)比较自建与托管，检查账单下降后每份合格报告是否更省。
 - 沿一份[售后周报 R-17](notes/agentic-infra-reference-architecture.md#交接一六月的订单该引哪一版)推演四次交接。核对引用、文件版本、迟到回执和待审补丁，比较十二种处理方式的后果。
 - 扩展[技术演进的年度对照](https://blog.kingwen.cn/awesome-agentic-infra/notes/agentic-infra-evolution/#timeline)。沿审批回调、沙箱快照、工具参数和任务评估的早期材料，理解[恢复一张工单](notes/agentic-infra-evolution.md#运行时与编排)要找回哪些证据。
 - [本地实验](https://blog.kingwen.cn/awesome-agentic-infra/notes/#local-examples)可按主题和工具筛选。用同一份模拟数据在 [vLLM 导读](resources/items/vllm.md#实验首个词元快了报告呢)拆解首个词元和总耗时，再到 [KEDA 导读](resources/items/keda.md#实验队列空了还有几份报告)统计排队、执行和验收结果。
