@@ -292,6 +292,11 @@ try {
   assert.ok(dialog.bottom <= dialog.height + 1, 'Search dialog fits the mobile viewport');
   const composed = await evaluate(`(() => { const i=document.querySelector('#global-search');i.dispatchEvent(new CompositionEvent('compositionstart',{bubbles:true}));i.value='记忆';i.dispatchEvent(new InputEvent('input',{bubbles:true,isComposing:true}));const e=new KeyboardEvent('keydown',{key:'Enter',bubbles:true,cancelable:true,isComposing:true});i.dispatchEvent(e);i.dispatchEvent(new CompositionEvent('compositionend',{bubbles:true}));return !e.defaultPrevented; })()`);
   assert.equal(composed, true);
+  await enter('#global-search','让长任务在中断后继续');
+  await waitFor(() => evaluate(`decodeURIComponent(document.querySelector('.search-result')?.hash || '') === '#场景三需要跨时间运行的业务任务'`), 'scenario title leads to its section');
+  await enter('#global-search','任务中断后怎么继续');
+  await waitFor(() => evaluate(`document.querySelector('.search-result-category')?.textContent.includes('按问题推荐')
+    && decodeURIComponent(document.querySelector('.search-result').hash) === '#用故障位置决定恢复路径'`), 'question fallback');
   // A short visual viewport must still leave space to read and tap the first result.
   await viewport(320,294);
   await enter('#global-search','Agent');

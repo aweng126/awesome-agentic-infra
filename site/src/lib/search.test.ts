@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { matchesQuery, matchesResource, searchRank, prepareSearch, searchHighlights, searchItemsForQuery, searchResultExcerpt, createSearchIndexLoader, isSearchItem, type SearchItem } from './search';
-import { getResources, markdownSearchText } from './content';
+import { guidePaths, scenarios } from './guide-paths';
+import { getResources, getNotes, sitePath, markdownSearchText } from './content';
 import { exercises } from './guide-exercises';
 import { getSearchIndex, indexedProse } from './search-index';
 
@@ -150,4 +151,45 @@ test('highlight ranges respect full-width text, literal punctuation, synonyms an
   assert.deepEqual(marks('ABCD', 'A'), []);
   assert.deepEqual(marks('一张图', '图'), ['图']);
   assert.deepEqual(marks('MCP', ' '), []);
+});
+
+test('visible scenario and guide labels lead to their original chapter or guide', async () => {
+  const find = prepareSearch(await getSearchIndex());
+  for (const [, label,, anchor] of scenarios) {
+    assert.equal(find(label)[0]?.url, sitePath('notes/agentic-infra-reference-architecture/#' + anchor), label);
+  }
+  for (const group of guidePaths(await getNotes())) {
+    for (const { label, slug } of group.guides) {
+      const first = find(label)[0];
+      assert.equal(first?.url, sitePath('notes/' + slug + '/'), label);
+      assert.equal(searchResultExcerpt(first, label).section, undefined);
+    }
+  }
+});
+
+test('questions suggest relevant sections only after a direct miss, with no change to the index', async () => {
+  const index = await getSearchIndex();
+  const find = prepareSearch(index);
+  for (const [target, ...queries] of [
+    ['durable-execution/#用故障位置决定恢复路径', '任务中断后怎么继续', '工作流断了还能接着跑吗？'],
+    ['sandbox-execution-landscape/#环境状态与任务状态', '沙箱重启后文件还在吗', '重建容器能保留工作区么'],
+    ['retrieval-evaluation/#从错误引用往回查', '回答正确但引用错了', '答案没问题，出处却对不上'],
+    ['tools-protocols/#对照两种协作方式', '应该用 MCP 还是 A2A', 'Ａ２Ａ跟ｍｃｐ怎么选'],
+    ['inference-serving/#从一条任务时间线开始', '首字快了为什么总时间没变', 'TTFT 降了但端到端没变'],
+    ['deployment-capacity/#同样花十分钟为什么处理办法不同', '加机器能清掉队列积压吗', '扩容以后排队还是降不下来'],
+    ['observability-evaluation-landscape/#exercise', '怎么判断多次运行都成功', '如何衡量每次都通过的概率'],
+    ['security-governance/#人工确认应对应哪份内容', '审批之后内容改了怎么办', '确认后还能换收款人吗'],
+  ]) {
+    for (const query of queries) {
+      const item = find(query)[0];
+      assert.equal(item?.url, sitePath('notes/' + target), query);
+      assert.ok(item.suggested && item.description === item.question?.hint);
+    }
+  }
+  assert.ok(find('MCP').every(item => !item.suggested));
+  assert.equal(find('我重启以后喜欢看什么文件呢').length, 0);
+  assert.ok(index.every(item => !('suggested' in item)));
+  const exact = { ...index[0], title: '为什么引用错了' };
+  assert.deepEqual(prepareSearch([...index, exact])(exact.title), [exact]);
+  assert.equal(isSearchItem({ ...exact, question: {groups: [[], ['']], hint: '空'} }), false);
 });
