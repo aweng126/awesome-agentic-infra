@@ -1,6 +1,6 @@
 ---
 name: Kimi Code CLI
-summary: 月之暗面的开源本地 Coding Agent，提供工具执行、子 Agent、非交互命令和 ACP，并通过实验性本地 API 暴露会话控制能力。
+summary: 月之暗面的开源本地 Coding Agent，支持工具执行、子 Agent 和非交互命令，可通过 ACP 接入编辑器，通过本地 KAP 服务管理会话和订阅事件。
 type: project
 topic: runtime-and-orchestration
 role: agent-harness
@@ -17,8 +17,8 @@ links:
     url: https://moonshotai.github.io/kimi-code/en/
   - label: 命令参考
     url: https://moonshotai.github.io/kimi-code/en/reference/kimi-command
-  - label: 本地 Server API
-    url: https://moonshotai.github.io/kimi-code/en/reference/server-api.html
+  - label: KAP 与 ACP 接入方式
+    url: https://moonshotai.github.io/kimi-code/zh/customization/other-agents
   - label: 旧版迁移说明
     url: https://moonshotai.github.io/kimi-code/en/guides/migration.html
 maintainer: Moonshot AI（月之暗面）与社区
@@ -30,6 +30,9 @@ capabilities:
   - id: session-state
     scope: 本地 CLI 保存会话历史和元数据，支持浏览、恢复、分支及上下文压缩；会话副本不等于工作文件的完整备份。
     source: https://moonshotai.github.io/kimi-code/en/guides/sessions
+  - id: execution-events
+    scope: CLI 2.10.0 的本地 KAP 服务通过 WebSocket 推送所订阅 Agent 的状态。判断某轮任务的结果还要读取该回合的记录。
+    source: https://github.com/MoonshotAI/kimi-code/blob/1597e9c3553f7e1cebbf534717275237f39da741/packages/kap-server/schema/asyncapi.json#L101-L178
   - id: human-review
     scope: 默认交互权限模式对可能产生副作用的操作提供确认面板，用户可以拒绝；实际确认范围取决于权限策略。
     source: https://moonshotai.github.io/kimi-code/en/guides/interaction
@@ -46,7 +49,7 @@ Kimi Code CLI 在本地仓库中读取和修改代码、执行 Shell 命令，�
 
 ## 核心概念与工作方式
 
-会话保存任务上下文，执行循环选择工具、接收结果并继续推理。`kimi web` 启动本地服务，同时提供 REST API 和 WebSocket 事件流，外部程序可以创建或驱动会话；这些接口仍属实验性，应以实际运行版本的 OpenAPI、AsyncAPI 定义为准。[Server API](https://moonshotai.github.io/kimi-code/en/reference/server-api.html)
+会话保存任务上下文，执行循环选择工具、接收结果并继续推理。`kimi web` 启动本地 Kimi Agent Protocol（KAP）服务，外部程序可以通过 REST API 驱动会话，通过 WebSocket 订阅事件。接入时可从运行中的服务读取 `/openapi.json` 和 `/asyncapi.json`，核对当前版本的接口。编辑器通过 `kimi acp` 接入时使用另一套协议。[命令参考](https://moonshotai.github.io/kimi-code/zh/reference/kimi-command#kimi-web) · [两种接入方式](https://moonshotai.github.io/kimi-code/zh/customization/other-agents)
 
 CLI 2.10.0 移除了全局全文搜索接口 `/api/v1/search` 及相关配置项，并将会话索引改为 Node.js 内置 SQLite 实现；索引不可用时回退至直接读取会话文件。已有客户端若依赖被移除的接口，升级前需核对兼容性。该版本也修复了进程退出后部分 MCP 服务和后台命令未结束的问题。[CLI 2.10.0 发布说明](https://github.com/MoonshotAI/kimi-code/releases/tag/%40moonshot-ai%2Fkimi-code%402.10.0)
 
@@ -61,6 +64,14 @@ CLI 2.10.0 移除了全局全文搜索接口 `/api/v1/search` 及相关配置项
 Desktop 1.6.0 同样支持新建会话时选择独立工作树，并在设置中管理工作树。[Desktop 1.6.0 发布说明](https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.6.0)
 
 Desktop 1.7.0 修复应用退出时遗留 MCP 服务和后台命令的问题，CLI 2.10.0 也确认了对应 CLI 执行入口的退出清理修复。新建 CLI 会话默认不在 Desktop 列表中显示，仍可手动导入；在终端 UI 或 ACP 编辑器中发送消息后立即停止，CLI 2.10.0 会取消尚未启动的回合。这里涉及客户端会话展示及取消行为，不等于所有后台任务均具备事务回滚能力。[Desktop 1.7.0](https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.7.0) · [CLI 2.10.0](https://github.com/MoonshotAI/kimi-code/releases/tag/%40moonshot-ai%2Fkimi-code%402.10.0)
+
+### 重连后显示空闲，测试通过了吗？
+
+假设测试跑到一半，进度面板断线。连接旧版 KAP 服务时，面板若在回合中途重新订阅，可能一直显示 `running`。CLI 2.10.0 的服务端按执行循环的当前状态更新 `agent` 消息。在[官方中途订阅用例](https://github.com/MoonshotAI/kimi-code/blob/1597e9c3553f7e1cebbf534717275237f39da741/packages/kap-server/test/sessionEventBroadcaster.test.ts#L2942-L2965)中，客户端先看到 `running`，这一轮结束后收到 `idle`。这次[事件转换调整](https://github.com/MoonshotAI/kimi-code/pull/5826)保留了 ACP 原有的协议约定。[kap-server 0.5.1 变更记录](https://github.com/MoonshotAI/kimi-code/blob/1597e9c3553f7e1cebbf534717275237f39da741/packages/kap-server/CHANGELOG.md#051)
+
+用同一份代码分别跑一条已知通过和一条已知失败的用例，两次都在执行中途重新订阅。按会话、Agent 和 `turn_id` 找回目标回合，用 `outcome` 区分完成、中断或失败。即便回合正常完成，也可能只是助手成功解释了失败原因。测试是否通过，还要看测试命令的退出码和报告。[KAP 回合字段](https://github.com/MoonshotAI/kimi-code/blob/1597e9c3553f7e1cebbf534717275237f39da741/packages/kap-server/docs/kap.md#4-core-shapes--endpoint-directory)
+
+如果把测试委派给子 Agent，还要检查取消后有没有再次启动。CLI 2.10.0 的[超时回归用例](https://github.com/MoonshotAI/kimi-code/blob/1597e9c3553f7e1cebbf534717275237f39da741/packages/agent-core-v2/test/session/subagent/runAgentTurn.test.ts#L1043-L1077)在子 Agent 运行时留下一条待处理通知，再触发超时取消。用例要求只启动一个回合、只发出一次模型请求。已写入外部系统的结果仍需单独核对。
 
 ## 模型接入与工具兼容性
 
