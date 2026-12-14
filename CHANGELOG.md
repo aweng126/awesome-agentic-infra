@@ -41,6 +41,8 @@
 - 新增 [ReAct](resources/items/react-paper.md)、[SGLang](resources/items/sglang-paper.md) 两篇论文导读和 [Anthropic 长任务工程案例](resources/items/long-running-harnesses.md)。[Qwen Code](resources/items/qwen-code.md) 增加 SDK 与内置 CLI 对照表。
 - 资源库支持分批浏览和紧凑模式，同类方案可按具体能力查阅核验范围。行业动态支持关键词、类型和月份筛选，专题与项目详情可沿引用双向查阅。
 
+- 新增 [Orkas](resources/items/orkas.md) 条目，介绍桌面工作区中的目标拆解、Agent 交接和交付复核。
+
 ## 2026-12-13
 
 - [Qwen Code](resources/items/qwen-code.md) 补充会话唤醒、追踪关联和两版 SDK 内置的 CLI 版本。[Claude Agent SDK](resources/items/claude-agent-sdk.md) 补充工作流恢复、命令超时修复和遥测变化。

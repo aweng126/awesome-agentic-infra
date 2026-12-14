@@ -80,6 +80,7 @@ flowchart TD
 - <a id="resource-manus-cue"></a> [Manus Cue](https://cue.im/) — Manus 的托管个人 Agent 产品，为 Agent 配备邮箱、电话号码、钱包与电脑，支持独立执行任务及在群聊中围绕共同目标分工协作。 [项目介绍](items/manus-cue.md)
 - <a id="resource-openai-dots"></a> [OpenAI Dots](https://learn.chatgpt.com/docs/dots) — ChatGPT 中持续处理事务的个人 Agent，结合记忆、云电脑、应用连接与后台任务，在多轮交流之间推进工作，并可委派 ChatGPT Work 或 Codex 执行任务。 [项目介绍](items/openai-dots.md)
 - <a id="resource-lightvela"></a> [LightVela](https://lightvela.com/) — 腾讯轻量云团队的托管个人 Agent 产品，在云端持续运行 Hermes Agent，通过网页和聊天软件接收任务，支持长期记忆、技能扩展与定时执行。 [项目介绍](items/lightvela.md)
+- <a id="resource-orkas"></a> [Orkas](https://github.com/Orkas-AI/Orkas) — 面向个人和小团队的本地优先桌面 Agent 工作区。Commander 将目标拆解成任务，协调专业 Agent，在会话中汇总进度和产物。 [项目介绍](items/orkas.md)
 
 ## Papers
 
