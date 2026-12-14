@@ -51,6 +51,8 @@ flowchart TD
 
 先带一段固定材料进入[推理专题](../notes/inference-serving.md)，调整检索和生成时间观察整体变化。再从 [PagedAttention](items/pagedattention.md) 理解内存组织，或从 [SGLang 论文](items/sglang-paper.md) 了解多次调用之间的复用机会。
 
+延伸阅读 · [技术演进：从 KV 缓存分块到跨请求、跨设备复用](../notes/agentic-infra-evolution.md#推理与模型服务)
+
 <!-- resources:start -->
 
 ## Projects & Platforms

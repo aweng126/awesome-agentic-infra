@@ -437,6 +437,30 @@ for (const node of parser.parse(await readFile('../INDUSTRY.md', 'utf8')).childr
 }
 industryEditions.sort((a,b) => b.date.localeCompare(a.date));
 const allIndustryItems = industryEditions.flatMap(edition => edition.items);
+const evolutionPath = `${base}notes/agentic-infra-evolution/`;
+const evolutionPage = documents.get(path.join(root, 'notes/agentic-infra-evolution/index.html'));
+const milestones = [...evolutionPage.querySelectorAll('.milestones li[id]')];
+const timelineLinks = [...evolutionPage.querySelectorAll('#timeline .events a')];
+assert.deepEqual(timelineLinks.map(a => a.getAttribute('href')).sort(), milestones.map(li => '#' + li.id).sort(),
+  'Every dated milestone occurs exactly once in the year index');
+const byDate = timelineLinks.map(a => a.querySelector('time').getAttribute('datetime'));
+assert.deepEqual(byDate, [...byDate].sort(), 'Year navigation follows publication dates, including within each year');
+for (const link of timelineLinks) {
+  const date = link.querySelector('time').getAttribute('datetime');
+  const entry = evolutionPage.getElementById(link.getAttribute('href').slice(1));
+  assert.equal(link.closest('.annual').id, 'year-' + date.slice(0, 4));
+  assert.equal(date, entry.querySelector('time').getAttribute('datetime'));
+  const source = entry.querySelector('.milestone-source').getAttribute('href');
+  const article = allIndustryItems.find(item => item.url === source);
+  if (article) {
+    assert.equal(date, article.date);
+    assert.equal(entry.querySelector('.milestone-news')?.getAttribute('href'), `${base}industry/#${article.id}`);
+    const related = [...industryPage.getElementById(article.id).querySelectorAll('.extended a')];
+    assert.ok(related.some(a => a.getAttribute('href') === evolutionPath + '#' + entry.id), source);
+  }
+}
+assert.equal(home.querySelector('.evolution-preview h3 a').getAttribute('href'), evolutionPath + '#' + allIndustryItems[0].label);
+assert.equal(industryPage.querySelector('[data-industry-timeline]')?.getAttribute('href'), evolutionPath + '#timeline');
 const topicOptions = [...industryPage.querySelectorAll('#industry-topic-filter option')];
 assert.equal(topicOptions.length, resourceFiles.length + 1, 'Industry filter includes all real topic options');
 assert.equal(topicOptions[0].getAttribute('value'), 'all');
@@ -448,6 +472,10 @@ for (const filename of resourceFiles) {
   const topicDocument = documents.get(path.join(root, 'topics', slug, 'index.html'));
   const option = topicOptions.find(option => option.getAttribute('value') === slug);
   assert.ok(option, `${slug}: topic has a filter option`);
+  const chapter = option.getAttribute('data-chapter');
+  assert.ok(evolutionPage.getElementById(chapter), `${slug}: industry filter links to an existing evolution chapter`);
+  assert.ok([...topicDocument.querySelectorAll('.prose a')].some(a => a.getAttribute('href') === evolutionPath + '#' + encodeURIComponent(chapter)),
+    `${slug}: topic guide links to its own history`);
   assert.ok(option.textContent.endsWith(`（${matching.length}）`), `${slug}: industry filter count comes from the editorial digest`);
   const link = topicDocument.querySelector('.topic-industry-link');
   assert.equal(Boolean(link), matching.length > 0, `${slug}: only display related industry link when published items exist`);

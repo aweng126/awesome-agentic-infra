@@ -1,0 +1,60 @@
+---
+import { sitePath } from '../lib/content';
+import { evolutionSlug, type Evolution } from '../lib/evolution';
+import Icon from './Icon.astro';
+
+interface Props { evolution: Evolution; topic: string }
+const { evolution, topic } = Astro.props;
+const path = sitePath(`notes/${evolutionSlug}/`);
+const events = evolution.years.flatMap(y => y.milestones).filter(event => event.topic === topic);
+// Keep the two endpoints and the event nearest the midpoint of the interval.
+const start = events[0], end = events.at(-1)!;
+const middle = (Date.parse(start.date) + Date.parse(end.date)) / 2;
+const distance = (entry: typeof start) => Math.abs(Date.parse(entry.date) - middle);
+const selected = events.length <= 3 ? events : [
+  start, events.slice(1, -1).sort((a, b) => distance(a) - distance(b))[0], end,
+];
+---
+
+<aside aria-label={topic + '的技术演进'}>
+  <div class="heading">
+    <span>技术演进脉络 · {topic}</span>
+    <a href={path + '#timeline'}>全部年份 <Icon name="arrow" size={14}/></a>
+  </div>
+  <h3><a href={path + '#' + topic}>{evolution.questions[topic]}</a></h3>
+  <ol>
+    {selected.map(event => <li>
+      <a href={path + '#' + event.id}>
+        <time datetime={event.date}>{event.date}</time>
+        <span>{event.title}</span>
+      </a>
+    </li>)}
+  </ol>
+</aside>
+
+<style>
+  aside { container-type:inline-size; display:flex; flex-direction:column; justify-content:center; height:100%; background:var(--accent-soft); border:1px solid var(--line); border-radius:12px; padding:19px 23px; }
+  .heading { display:flex; justify-content:space-between; align-items:center; gap:3px 14px; flex-wrap:wrap; color:var(--accent); font-size:12px; }
+  .heading>a { display:inline-flex; align-items:center; min-height:24px; gap:6px; }
+  h3 { margin:10px 0 13px; font-size:18px; line-height:1.55; }
+  ol { display:flex; list-style:none; padding:0; }
+  li { flex:1; min-width:0; }
+  li a { display:grid; gap:5px; position:relative; padding:2px 8px 0 0; color:var(--accent); font-size:14px; line-height:1.5; overflow-wrap:anywhere; }
+  li a::before { content:''; width:9px; height:9px; border:1.5px solid var(--accent); border-radius:50%; margin-block:2px; background:var(--accent-soft); z-index:1; }
+  li:last-child a::before { background:var(--accent); }
+  li a::after { content:''; opacity:.3; border-top:1px solid; position:absolute; top:8px; inset-inline:0; }
+  li:last-child a::after { border-top-style:dashed; }
+  time { font:12px/1.4 var(--font-mono); }
+  li span { font-weight:580; }
+  .heading a:hover,h3 a:hover,li a:hover span { text-decoration:underline; text-underline-offset:4px; }
+  @container (width < 460px) {
+    h3 { font-size:16px; margin:8px 0; }
+    ol { flex-direction:column; }
+    li a { grid-template-columns:auto auto 1fr; align-items:center; gap:10px; padding:7px 0; min-height:38px; font-size:13px; }
+    li a::after { border-top:0; border-left:1px solid; top:0; bottom:0; left:4px; }
+    li:first-child a::after { top:50%; }
+    li:last-child a::after { bottom:50%; }
+    time { font-size:11px; }
+  }
+  @media(max-width:1020px) { aside { padding:15px 16px; } }
+</style>

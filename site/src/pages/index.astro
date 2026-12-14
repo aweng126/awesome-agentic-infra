@@ -5,6 +5,7 @@ import Scenarios from '../components/Scenarios.astro';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import Icon from '../components/Icon.astro';
 import InfrastructureMap from '../components/InfrastructureMap.astro';
+import EvolutionPreview from '../components/EvolutionPreview.astro';
 import { getTopics, getResources, getNotes, getChangelog, getIndustry, groupTopics, resourceGuideLabel, sitePath } from '../lib/content';
 const topics = await getTopics();
 const resources = await getResources();
@@ -16,6 +17,8 @@ const topicGroups = groupTopics(topics);
 const primaryTopics = topicGroups.find((group) => group.id === 'primary')?.topics ?? [];
 const relatedTopics = topicGroups.find((group) => group.id === 'related')?.topics ?? [];
 const notes = guidePaths(await getNotes()).flatMap(section => section.guides);
+const evolution = notes.find(note => note.evolution)?.evolution;
+if (!evolution) throw new Error('Missing technical evolution guide');
 const featuredGuides = [
   { slug: 'agentic-infra-overview', description: '了解 Agentic、Serving 与 Training 的职责，以及各个基础设施主题之间的关系。' },
   { slug: 'agent-runtime-landscape', description: '浏览开发框架、Coding Agent 执行系统、运行平台与通用 Agent 产品，了解代表方案的定位和接入入口。' },
@@ -50,12 +53,17 @@ const additionalGuides = notes.filter((note) => !featuredGuides.some((featured) 
         <div><p class="eyebrow">INDUSTRY BRIEF &nbsp; / &nbsp; {latestIndustry.date} 收录</p><h2>近期值得关注</h2></div>
         <a class="inline-link" href={sitePath('industry/')}>全部动态 <Icon name="arrow" size={17}/></a>
       </div>
-      <div class="industry-preview-list">
-        {latestIndustry.items.slice(0,3).map(item=><a href={sitePath('industry/#'+item.id)}>
-          <div><span>{item.topicLabel}</span><time datetime={item.sourceDate}>{item.sourceDate} 发布</time><Icon name="arrow" size={16}/></div>
-          <h3>{item.title}</h3>
-          <p>{item.summary}</p>
-        </a>)}
+      <div class="briefing-grid" data-stories={Math.min(3, latestIndustry.items.length)}>
+        <div class="industry-preview-list">
+          {latestIndustry.items.slice(0,3).map(item=><a href={sitePath('industry/#'+item.id)}>
+            <div><span>{item.topicLabel}</span><time datetime={item.sourceDate}>{item.sourceDate} 发布</time><Icon name="arrow" size={16}/></div>
+            <h3>{item.title}</h3>
+            <p>{item.summary}</p>
+          </a>)}
+        </div>
+        <div class="evolution-preview">
+          <EvolutionPreview evolution={evolution} topic={latestIndustry.items[0].topicLabel}/>
+        </div>
       </div>
       {recentChanges.length>0 && <details class="log">
         <summary>本站更新记录 <time>{recentChanges[0].date}</time></summary>
@@ -135,7 +143,10 @@ const additionalGuides = notes.filter((note) => !featuredGuides.some((featured) 
   .section-heading{margin-bottom:22px;align-items:end}
   .section-heading h2{margin-top:6px;font-size:26px}
   .section-heading .inline-link{font-size:14px;margin:0}
-  .industry-preview-list,.grid,.guides-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+  .industry-preview-list{display:contents}
+  .briefing-grid[data-stories="1"] .evolution-preview{grid-column:span 2}
+  .briefing-grid[data-stories="3"] .evolution-preview{grid-column:1/-1}
+  .briefing-grid,.grid,.guides-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
   .industry-preview-list a,.grid a,.guide-card{display:block;background:var(--surface);border:1px solid var(--line);padding:22px;border-radius:12px;transition:border-color .2s,box-shadow .2s}
   .industry-preview-list a>div,.grid a div,.additional-guides a{display:flex;align-items:center;gap:12px;color:var(--accent);font-size:12px}
   .industry-preview-list span{background:var(--accent-soft);padding:3px 8px;border-radius:5px}
@@ -166,7 +177,8 @@ const additionalGuides = notes.filter((note) => !featuredGuides.some((featured) 
     .metrics{margin-top:14px;font-size:12px}.metrics strong{font-size:17px}.finder{padding:12px;margin-top:20px;font-size:14px}
     .intro .eyebrow{font-size:10px}.quick{gap:0 12px}.briefing{padding-top:24px}
     .section-heading{display:flex;margin-bottom:14px;flex-direction:row;align-items:end}.section-heading h2{font-size:21px}.section-heading .inline-link{font-size:12px}
-    .industry-preview-list,.guides-grid,.recent-update{grid-template-columns:1fr;gap:10px}.additional-guides{grid-template-columns:1fr}
+    .briefing-grid[data-stories="1"] .evolution-preview{grid-column:1/-1}
+    .briefing-grid,.guides-grid,.recent-update{grid-template-columns:1fr;gap:10px}.additional-guides{grid-template-columns:1fr}
     .industry-preview-list a p{display:none}.finder kbd{display:none}.industry-preview-list h3{margin:7px 0 0;font-size:16px}
     .grid{gap:10px}.grid a{padding:14px}.grid a p{font-size:13px}.grid h3{font-size:15px;margin-top:12px}
     section+section{margin-top:36px}.recent-update-summary{padding-left:16px}

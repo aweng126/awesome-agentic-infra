@@ -165,6 +165,7 @@ try {
   await evaluate('document.querySelector("[data-topic-industry-count]").click()');
   await waitFor(() => evaluate(`document.querySelector('#industry-topic-filter')?.value === '${industryTopic}'`), 'topic link opens filtered industry archive');
   await noOverflow('filtered industry');
+  assert.equal(await evaluate("decodeURIComponent(document.querySelector('[data-industry-timeline]').hash)"), '#推理与模型服务');
   assert.equal(await evaluate('document.querySelectorAll(".industry-item:not([hidden])").length'), industryMatchCount);
   const outsideAnchor = await evaluate(`document.querySelector('.industry-item:not([data-industry-topic="${industryTopic}"])').id`);
   await evaluate(`location.hash = ${JSON.stringify('#' + outsideAnchor)}`);
@@ -631,6 +632,29 @@ try {
   const detailed = await evaluate("document.querySelector('[data-industry-practice]').closest('article').id");
   await navigate('industry/#' + detailed);
   await waitFor(() => evaluate("document.getElementById(location.hash.slice(1))?.querySelector('[data-industry-practice]')?.open"), 'linked check expands');
+  const timelineRoute = 'notes/agentic-infra-evolution/';
+  await navigate(timelineRoute + '#year-2026');
+  await waitFor(() => evaluate("document.querySelector('#year-2026[open]:not([hidden])')?.clientHeight > 0"), 'year permalink');
+  await noOverflow('evolution year index');
+  await click('#year-2026 .remaining summary');
+  await noOverflow('expanded year index');
+  await click('[data-year="2022"]');
+  await waitFor(() => evaluate("location.hash === '#year-2022' && document.querySelector('#year-2022').open"), 'year change');
+  const milestoneHash = await evaluate("document.querySelector('#year-2022 .events a').hash");
+  await click('#year-2022 .events a');
+  await waitFor(() => evaluate(`location.hash === ${JSON.stringify(milestoneHash)} &&
+    document.querySelector('.milestones li:target')?.getBoundingClientRect().top < innerHeight`), 'dated source in view');
+  await evaluate("location.hash = '#year-2025'");
+  await waitFor(() => evaluate(`document.querySelector('#year-2025').open &&
+    document.querySelector('[data-year="2025"][aria-current]').getBoundingClientRect().top > 0 &&
+    document.querySelector('#year-2025').getBoundingClientRect().top < innerHeight`), 'hidden year fragment revealed and scrolled into view');
+  const story = await evaluate("document.querySelector('.milestone-news').hash");
+  const milestone = await evaluate("document.querySelector('.milestone-news').closest('li').id");
+  await click('.milestone-news');
+  await waitFor(() => evaluate(`location.hash === ${JSON.stringify(story)} && document.querySelector('.industry-item:target')?.clientHeight > 0`), 'related article opens');
+  await click(`.industry-item:target .extended a[href$="#${milestone}"]`);
+  await waitFor(() => evaluate(`document.querySelector('.milestones li:target')?.id === ${JSON.stringify(milestone)}`), 'article points back to the same milestone');
+  await noOverflow('evolution milestone');
   await navigate('resources/vllm/');
   const splitLink = '.profile-capabilities [data-capability="prefill-decode-separation"] .capability-compare';
   await click(splitLink);

@@ -53,6 +53,8 @@ flowchart TD
 
 想设计业务请求，先看 [Cedar 的术语](https://docs.cedarpolicy.com/overview/terminology.html)。要检查策略结果怎样真正影响执行，读 [OPA 的职责说明](https://www.openpolicyagent.org/docs)。随后沿[安全与治理专题](../notes/security-governance.md)走一遍版本变化的案例。
 
+延伸阅读 · [技术演进：从独立策略到执行前的审批核验](../notes/agentic-infra-evolution.md#安全与治理)
+
 <!-- resources:start -->
 
 ## Projects & Platforms

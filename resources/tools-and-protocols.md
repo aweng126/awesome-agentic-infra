@@ -51,6 +51,8 @@ flowchart TD
 
 先读 [MCP 架构](https://modelcontextprotocol.io/docs/learn/architecture)和 [A2A 核心概念](https://a2a-protocol.org/latest/topics/key-concepts/)，再看[工具与协议专题](../notes/tools-protocols.md)中的报文和失败分支。需要涉及跨用户操作时，接着核对[安全与治理](security-and-governance.md)。
 
+延伸阅读 · [技术演进：函数调用、MCP 与任务委派分别多管了哪一步](../notes/agentic-infra-evolution.md#工具与协议)
+
 <!-- resources:start -->
 
 ## Projects & Platforms

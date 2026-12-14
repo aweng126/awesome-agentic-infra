@@ -13,15 +13,25 @@ export function indexedProse(html: string) {
   const sections: [number, string][] = [];
   let body = '';
   let offset = 0;
-  for (const block of document.querySelectorAll('article > *')) {
-    if (block.localName === 'pre' || block.classList.contains('article-diagram')) continue;
+  let section = '';
+  function append(block: Element, anchor: string) {
+    if (block.localName === 'pre' || block.classList.contains('article-diagram')) return;
     block.querySelectorAll('pre, .article-diagram').forEach(el => el.remove());
     const text = (block.textContent ?? '').replace(/\s+/gu, ' ').trim();
-    if (!text) continue;
+    if (!text) return;
     if (body) { body += ' '; offset++; }
-    if (block.id && /^h[23]$/u.test(block.localName)) sections.push([offset, block.id]);
+    if (anchor && anchor !== sections.at(-1)?.[1]) sections.push([offset, anchor]);
     offset += text.normalize('NFKC').toLocaleLowerCase().length;
     body += text;
+  }
+  for (const block of document.querySelectorAll('article > *')) {
+    if (block.id && /^h[23]$/u.test(block.localName)) section = block.id;
+    if (block.matches('.milestones, .year-summaries')) {
+      for (const row of block.children) {
+        row.querySelector('.milestone-news')?.remove();
+        append(row, row.id);
+      }
+    } else append(block, section);
   }
   return { body, sections };
 }
@@ -82,6 +92,7 @@ export async function getSearchIndex(): Promise<SearchItem[]> {
     ...notes.map(n => ({
       title:n.title, description:n.description, category:resourceGuideLabel(n.slug),
       url:sitePath(`notes/${n.slug}/`), keywords:'资源导览 方案总览 guide',
+      ...(n.evolution ? { aliases: ['时间线', '技术演进', '发展历程', '技术史', '里程碑', '演变', 'timeline', 'evolution'] } : {}),
       ...indexedProse(n.html),
     })),
     ...industry.editions.flatMap(edition => edition.items.map(item => ({

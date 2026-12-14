@@ -51,6 +51,8 @@ flowchart TD
 
 从[运行时全景](../notes/agent-runtime-landscape.md)查找具体候选，或直接进入[长任务恢复](../notes/durable-execution.md)观察工单回执丢失时的不同结果。
 
+延伸阅读 · [技术演进：从 ReAct 的行动循环到检查点和跨会话交接](../notes/agentic-infra-evolution.md#运行时与编排)
+
 <!-- resources:start -->
 
 ## Projects & Platforms

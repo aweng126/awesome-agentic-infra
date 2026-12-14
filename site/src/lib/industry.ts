@@ -19,7 +19,7 @@ export interface IndustryItem {
 export interface IndustryEdition { date: string; id: string; items: IndustryItem[] }
 export interface IndustryDigest { title: string; description: string; editions: IndustryEdition[] }
 
-function calendarDate(value: string): boolean {
+export function calendarDate(value: string): boolean {
   return /^\d{4}-\d{2}-\d{2}$/u.test(value) && Number.isFinite(Date.parse(`${value}T00:00:00Z`))
     && new Date(`${value}T00:00:00Z`).toISOString().slice(0, 10) === value;
 }

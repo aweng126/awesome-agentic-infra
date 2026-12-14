@@ -6,7 +6,7 @@ Agent 基础设施资源导航，汇集开源项目、云平台、论文与技�
 
 <a id="where-to-start"></a>
 
-**[在线阅读](https://blog.kingwen.cn/awesome-agentic-infra/)** · [资源库](https://blog.kingwen.cn/awesome-agentic-infra/resources/) · [技术主题](https://blog.kingwen.cn/awesome-agentic-infra/topics/) · [方案对比](https://blog.kingwen.cn/awesome-agentic-infra/compare/) · [领域导览](notes/agentic-infra-overview.md) · [专题导览](notes/README.md) · [行业动态](INDUSTRY.md)
+**[在线阅读](https://blog.kingwen.cn/awesome-agentic-infra/)** · [资源库](https://blog.kingwen.cn/awesome-agentic-infra/resources/) · [技术主题](https://blog.kingwen.cn/awesome-agentic-infra/topics/) · [方案对比](https://blog.kingwen.cn/awesome-agentic-infra/compare/) · [领域导览](notes/agentic-infra-overview.md) · [专题导览](notes/README.md) · [技术演进](notes/agentic-infra-evolution.md) · [行业动态](INDUSTRY.md)
 
 **动手试试**　[丢失回执后恢复任务](https://blog.kingwen.cn/awesome-agentic-infra/notes/durable-execution/#exercise) · [缩短任务耗时](https://blog.kingwen.cn/awesome-agentic-infra/notes/inference-serving/#exercise) · [衡量重复执行的可靠性](https://blog.kingwen.cn/awesome-agentic-infra/notes/observability-evaluation-landscape/#exercise) · [估算队列积压](https://blog.kingwen.cn/awesome-agentic-infra/notes/deployment-capacity/#exercise) · [本地代码实验](https://blog.kingwen.cn/awesome-agentic-infra/notes/#local-examples)
 

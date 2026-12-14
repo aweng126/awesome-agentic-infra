@@ -14,6 +14,7 @@ import { topics } from './topic-metadata';
 import siteConfig from '../../site.config.json';
 import changelogLegacy from './changelog-legacy.json';
 import { parseIndustry } from './industry';
+import { evolutionSlug, prepareEvolution, type Evolution } from './evolution';
 import { renderDiagrams } from './diagram-renderer';
 import type { ResourceRole, ResourceDelivery } from './resource-taxonomy';
 export { resourceIntroLabel } from './resource-taxonomy';
@@ -165,9 +166,11 @@ export interface Note {
   headings: Heading[];
   sourcePath: string;
   readingMinutes: number;
+  evolution?: Evolution;
 }
 
-export function resourceGuideLabel(slug: string): '领域导览' | '参考架构' | '方案总览' {
+export function resourceGuideLabel(slug: string) {
+  if (slug === evolutionSlug) return '技术演进';
   if (slug === 'agentic-infra-overview') return '领域导览';
   if (slug === 'agentic-infra-reference-architecture') return '参考架构';
   return '方案总览';
@@ -601,11 +604,16 @@ async function loadNote(sourcePath: string, slug: string, titleOverride?: string
   const markdown = await readFile(`${repositoryRoot}/${sourcePath}`, 'utf8');
   const tree = parse(markdown);
   const h1 = tree.children.find((node) => node.type === 'heading' && node.depth === 1);
+  const rendered = await renderMarkdown(markdown, sourcePath);
+  const timeline = slug === evolutionSlug
+    ? prepareEvolution(rendered.html, (await getIndustry()).editions.flatMap(e => e.items), sitePath('industry/'))
+    : undefined;
   return {
     slug,
     title: titleOverride ?? (h1 ? readableText(h1) : slug),
     description: noteDescription(tree),
-    ...(await renderMarkdown(markdown, sourcePath)),
+    ...rendered,
+    ...timeline,
     sourcePath,
     readingMinutes: estimateMinutes(markdown),
   };

@@ -2,6 +2,7 @@
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import Icon from '../../components/Icon.astro';
 import { readingLinks } from '../../lib/reading-links';
+import { evolutionSlug } from '../../lib/evolution';
 import { getNotes, getTopics, getIndustry, sitePath, repoUrl } from '../../lib/content';
 import { topics } from '../../lib/topic-metadata';
 const [digest, guides, directory] = await Promise.all([getIndustry(),getNotes(),getTopics()]);
@@ -20,7 +21,8 @@ const topicCounts = new Map(topics.map(topic => [topic.slug, items.filter(item =
       <p>{digest.description}</p>
     </header>
     <nav class="industry-navigation" aria-label="行业动态相关资源">
-      <a href={sitePath('sources/')}>查看官方信息源 <Icon name="arrow" size={14}/></a>
+      <a href={sitePath(`notes/${evolutionSlug}/#timeline`)} data-industry-timeline><span>技术演进脉络</span><Icon name="arrow" size={14}/></a>
+      <a href={sitePath('sources/')}>官方信息源 <Icon name="arrow" size={14}/></a>
       <a href={sitePath('changelog/')}>本站更新日志 <Icon name="arrow" size={14}/></a>
     </nav>
     <div class="industry-filter">
@@ -33,7 +35,7 @@ const topicCounts = new Map(topics.map(topic => [topic.slug, items.filter(item =
       <label class="sr-only" for="industry-topic-filter">按主题阅读</label>
       <select id="industry-topic-filter" disabled>
         <option value="all">全部主题（{items.length}）</option>
-        {topics.map(topic => <option value={topic.slug}>{topic.zhTitle}（{topicCounts.get(topic.slug) ?? 0}）</option>)}
+        {topics.map(topic => <option value={topic.slug} data-chapter={topic.zhTitle}>{topic.zhTitle}（{topicCounts.get(topic.slug) ?? 0}）</option>)}
       </select>
       <select disabled id="industry-kind" aria-label="内容类型"><option value="all">全部类型</option>
         {[...new Set(items.map(item=>kind(item.source)))].map(value=><option value={value}>{value}</option>)}
