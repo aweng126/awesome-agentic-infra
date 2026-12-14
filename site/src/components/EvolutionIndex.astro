@@ -1,0 +1,147 @@
+---
+import type { Evolution } from '../lib/evolution';
+import Icon from './Icon.astro';
+
+interface Props { evolution: Evolution }
+const { lead, years } = Astro.props.evolution;
+// Open a year with several parallel lines of development and a compact reading list.
+const initial = years.find(entry => entry.milestones.length >= 3 && entry.milestones.length <= 5) ?? years[0];
+const count = years.reduce((n, entry) => n + entry.milestones.length, 0);
+---
+
+<div class="prose evolution-lead" set:html={lead} />
+<section id="timeline" class="timeline" aria-label="逐年对照技术变化" data-timeline>
+  <div class="legend">
+    <span>{years[0].year} — {years.at(-1)!.year}</span>
+    <span>选读 {count} 条原文</span>
+  </div>
+  <nav hidden aria-label="选择年份">
+    {years.map(({ year }) => <a href={'#year-' + year} data-year={year}>{year}</a>)}
+  </nav>
+  <span class="sr-only" role="status"></span>
+  {years.map(({ year, summary, milestones }) => (
+    <details class="annual" id={'year-' + year} open={year === initial.year}>
+      <summary>{year} 年 · {milestones.length} 条</summary>
+      <p>{summary}</p>
+      <div class="events">
+        {milestones.slice(0, 7).map(event => (
+          <a href={'#' + event.id}>
+            <time datetime={event.date}>{event.date.slice(5)}</time>
+            <strong>{event.title}</strong><span>{event.topic}</span><Icon name="arrow" size={14}/>
+          </a>
+        ))}
+      </div>
+      {milestones.length > 7 && <details class="remaining">
+        <summary>余下 {milestones.length - 7} 条 · {year} 年</summary>
+        <div class="events">
+          {milestones.slice(7).map(event => (
+            <a href={'#' + event.id}>
+              <time datetime={event.date}>{event.date.slice(5)}</time>
+              <strong>{event.title}</strong><span>{event.topic}</span><Icon name="arrow" size={14}/>
+            </a>
+          ))}
+        </div>
+      </details>}
+    </details>
+  ))}
+</section>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-timeline]');
+  if (root) {
+    const nav = root.querySelector('nav')!;
+    const choices = [...nav.querySelectorAll<HTMLAnchorElement>('a[data-year]')];
+    const panels = [...root.querySelectorAll<HTMLDetailsElement>('.annual')];
+    const announce = root.querySelector('[role=status]')!;
+    const initial = panels.find(panel => panel.open)!.id;
+    function selectYear(hash: string, reveal = false) {
+      const id = hash.slice(1);
+      const selected = panels.find(panel => panel.id === id);
+      if (!selected) return;
+      const wasHidden = selected.hidden;
+      for (const link of choices) {
+        if (link.hash === hash) link.setAttribute('aria-current', 'true');
+        else link.removeAttribute('aria-current');
+      }
+      for (const panel of panels) {
+        panel.hidden = panel !== selected;
+        panel.open = panel === selected;
+      }
+      announce.textContent = selected.querySelector('summary')!.textContent;
+      // A fragment can be entered while its year is hidden. Native scrolling
+      // precedes hashchange and cannot locate an element hidden at that time.
+      if (reveal && wasHidden) selected.scrollIntoView({ block: 'start', behavior: 'instant' });
+    }
+    selectYear('#' + initial);
+    selectYear(location.hash);
+    root.dataset.ready = '';
+    nav.hidden = false;
+    // Let the browser manage the URL, Back and link sharing. Reveal the
+    // corresponding target before following a same-page link.
+    for (const link of choices) link.addEventListener('click', event => {
+      if (!event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) selectYear(link.hash);
+    });
+    window.addEventListener('hashchange', () => selectYear(location.hash, true));
+  }
+</script>
+
+<style>
+  .evolution-lead :global(h2) { margin-top: 22px; }
+  .timeline { padding: 20px 24px 14px; margin-bottom: 28px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+  .legend { display: flex; justify-content: space-between; align-items: center; color: var(--muted); font-size: 12px; margin-bottom: 10px; }
+  .legend span:first-child { font: 600 12px var(--font-mono); color: var(--accent); letter-spacing: .06em; }
+  nav { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); margin-inline: -6px; margin-bottom: 14px; }
+  nav a { position: relative; display: grid; justify-items: center; gap: 6px; padding: 8px 0 7px; border-radius: 7px; color: var(--muted); font: 12px/1.3 var(--font-mono); }
+  nav a::before { content: ''; width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--muted); background: var(--surface); z-index: 1; }
+  nav a::after { content: ''; position: absolute; inset: 12px 0 auto; border-top: 1px solid var(--line); }
+  nav a:first-child::after { left: 50%; }
+  nav a:last-child::after { right: 50%; }
+  nav a:hover { background: var(--surface-alt); color: var(--accent); }
+  nav a[aria-current] { background: var(--accent); color: var(--surface); font-weight: 700; }
+  nav a[aria-current]::before { background: var(--surface); border-color: var(--surface); }
+  .annual { scroll-margin-top: 108px; }
+  summary { padding-block: 10px; font-size: 13px; font-weight: 560; color: var(--accent); cursor: pointer; }
+  .annual > summary { border-top: 1px solid var(--line); }
+  [data-ready] .annual > summary { display: none; }
+  .annual p { font-size: 14px; line-height: 1.85; margin-bottom: 14px; }
+  .events a { display: grid; grid-template-columns: auto 1fr auto auto; align-items: center; gap: 13px; border-top: 1px solid var(--line); padding: 10px 0; color: var(--accent); }
+  .events a:hover strong { text-decoration: underline; text-underline-offset: 4px; }
+  .events strong { font-weight: 560; font-size: 14px; overflow-wrap: anywhere; }
+  .events time { font: 12px var(--font-mono); }
+  .events span { font-size: 12px; }
+  .events time,.events span { color: var(--muted); }
+  .remaining { border-top: 1px solid var(--line); }
+  @media(max-width: 640px) {
+    .timeline { padding: 16px 15px 8px; }
+    nav { grid-template-columns: repeat(5, 1fr); row-gap: 4px; }
+    nav a:nth-child(5n+1)::after { left: 50%; }
+    nav a:nth-child(5n)::after { right: 50%; }
+    .annual { scroll-margin-top: 150px; }
+    .events a { grid-template-columns: auto 1fr auto; gap: 1px 10px; }
+    .events span { grid-column: 2; font-size: 11px; }
+    .events a :global(svg) { grid-area: 1 / 3 / 3; }
+  }
+</style>
+
+<style is:global>
+  .prose .milestones { list-style: none; margin: 22px 0; padding: 0 0 0 10px; }
+  .prose .milestones li { position: relative; margin: 0; padding: 9px 8px 16px 24px; scroll-margin-block-start: 60px; }
+  .prose .milestones li::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; border-left: 1px solid var(--line); }
+  .prose .milestones li:first-child::before { top: 22px; }
+  .prose .milestones li:last-child::before { bottom: auto; height: 22px; }
+  .prose .milestones li::after { content: ''; position: absolute; top: 17px; left: -4px; width: 9px; height: 9px; border: 2px solid var(--accent); border-radius: 50%; background: var(--bg); }
+  .prose .milestones li:target { border-radius: 8px; background: var(--accent-soft); box-shadow: -10px 0 var(--accent-soft); }
+  .prose .milestones li:target::after { background: var(--accent); }
+  .prose .milestone-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 3px; font-size: 12px; }
+  .milestone-meta time { font: 600 13px/1.8 var(--font-mono); }
+  .milestone-meta span { color: var(--muted); font-size: 11px; border: 1px solid var(--line); border-radius: 4px; padding: 0 6px; line-height: 1.7; }
+  .prose .milestone-meta a { text-decoration: none; }
+  .prose .milestone-meta a:hover { text-decoration: underline; }
+  .milestone-source { font-weight: 650; }
+  .milestone-news { margin-inline-start: auto; }
+  @media(max-width: 560px) {
+    .prose .milestones { padding-left: 6px; }
+    .prose .milestones li { padding-inline: 17px 3px; }
+    .prose .milestone-meta { gap: 8px; }
+  }
+</style>

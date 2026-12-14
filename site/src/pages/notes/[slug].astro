@@ -7,6 +7,7 @@ import ReliabilityLab from '../../components/ReliabilityLab.astro';
 import LatencyLab from '../../components/LatencyLab.astro';
 import RecoveryLab from '../../components/RecoveryLab.astro';
 import DocumentView from '../../components/DocumentView.astro';
+import EvolutionIndex from '../../components/EvolutionIndex.astro';
 import { getNotes, getTopics, sitePath } from '../../lib/content';
 
 export async function getStaticPaths() {
@@ -41,7 +42,7 @@ const resourceLink = relatedTopic
     title={note.title}
     kind="note"
     slug={note.slug}
-    html={note.html}
+    html={note.evolution?.body ?? note.html}
     headings={note.headings}
     sourcePath={note.sourcePath}
     readingMinutes={note.readingMinutes}
@@ -49,6 +50,7 @@ const resourceLink = relatedTopic
     previous={{ href: sitePath('notes/'), title: '知识导览', label: '返回导览' }}
     next={resourceLink}
   >
+    <Fragment slot="introduction">{note.evolution && <EvolutionIndex evolution={note.evolution}/>}</Fragment>
     {Lab && <Lab/>}
   </DocumentView>
   {note.html.includes('class="article-diagram"') && <DiagramViewer/>}

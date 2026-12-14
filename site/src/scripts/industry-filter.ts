@@ -10,6 +10,7 @@ export function initIndustryFilter(root: HTMLElement, browser: Window = window) 
   const resets = [...root.querySelectorAll<HTMLButtonElement>('[data-industry-reset]')];
   const validTopics = new Set([...select.options].map(option => option.value));
 
+  const timeline = root.querySelector<HTMLAnchorElement>('[data-industry-timeline]');
   const query = root.querySelector<HTMLInputElement>('#industry-query');
   const kind = root.querySelector<HTMLSelectElement>('#industry-kind');
   const month = root.querySelector<HTMLSelectElement>('#industry-month');
@@ -49,6 +50,11 @@ export function initIndustryFilter(root: HTMLElement, browser: Window = window) 
       count += editionCount;
     }
     select!.value = topic;
+    if (timeline) {
+      const chapter = select!.selectedOptions[0]?.dataset.chapter;
+      timeline.hash = chapter ?? 'timeline';
+      timeline.querySelector('span')!.textContent = chapter ? chapter + '的演进' : '技术演进脉络';
+    }
     if (activeCount) {
       const selected = [select, kind, month].filter(control => control && control.value !== 'all').length;
       activeCount.textContent = selected ? String(selected) : '';

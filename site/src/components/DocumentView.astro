@@ -125,6 +125,7 @@ const editUrl = `${repoUrl}/edit/main/${sourcePath}`;
           </ul>
         </nav>
       </details>}
+      <slot name="introduction" />
       <div class="prose document-body" set:html={html} />
       {exercise && <section id="exercise" class="exercise" aria-labelledby="exercise-heading">
         <p class="eyebrow">动手试一试</p>

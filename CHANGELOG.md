@@ -4,7 +4,7 @@
 
 ## 2026-12-14
 
-- [技术演进脉络](notes/agentic-infra-evolution.md)从一张退货工单串起八个主题。按原文日期回看论文、规范和产品发布，检查重复记账发生在哪一步。
+- [技术演进脉络](notes/agentic-infra-evolution.md)从一张退货工单串起八个主题。按[年份](https://blog.kingwen.cn/awesome-agentic-infra/notes/agentic-infra-evolution/#timeline)回看论文、规范和产品发布，从引用同一原文的行业动态跳到对应节点。
 - [个人助手的周报练习](notes/agent-runtime-landscape.md#同一份周报换入口还是换助手)比较记忆、账号与执行位置。按现行帮助文档修正 [Cue](resources/items/manus-cue.md) 的注册和号码说明，补充 [Dots 的本地与云端任务](resources/items/openai-dots.md#关掉电脑哪份周报还能继续)、[LightVela 的共用连接](resources/items/lightvela.md#能收到-qq-消息就能读-qq-邮箱吗)和 [Muse 的操作权限](resources/items/meta-muse.md#已连接邮箱哪些操作仍要确认)。
 - [订单周报案例](notes/tools-protocols.md#把一次查询和两份报告对上)串起一次工具查询和两份调查。补齐 [MCP 新版成功响应](resources/items/mcp.md#何时能读取净额)的 `resultType`，对照[追踪中的两个编号](resources/items/opentelemetry-genai-semantic-conventions.md#为什么同一个工具有两个编号)。可在本地[打乱回执顺序](resources/items/a2a.md#实验让两份报告各归其位)，检验同一份报告重放和定稿冲突的处理。
 - [CodeBuddy 发布包实验](resources/items/codebuddy-code.md#实验核对-sdk-包里的-cli-版本)核对 SDK 与内附 CLI 的版本。[AgentScope](resources/items/agentscope.md#用哪一版文档核对运行行为)补充正式版和开发版文档的区别。[ReAct](resources/items/react-paper.md#论文与实现)提供会议页、论文与代码入口，更新 [Muse](resources/items/meta-muse.md) 和 [Claude](SOURCES.md) 的官方资料地址。

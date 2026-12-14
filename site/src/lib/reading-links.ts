@@ -21,7 +21,9 @@ export function readingLinks(notes: Note[], topics: Topic[]) {
       const key=url.startsWith(sitePath('resources/')) ? url.split(/[?#]/u)[0] : canonicalUpdateUrl(url);
       if(!key) continue;
       const destinations=links.get(key) ?? [];
-      if (!destinations.some(d=>d.href===path+section)) destinations.push({label,href:path+section});
+      const milestone = element.closest('.milestones li[id]');
+      const href = path + (milestone ? '#' + milestone.id : section);
+      if (!destinations.some(d => d.href === href)) destinations.push({ label, href });
       links.set(key,destinations);
     }
   }
