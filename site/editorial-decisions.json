@@ -820,5 +820,83 @@
     "fingerprint": "382030dd27b3bc566559a754ab82ee11f4a88df7058baaa690577a3576b52587",
     "status": "skip",
     "reason": "已核对官方 npm 包的 SHA-512 和 dist/BUNDLED_CLI_VERSION，SDK 0.1.52 内置 CLI 0.30.0，已补入详情的版本对照。"
+  },
+  {
+    "url": "https://vllm.ai/blog/2026-12-14-atlas-950-superpod-deepseek-v41-flash",
+    "fingerprint": "c930f4bae93e031030cac8c5e6ff31159905dd48eb7aeac2cdf4433e4c0eccf9",
+    "status": "skip",
+    "reason": "Atlas 950 的 64 NPU 配置与特定负载下的解码测试，不能外推到一般 Agent 请求。本批保留按实际任务测时的做法。"
+  },
+  {
+    "url": "https://vllm.ai/blog/2026-12-10-kimi-k31-pro-vera-rubin",
+    "fingerprint": "93a48e941da49afb9b6a4b5dc8d46c21d6ac9600e62447f4bc3b1ce9b00a53d3",
+    "status": "skip",
+    "reason": "Kimi K3.1 Pro 在特定硬件上的并行配置与吞吐比较，未改变现有跨负载复测方法，未单列厂商跑分。"
+  },
+  {
+    "url": "https://vllm.ai/blog/2026-12-09-vllm-nvidia-nim-open-model-inference",
+    "fingerprint": "b04cadb33c988e2214f7226371d00dac959bcbcd7dfdedb794fbfdbcfff2ffc1",
+    "status": "skip",
+    "reason": "NIM 打包 vLLM 的部署介绍，未改变当前推理引擎和托管方案的能力范围。"
+  },
+  {
+    "url": "https://e2b.dev/customers/21st",
+    "fingerprint": "da4609a6d2656783ef68e15ac3ffab1ca36571728314034478558f703e1c79f2",
+    "status": "skip",
+    "reason": "21st 使用预制模板代替每次复制工作区，已补入 E2B 的复用取舍。起点不同，不沿用个案的速度作为平台结论。"
+  },
+  {
+    "url": "https://vllm.ai/blog/2026-12-07-mixfusion",
+    "fingerprint": "50b4b6b627a268950cd928bb59f7f39020ccc14cf347643a8c46ed8781058a83",
+    "status": "skip",
+    "reason": "vLLM-Omni 的混合分辨率批处理针对扩散图像生成，本次语言模型解码案例不适用该结论。"
+  },
+  {
+    "url": "https://vllm.ai/blog/2026-12-07-sleep-whole-gpu",
+    "fingerprint": "fd4c494fb3e803fd84669b6e4ec1f65000fe2c022d6b3e8ce1bf493b1b378f8c",
+    "status": "skip",
+    "reason": "训练与推理共用 GPU 时的显存交还，适用于交替训练与采样，不作为一般在线推理的资源使用结论。"
+  },
+  {
+    "url": "https://vllm.ai/blog/2026-12-04-qwen4-35b-a3b",
+    "fingerprint": "6f5404408b705848366951623d774827009989e11b0174ecbab94a6fa7435f1b",
+    "status": "skip",
+    "reason": "Qwen4-35B-A3B 特定模型适配与内存布局，当前资料没有维护按模型列出的兼容清单。"
+  },
+  {
+    "url": "https://github.com/kubernetes-sigs/agent-sandbox/releases/tag/v1.0.13",
+    "fingerprint": "e1a7f936d8ede3d5e946ab5b40050614e7339a6244c731923c6d9f65a5b949b4",
+    "status": "skip",
+    "reason": "PodScheduled 的条件存在与状态值已在 Agent Sandbox 详情中区分，与 1.0.14 升级复核合并阅读。"
+  },
+  {
+    "url": "https://vllm.ai/blog/2026-12-02-v0.5-vllm-sr-ariadne-release",
+    "fingerprint": "367f8513fdbaf35f981c2e0b0c7f687920e7afac8224c784f227ed7c9f11837e",
+    "status": "skip",
+    "reason": "Ariadne 是独立的 vLLM Semantic Router 发布。路由决策与模型引擎的执行能力分开，未将这组能力归给 vLLM 引擎。"
+  },
+  {
+    "url": "https://vllm.ai/blog/2026-12-01-amazon-ergo",
+    "fingerprint": "f49cdaf17699391b5f0cf7c3ada6e2e6e884c5781a3d5418496b647ccf95b689",
+    "status": "skip",
+    "reason": "Amazon Ergo 的专用模型适配，未改变现有通用推理引擎的选型与验收条件。"
+  },
+  {
+    "url": "https://vllm.ai/blog/2026-12-01-inferact-redhat-speculative-decoding",
+    "fingerprint": "41ff7959daa5e9cc14d02713ea428cbe54224716ec57461e4084bd87351eec22",
+    "status": "skip",
+    "reason": "Kimi K3.1 Pro 单独加载草稿的案例已并入 vLLM 的解码对照，和同权重自推测方案放在一起解释。"
+  },
+  {
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/%40moonshot-ai%2Fkimi-code%402.11.0-canary.20261214061335-a6d782f",
+    "fingerprint": "730586cc26adb5a67d3aaa3491b09a6ebc01cd3998718c5a83762164a03982fa",
+    "status": "skip",
+    "reason": "CLI 2.11.0 的 12 月 14 日 canary 列出文件名检索与实验性终端界面等调整，未确认技能路由正式发布，沿用原有的接口跟进项。"
+  },
+  {
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.7.1-canary.20261214032530-02c538c",
+    "fingerprint": "a8a0553725de26e256d3234a08e90864efd548c1adeb7646050dd803829e5244",
+    "status": "skip",
+    "reason": "Desktop 1.7.1 的 12 月 14 日 canary 只给出来源提交 02c538c，继续用已有跟进项等待正式版行为说明。"
   }
 ]

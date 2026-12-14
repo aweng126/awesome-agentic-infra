@@ -8,6 +8,18 @@
   - **影响范围** 让多个子会话并行改代码或独立复核补丁的团队
   - **复测建议** 在临时仓库里准备已提交、已暂存和仍在编辑的三份文件内容。让新子会话读出自己的工作目录、提交号和文件内容，再检查它实际测试的是哪一版。独立检出只验证文件基线，进程隔离需另测。
   - [Qwen Code](resources/items/qwen-code.md)
+- [Agent Sandbox 1.0.14 调整服务选择器，旧版快照客户端需先升级](https://github.com/kubernetes-sigs/agent-sandbox/releases/tag/v1.0.14) · 2026-12-10 · [部署与调度](resources/deployment-and-scheduling.md) — 控制器管理的 Service 改按沙箱 UID 选择 Pod，沙箱状态选择器同时包含名称哈希和 UID。使用 GKE 快照的旧版 Python 客户端可能无法解析两个条件，官方要求先升到 1.0.0 或更高版本。
+  - **影响范围** 使用 GKE 快照、缓存选择器或自行解析沙箱状态的 Kubernetes 平台团队
+  - **复测建议** 在测试集群留一份升级前的环境记录。按官方顺序升级并刷新客户端缓存，分别检查原环境重连、新环境创建和一次快照恢复。三次都读回各自的标记文件。
+  - [Agent Sandbox](resources/items/agent-sandbox.md)
+- [vLLM 展示同一轮计算如何验证草稿并起草下一组词元](https://vllm.ai/blog/2026-12-10-zaya1.5-8b-diffusion) · 2026-12-10 · [推理与模型服务](resources/inference-and-model-serving.md) — 在 ZAYA1.5-8B-Diffusion 的实现中，同一套模型权重既核对当前候选，也起草下一组 7 个词元。实际输出要看有多少候选连续通过验证，不能按草稿长度推算加速倍数。
+  - **影响范围** 评估长输出、代码生成和多步工具任务解码开销的推理服务团队
+  - **复测建议** 在相同模型与设备上固定输入和采样条件，记录每轮接受的候选数、最终输出数与这一轮耗时。把生成耗时和工具等待分列，最后用相同任务集独立验收。
+  - [vLLM](resources/items/vllm.md)
+- [E2B 指南说明自动暂停后如何确认进程是否保留](https://e2b.dev/resources/which-sandbox-can-pause-and-resume-a-coding-agent) · 2026-12-07 · [沙箱与执行环境](resources/sandbox-and-execution.md) — E2B 提醒，少数自动暂停在节点持续拒绝内存快照时会退回仅保存文件系统。原工作目录仍在，进程却需要重建。暂停事件中的 pause_mode 可以帮助分辨实际保存了什么。
+  - **影响范围** 用远程工作区等待代码评审、依赖后台进程继续任务的团队
+  - **复测建议** 各做一次完整暂停和仅文件系统暂停。保留文件摘要、进程内随机值和一条外部模拟回执。恢复后先重连再读值，遇到缺失的进度只重建必要步骤。
+  - [E2B](resources/items/e2b.md)
 
 ## 2026-12-13
 
