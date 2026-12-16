@@ -440,6 +440,20 @@
     "fingerprint": "bd6ba9b6cec797106985b126316d2a209c026d88216c3e6a5f8e8ff6db54306d"
   },
   {
+    "title": "How Churchill Downs prepared Paddock PRO for Derby scale on Amazon Bedrock",
+    "url": "https://aws.amazon.com/blogs/machine-learning/how-churchill-downs-prepared-paddock-pro-for-derby-scale-on-amazon-bedrock/",
+    "date": "2026-12-15T20:43:18.000Z",
+    "dateKind": "published",
+    "sources": [
+      "aws-ai"
+    ],
+    "resourceHints": [],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-16T12:20:39.200Z",
+    "changedAt": "2026-12-16T12:20:39.200Z",
+    "fingerprint": "b9630dc6acc0b39ec762898171e5fffa22dd41e210b442e6b0b2f4938a39f8c3"
+  },
+  {
     "title": "How Commonwealth Bank of Australia built agentic data lineage",
     "url": "https://aws.amazon.com/blogs/machine-learning/how-commonwealth-bank-of-australia-built-agentic-data-lineage/",
     "date": "2026-12-07T16:45:13.000Z",
@@ -1037,6 +1051,22 @@
     "firstSeenAt": "2026-12-14T15:36:29.134Z",
     "changedAt": "2026-12-14T15:36:29.134Z",
     "fingerprint": "da4609a6d2656783ef68e15ac3ffab1ca36571728314034478558f703e1c79f2"
+  },
+  {
+    "title": "How to Run Many Coding Agents in Parallel with E2B",
+    "url": "https://e2b.dev/resources/how-to-run-many-coding-agents-in-parallel-with-e2b",
+    "date": "2026-12-15T00:00:00.000Z",
+    "dateKind": "published",
+    "sources": [
+      "e2b-resources"
+    ],
+    "resourceHints": [
+      "e2b"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-16T12:20:39.200Z",
+    "changedAt": "2026-12-16T12:20:39.200Z",
+    "fingerprint": "7bb3105d9b214dde175de916d72927e8af6341a11049e4292377c1cacece159f"
   },
   {
     "title": "Which sandbox can pause and resume a coding agent with its state preserved?",
@@ -2205,6 +2235,22 @@
     "fingerprint": "325dee08265fcf467173ed0a3643ffb1e6b4fe8dfc0405e9de72b55adaa468d3"
   },
   {
+    "title": "Kimi Code Desktop 1.8.0-canary.20261216032428-15a2e05",
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.8.0-canary.20261216032428-15a2e05",
+    "date": "2026-12-16T03:46:33.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "kimi-code"
+    ],
+    "resourceHints": [
+      "kimi-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-16T12:20:39.200Z",
+    "changedAt": "2026-12-16T12:20:39.200Z",
+    "fingerprint": "193a8c78f2f836a6c5674ba6bf9a17a905c11ebb65b8146ba006db293b3df9b8"
+  },
+  {
     "title": "Qwen Code Desktop v0.29.10",
     "url": "https://github.com/QwenLM/qwen-code/releases/tag/desktop-v0.29.10",
     "date": "2026-12-12T06:09:45.000Z",
@@ -2315,6 +2361,22 @@
     "firstSeenAt": "2026-12-15T20:18:17.430Z",
     "changedAt": "2026-12-15T20:18:17.430Z",
     "fingerprint": "e8a18d02ac39c42f6a055dd03b2d85071db908bb2432fc68235c6d799c52ae9f"
+  },
+  {
+    "title": "Qwen Code Desktop v0.30.3",
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/desktop-v0.30.3",
+    "date": "2026-12-15T21:55:07.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "qwen-code"
+    ],
+    "resourceHints": [
+      "qwen-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-16T12:20:39.200Z",
+    "changedAt": "2026-12-16T12:20:39.200Z",
+    "fingerprint": "93d9e317d2c3f822b09081ac93c1d5f6444901f40503bf20be48c0bd2fdb8c18"
   },
   {
     "title": "SDK TypeScript Release v0.1.43",
@@ -2513,6 +2575,22 @@
     "firstSeenAt": "2026-12-15T20:18:17.430Z",
     "changedAt": "2026-12-15T20:18:17.430Z",
     "fingerprint": "a2d0be9df7ea495bae50f248eb4a5bfe69790d2dc97c250f77491af64a4e90c0"
+  },
+  {
+    "title": "SDK TypeScript Release v0.1.55",
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/sdk-typescript-v0.1.55",
+    "date": "2026-12-15T20:26:20.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "qwen-code"
+    ],
+    "resourceHints": [
+      "qwen-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-16T12:20:39.200Z",
+    "changedAt": "2026-12-16T12:20:39.200Z",
+    "fingerprint": "02ab687bc47dccdd151feb1ffd344426a7d17ba0bb40f99d8f6cb1a005cfed73"
   },
   {
     "title": "Release v0.29.0-nightly.20261129.d038c00f",
@@ -2957,9 +3035,25 @@
     "fingerprint": "9a3a897eb1a82a5f73cdbb71e591bf42e59a350c30e6cc5a66a28af182fa0d34"
   },
   {
+    "title": "Release v0.30.2-nightly.20261215.5091f3fd",
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.30.2-nightly.20261215.5091f3fd",
+    "date": "2026-12-15T23:19:22.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "qwen-code"
+    ],
+    "resourceHints": [
+      "qwen-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-16T12:20:39.200Z",
+    "changedAt": "2026-12-16T12:20:39.200Z",
+    "fingerprint": "b65486519a2eb5024d82548854304c11ec85d350d203ef5ebb687dd914dc0204"
+  },
+  {
     "title": "Release v0.30.2-preview.0",
     "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.30.2-preview.0",
-    "date": "2026-12-15T18:39:12.000Z",
+    "date": "2026-12-15T21:23:26.000Z",
     "dateKind": "updated",
     "sources": [
       "qwen-code"
@@ -2969,13 +3063,13 @@
     ],
     "referencedBy": [],
     "firstSeenAt": "2026-12-15T20:18:17.430Z",
-    "changedAt": "2026-12-15T20:18:17.430Z",
-    "fingerprint": "4ce5b9164814f44265b9c34c9425f76cb57ad4142e4a3ddbe7da892a75a87734"
+    "changedAt": "2026-12-16T12:20:39.200Z",
+    "fingerprint": "c8788ec11e16725edadcd94ecc632fe8c3275bead66f5ca8b496bc5e0fe502f3"
   },
   {
     "title": "Release v0.30.3",
     "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.30.3",
-    "date": "2026-12-15T20:10:15.000Z",
+    "date": "2026-12-15T21:52:06.000Z",
     "dateKind": "updated",
     "sources": [
       "qwen-code"
@@ -2985,8 +3079,8 @@
     ],
     "referencedBy": [],
     "firstSeenAt": "2026-12-15T20:18:17.430Z",
-    "changedAt": "2026-12-15T20:18:17.430Z",
-    "fingerprint": "7f746202640ec3df88ba09c1344bb3a529a05183731de9b51eb29b09bfae8288"
+    "changedAt": "2026-12-16T12:20:39.200Z",
+    "fingerprint": "4cf43e7b618373b5e03b47faeb58d34397c6ba71edc8c8892ae02c1108874046"
   },
   {
     "title": "Day 0 support for Amazon Ergo on vLLM",
@@ -3139,6 +3233,22 @@
     "publishedFingerprint": "dbe15f625a7550ffcc7b26d91cbd744804d2642d74c6496bf753ed2732032303"
   },
   {
+    "title": "vLLM-GR in Production: Serving OneTrans at TikTok",
+    "url": "https://vllm.ai/blog/2026-12-11-vllm-gr-onetrans-production-serving",
+    "date": "2026-12-11T00:00:00.000Z",
+    "dateKind": "published",
+    "sources": [
+      "vllm-blog"
+    ],
+    "resourceHints": [
+      "vllm"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-16T12:20:39.200Z",
+    "changedAt": "2026-12-16T12:20:39.200Z",
+    "fingerprint": "40226494b90a21477ca266be3f12b29e3c9fae4f0105c59a3fc0dcca027cefdb"
+  },
+  {
     "title": "Cov-EPLB: Covariance-Aware Expert Load Balancing for MoE Serving in vLLM",
     "url": "https://vllm.ai/blog/2026-12-12-cov-eplb-expert-load-balancing",
     "date": "2026-12-12T00:00:00.000Z",
@@ -3201,6 +3311,38 @@
     "firstSeenAt": "2026-12-15T20:18:17.430Z",
     "changedAt": "2026-12-15T20:18:17.430Z",
     "fingerprint": "3631fd1cbae249f54c6862dd48ff845e7b55cb8dd776512322093868baad7cf9"
+  },
+  {
+    "title": "Zero Mismatch Across NVIDIA GPUs and Atlas 950 on DeepSeek-V4.1-Flash",
+    "url": "https://vllm.ai/blog/2026-12-15-zero-mismatch-gpu-atlas950-deepseek-v41",
+    "date": "2026-12-15T00:00:00.000Z",
+    "dateKind": "published",
+    "sources": [
+      "vllm-blog"
+    ],
+    "resourceHints": [
+      "vllm"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-16T12:20:39.200Z",
+    "changedAt": "2026-12-16T12:20:39.200Z",
+    "fingerprint": "42ccfe41389ab6361f12ff2d943987c3c96fa9fbc0490fc031781a94170fb584"
+  },
+  {
+    "title": "Scaling Kimi K3.1 Pro on AMD Instinct MI355X with Multi-Node Disaggregated Inference in vLLM",
+    "url": "https://vllm.ai/blog/2026-12-16-kimi-k31-pro-di-mi355x",
+    "date": "2026-12-16T00:00:00.000Z",
+    "dateKind": "published",
+    "sources": [
+      "vllm-blog"
+    ],
+    "resourceHints": [
+      "vllm"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-16T12:20:39.200Z",
+    "changedAt": "2026-12-16T12:20:39.200Z",
+    "fingerprint": "5e7f8768929e0dff45f1fd34d0d7b65973408008a178a4ee54ed4e51efc0bc91"
   },
   {
     "title": "Agent Evaluation Readiness Checklist",
@@ -3523,6 +3665,20 @@
     "firstSeenAt": "2026-12-15T20:18:17.430Z",
     "changedAt": "2026-12-15T20:18:17.430Z",
     "fingerprint": "9b684c7ede4a792d1d253abad88aeeca7263c9d4991b0e751a8a59eb8fb70fa2"
+  },
+  {
+    "title": "Protein binder design with Deep Agents and open-weight models",
+    "url": "https://www.langchain.com/blog/scientific-discovery-deep-agents-langsmith-open-weight-models",
+    "date": "2026-12-15T21:09:23.000Z",
+    "dateKind": "published",
+    "sources": [
+      "langchain-blog"
+    ],
+    "resourceHints": [],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-16T12:20:39.200Z",
+    "changedAt": "2026-12-16T12:20:39.200Z",
+    "fingerprint": "25e2927875342f8a0e8f2a0300ddb91f44476cddf86afcf0dd159de0fca09a4c"
   },
   {
     "title": "What It Actually Takes to Build on the Second Frontier of Intelligence",
