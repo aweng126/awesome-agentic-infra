@@ -24,7 +24,7 @@ links:
 maintainer: vLLM 团队与社区
 form: 开源模型推理库与在线服务引擎
 license: Apache-2.0
-updatedAt: '2026-12-14'
+updatedAt: '2026-12-17'
 reviewedAt: '2026-12-03'
 capabilities:
   - id: prefix-cache
@@ -110,6 +110,8 @@ B r2 2150 400 1600 4400
 看 r1。发起推理前的 250 毫秒包含了 50 毫秒排队，不能再加一次。A 的全程是 250 + 800 + 1200，B 是 250 + 400 + 1600。两次都用了 2250 毫秒。把 B 的 r1 结束时刻从 2250 改为 1850 再运行，确认 TTFT 仍为 400，全程才缩短到 1850。
 
 这组数据没有运行 vLLM。按[自动前缀缓存的适用条件](https://docs.vllm.ai/en/latest/features/automatic_prefix_caching/)，复用共同前缀减少的是输入计算。最后一段还可能包含生成、核验和写入，单凭这四行无法认定缓存命中或定位尾段变慢的原因。可用[任务时间线](../../notes/inference-serving.md#从一条任务时间线开始)继续拆分。
+
+也可以直接在[分段耗时图](../../notes/agentic-infra-evolution.md#推理与模型服务)里只改 B 的末段，对照图中哪一段变短了，哪两个时间点保持不变。
 
 再看 r2。它在队列里等了 2150 毫秒。拿原始记录去做[队列实验](keda.md#实验队列空了还有几份报告)，看看任务离开队列时，读者能拿到几份合格的报告。
 

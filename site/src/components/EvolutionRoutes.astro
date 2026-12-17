@@ -1,6 +1,7 @@
 ---
 import { mapHeading, routesHeading, type Evolution } from '../lib/evolution';
 import Icon from './Icon.astro';
+import ReportTiming from './ReportTiming.astro';
 
 interface Props { evolution: Evolution }
 const { routes, routeIntro } = Astro.props.evolution;
@@ -22,7 +23,7 @@ const { routes, routeIntro } = Astro.props.evolution;
       </div>
     ))}
   </nav>
-  {routes.map(({id, icon, question, intro, turns, exercise}) => (
+  {routes.map(({id, icon, question, intro, timing, turns, exercise}) => (
     <section class="route" aria-labelledby={id}>
       <header>
         <h2 id={id}><Icon name={icon} size={23}/>{id}</h2>
@@ -30,6 +31,10 @@ const { routes, routeIntro } = Astro.props.evolution;
       </header>
       <p class="question">{question}</p>
       <div class="prose intro" set:html={intro} />
+      {timing && <>
+        <ReportTiming comparison={timing}/>
+        <div class="prose intro" set:html={timing.after} />
+      </>}
       {turns.map(({id: turnId, title, analysis, sources, entries}) => (
         <section class="turn" aria-labelledby={turnId}>
           <h3 id={turnId}>

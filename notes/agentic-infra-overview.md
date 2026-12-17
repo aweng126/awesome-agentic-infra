@@ -2,7 +2,7 @@
 
 本篇介绍 Agentic Infra、LLM Serving Infra 与 LLM Training Infra 的职责与关系，并提供七个主要主题及关联基础设施的资源入口。
 
-想了解这些分工是怎样形成的，可以沿着[一张退货工单的处理过程](agentic-infra-evolution.md)回看论文、协议和工程实践的演进。
+当助手从解释退货条款变成能直接退款，哪些工作还可以交给模型？沿着[工单 R42 的架构演进图](agentic-infra-evolution.md#架构演进图)看职责怎样变化，再从[八条技术路线](agentic-infra-evolution.md#八条技术路线)查具体做法和原始材料。
 
 ## 三个基础设施领域
 

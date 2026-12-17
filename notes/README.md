@@ -8,7 +8,7 @@
 | --- | --- |
 | [Agentic Infra 领域导览](agentic-infra-overview.md) | 了解 Agentic、Serving 与 Training 的职责、七个主要主题及关联基础设施 |
 | [Agentic Infra 参考架构：组件关系、典型场景与选型路径](agentic-infra-reference-architecture.md) | 用四类业务场景串联各主题，提供概念速查、组件职责与选型顺序 |
-| [技术演进脉络：从模型调用到可核验的任务交付](agentic-infra-evolution.md) | 沿一张退货工单回看八个主题，按[年份与主题](https://blog.kingwen.cn/awesome-agentic-infra/notes/agentic-infra-evolution/#timeline)对照论文、协议和工程案例。[复核退款账本](https://blog.kingwen.cn/awesome-agentic-infra/notes/agentic-infra-evolution/#exercise) |
+| [技术演进脉络：从模型调用到可核验的任务交付](agentic-infra-evolution.md) | 沿[演进图](agentic-infra-evolution.md#架构演进图)分析六个阶段，按[技术路线](agentic-infra-evolution.md#八条技术路线)找解决方法，按[年份与主题](https://blog.kingwen.cn/awesome-agentic-infra/notes/agentic-infra-evolution/#timeline)对照论文、协议和工程案例。[复核退款账本](https://blog.kingwen.cn/awesome-agentic-infra/notes/agentic-infra-evolution/#exercise) |
 | [Agent Runtime 全景：框架、Harness、平台与产品](agent-runtime-landscape.md) | 汇总开发框架、Coding Agent 执行系统、运行平台与通用 Agent 产品，介绍定位、特点和接入入口 |
 | [Agent Harness 全景：用一次代码修改看懂执行循环](agent-harness.md) | 从一次代码修复理解工具循环、宿主职责和工作交接。 |
 | [Sandbox & Execution 全景：隔离底座、执行服务与状态管理](sandbox-execution-landscape.md) | 区分隔离、编排、执行服务与环境状态，按场景查阅代表方案 |

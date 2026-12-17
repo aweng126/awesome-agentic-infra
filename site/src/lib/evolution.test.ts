@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { parseHTML } from 'linkedom';
 import { getIndustry, getNotes, sitePath } from './content';
-import { evolutionSlug, mapHeading, prepareEvolution, routesHeading, yearHeading } from './evolution';
+import { evolutionSlug, mapHeading, prepareEvolution, reportTimes, routesHeading, yearHeading } from './evolution';
 import { readingLinks } from './reading-links';
 import { searchItemsForQuery, searchResultExcerpt } from './search';
 import { getSearchIndex } from './search-index';
@@ -106,6 +106,23 @@ test('shared editorial sources link both ways at the exact dated event', async (
     assert.equal(report.sourceDate, event.date);
     assert.equal(back?.getAttribute('href'), sitePath('industry/#' + report.id));
     assert.ok(links.get(report.source)?.some(link => link.href === sitePath(`notes/${guide.slug}/#${event.id}`)));
+  }
+});
+
+test('the timing counterfactual changes only the final interval and validates the source table', async () => {
+  const guide = (await getNotes()).find(n => n.slug === evolutionSlug)!;
+  const timing = guide.evolution!.routes.find(r => r.timing)?.timing!;
+  assert.deepEqual(timing.runs.map(run => run.total), [2250, 2250]);
+  assert.deepEqual(timing.example.durations, [250, 400, 1200]);
+  assert.equal(timing.example.total, 1850);
+  const { document } = parseHTML('<article>' + guide.html + '</article>');
+  const original = [...document.querySelectorAll('table')].find(t => t.textContent?.includes('运行 B'))!.outerHTML;
+  for (const [from, to] of [
+    ['400 毫秒', '401 毫秒'], ['运行 B', '运行 A'], ['1,200 毫秒', '12,00 毫秒'],
+    ['800 毫秒', '800 秒'], ['2,250 毫秒', '2,251 毫秒'],
+  ]) {
+    const broken = parseHTML(original.replace(from, to)).document.querySelector('table')!;
+    assert.throws(() => reportTimes(broken), /耗时对照/u);
   }
 });
 

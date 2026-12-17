@@ -37,6 +37,7 @@ interface Route {
   icon: string;
   question: string;
   intro: string;
+  timing?: ReturnType<typeof reportTimes> & { after: string };
   turns: TurningPoint[];
   exercise: string;
 }
@@ -95,6 +96,36 @@ function readStages(article: Element, routes: Element) {
   };
 }
 
+// Keep the numbers in the article's readable table. The comparison reuses
+// its two runs and changes only the last interval in the what-if sample.
+export function reportTimes(table: Element) {
+  const rows = [...table.querySelectorAll('tr')].map(row =>
+    [...row.children].map(cell => cell.textContent?.trim() ?? ''));
+  if (rows.length !== 5 || rows.some(row => row.length !== 3 || row.some(v => !v))
+      || rows[0][1] !== '运行 A' || rows[0][2] !== '运行 B' || rows[4][0] !== '全程') {
+    throw new Error('耗时对照需要两次运行的三个分段和全程');
+  }
+  const labels = rows.slice(1, 4).map(row => row[0]);
+  const runs = [1, 2].map(col => {
+    const values = rows.slice(1).map(row => {
+      const match = row[col].match(/^([1-9]\d{0,2}(?:,\d{3})*|[1-9]\d*) 毫秒$/u);
+      return match ? Number(match[1].replaceAll(',', '')) : NaN;
+    });
+    const [setup, first, rest, total] = values;
+    if (!values.every(Number.isSafeInteger) || setup + first + rest !== total) {
+      throw new Error('耗时对照需要毫秒数，三个分段之和应等于全程');
+    }
+    return { name: rows[0][col], durations: [setup, first, rest], total };
+  });
+  const [a, b] = runs;
+  if (a.durations[0] !== b.durations[0] || a.total !== b.total || a.durations[1] <= b.durations[1]) {
+    throw new Error('耗时对照需保持准备与全程耗时相同，运行 B 更早收到首个词元');
+  }
+  const durations = [b.durations[0], b.durations[1], a.durations[2]];
+  const example = { name: b.name + '（假设）', durations, total: durations.reduce((n, ms) => n + ms, 0) };
+  return { labels, runs, example };
+}
+
 // A heading owns the paragraphs and dated evidence up to the next question.
 // Never silently skip a paragraph, orphan list or missing closing exercise.
 function readRoute(heading: Element, indexList: (list: Element, topic: string) => Milestone[]): Route {
@@ -106,9 +137,14 @@ function readRoute(heading: Element, indexList: (list: Element, topic: string) =
     throw new Error('技术演进需要唯一的主题和开篇问题：' + id);
   }
   let block = lead.nextElementSibling;
-  while (block?.matches('p, .prose-table-scroll, .article-diagram')) block = block.nextElementSibling;
+  let times: Element | undefined;
+  while (block?.matches('p, .prose-table-scroll, .article-diagram')) {
+    if (topic.slug === 'inference-and-model-serving' && block.matches('.prose-table-scroll')) times = block;
+    block = block.nextElementSibling;
+  }
   if (!block?.matches('h3')) throw new Error('技术演进缺少分析小节：' + id);
-  const intro = between(lead.nextElementSibling, block);
+  const intro = between(lead.nextElementSibling, times ?? block);
+  const timing = times && { ...reportTimes(times), after: between(times.nextElementSibling, block) };
   const turns: TurningPoint[] = [];
   while (block?.matches('h3')) {
     const start: Element = block;
@@ -130,7 +166,7 @@ function readRoute(heading: Element, indexList: (list: Element, topic: string) =
   if (!block?.matches('blockquote') || !block.nextElementSibling?.matches('h2')) {
     throw new Error('技术演进路线应以一段练习结束：' + id);
   }
-  return { id, icon: topic.icon, question, intro, turns, exercise: block.outerHTML };
+  return { id, icon: topic.icon, question, intro, timing, turns, exercise: block.outerHTML };
 }
 
 /** The map, technical discussions, search and year index all derive from the
