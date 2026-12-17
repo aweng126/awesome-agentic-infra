@@ -2,6 +2,12 @@
 
 按日期记录新增资源、内容更新与站点改进，最新记录在前。点击条目链接可直接阅读相关内容。
 
+## 2026-12-17
+
+- 从[架构演进图](notes/agentic-infra-evolution.md#架构演进图)接手模拟工单 R42。沿六个阶段看条款、余额、等待时间和写权限怎样改变系统分工，在[同一个检查点](notes/agentic-infra-evolution.md#核账再恢复)对照两种账本结果。
+- [八条技术路线](notes/agentic-infra-evolution.md#八条技术路线)按 30 个问题组织 68 条原始材料。可按问题找技术、展开原文，或[按年份查证](https://blog.kingwen.cn/awesome-agentic-infra/notes/agentic-infra-evolution/#timeline)。从首页、搜索和行业动态可直达相关段落。
+- 用[合成耗时记录](notes/agentic-infra-evolution.md#推理与模型服务)试算首个词元提前 400 毫秒，报告能否更早送达。对照 [LangGraph 的队列与检查点](notes/agentic-infra-evolution.md#等待超过请求时限)和 [Managed Agents 的架构拆分](notes/agentic-infra-evolution.md#容器不再保存全部状态)，判断进程中断后能找回什么。
+
 ## 2026-12-14
 
 - 用[一组周报交叉评分](notes/observability-evaluation-landscape.md#两次都是满分究竟改对了什么)拆开程序改动与评分规则改动。对照两次满分，找出漏报数据缺页的旧规则。

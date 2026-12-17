@@ -43,7 +43,7 @@ rg -ni 'Kimi Code|kimi-cli|worktree|工作树|并行会话' INDUSTRY.md resource
 | --- | --- |
 | [行业动态](../INDUSTRY.md)及 `resources/items/` | 原文是否已收录或作过实质修订？是否明确涉及已有资源？核对详情中的行为、版本、使用条件，以及供对比页读取的 `capabilities` 与来源。 |
 | `resources/<topic>.md` 与[专题导览](../notes/README.md) | 阅读主题范围、方案对比表与相关指南。只要变化会影响读者对能力边界或选型的判断，就在原段落修订并附一手来源。主题里的自动生成清单由同步命令更新。 |
-| [技术演进脉络](../notes/agentic-infra-evolution.md) | 新证据是否改变了旧做法的适用条件、任务交接方式或验收办法？回读对应主题的前后两个节点。值得长期保留时按[演进材料的写法](content-depth.md#维护技术演进脉络)补入，核对年度导读。 |
+| [技术演进脉络](../notes/agentic-infra-evolution.md) | 新证据是否改变了旧做法的适用条件、任务交接方式或验收办法？定位到具体问题，按[维护说明](content-depth.md#维护技术演进脉络)判断是补证据、改结论还是增写一个转折。回读关联的 R42 阶段、复测和年度导读。 |
 | [领域导览](../notes/agentic-infra-overview.md)、[参考架构](../notes/agentic-infra-reference-architecture.md)与首页导言 | 新事实是否改变了跨产品的结论、组件职责或读者入口？单一产品的版本细节通常放在资源详情或动态即可。 |
 
 独立 Git 工作树影响同一仓库的并行编辑。关于进程隔离的判断仍需沙箱证据。LangSmith 将业务结果写回执行记录的案例，则可对照[观测与评估导览](../notes/observability-evaluation-landscape.md)的“从执行记录到改进闭环”，判断是否有助于解释如何挑选回归样例。编辑在 PR 里简述本批实际修订的位置，以及查过而保留原结论的关键页面和原因。
