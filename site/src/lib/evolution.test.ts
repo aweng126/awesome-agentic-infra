@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { parseHTML } from 'linkedom';
 import { getIndustry, getNotes, sitePath } from './content';
-import { evolutionSlug, prepareEvolution, yearHeading } from './evolution';
+import { evolutionSlug, mapHeading, prepareEvolution, routesHeading, yearHeading } from './evolution';
 import { readingLinks } from './reading-links';
 import { searchItemsForQuery, searchResultExcerpt } from './search';
 import { getSearchIndex } from './search-index';
@@ -11,10 +11,33 @@ import { topics } from './topic-metadata';
 const source = 'https://example.org/article/';
 const row = (n: number, date: string) =>
   `<li><strong>${date}</strong> 案例 · <a href="${source}${n}">案例 ${n}</a>　一次变化。</li>`;
-const sample = `<h2>${yearHeading}</h2><ul><li><strong>2024</strong> 本年导读。</li></ul>` +
+const codes = ['01', '02', '03', '04A', '04B', '05'];
+const sample = `<p>开头</p><h2 id="${mapHeading}">${mapHeading}</h2><div><table><tbody>` +
+  codes.map(n => `<tr><td>${n}</td><td>变化</td><td><a href="#s${n}">阶段${n}</a></td></tr>`).join('') +
+  '</tbody></table></div><p>分支</p>' +
+  codes.map(n => `<h3 id="s${n}">阶段${n}</h3><p>分析${n}</p><blockquote>复测</blockquote>`).join('') +
+  `<h2 id="${routesHeading}">${routesHeading}</h2>` +
   topics.map((topic, i) => `<h2>${topic.zhTitle}</h2><p><strong>问题 ${i}？</strong></p>` +
-    `<ul>${row(i, '2024-02-29')}${i ? '' : row(8, '2024-03-01')}</ul>`).join('');
+    `<ul>${row(i, '2024-02-29')}${i ? '' : row(8, '2024-03-01')}</ul>`).join('') +
+  `<h2>${yearHeading}</h2><ul><li><strong>2024</strong> 本年导读。</li></ul><p>日期说明</p>`;
 const parse = (input: string) => prepareEvolution(input, [], '/industry/');
+
+test('the map follows the same six chapters as the article, with distinct branches and checks', () => {
+  const { evolution, html } = parse(sample);
+  assert.equal(evolution.lead, '<p>开头</p>');
+  assert.equal(evolution.caption, '<p>分支</p>');
+  assert.deepEqual(evolution.stages.map(s => s.number), codes);
+  assert.equal(evolution.stages[3].html, '<p>分析04A</p>\n<blockquote>复测</blockquote>');
+  assert.equal(evolution.yearNote, '<p>日期说明</p>');
+  assert.ok(!evolution.body.includes('分析04A') && html.includes('分析04A'));
+  for (const bad of [
+    sample.replace('#s04A', '#s04B'),
+    sample.replace('<td>04B</td>', '<td>05</td>'),
+    sample.replace('>变化<', '><'),
+    sample.replace('<blockquote>复测</blockquote>', ''),
+    sample.replace('阶段03', '错位'),
+  ]) assert.throws(() => parse(bad), /技术演进图/u);
+});
 
 test('year and topic orders share stable source anchors and one entry per publication', () => {
   const { evolution, html } = parse(sample);

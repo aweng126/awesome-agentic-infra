@@ -1,15 +1,14 @@
 ---
-import type { Evolution } from '../lib/evolution';
+import { yearHeading, type Evolution } from '../lib/evolution';
 import Icon from './Icon.astro';
 
 interface Props { evolution: Evolution }
-const { lead, years } = Astro.props.evolution;
-// Open a year with several parallel lines of development and a compact reading list.
-const initial = years.find(entry => entry.milestones.length >= 3 && entry.milestones.length <= 5) ?? years[0];
+const { years, yearNote } = Astro.props.evolution;
+const initial = years.at(-1)!;
 const count = years.reduce((n, entry) => n + entry.milestones.length, 0);
 ---
 
-<div class="prose evolution-lead" set:html={lead} />
+<h2 id={yearHeading}>{yearHeading}</h2>
 <section id="timeline" class="timeline" aria-label="逐年对照技术变化" data-timeline>
   <div class="legend">
     <span>{years[0].year} — {years.at(-1)!.year}</span>
@@ -45,6 +44,7 @@ const count = years.reduce((n, entry) => n + entry.milestones.length, 0);
     </details>
   ))}
 </section>
+<div class="prose" set:html={yearNote} />
 
 <script>
   const root = document.querySelector<HTMLElement>('[data-timeline]');
@@ -86,7 +86,7 @@ const count = years.reduce((n, entry) => n + entry.milestones.length, 0);
 </script>
 
 <style>
-  .evolution-lead :global(h2) { margin-top: 22px; }
+  h2 { margin: 42px 0 18px; font-size: 23px; }
   .timeline { padding: 20px 24px 14px; margin-bottom: 28px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
   .legend { display: flex; justify-content: space-between; align-items: center; color: var(--muted); font-size: 12px; margin-bottom: 10px; }
   .legend span:first-child { font: 600 12px var(--font-mono); color: var(--accent); letter-spacing: .06em; }

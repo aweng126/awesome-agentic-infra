@@ -11,6 +11,8 @@ import RefundLab from '../../components/RefundLab.astro';
 import RecoveryLab from '../../components/RecoveryLab.astro';
 import DocumentView from '../../components/DocumentView.astro';
 import EvolutionIndex from '../../components/EvolutionIndex.astro';
+import EvolutionMap from '../../components/EvolutionMap.astro';
+import { yearHeading } from '../../lib/evolution';
 import { getNotes, getTopics, sitePath } from '../../lib/content';
 
 export async function getStaticPaths() {
@@ -51,14 +53,21 @@ const resourceLink = relatedTopic
     sourcePath={note.sourcePath}
     readingMinutes={note.readingMinutes}
     exercise={exercise?.title}
+    appendix={note.evolution && yearHeading}
     previous={{ href: sitePath('notes/'), title: '知识导览', label: '返回导览' }}
     next={resourceLink}
   >
     <Fragment slot="introduction">
-      {note.evolution && <EvolutionIndex evolution={note.evolution}/>}
+      {note.evolution && <>
+        <EvolutionMap evolution={note.evolution}/>
+        <div class="prose" set:html={note.evolution.routeIntro}/>
+      </>}
       {note.slug === architectureSlug && <ReportTrail headings={note.headings}/>}
     </Fragment>
     {Lab && <Lab/>}
+    <Fragment slot="appendix">
+      {note.evolution && <EvolutionIndex evolution={note.evolution}/>}
+    </Fragment>
   </DocumentView>
   {note.html.includes('class="article-diagram"') && <DiagramViewer/>}
 </SiteLayout>

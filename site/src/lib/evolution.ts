@@ -3,9 +3,12 @@ import { parseHTML } from 'linkedom';
 import { calendarDate, type IndustryItem } from './industry';
 import { topics } from './topic-metadata';
 import { canonicalUpdateUrl } from './update-discovery';
+import { tocFragment } from './reading-toc';
 
 export const evolutionSlug = 'agentic-infra-evolution';
 export const yearHeading = '按年回看';
+export const mapHeading = '架构演进图';
+export const routesHeading = '八条技术路线';
 
 interface Milestone {
   id: string;
@@ -22,12 +25,57 @@ export interface EvolutionYear {
 
 export interface Evolution {
   lead: string;
+  caption: string;
+  stages: { number: string; change: string; title: string; id: string; html: string }[];
+  routeIntro: string;
   body: string;
   years: EvolutionYear[];
+  yearNote: string;
   questions: Record<string, string>;
 }
 
 const kinds = new Set(['论文', '规范', '发布', '预览', '修复', '观点', '案例']);
+
+// Read only already-rendered siblings. The table is the text version of the
+// branching map on GitHub, and the site's links point at the same headings.
+function between(start: Element | null, end?: Element) {
+  const blocks: string[] = [];
+  for (let el = start; el && el !== end; el = el.nextElementSibling) blocks.push(el.outerHTML);
+  return blocks.join('\n');
+}
+
+function readStages(article: Element, routes: Element) {
+  const map = article.querySelector('h2');
+  const table = map?.nextElementSibling;
+  const numbers = ['01', '02', '03', '04A', '04B', '05'];
+  const rows = [...table?.querySelectorAll('tbody tr') ?? []];
+  if (!map || map.id !== mapHeading || !table || rows.length !== numbers.length) {
+    throw new Error('技术演进图需要六个阶段及其对应章节');
+  }
+  const headings = [...article.children].filter(el => el.matches('h2,h3'));
+  if (headings[numbers.length + 1] !== routes) throw new Error('技术演进图与阶段数量不符');
+  const stages = rows.map((row, i) => {
+    const [code, trigger, response] = row.children;
+    const number = code?.textContent?.trim();
+    const change = trigger?.textContent?.trim();
+    const link = response?.querySelector('a');
+    const title = link?.textContent?.trim();
+    const id = tocFragment(link?.getAttribute('href') ?? null);
+    const heading = headings[i + 1];
+    const html = between(heading.nextElementSibling, headings[i + 2]);
+    if (!number || number !== numbers[i] || !change || !title || !id || row.children.length !== 3
+        || heading.localName !== 'h3' || heading.id !== id || heading.textContent !== title
+        || !heading.nextElementSibling?.matches('p') || !headings[i + 2].previousElementSibling?.matches('blockquote')) {
+      throw new Error('检查技术演进图的顺序、阶段标题、分析与复测：' + row.textContent);
+    }
+    return { number, change, title, id, html };
+  });
+  return {
+    lead: between(article.firstElementChild, map),
+    caption: between(table.nextElementSibling, headings[1]),
+    stages,
+  };
+}
 
 /** The Markdown is also a complete article on GitHub. Derive both reading orders
  * from the same dates and sources, after the normal Markdown safety checks. */
@@ -39,7 +87,14 @@ export function prepareEvolution(html: string, news: IndustryItem[], industryPat
   const sources = new Set<string>();
   const questions: Record<string, string> = {};
   const lists = new Set<string>();
-  const overview = article.querySelector('h2');
+  const chapters = [...article.querySelectorAll('h2')];
+  const overview = chapters.at(-1);
+  const routes = chapters.find(chapter => chapter.id === routesHeading);
+  const firstTopic = routes && chapters[chapters.indexOf(routes) + 1];
+  if (!routes || !firstTopic || !topics.some(topic => topic.zhTitle === firstTopic.textContent)) {
+    throw new Error('技术演进缺少技术路线导读或主题');
+  }
+  const opening = readStages(article, routes);
   const annualList = overview?.nextElementSibling;
   if (overview?.textContent !== yearHeading || annualList?.localName !== 'ul') {
     throw new Error('技术演进需要按年回看的导读列表');
@@ -142,6 +197,8 @@ export function prepareEvolution(html: string, news: IndustryItem[], industryPat
   // Search and reverse links use one full article. Only its web view replaces
   // the annual list with a navigable index, leaving every chapter static.
   const full = article.innerHTML;
-  const [lead, body] = full.split(annualList.outerHTML);
-  return { html: full, evolution: { lead, body, years, questions } };
+  const routeIntro = between(routes, firstTopic);
+  const body = between(firstTopic, overview);
+  const yearNote = between(annualList.nextElementSibling);
+  return { html: full, evolution: { ...opening, routeIntro, body, years, yearNote, questions } };
 }
