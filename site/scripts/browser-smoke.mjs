@@ -688,6 +688,48 @@ try {
   await navigate('industry/#' + detailed);
   await waitFor(() => evaluate("document.getElementById(location.hash.slice(1))?.querySelector('[data-industry-practice]')?.open"), 'linked check expands');
   const timelineRoute = 'notes/agentic-infra-evolution/';
+  const visibleTarget = selector => waitFor(() => evaluate(`(() => {
+    const rect = document.querySelector(${JSON.stringify(selector + ':target')})?.getBoundingClientRect();
+    return rect?.height > 0 && rect.top >= document.querySelector('.site-header').getBoundingClientRect().bottom && rect.top < innerHeight;
+  })()`), 'visible anchor for ' + selector);
+  await viewport(320, 720);
+  await navigate('');
+  await click('.evolution-preview li a');
+  await visibleTarget('.turn h3');
+  await navigate(timelineRoute);
+  await noOverflow('evolution map');
+  for (const branch of ['wait', 'write', 'join']) {
+    await click('.network .' + branch);
+    await visibleTarget('.stage h3');
+    await waitFor(() => evaluate(`!!document.querySelector('.network .${branch}[aria-current=location]')`), 'stage highlighted');
+    await click('.stage:has(h3:target) header a');
+    await visibleTarget('.evolution-map h2');
+  }
+  await click('.evolution-map footer a');
+  await visibleTarget('#八条技术路线');
+  await click('.route-index input');
+  assert.ok(await evaluate("document.querySelector('.mechanisms .condition').clientHeight > 0"));
+  await noOverflow('questions by topic');
+  await click('.route-index .mechanisms a');
+  await visibleTarget('.turn h3');
+  await evaluate("document.querySelector('.turn:has(h3:target) summary').focus()");
+  for (const type of ['keyDown','keyUp']) await command('Input.dispatchKeyEvent', {
+    type, key:'Enter', code:'Enter', windowsVirtualKeyCode:13, text:type === 'keyDown' ? '\r' : '',
+  });
+  await waitFor(() => evaluate("!!document.querySelector('.turn:has(h3:target) .evidence[open]')"), 'expand primary sources by keyboard');
+  await noOverflow('expanded sources');
+  await click('.route-index a[href="#推理与模型服务"]');
+  await visibleTarget('#推理与模型服务');
+  assert.equal(await evaluate("document.querySelector('.report-timing .hypothetical').clientHeight"), 0);
+  await click('.report-timing input');
+  assert.ok(await evaluate("document.querySelector('.report-timing .hypothetical').clientHeight > 0"));
+  assert.match(await evaluate("document.querySelector('.report-timing .hypothetical').innerText"), /1,850/u);
+  await noOverflow('report timing');
+  await click('.routes a[href="#回到工单-r42"]');
+  await visibleTarget('#回到工单-r42');
+  await click('.document-body a[href$="#exercise"]');
+  await visibleTarget('#exercise');
+  await viewport(375, 720);
   await navigate(timelineRoute + '#year-2026');
   await waitFor(() => evaluate("document.querySelector('#year-2026[open]:not([hidden])')?.clientHeight > 0"), 'year permalink');
   await noOverflow('evolution year index');
@@ -697,8 +739,8 @@ try {
   await waitFor(() => evaluate("location.hash === '#year-2022' && document.querySelector('#year-2022').open"), 'year change');
   const milestoneHash = await evaluate("document.querySelector('#year-2022 .events a').hash");
   await click('#year-2022 .events a');
-  await waitFor(() => evaluate(`location.hash === ${JSON.stringify(milestoneHash)} &&
-    document.querySelector('.milestones li:target')?.getBoundingClientRect().top < innerHeight`), 'dated source in view');
+  await visibleTarget('.evidence[open] .milestones li');
+  assert.equal(await evaluate('location.hash'), milestoneHash);
   await click('.milestones li:target .milestone-year');
   await waitFor(() => evaluate("location.hash === '#year-2022' && document.querySelector('#year-2022').open"), 'return to source year');
   await evaluate("location.hash = '#year-2025'");
@@ -707,11 +749,25 @@ try {
     document.querySelector('#year-2025').getBoundingClientRect().top < innerHeight`), 'hidden year fragment revealed and scrolled into view');
   const story = await evaluate("document.querySelector('.milestone-news').hash");
   const milestone = await evaluate("document.querySelector('.milestone-news').closest('li').id");
+  await evaluate("document.querySelector('.milestone-news').closest('details').open = true");
   await click('.milestone-news');
   await waitFor(() => evaluate(`location.hash === ${JSON.stringify(story)} && document.querySelector('.industry-item:target')?.clientHeight > 0`), 'related article opens');
   await click(`.industry-item:target .extended a[href$="#${milestone}"]`);
-  await waitFor(() => evaluate(`document.querySelector('.milestones li:target')?.id === ${JSON.stringify(milestone)}`), 'article points back to the same milestone');
+  await visibleTarget('.evidence[open] .milestones li');
+  assert.equal(await evaluate('location.hash'), '#' + milestone);
   await noOverflow('evolution milestone');
+  await navigate('');
+  await command('Emulation.setScriptExecutionDisabled', {value: true});
+  try {
+    await navigate(timelineRoute + milestoneHash);
+    await visibleTarget('.evidence[open] .milestones li');
+    await click('.milestones li:target .milestone-year');
+    await visibleTarget('#year-2022');
+    assert.ok(await evaluate("document.querySelector('#year-2022 summary').clientHeight > 0"));
+  } finally {
+    await command('Emulation.setScriptExecutionDisabled', {value: false});
+  }
+  report.push('evolution map, route index, ledger, news and script-free evidence links');
   await navigate('resources/vllm/');
   const splitLink = '.profile-capabilities [data-capability="prefill-decode-separation"] .capability-compare';
   await click(splitLink);

@@ -449,6 +449,26 @@ industryEditions.sort((a,b) => b.date.localeCompare(a.date));
 const allIndustryItems = industryEditions.flatMap(edition => edition.items);
 const evolutionPath = `${base}notes/agentic-infra-evolution/`;
 const evolutionPage = documents.get(path.join(root, 'notes/agentic-infra-evolution/index.html'));
+const evolutionNodes = selector => [...evolutionPage.querySelectorAll(selector)];
+const stageHeadings = evolutionNodes('.stage h3');
+const routeHeadings = evolutionNodes('.route h2');
+const turnHeadings = evolutionNodes('.turn h3');
+assert.equal(stageHeadings.length, 6);
+assert.equal(routeHeadings.length, resourceFiles.length);
+for (const [selector, headings] of [
+  ['.network a', stageHeadings],
+  ['.route-index .topic', routeHeadings],
+  ['.route-index .mechanisms a', turnHeadings],
+]) {
+  assert.deepEqual(evolutionNodes(selector).map(a => a.getAttribute('href')), headings.map(h => '#' + h.id),
+    selector + ' should navigate directly to the corresponding analysis, in reading order');
+}
+assert.deepEqual(evolutionNodes('article #exercise, article #timeline').map(node => node.id), ['exercise', 'timeline']);
+for (const heading of turnHeadings) {
+  const turn = heading.closest('.turn');
+  assert.ok(turn.querySelector('.analysis strong') && turn.querySelector('.evidence .milestones li[id]'), heading.id);
+  assert.equal(turn.querySelector('.return')?.getAttribute('href'), '#' + heading.id);
+}
 const milestones = [...evolutionPage.querySelectorAll('.milestones li[id]')];
 const timelineLinks = [...evolutionPage.querySelectorAll('#timeline .events a')];
 assert.deepEqual(timelineLinks.map(a => a.getAttribute('href')).sort(), milestones.map(li => '#' + li.id).sort(),
@@ -470,6 +490,9 @@ for (const link of timelineLinks) {
   }
 }
 assert.equal(home.querySelector('.evolution-preview h3 a').getAttribute('href'), evolutionPath + '#' + allIndustryItems[0].label);
+const frontRoute = evolutionPage.getElementById(allIndustryItems[0].label).closest('.route');
+assert.deepEqual([...home.querySelectorAll('.evolution-preview li a')].map(a => a.getAttribute('href')),
+  [...frontRoute.querySelectorAll('.turn h3')].map(h => evolutionPath + '#' + h.id), 'Home links to each question in the featured route');
 assert.equal(industryPage.querySelector('[data-industry-timeline]')?.getAttribute('href'), evolutionPath + '#timeline');
 const topicOptions = [...industryPage.querySelectorAll('#industry-topic-filter option')];
 assert.equal(topicOptions.length, resourceFiles.length + 1, 'Industry filter includes all real topic options');

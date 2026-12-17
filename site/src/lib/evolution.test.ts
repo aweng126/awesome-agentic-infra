@@ -91,6 +91,7 @@ test('reject mismatched dates, repeated sources, missing summaries and ambiguous
 
 test('shared editorial sources link both ways at the exact dated event', async () => {
   const guide = (await getNotes()).find(n => n.slug === evolutionSlug)!;
+  assert.ok(guide.storyMinutes && guide.storyMinutes > 0 && guide.storyMinutes < guide.readingMinutes);
   const news = (await getIndustry()).editions.flatMap(e => e.items);
   const { document } = parseHTML('<article>' + guide.html + '</article>');
   const links = readingLinks([guide], []);

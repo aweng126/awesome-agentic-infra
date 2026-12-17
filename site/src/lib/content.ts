@@ -15,7 +15,7 @@ import siteConfig from '../../site.config.json';
 import changelogLegacy from './changelog-legacy.json';
 import { parseIndustry } from './industry';
 import { architectureSlug, prepareReport } from './report-steps';
-import { evolutionSlug, prepareEvolution, type Evolution } from './evolution';
+import { evolutionSlug, prepareEvolution, routesHeading, type Evolution } from './evolution';
 import { renderDiagrams } from './diagram-renderer';
 import type { ResourceRole, ResourceDelivery } from './resource-taxonomy';
 export { resourceIntroLabel } from './resource-taxonomy';
@@ -167,7 +167,12 @@ export interface Note {
   headings: Heading[];
   sourcePath: string;
   readingMinutes: number;
+  storyMinutes?: number;
   evolution?: Evolution;
+}
+
+export function readingTimeLabel(minutes: number, story?: number) {
+  return story ? `主线约 ${story} 分钟 · 全文约 ${minutes} 分钟` : `约 ${minutes} 分钟`;
 }
 
 export function resourceGuideLabel(slug: string) {
@@ -610,6 +615,8 @@ async function loadNote(sourcePath: string, slug: string, titleOverride?: string
   const timeline = slug === evolutionSlug
     ? prepareEvolution(rendered.html, (await getIndustry()).editions.flatMap(e => e.items), sitePath('industry/'))
     : undefined;
+  const storyEnd = timeline && tree.children.find(node =>
+    node.type === 'heading' && node.depth === 2 && readableText(node) === routesHeading)?.position?.start.offset;
   return {
     slug,
     title: titleOverride ?? (h1 ? readableText(h1) : slug),
@@ -618,6 +625,7 @@ async function loadNote(sourcePath: string, slug: string, titleOverride?: string
     ...timeline,
     sourcePath,
     readingMinutes: estimateMinutes(markdown),
+    storyMinutes: storyEnd && estimateMinutes(markdown.slice(0, storyEnd)),
   };
 }
 

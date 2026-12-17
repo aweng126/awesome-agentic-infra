@@ -62,6 +62,7 @@ const icons = ['book', 'memory', 'tools', 'runtime', 'security', 'observability'
 <style>
   .lead { max-width: 45em; }
   .lead :global(p) { margin: 0 0 18px; }
+  .lead :global(strong) { white-space: nowrap; }
   .evolution-map {
     container-type: inline-size;
     --wire: color-mix(in srgb, var(--accent) 70%, var(--line));
@@ -168,9 +169,7 @@ const icons = ['book', 'memory', 'tools', 'runtime', 'security', 'observability'
   @media (max-width: 959px) {
     .reader-shell:has(.evolution-map) { padding-top: 12px; }
     .reader-shell:has(.evolution-map) .reader-sidebar { margin-bottom: 13px; }
-    .reader-shell:has(.evolution-map) :is(.document-kicker, .breadcrumbs [aria-current], .breadcrumbs span:last-of-type,
-      .breadcrumbs span:nth-last-child(2)) { display: none; }
-    .reader-shell:has(.evolution-map) .breadcrumbs { margin-bottom: 10px; }
+    .reader-shell:has(.evolution-map) :is(.document-kicker, .breadcrumbs) { display: none; }
     .reader-shell:has(.evolution-map) .document-header { padding-bottom: 0; border-bottom: none; margin-bottom: 14px; }
   }
 </style>
