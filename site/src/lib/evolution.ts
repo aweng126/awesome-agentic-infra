@@ -23,15 +23,33 @@ export interface EvolutionYear {
   milestones: Milestone[];
 }
 
+interface TurningPoint {
+  id: string;
+  title: string;
+  mechanism: string;
+  analysis: string;
+  entries: Milestone[];
+  sources: string;
+}
+
+interface Route {
+  id: string;
+  icon: string;
+  question: string;
+  intro: string;
+  turns: TurningPoint[];
+  exercise: string;
+}
+
 export interface Evolution {
   lead: string;
   caption: string;
   stages: { number: string; change: string; title: string; id: string; html: string }[];
   routeIntro: string;
+  routes: Route[];
   body: string;
   years: EvolutionYear[];
   yearNote: string;
-  questions: Record<string, string>;
 }
 
 const kinds = new Set(['论文', '规范', '发布', '预览', '修复', '观点', '案例']);
@@ -77,24 +95,62 @@ function readStages(article: Element, routes: Element) {
   };
 }
 
-/** The Markdown is also a complete article on GitHub. Derive both reading orders
- * from the same dates and sources, after the normal Markdown safety checks. */
+// A heading owns the paragraphs and dated evidence up to the next question.
+// Never silently skip a paragraph, orphan list or missing closing exercise.
+function readRoute(heading: Element, indexList: (list: Element, topic: string) => Milestone[]): Route {
+  const { id } = heading;
+  const topic = topics.find(t => t.zhTitle === id);
+  const lead = heading.nextElementSibling;
+  const question = lead?.querySelector('strong')?.textContent?.trim();
+  if (!topic || heading.textContent !== id || !lead || !question || question !== lead.textContent) {
+    throw new Error('技术演进需要唯一的主题和开篇问题：' + id);
+  }
+  let block = lead.nextElementSibling;
+  while (block?.matches('p, .prose-table-scroll, .article-diagram')) block = block.nextElementSibling;
+  if (!block?.matches('h3')) throw new Error('技术演进缺少分析小节：' + id);
+  const intro = between(lead.nextElementSibling, block);
+  const turns: TurningPoint[] = [];
+  while (block?.matches('h3')) {
+    const start: Element = block;
+    const title = start.textContent?.trim();
+    let mechanism = '';
+    block = start.nextElementSibling;
+    while (block?.matches('p, .prose-table-scroll, .article-diagram')) {
+      if (block.localName === 'p') mechanism ||= block.querySelector('strong')?.textContent?.trim() ?? '';
+      block = block.nextElementSibling;
+    }
+    if (!title || !start.id || !mechanism || !block?.matches('ul') || !block.children.length) {
+      throw new Error('技术演进转折需要标题、含加粗技术名称的分析和一组原文：' + title);
+    }
+    const analysis = between(start.nextElementSibling, block);
+    const entries = indexList(block, id);
+    turns.push({ id: start.id, title, mechanism, analysis, entries, sources: block.outerHTML });
+    block = block.nextElementSibling;
+  }
+  if (!block?.matches('blockquote') || !block.nextElementSibling?.matches('h2')) {
+    throw new Error('技术演进路线应以一段练习结束：' + id);
+  }
+  return { id, icon: topic.icon, question, intro, turns, exercise: block.outerHTML };
+}
+
+/** The map, technical discussions, search and year index all derive from the
+ * same Markdown article, after the normal Markdown safety checks. */
 export function prepareEvolution(html: string, news: IndustryItem[], industryPath: string) {
   const { document } = parseHTML('<article>' + html + '</article>');
   const article = document.querySelector('article')!;
   const digest = new Map(news.map(item => [item.source, item]));
   const byYear = new Map<string, EvolutionYear>();
   const sources = new Set<string>();
-  const questions: Record<string, string> = {};
-  const lists = new Set<string>();
   const chapters = [...article.querySelectorAll('h2')];
   const overview = chapters.at(-1);
-  const routes = chapters.find(chapter => chapter.id === routesHeading);
-  const firstTopic = routes && chapters[chapters.indexOf(routes) + 1];
-  if (!routes || !firstTopic || !topics.some(topic => topic.zhTitle === firstTopic.textContent)) {
-    throw new Error('技术演进缺少技术路线导读或主题');
+  const routeGuide = chapters[1];
+  const topicChapters = chapters.slice(2, -2);
+  const recap = chapters.at(-2);
+  if (routeGuide?.id !== routesHeading || recap?.id !== '回到工单-r42'
+      || topicChapters.length !== topics.length || new Set(topicChapters.map(h => h.id)).size !== topics.length) {
+    throw new Error('技术演进需要路线导读、各主题和工单复盘');
   }
-  const opening = readStages(article, routes);
+  const opening = readStages(article, routeGuide);
   const annualList = overview?.nextElementSibling;
   if (overview?.textContent !== yearHeading || annualList?.localName !== 'ul') {
     throw new Error('技术演进需要按年回看的导读列表');
@@ -111,21 +167,8 @@ export function prepareEvolution(html: string, news: IndustryItem[], industryPat
     byYear.set(year, { year, summary, milestones: [] });
   }
 
-  let chapter = '';
-  for (const block of [...article.children]) {
-    if (block.localName === 'h2') {
-      chapter = block.textContent ?? '';
-      if (topics.some(t => t.zhTitle === chapter)) {
-        const question = block.nextElementSibling?.querySelector('strong')?.textContent?.trim();
-        if (!question || questions[chapter]) throw new Error('技术演进需要唯一的主题和开篇问题：' + chapter);
-        questions[chapter] = question;
-      }
-    }
-    if (block.localName !== 'ul' || block === annualList) continue;
-    if (!questions[chapter] || lists.has(chapter) || !block.children.length) {
-      throw new Error('技术演进主题不明、列表缺失或重复：' + chapter);
-    }
-    lists.add(chapter);
+  function indexList(block: Element, chapter: string) {
+    const entries: Milestone[] = [];
     block.classList.add('milestones');
     let previous = '';
     for (const row of block.children) {
@@ -149,7 +192,9 @@ export function prepareEvolution(html: string, news: IndustryItem[], industryPat
 
       const id = 'milestone-' + createHash('sha256').update(source).digest('hex').slice(0, 16);
       previous = date;
-      year.milestones.push({ id, date, title, topic: chapter });
+      const entry = { id, date, title, topic: chapter };
+      year.milestones.push(entry);
+      entries.push(entry);
       row.id = id;
       row.setAttribute('tabindex', '-1');
       const meta = document.createElement('div');
@@ -166,7 +211,7 @@ export function prepareEvolution(html: string, news: IndustryItem[], industryPat
       const context = document.createElement('a');
       context.className = 'milestone-year';
       context.href = '#year-' + year.year;
-      context.textContent = '回看 ' + year.year + ' 年 ↑';
+      context.textContent = '回看 ' + year.year + ' 年';
       meta.append(permalink, ' ', category, context);
       if (item) {
         const story = document.createElement('a');
@@ -181,11 +226,11 @@ export function prepareEvolution(html: string, news: IndustryItem[], industryPat
       dateNode.replaceWith(meta, ' ');
       link.className = 'milestone-source';
     }
+    return entries;
   }
-  for (const topic of topics) {
-    if (!lists.has(topic.zhTitle)) {
-      throw new Error('技术演进缺少主题或节点：' + topic.zhTitle);
-    }
+  const routes = topicChapters.map(chapter => readRoute(chapter, indexList));
+  if (article.querySelector('ul:not(.milestones, .year-summaries)')) {
+    throw new Error('技术演进有未归类的列表');
   }
   const years = [...byYear.values()];
   for (const entry of years) {
@@ -194,11 +239,10 @@ export function prepareEvolution(html: string, news: IndustryItem[], industryPat
   }
   years.sort((a, b) => a.year.localeCompare(b.year));
 
-  // Search and reverse links use one full article. Only its web view replaces
-  // the annual list with a navigable index, leaving every chapter static.
+  // Search and reverse links use the unabridged article without UI controls.
   const full = article.innerHTML;
-  const routeIntro = between(routes, firstTopic);
-  const body = between(firstTopic, overview);
+  const routeIntro = between(routeGuide, topicChapters[0]);
+  const body = between(recap, overview);
   const yearNote = between(annualList.nextElementSibling);
-  return { html: full, evolution: { ...opening, routeIntro, body, years, yearNote, questions } };
+  return { html: full, evolution: { ...opening, routeIntro, routes, body, years, yearNote } };
 }

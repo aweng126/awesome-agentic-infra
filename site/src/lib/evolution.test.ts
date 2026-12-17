@@ -17,8 +17,10 @@ const sample = `<p>开头</p><h2 id="${mapHeading}">${mapHeading}</h2><div><tabl
   '</tbody></table></div><p>分支</p>' +
   codes.map(n => `<h3 id="s${n}">阶段${n}</h3><p>分析${n}</p><blockquote>复测</blockquote>`).join('') +
   `<h2 id="${routesHeading}">${routesHeading}</h2>` +
-  topics.map((topic, i) => `<h2>${topic.zhTitle}</h2><p><strong>问题 ${i}？</strong></p>` +
-    `<ul>${row(i, '2024-02-29')}${i ? '' : row(8, '2024-03-01')}</ul>`).join('') +
+  topics.map((topic, i) => `<h2 id="${topic.zhTitle}">${topic.zhTitle}</h2><p><strong>问题 ${i}？</strong></p>` +
+    `<h3 id="turn-${i}">变化 ${i}</h3><p>原有假设与<strong>技术 ${i}</strong></p>` +
+    `<ul>${row(i, '2024-02-29')}${i ? '' : row(8, '2024-03-01')}</ul><blockquote>实验</blockquote>`).join('') +
+  '<h2 id="回到工单-r42">回到工单 R42</h2><p>账本</p>' +
   `<h2>${yearHeading}</h2><ul><li><strong>2024</strong> 本年导读。</li></ul><p>日期说明</p>`;
 const parse = (input: string) => prepareEvolution(input, [], '/industry/');
 
@@ -48,6 +50,24 @@ test('year and topic orders share stable source anchors and one entry per public
   const revised = parse(sample.replace('案例 0', '更清晰的标题').replace(source + '0', source + '0?utm_source=feed#section'));
   assert.equal(revised.evolution.years[0].milestones[0].id, first.id);
   assert.ok(html.includes(`href="#${first.id}"`));
+});
+
+test('independent questions share the timeline even when the earlier publication is discussed later', () => {
+  const next = '<h3 id="older">另一种情况</h3><p><strong>边界</strong></p><ul>' + row(9, '2024-01-01') + '</ul>';
+  const input = sample.replace('<blockquote>实验', next + '<blockquote>实验');
+  const { routes, years } = parse(input).evolution;
+  assert.equal(routes.length, topics.length);
+  assert.deepEqual(routes[0].turns.map(t => t.entries.length), [2, 1]);
+  assert.equal(routes[0].turns[1].entries[0].id, years[0].milestones[0].id);
+  assert.equal(routes[0].turns[1].mechanism, '边界');
+  assert.equal(routes[0].turns[1].analysis, '<p><strong>边界</strong></p>');
+  for (const broken of [
+    input.replace('<strong>边界</strong>', '边界'),
+    input.replace('<blockquote>实验</blockquote>', ''),
+    input.replace('<h3 id="older">另一种情况</h3>', ''),
+    input.replace('<ul>', '<ul></ul><ul>'),
+    input.replace(source + '9', source + '0'),
+  ]) assert.throws(() => parse(broken), /技术演进/u);
 });
 
 test('reject mismatched dates, repeated sources, missing summaries and ambiguous topic data', () => {
@@ -96,4 +116,6 @@ test('search goes to the year, date or enclosing discussion, as appropriate', as
   assert.match(searchResultExcerpt(guide, '2022-10-06').section ?? '', /^milestone-/u);
   assert.equal(searchResultExcerpt(guide, '分布式计算里').section, 'year-2017');
   assert.equal(searchResultExcerpt(guide, '只恢复进度').section, '运行时与编排');
+  assert.equal(searchResultExcerpt(guide, '本地记录完全相同').section, '核账再恢复');
+  assert.equal(searchResultExcerpt(guide, '客户还希望').section, '容器不再保存全部状态');
 });
