@@ -26,7 +26,7 @@ status:
   label: Beta
   source: https://platform.claude.com/docs/en/managed-agents/overview
   checked: '2026-12-03'
-updatedAt: '2026-12-14'
+updatedAt: '2026-12-17'
 reviewedAt: '2026-12-03'
 capabilities:
   - id: managed-harness
@@ -59,6 +59,8 @@ Claude Managed Agents 将 Agent 执行循环和运行环境包装成面向开发
 ## 核心概念与工作方式
 
 Agent 定义模型、指令和扩展配置；Environment 定义任务环境；Session 引用相应配置开展工作；Events 用于表达输入、输出及状态变化。托管模式由服务管理执行及历史，自托管沙箱模式仅转移工具执行环境的管理责任。完整服务自托管则具有自己的服务端和数据库，模型请求仍由选定的推理提供方处理。[产品概览](https://platform.claude.com/docs/en/managed-agents/overview) · [自托管说明](https://platform.claude.com/docs/en/managed-agents/self-hosted)
+
+为什么工具可以换到自己的网络里执行？[Anthropic 的架构复盘](https://www.anthropic.com/research/managed-agents)记录了早期原型的限制。执行循环和文件都在同一个容器里，把文件移进客户网络，原来的本地调用就不再适用。对照[拆分前后的组件关系](../../notes/agentic-infra-evolution.md#容器不再保存全部状态)，假设换掉执行进程，分别找出读取会话和找回报告文件的路径。
 
 ## 使用场景与接入方式
 

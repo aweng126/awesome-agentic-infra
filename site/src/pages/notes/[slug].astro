@@ -11,6 +11,9 @@ import RefundLab from '../../components/RefundLab.astro';
 import RecoveryLab from '../../components/RecoveryLab.astro';
 import DocumentView from '../../components/DocumentView.astro';
 import EvolutionIndex from '../../components/EvolutionIndex.astro';
+import EvolutionMap from '../../components/EvolutionMap.astro';
+import EvolutionRoutes from '../../components/EvolutionRoutes.astro';
+import { yearHeading } from '../../lib/evolution';
 import { getNotes, getTopics, sitePath } from '../../lib/content';
 
 export async function getStaticPaths() {
@@ -26,6 +29,11 @@ export async function getStaticPaths() {
 
 const { note, relatedTopics } = Astro.props;
 const exercise = exercises.find(entry => entry.slug === note.slug);
+// The route index covers the technical subquestions. Keep the reading menu
+// short enough to scan and keep every step in the six-part opening story.
+const headings = note.evolution
+  ? note.headings.filter(h => h.depth === 2 || note.evolution?.stages.some(stage => stage.id === h.id))
+  : note.headings;
 const labs = {
   'agentic-infra-evolution': RefundLab,
   'durable-execution': RecoveryLab,
@@ -47,18 +55,26 @@ const resourceLink = relatedTopic
     kind="note"
     slug={note.slug}
     html={note.evolution?.body ?? note.html}
-    headings={note.headings}
+    headings={headings}
     sourcePath={note.sourcePath}
     readingMinutes={note.readingMinutes}
+    storyMinutes={note.storyMinutes}
     exercise={exercise?.title}
+    appendix={note.evolution && yearHeading}
     previous={{ href: sitePath('notes/'), title: '知识导览', label: '返回导览' }}
     next={resourceLink}
   >
     <Fragment slot="introduction">
-      {note.evolution && <EvolutionIndex evolution={note.evolution}/>}
+      {note.evolution && <>
+        <EvolutionMap evolution={note.evolution}/>
+        <EvolutionRoutes evolution={note.evolution}/>
+      </>}
       {note.slug === architectureSlug && <ReportTrail headings={note.headings}/>}
     </Fragment>
     {Lab && <Lab/>}
+    <Fragment slot="appendix">
+      {note.evolution && <EvolutionIndex evolution={note.evolution}/>}
+    </Fragment>
   </DocumentView>
   {note.html.includes('class="article-diagram"') && <DiagramViewer/>}
 </SiteLayout>

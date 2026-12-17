@@ -1,0 +1,173 @@
+---
+import { mapHeading, routesHeading, type Evolution } from '../lib/evolution';
+import Icon from './Icon.astro';
+import ReportTiming from './ReportTiming.astro';
+
+interface Props { evolution: Evolution }
+const { routes, routeIntro } = Astro.props.evolution;
+const count = routes.reduce((sum, route) => sum + route.turns.length, 0);
+---
+
+<div class="prose" set:html={routeIntro} />
+<section class="routes" aria-labelledby={routesHeading}>
+  <div class="shortcuts">
+    <a href="#回到工单-r42">继续复盘 R42 <Icon name="arrow" size={15}/></a>
+    <a href="#timeline">按年份查找原文 <Icon name="arrow" size={15}/></a>
+  </div>
+  <nav class="route-index" aria-label="按主题或技术选择分析">
+    <div class="index-options">
+      <span>{routes.length} 个主题 · {count} 个问题</span>
+      <label><input type="checkbox"/>显示对应问题</label>
+    </div>
+    {routes.map(({id, icon, turns}) => (
+      <div class="row">
+        <a href={'#' + id} class="topic"><Icon name={icon} size={19}/>{id}</a>
+        <div class="mechanisms">
+          {turns.map(turn => (
+            <a href={'#' + turn.id} aria-label={turn.title + ' · ' + turn.mechanism}>
+              <span class="condition">{turn.title}<Icon name="arrow" size={14}/></span>
+              <span>{turn.mechanism}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    ))}
+  </nav>
+  {routes.map(({id, icon, question, intro, timing, turns, exercise}) => (
+    <section class="route" aria-labelledby={id}>
+      <header>
+        <h2 id={id}><Icon name={icon} size={23}/>{id}</h2>
+        <a href={'#' + routesHeading}>路线索引 ↑</a>
+      </header>
+      <p class="question">{question}</p>
+      <div class="prose intro" set:html={intro} />
+      {timing && <>
+        <ReportTiming comparison={timing}/>
+        <div class="prose intro" set:html={timing.after} />
+      </>}
+      {turns.map(({id: turnId, title, analysis, sources, entries}) => (
+        <section class="turn" aria-labelledby={turnId}>
+          <h3 id={turnId}>
+            <a href={'#' + turnId}>{title}<span aria-hidden="true">#</span></a>
+          </h3>
+          <div class="prose analysis" set:html={analysis} />
+          <details class="evidence">
+            <summary>
+              <span>原文与解读 · {entries.length} 条</span>
+              <span class="works">{entries.map(entry => entry.title).join(' / ')}</span>
+              <Icon name="chevron" size={15}/>
+            </summary>
+            <div class="prose" set:html={sources} />
+            <a class="return" href={'#' + turnId}>回到本段分析 ↑</a>
+          </details>
+        </section>
+      ))}
+      <div class="prose practice" set:html={exercise} />
+    </section>
+  ))}
+  <nav class="shortcuts" aria-label="接着阅读">
+    <a href={'#' + mapHeading}>回到演进图 ↑</a>
+    <a href="#exercise">复核四份账本 <Icon name="arrow" size={15}/></a>
+  </nav>
+</section>
+
+<script>
+  // Some browsers scroll to a fragment before its containing disclosure opens.
+  // Reveal only the cited group, never expand all the others on navigation.
+  function revealEvidence() {
+    if (!location.hash.startsWith('#milestone-')) return;
+    const source = document.getElementById(location.hash.slice(1));
+    const details = source?.closest<HTMLDetailsElement>('.evidence');
+    if (source && details && !details.open) {
+      details.open = true;
+      source.scrollIntoView({ block: 'start', behavior: 'instant' });
+    }
+  }
+  revealEvidence();
+  window.addEventListener('hashchange', revealEvidence);
+</script>
+
+<style>
+  .routes { container-type: inline-size; }
+  .shortcuts, header, h2, .topic, .mechanisms, .shortcuts a, .return, header a { display: flex; align-items: center; }
+  .shortcuts, header { flex-wrap: wrap; justify-content: space-between; gap: 0 10px; }
+  .shortcuts a, .return, header a { min-height: 42px; font-weight: 560; color: var(--accent); font-size: 13px; gap: 5px; }
+  .route-index { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); padding: 4px 18px; }
+  .index-options, .index-options label { display: flex; gap: 6px; align-items: center; }
+  .index-options { flex-wrap: wrap; justify-content: space-between; font-size: 13px; color: var(--muted); border-bottom: 1px solid var(--line); }
+  .index-options label { min-height: 44px; cursor: pointer; color: var(--accent); font-weight: 550; }
+  .index-options input { width: 16px; height: 16px; margin: 0; accent-color: var(--accent); }
+  .row { display: grid; grid-template-columns: 160px 1fr; gap: 10px; align-items: center; padding-block: 7px; }
+  .row + .row { border-top: 1px solid var(--line); }
+  .topic { gap: 9px; color: var(--accent); font-size: 15px; font-weight: 610; min-height: 40px; }
+  .mechanisms { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 2px; }
+  .mechanisms a { color: var(--text); padding: 9px 5px; font-size: 14px; line-height: 1.55; border-radius: 7px;
+    text-decoration: underline dotted color-mix(in srgb, var(--muted) 60%, transparent); text-underline-offset: 5px; }
+  .mechanisms a:is(:hover,:focus-visible) { background: var(--accent-soft); color: var(--accent); }
+  .condition { display: none; }
+  .route-index:has(:checked) .mechanisms { grid-template-columns: repeat(auto-fit, minmax(min(100%, 244px), 1fr)); gap: 2px 10px; }
+  .route-index:has(:checked) .mechanisms a {
+    display: flex; align-items: center; gap: 8px; color: var(--accent); font-size: 13px;
+    font-weight: 580; padding-inline: 4px; text-decoration: none;
+  }
+  .route-index:has(:checked) .condition { display: flex; flex: 1; align-items: center; gap: 4px; color: var(--text); font-weight: 430; }
+  .condition :global(svg) { flex-shrink: 0; margin-left: auto; color: var(--muted); }
+  .routes a:is(:hover,:focus-visible) { text-decoration: underline; text-underline-offset: 4px; }
+  .route { padding-top: 38px; }
+  .route + .route { border-top: 1px solid var(--line); margin-top: 34px; }
+  h2 { gap: 10px; font-size: 23px; letter-spacing: -.025em; }
+  h2 :global(svg), h2:target, h3:target { color: var(--accent); }
+  .question { margin: 13px 0 10px; font-size: 18px; color: var(--accent); line-height: 1.65; font-weight: 590; text-wrap: balance; }
+  .intro { margin-bottom: 20px; }
+  .turn { position: relative; padding: 0 0 20px 24px; margin-left: 6px; border-left: 1.5px solid var(--line); }
+  .turn:has(+ .practice) { padding-bottom: 0; }
+  h3 { font-size: 18px; line-height: 1.6; margin: 0 0 9px; font-weight: 640; }
+  h3::before { content: ''; position: absolute; top: .48em; left: -6px; width: 11px; height: 11px;
+    border: 2px solid var(--accent); border-radius: 50%; background: var(--bg); }
+  h3:target::before { background: var(--accent); box-shadow: 0 0 0 5px var(--accent-soft); }
+  h3 span { font: 14px var(--font-mono); color: var(--muted); margin-left: 9px; }
+  .analysis :global(p) { margin-bottom: 12px; }
+  .analysis :global(strong) { color:var(--accent); }
+  .evidence { background: var(--surface); border: 1px solid var(--line); border-radius: 9px; }
+  .evidence[open] { padding-bottom: 2px; }
+  summary { padding: 11px 14px; display: flex; align-items: baseline; gap: 12px; cursor: pointer;
+    min-height: 44px; font-size: 13px; color: var(--accent); font-weight: 590; line-height: 1.65; }
+  summary::-webkit-details-marker { display: none; }
+  summary :first-child { flex-shrink: 0; }
+  summary :global(svg) { margin-left: auto; align-self: center; }
+  summary:hover span:first-child { text-decoration: underline; text-underline-offset: 4px; }
+  [open] > summary :global(svg) { transform: rotate(180deg); }
+  [open] > summary { border-bottom: 1px solid var(--line); }
+  .works { color: var(--muted); font-size: 12px; font-weight: 400; overflow-wrap: anywhere; }
+  .evidence .prose { padding-inline: 12px; font-size: 15px; }
+  .evidence :global(ul.milestones) { margin-block: 10px 0; }
+  .return { justify-content: end; width: fit-content; margin: 0 15px 0 auto; }
+  .practice :global(blockquote) { margin: 20px 0 0; padding: 13px 16px; background: var(--accent-soft); color: var(--text); }
+  .practice :global(p) { margin: 0; }
+  .routes > nav:last-child { margin-top: 10px; }
+  @container (width < 640px) {
+    .row { grid-template-columns: 1fr; gap: 0; }
+    .mechanisms { grid-template-columns: repeat(auto-fit,minmax(88px,1fr)); gap: 0 5px; }
+    .mechanisms a { padding: 8px 0; font-size: 13px; }
+    .route-index { padding: 0 13px; }
+    .index-options { font-size: 12px; }
+    .route { padding-top: 25px; }
+    .route + .route { margin-top: 21px; }
+    .question { font-size: 17px; }
+    h2 { font-size: 20px; gap: 6px; }
+    h3 { font-size: 17px; }
+    .turn { padding-left: 15px; }
+    .shortcuts a, header a { font-size: 12px; }
+    summary { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; padding: 10px 12px; }
+    .works { grid-area: 2 / 1 / 3 / 3; }
+    summary :global(svg) { grid-area: 1 / 2; }
+    .evidence .prose { padding-inline: 6px; }
+  }
+  @media (pointer: coarse) {
+    .mechanisms a, .topic, header a, .shortcuts a { display: flex; align-items: center; min-height: 44px; }
+  }
+  @media print {
+    .route-index, .shortcuts, summary, .return, header a { display: none; }
+    .evidence::details-content { content-visibility: visible; }
+  }
+</style>

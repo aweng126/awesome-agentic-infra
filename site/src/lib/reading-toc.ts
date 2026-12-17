@@ -20,7 +20,7 @@ export function tocFragment(href: string | null): string | undefined {
 
 /** Synchronize equivalent desktop/mobile contents links without changing focus or the URL. */
 export function markReadingSection(root: ParentNode, active: string | undefined) {
-  for (const link of root.querySelectorAll<HTMLAnchorElement>('[data-reading-toc] a[href^="#"]')) {
+  for (const link of root.querySelectorAll<HTMLAnchorElement>(':is([data-reading-toc], [data-reading-path]) a[href^="#"]')) {
     if (active && tocFragment(link.getAttribute('href')) === active) link.setAttribute('aria-current', 'location');
     else link.removeAttribute('aria-current');
   }

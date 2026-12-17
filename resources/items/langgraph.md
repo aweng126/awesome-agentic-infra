@@ -28,7 +28,7 @@ status:
   label: 已发布稳定版
   source: https://docs.langchain.com/oss/python/releases/langgraph-v1
   checked: 2026-12-03
-updatedAt: '2026-12-14'
+updatedAt: '2026-12-17'
 reviewedAt: '2026-12-03'
 capabilities:
   - id: workflow-definition
@@ -65,6 +65,8 @@ LangGraph 面向需要多步执行、保留状态和接受人工介入的 Agent�
 Graph API 由三个基本概念组成：State 保存任务当前的数据；Node 接收状态，执行模型调用、工具操作或普通代码，并返回更新；Edge 决定下一步运行哪个节点。开发者先定义状态结构和节点关系，再编译为可调用的图。[Graph API](https://docs.langchain.com/oss/python/langgraph/graph-api)
 
 需要跨次调用继续任务时，可以为图配置 Checkpointer，并使用线程标识关联检查点。跨会话的偏好、事实和共享知识则可以放在 Store 中。这两类存储分别服务于当前任务的连续性和跨任务的信息复用。[持久化说明](https://docs.langchain.com/oss/python/langgraph/persistence)
+
+断开的浏览器和崩溃的进程，影响的是两件事。[LangGraph 团队的设计复盘](https://www.langchain.com/blog/building-langgraph)解释了为什么要把任务从请求里分离出来。队列让任务有机会在请求结束后继续执行，检查点决定进程重启后要重算多少。恢复到“已批准”时，还要查对端有没有执行。用[跨天审批的例子](../../notes/agentic-infra-evolution.md#等待超过请求时限)分别验证这三件事。
 
 ## 使用场景与接入方式
 

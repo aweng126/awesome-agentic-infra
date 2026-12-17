@@ -1,0 +1,175 @@
+---
+import { mapHeading, routesHeading, type Evolution } from '../lib/evolution';
+import Icon from './Icon.astro';
+
+interface Props { evolution: Evolution }
+const { lead, caption, stages, years } = Astro.props.evolution;
+const positions = ['ask', 'source', 'check', 'wait', 'write', 'join'];
+const icons = ['book', 'memory', 'tools', 'runtime', 'security', 'observability'];
+---
+
+<div class="prose lead" set:html={lead} />
+<section class="evolution-map" aria-labelledby={mapHeading}>
+  <header>
+    <h2 id={mapHeading}>{mapHeading}</h2>
+    <span>模拟工单 · R42</span>
+  </header>
+  <nav class="network" data-reading-path aria-label="按需求变化阅读，审批和写账可分别发生">
+    {stages.map(({number, change, id, title}, i) => (
+      <a href={'#' + id} class={positions[i]}>
+        <span class="ordinal"><Icon name={icons[i]} size={17}/>{number}</span>
+        <span class="condition">{change}</span>
+        <strong>{title}</strong>
+      </a>
+    ))}
+    {['first','second','fork','merge'].map(type => (
+      <span class:list={['connector',type]} aria-hidden="true">
+        {type === 'fork' || type === 'merge' ? <>
+          <svg class="horizontal" viewBox="0 0 32 100" preserveAspectRatio="none">
+            <path d={type === 'fork'
+              ? 'M0 50H16 M32 25H22Q16 25 16 28V72Q16 75 22 75H32'
+              : 'M32 50H16 M0 25H10Q16 25 16 28V72Q16 75 10 75H0'}/>
+          </svg>
+          <svg class="vertical" viewBox="0 0 100 32" preserveAspectRatio="none">
+            <path d={type === 'fork'
+              ? 'M50 0V16 M25 32V22Q25 16 27 16H73Q75 16 75 22V32'
+              : 'M50 32V16 M25 0V10Q25 16 27 16H73Q75 16 75 10V0'}/>
+          </svg>
+        </> : <i />}
+        <b />{type === 'fork' && <b />}
+      </span>
+    ))}
+  </nav>
+  <div class="caption" set:html={caption} />
+  <footer>
+    <a href={'#' + routesHeading}>按技术主题读 <Icon name="arrow" size={14}/></a>
+    <a href="#timeline">按年查原文 · {years[0].year}–{years.at(-1)!.year} <Icon name="arrow" size={14}/></a>
+  </footer>
+</section>
+
+<div class="stages">
+  {stages.map(({number, change, title, id, html}) => (
+    <section class="stage" aria-labelledby={id}>
+      <header>
+        <h3 id={id}><span>{number}</span>{title}</h3>
+        <a href={'#' + mapHeading} aria-label={change + '，回到演进图'}>回到总图 ↑</a>
+      </header>
+      <div class="prose" set:html={html} />
+    </section>
+  ))}
+</div>
+
+<style>
+  .lead { max-width: 45em; }
+  .lead :global(p) { margin: 0 0 18px; }
+  .lead :global(strong) { white-space: nowrap; }
+  .evolution-map {
+    container-type: inline-size;
+    --wire: color-mix(in srgb, var(--accent) 70%, var(--line));
+    padding: 18px clamp(12px, 2vw, 20px) 6px;
+    border: 1px solid var(--line); border-radius: 15px;
+    background: linear-gradient(165deg, var(--surface), color-mix(in srgb, var(--surface) 38%, var(--accent-soft)));
+  }
+  header, footer, footer a, .ordinal, h3 { display: flex; align-items: center; }
+  header, footer { justify-content: space-between; gap: 4px 10px; flex-wrap: wrap; }
+  h2 { font-size: 18px; font-weight: 660; }
+  .evolution-map header span { font-size: 12px; color: var(--muted); }
+  .network {
+    display: grid; align-items: center; margin: 10px 0;
+    --arrow: clamp(24px, 4.5cqw, 38px);
+    grid-template-columns: repeat(4, minmax(0,1fr) var(--arrow)) minmax(0,1fr);
+    grid-template-rows: 1fr 1fr;
+    grid-template-areas:
+      'ask first source second check fork wait merge join'
+      'ask first source second check fork write merge join';
+  }
+  .ask { grid-area: ask; }
+  .source { grid-area: source; }
+  .check { grid-area: check; }
+  .wait { grid-area: wait; }
+  .write { grid-area: write; }
+  .join { grid-area: join; }
+  .first { grid-area: first; }
+  .second { grid-area: second; }
+  .fork { grid-area: fork; }
+  .merge { grid-area: merge; }
+  .network a {
+    display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 2px;
+    min-width: 0; margin-block: 5px; padding: 10px 2px; border-radius: 10px;
+    border: 1px solid color-mix(in srgb, var(--accent) 18%, var(--line));
+    background: var(--surface); color: var(--text); text-align: center;
+  }
+  .ordinal { gap: 5px; font: 600 12px/1.5 var(--font-mono); color: var(--accent); margin-bottom: 3px; }
+  .condition { color: var(--muted); font-size: 12px; line-height: 1.5; }
+  .network strong { font-size: 14px; line-height: 1.5; font-weight: 650; }
+  .network .join { color: var(--surface); border-color: var(--accent); background: var(--accent); }
+  .join .ordinal, .join .condition { color: inherit; }
+  .network a:is(:hover,:focus-visible,[aria-current]) { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+  .network a:is(:hover,:focus-visible,[aria-current]) strong, footer a:hover, .stage header a:hover {
+    text-decoration: underline; text-underline-offset: 4px;
+  }
+  .connector { align-self: stretch; position: relative; pointer-events: none; color: var(--wire); }
+  .connector svg { position: absolute; height: 100%; width: 100%; inset: 0; fill: none; }
+  .connector path { stroke: currentColor; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+  .vertical { display: none; }
+  .connector i { position: absolute; top: 50%; left: 0; right: 0; border-top: 1.5px solid; }
+  .connector b { position: absolute; top: 50%; right: 1px; border: 5px solid transparent; border-left: 6px solid; transform: translate(50%,-50%); }
+  .fork b { top: 25%; }
+  .fork b:last-child { top: 75%; }
+  .caption { font-size: 14px; line-height: 1.8; }
+  footer { border-top: 1px solid var(--line); margin-top: 13px; }
+  footer a, .stage header a { font-size: 13px; color: var(--accent); font-weight: 560; min-height: 42px; gap: 6px; }
+  .stage { padding: 26px 0 22px; }
+  .stage + .stage { border-top: 1px solid var(--line); }
+  .stage header { margin-bottom: 10px; }
+  .stage header a { display: inline-flex; align-items: center; }
+  h3 { font-size: 21px; gap: 10px; font-weight: 660; }
+  h3 span { font: 600 14px/1.5 var(--font-mono); padding: 4px 8px; border-radius: 6px; color: var(--accent); background: var(--accent-soft); }
+  h3:target span { color: var(--surface); background: var(--accent); }
+  .stage :global(blockquote) { margin-bottom: 0; padding: 12px 16px; border-color: var(--accent); background: var(--surface-alt); }
+  .stage :global(blockquote p) { margin: 0; }
+  @container (width < 594px) {
+    .network {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: auto 18px auto 18px auto 22px auto 22px auto;
+      grid-template-areas: 'ask ask' 'first first' 'source source' 'second second' 'check check' 'fork fork' 'wait write' 'merge merge' 'join join';
+      margin-block: 14px;
+    }
+    .network a { margin: 0; padding: 7px 3px; min-height: 44px; }
+    .network a:not(.write,.wait) {
+      display: grid; grid-template-columns: 54px 1fr 1.2fr; justify-self: center;
+      width: min(100%, 360px); padding-inline: 8px;
+    }
+    .ordinal { justify-content: center; margin-bottom: 0; }
+    .wait, .write { align-self: stretch; }
+    .network .wait { margin-right: 5px; }
+    .network .write { margin-left: 5px; }
+    .horizontal { display: none; }
+    .vertical { display: block; }
+    .connector i { top: 0; left: 50%; bottom: 0; border-left: 1.5px solid; border-top: none; }
+    .network .connector b { inset: auto auto 1px 50%; transform: translate(-50%,50%) rotate(90deg); }
+    .network .fork b { left: 25%; }
+    .network .fork b:last-child { left: 75%; }
+  }
+  @container (width < 348px) {
+    footer { gap: 0; }
+    footer a { font-size: 12px; gap: 2px; }
+  }
+</style>
+
+<style is:global>
+  /* Keep the branching overview close to the title, including on small phones. */
+  .reader-shell:has(.evolution-map) { padding-top: 24px; }
+  .reader-shell:has(.evolution-map) .breadcrumbs { margin-bottom: 20px; }
+  .reader-shell:has(.evolution-map) .document-header { padding-bottom: 16px; margin-bottom: 18px; }
+  .reader-shell:has(.evolution-map) .document-kicker { margin-bottom: 8px; }
+  .reader-shell:has(.evolution-map) h1 { font-size: clamp(25px, 2.35vw, 33px); }
+  .reader-shell:has(.evolution-map) .document-meta { margin-top: 13px; }
+  .reader-shell:has(.evolution-map) .mobile-toc { margin-bottom: 16px; }
+  @media (max-width: 959px) {
+    .reader-shell:has(.evolution-map) { padding-top: 12px; }
+    .reader-shell:has(.evolution-map) .reader-sidebar { margin-bottom: 13px; }
+    .reader-shell:has(.evolution-map) :is(.document-kicker, .breadcrumbs) { display: none; }
+    .reader-shell:has(.evolution-map) .document-header { padding-bottom: 0; border-bottom: none; margin-bottom: 14px; }
+  }
+</style>

@@ -20,13 +20,16 @@ test('desktop and mobile contents mark the same current section, leaving unrelat
     <nav data-reading-toc><a href="#概述">概述</a><a href="#证据">证据</a></nav>
     <nav data-reading-toc><a href="#%E6%A6%82%E8%BF%B0">概述</a><a href="#证据">证据</a></nav>
     <nav><a href="#证据" aria-current="page">其他</a></nav>
+    <nav data-reading-path><a href="#证据">分支</a></nav>
   </main>`);
   const root = document.querySelector('main')!;
   const current = () => [...root.querySelectorAll('[data-reading-toc] [aria-current="location"]')].map(link => link.textContent);
   markReadingSection(root, '概述');
   assert.deepEqual(current(), ['概述', '概述']);
+  assert.equal(root.querySelector('[data-reading-path] a')?.hasAttribute('aria-current'), false);
   markReadingSection(root, '证据');
   assert.deepEqual(current(), ['证据', '证据']);
+  assert.equal(root.querySelector('[data-reading-path] a')?.getAttribute('aria-current'), 'location');
   markReadingSection(root, undefined);
   assert.deepEqual(current(), []);
   assert.equal(root.querySelector('nav:not([data-reading-toc]) a')?.getAttribute('aria-current'), 'page');

@@ -2,7 +2,7 @@
 import ReadingMenu from './ReadingMenu.astro';
 import { guidePaths } from '../lib/guide-paths';
 import { guideLevel } from '../lib/guide-exercises';
-import { topics, getNotes, groupTopics, resourceGuideLabel, sitePath, repoUrl } from '../lib/content';
+import { topics, getNotes, groupTopics, readingTimeLabel, resourceGuideLabel, sitePath, repoUrl } from '../lib/content';
 
 interface ReadingLink {
   href: string;
@@ -19,7 +19,9 @@ interface Props {
   headings: { depth: number; id: string; text: string }[];
   sourcePath: string;
   readingMinutes?: number;
+  storyMinutes?: number;
   exercise?: string;
+  appendix?: string;
   itemCount?: number;
   previous?: ReadingLink;
   next?: ReadingLink;
@@ -27,12 +29,15 @@ interface Props {
 
 const {
   title, subtitle, kind, slug, html, headings,
-  sourcePath, itemCount, previous, next, readingMinutes, exercise,
+  sourcePath, itemCount, previous, next, readingMinutes, storyMinutes, exercise, appendix,
 } = Astro.props;
 const sections = guidePaths(await getNotes());
 const topicGroups = groupTopics(topics);
 const toc = headings.filter((heading) => heading.depth <= 3);
-if (exercise) toc.push({ depth: 2, id: 'exercise', text: exercise });
+if (exercise) {
+  const index = toc.findIndex(heading => heading.id === appendix);
+  toc.splice(index < 0 ? toc.length : index, 0, { depth: 2, id: 'exercise', text: exercise });
+}
 const section = kind === 'topic' ? '技术主题' : kind === 'note' ? '知识导览' : '参与共建';
 const sectionPath = kind === 'note' ? 'notes/' : 'contributing/';
 const editUrl = `${repoUrl}/edit/main/${sourcePath}`;
@@ -111,7 +116,7 @@ const editUrl = `${repoUrl}/edit/main/${sourcePath}`;
         {subtitle && <p class="document-subtitle">{subtitle}</p>}
         <div class="document-meta">
           {kind === 'note' && slug && <span>{guideLevel(slug)} · {headings.filter(h => h.depth === 2).length} 节</span>}
-          {readingMinutes && <span>约 {readingMinutes} 分钟</span>}
+          {readingMinutes && <span>{readingTimeLabel(readingMinutes, storyMinutes)}</span>}
           {exercise && <a class="exercise-link" href="#exercise">{exercise} ↓</a>}
           {typeof itemCount === 'number' && <span>{itemCount} 条资源</span>}
           <a href={editUrl} target="_blank" rel="noopener noreferrer">编辑此页 <span aria-hidden="true">↗</span></a>
@@ -132,6 +137,7 @@ const editUrl = `${repoUrl}/edit/main/${sourcePath}`;
         <h2 id="exercise-heading">{exercise}</h2>
         <slot />
       </section>}
+      <slot name="appendix" />
     </article>
 
     {(previous || next) && <nav class="document-navigation" aria-label="资源导航">

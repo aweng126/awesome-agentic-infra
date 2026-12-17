@@ -3,7 +3,7 @@ import { guidePaths } from '../../lib/guide-paths';
 import { guideLevel, localExercises } from '../../lib/guide-exercises';
 import Scenarios from '../../components/Scenarios.astro';
 import SiteLayout from '../../layouts/SiteLayout.astro';
-import { getNotes, getTopics, resourceGuideLabel, sitePath } from '../../lib/content';
+import { getNotes, getTopics, readingTimeLabel, resourceGuideLabel, sitePath } from '../../lib/content';
 
 const [notes, topics] = await Promise.all([getNotes(), getTopics()]);
 const topicFor = new Map(topics.flatMap(topic => topic.entries.map(item => [item.slug, topic] as const)));
@@ -34,7 +34,7 @@ const paths = guidePaths(notes);
       <p class="path">{name}</p>
       <ul class="guide-list">
         {guides.map((guide) => <li>
-          <p class="guide-role">{resourceGuideLabel(guide.slug)} · {guideLevel(guide.slug)} · 约 {guide.readingMinutes} 分钟</p>
+          <p class="guide-role">{resourceGuideLabel(guide.slug)} · {guideLevel(guide.slug)} · {readingTimeLabel(guide.readingMinutes, guide.storyMinutes)}</p>
           <h2><a href={sitePath(`notes/${guide.slug}/`)}>{guide.title}<span aria-hidden="true">→</span></a></h2>
           <p class="guide-description">{guide.description}</p>
         </li>)}
