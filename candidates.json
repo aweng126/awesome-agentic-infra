@@ -14,6 +14,20 @@
     "fingerprint": "97b41131c28b7c0a285220765546ab184463c309ac2ab37cc95aef91ba31c5c8"
   },
   {
+    "title": "Agent-driven MLOps at GS Caltex with Amazon SageMaker AI, part 2",
+    "url": "https://aws.amazon.com/blogs/machine-learning/agent-driven-mlops-at-gs-caltex-with-amazon-sagemaker-ai-part-2/",
+    "date": "2026-12-17T18:31:34.000Z",
+    "dateKind": "published",
+    "sources": [
+      "aws-ai"
+    ],
+    "resourceHints": [],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-18T06:31:37.679Z",
+    "changedAt": "2026-12-18T06:31:37.679Z",
+    "fingerprint": "7d5c4ab6519d3e0c8ba0c112b434e19f60f8ac982a326275d7f6ea8425dc63ff"
+  },
+  {
     "title": "AgentCore payments now supports agentic commerce, with Stripe, PayPal and Amazon Pay",
     "url": "https://aws.amazon.com/blogs/machine-learning/agentcore-payments-now-supports-agentic-commerce-with-stripe-paypal-and-amazon-pay/",
     "date": "2026-12-09T17:59:36.000Z",
@@ -192,6 +206,20 @@
     "fingerprint": "0693b038e49e3e67dd8e9ffb02bbce23c2ee950463c03bdf57e9e0c7ffed87fb"
   },
   {
+    "title": "Build and refine dashboards through conversation in AWS Quick",
+    "url": "https://aws.amazon.com/blogs/machine-learning/build-and-refine-dashboards-through-conversation-in-aws-quick/",
+    "date": "2026-12-17T21:02:54.000Z",
+    "dateKind": "published",
+    "sources": [
+      "aws-ai"
+    ],
+    "resourceHints": [],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-18T06:31:37.679Z",
+    "changedAt": "2026-12-18T06:31:37.679Z",
+    "fingerprint": "8ca9a6d17754f0d82d410bf664479f72876c0fffeac07734882700a549aeaa86"
+  },
+  {
     "title": "Build conversational voice agents on WebRTC with Amazon IVS",
     "url": "https://aws.amazon.com/blogs/machine-learning/build-conversational-voice-agents-on-webrtc-with-amazon-ivs/",
     "date": "2026-12-10T21:29:28.000Z",
@@ -340,6 +368,20 @@
     "changedAt": "2026-12-11T16:21:46.991Z",
     "fingerprint": "0a1b6c207050cd6d9ce721952ec98704ba76f665d5417dbc28580a05d5a74e00",
     "publishedFingerprint": "0a1b6c207050cd6d9ce721952ec98704ba76f665d5417dbc28580a05d5a74e00"
+  },
+  {
+    "title": "From baseline to best model: Customizing and hosting models with SageMaker AI optimizer",
+    "url": "https://aws.amazon.com/blogs/machine-learning/from-baseline-to-best-model-customizing-and-hosting-models-with-sagemaker-ai-optimizer/",
+    "date": "2026-12-17T16:02:12.000Z",
+    "dateKind": "published",
+    "sources": [
+      "aws-ai"
+    ],
+    "resourceHints": [],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-18T06:31:37.679Z",
+    "changedAt": "2026-12-18T06:31:37.679Z",
+    "fingerprint": "6bffa67f5c0554747a9e1501561eb8429eae6f64a750bcb66fa5058d2acd28f7"
   },
   {
     "title": "From pilot to production: What it takes to deploy AWS Quick at enterprise scale",
@@ -522,6 +564,20 @@
     "firstSeenAt": "2026-12-11T16:21:46.991Z",
     "changedAt": "2026-12-11T16:21:46.991Z",
     "fingerprint": "67ec47b51389f37135f351b2d09a2c48bcf66d49d50443887327e507f6b88514"
+  },
+  {
+    "title": "How operations teams use AWS Quick to achieve operational excellence",
+    "url": "https://aws.amazon.com/blogs/machine-learning/how-operations-teams-use-aws-quick-to-achieve-operational-excellence/",
+    "date": "2026-12-17T18:12:48.000Z",
+    "dateKind": "published",
+    "sources": [
+      "aws-ai"
+    ],
+    "resourceHints": [],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-18T06:31:37.679Z",
+    "changedAt": "2026-12-18T06:31:37.679Z",
+    "fingerprint": "b19a4a59c26f1fca3a41e670f4f8070deb94d31f55b363ee4b5b55d200eb5da5"
   },
   {
     "title": "How Sevii builds autonomous cyber defense agents with Amazon Bedrock",
@@ -971,6 +1027,34 @@
     "fingerprint": "95e13e5d5b9ae5187a3fb2099afe54ce4320472064c0f93e720bd689103ee886"
   },
   {
+    "title": "Where to split large models across GPU nodes, Part 1: Training",
+    "url": "https://aws.amazon.com/blogs/machine-learning/where-to-split-large-models-across-gpu-nodes-part-1-training/",
+    "date": "2026-12-17T16:07:20.000Z",
+    "dateKind": "published",
+    "sources": [
+      "aws-ai"
+    ],
+    "resourceHints": [],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-18T06:31:37.679Z",
+    "changedAt": "2026-12-18T06:31:37.679Z",
+    "fingerprint": "5555a026290a2c150d7538267d67d94cebecf25844438ca0ee3d313700dbe895"
+  },
+  {
+    "title": "Where to split large models across GPU nodes, Part 2: Inference",
+    "url": "https://aws.amazon.com/blogs/machine-learning/where-to-split-large-models-across-gpu-nodes-part-2-inference/",
+    "date": "2026-12-17T16:07:06.000Z",
+    "dateKind": "published",
+    "sources": [
+      "aws-ai"
+    ],
+    "resourceHints": [],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-18T06:31:37.679Z",
+    "changedAt": "2026-12-18T06:31:37.679Z",
+    "fingerprint": "0d8510a70a06eac8baf44eef3d6c414bc1d1f17777efccb51059fb71b218f290"
+  },
+  {
     "title": "Making sites using Cloudflare easier to find",
     "url": "https://blog.cloudflare.com/ai-discovery/",
     "date": "2026-12-08T19:06:08.000Z",
@@ -1105,6 +1189,22 @@
     "publishedFingerprint": "f5de59b8f177593427e819a3fde0b9c8c2b02725eebc08e134f883dc9e18e138"
   },
   {
+    "title": "The Official Swift SDK for MCP Reaches Tier 1",
+    "url": "https://blog.modelcontextprotocol.io/posts/swift-sdk-tier-1/",
+    "date": "2026-12-17T09:00:00.000Z",
+    "dateKind": "published",
+    "sources": [
+      "mcp-blog"
+    ],
+    "resourceHints": [
+      "mcp"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-18T06:31:37.679Z",
+    "changedAt": "2026-12-18T06:31:37.679Z",
+    "fingerprint": "779cc4f7e98c8e463a494e24f327735168f4de1a4b0b2dffb7a080e43d45a5e3"
+  },
+  {
     "title": "How 21st Starts Build Sandboxes in as Little as 0.2 Seconds with E2B",
     "url": "https://e2b.dev/customers/21st",
     "date": "2026-12-08T00:00:00.000Z",
@@ -1137,6 +1237,22 @@
     "firstSeenAt": "2026-12-17T07:13:50.733Z",
     "changedAt": "2026-12-17T07:13:50.733Z",
     "fingerprint": "71f260696d405c574c1567f81c78264f814b421bfba87519e127bf494bb08b25"
+  },
+  {
+    "title": "Firecracker vs. gVisor for AI Agent Sandboxes",
+    "url": "https://e2b.dev/resources/firecracker-vs-gvisor-for-ai-agent-sandboxes",
+    "date": "2026-12-17T00:00:00.000Z",
+    "dateKind": "published",
+    "sources": [
+      "e2b-resources"
+    ],
+    "resourceHints": [
+      "e2b"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-18T06:31:37.679Z",
+    "changedAt": "2026-12-18T06:31:37.679Z",
+    "fingerprint": "2c096e6d7c2a5f36e96bc45814db8d4c18de3f480ad8cab4b6b6ab9d5e53416d"
   },
   {
     "title": "How to Run Many Coding Agents in Parallel with E2B",
@@ -1463,6 +1579,20 @@
     "fingerprint": "3a8d4e73a5c77ac1198e0ef9dec39416d975d03612a6a139015fd0998037a4cb"
   },
   {
+    "title": "v2.1.352",
+    "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.352",
+    "date": "2026-12-17T18:35:15.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "claude-code"
+    ],
+    "resourceHints": [],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-18T06:31:37.679Z",
+    "changedAt": "2026-12-18T06:31:37.679Z",
+    "fingerprint": "ce70e7e65ade6ac97c2ae2de630211ef8081a0d644df20f9b3b90badc8ce46d9"
+  },
+  {
     "title": "v1.0.13",
     "url": "https://github.com/kubernetes-sigs/agent-sandbox/releases/tag/v1.0.13",
     "date": "2026-12-03T22:44:32.000Z",
@@ -1499,6 +1629,22 @@
     "changedAt": "2026-12-14T15:36:29.134Z",
     "fingerprint": "55a38c0fe7619ef38f9be8bdd5dec0ba4378ea3cbd1167be4d54173355645de3",
     "publishedFingerprint": "55a38c0fe7619ef38f9be8bdd5dec0ba4378ea3cbd1167be4d54173355645de3"
+  },
+  {
+    "title": "v1.0.15",
+    "url": "https://github.com/kubernetes-sigs/agent-sandbox/releases/tag/v1.0.15",
+    "date": "2026-12-17T21:18:14.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "agent-sandbox"
+    ],
+    "resourceHints": [
+      "agent-sandbox"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-18T06:31:37.679Z",
+    "changedAt": "2026-12-18T06:31:37.679Z",
+    "fingerprint": "aa0356a3e2cff1c43774596c99db23dd40a1cd25e2f094e7df8a69c8c9c241e4"
   },
   {
     "title": "Kimi Code CLI 2.10.0",
@@ -1679,6 +1825,38 @@
     "firstSeenAt": "2026-12-17T07:13:50.733Z",
     "changedAt": "2026-12-17T07:13:50.733Z",
     "fingerprint": "479e44a5866eb2d515a2400686855299e6daa18f954bc9424d6cc4fbd1157843"
+  },
+  {
+    "title": "Kimi Code CLI 2.11.0-canary.20261217124309-de52104",
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/%40moonshot-ai%2Fkimi-code%402.11.0-canary.20261217124309-de52104",
+    "date": "2026-12-17T13:00:19.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "kimi-code"
+    ],
+    "resourceHints": [
+      "kimi-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-18T06:31:37.679Z",
+    "changedAt": "2026-12-18T06:31:37.679Z",
+    "fingerprint": "b83da5484e8101130b1707b781e304c0acc23cec4cfe85f764818cb5a2417fa6"
+  },
+  {
+    "title": "Kimi Code CLI 2.11.0-canary.20261218020324-de6c33a",
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/%40moonshot-ai%2Fkimi-code%402.11.0-canary.20261218020324-de6c33a",
+    "date": "2026-12-18T02:21:54.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "kimi-code"
+    ],
+    "resourceHints": [
+      "kimi-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-18T06:31:37.679Z",
+    "changedAt": "2026-12-18T06:31:37.679Z",
+    "fingerprint": "f12a3ef5cba56bf30b26f5163482e5e6ce2cce97c72ba46a497465adcf3889e3"
   },
   {
     "title": "Kimi Code CLI 2.9.0",
@@ -2427,6 +2605,54 @@
     "fingerprint": "27d7b2205d256baaef26cbec4a698fcc413090c22b0cc987419ba8b9ab1fcdec"
   },
   {
+    "title": "Kimi Code Desktop 1.8.0-canary.20261217071702-a21ce63",
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.8.0-canary.20261217071702-a21ce63",
+    "date": "2026-12-17T07:33:56.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "kimi-code"
+    ],
+    "resourceHints": [
+      "kimi-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-18T06:31:37.679Z",
+    "changedAt": "2026-12-18T06:31:37.679Z",
+    "fingerprint": "2c8f17f70e578e41368df56deaea5e941fe3e17c4e8243bd352b8b8178807104"
+  },
+  {
+    "title": "Kimi Code Desktop 1.8.0-canary.20261217103422-942eaa9",
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.8.0-canary.20261217103422-942eaa9",
+    "date": "2026-12-17T11:07:06.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "kimi-code"
+    ],
+    "resourceHints": [
+      "kimi-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-18T06:31:37.679Z",
+    "changedAt": "2026-12-18T06:31:37.679Z",
+    "fingerprint": "94fff33760c813a0d30e99fdf61b478e7b6aa380e5a2fc339abad94ff597aed0"
+  },
+  {
+    "title": "Kimi Code Desktop 1.8.0-canary.20261218032515-de6c33a",
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.8.0-canary.20261218032515-de6c33a",
+    "date": "2026-12-18T03:43:09.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "kimi-code"
+    ],
+    "resourceHints": [
+      "kimi-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-18T06:31:37.679Z",
+    "changedAt": "2026-12-18T06:31:37.679Z",
+    "fingerprint": "53915b334bed8a8b7cd2d6814f1e81cd0947f40fd76bb6e62c96467a28f4c953"
+  },
+  {
     "title": "Qwen Code Desktop v0.29.10",
     "url": "https://github.com/QwenLM/qwen-code/releases/tag/desktop-v0.29.10",
     "date": "2026-12-12T06:09:45.000Z",
@@ -2783,6 +3009,22 @@
     "firstSeenAt": "2026-12-17T07:13:50.733Z",
     "changedAt": "2026-12-17T07:13:50.733Z",
     "fingerprint": "757999460fb9c98b5b29230a217872c4d275e81ff34a600f1a0d993f6f058d91"
+  },
+  {
+    "title": "SDK TypeScript Release v0.1.57",
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/sdk-typescript-v0.1.57",
+    "date": "2026-12-17T18:34:01.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "qwen-code"
+    ],
+    "resourceHints": [
+      "qwen-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-18T06:31:37.679Z",
+    "changedAt": "2026-12-18T06:31:37.679Z",
+    "fingerprint": "c2cf6288c40bf5ec0db5993df9a9577fed8f8959d46fdbec384cec68f35f5938"
   },
   {
     "title": "Release v0.29.0-nightly.20261129.d038c00f",
@@ -3291,6 +3533,22 @@
     "fingerprint": "daaa40e7f66486b189a4550ee102dfdae2ac3a24ccb81fe9305262991d2b47e7"
   },
   {
+    "title": "Release v0.30.6",
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.30.6",
+    "date": "2026-12-17T19:20:42.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "qwen-code"
+    ],
+    "resourceHints": [
+      "qwen-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-18T06:31:37.679Z",
+    "changedAt": "2026-12-18T06:31:37.679Z",
+    "fingerprint": "031b5e929f28a86dd44533f2b24bcd55f8a3fdae608fd28623533695bc47a9f7"
+  },
+  {
     "title": "Day 0 support for Amazon Ergo on vLLM",
     "url": "https://vllm.ai/blog/2026-12-01-amazon-ergo",
     "date": "2026-12-01T00:00:00.000Z",
@@ -3569,6 +3827,22 @@
     "fingerprint": "0c090298782616ec4ea5499f62f5ec0c29afada9b07d9ff527a3c59e806de08a"
   },
   {
+    "title": "Don't Let One NPU Stall Your MoE Cluster: Inside vLLM Ascend's Async EPLB",
+    "url": "https://vllm.ai/blog/2026-12-18-vllm-ascend-eplb",
+    "date": "2026-12-18T00:00:00.000Z",
+    "dateKind": "published",
+    "sources": [
+      "vllm-blog"
+    ],
+    "resourceHints": [
+      "vllm"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-18T06:31:37.679Z",
+    "changedAt": "2026-12-18T06:31:37.679Z",
+    "fingerprint": "f54f877427cfc7416e0ee94d1b6e64a5883b57c4f6ba14a2622b70149dfe7740"
+  },
+  {
     "title": "Agent Evaluation Readiness Checklist",
     "url": "https://www.langchain.com/blog/agent-evaluation-readiness-checklist",
     "date": "2026-12-14T22:34:15.000Z",
@@ -3609,6 +3883,20 @@
     "firstSeenAt": "2026-12-03T14:43:24.819Z",
     "changedAt": "2026-12-03T14:43:24.819Z",
     "fingerprint": "cdb5dd2b620e1b29b191a9a12f8d7ccd22e9c7d1f837b080b4da702e8327efac"
+  },
+  {
+    "title": "Building a CLI for coding agents",
+    "url": "https://www.langchain.com/blog/building-a-cli-for-coding-agents",
+    "date": "2026-12-18T01:36:49.000Z",
+    "dateKind": "published",
+    "sources": [
+      "langchain-blog"
+    ],
+    "resourceHints": [],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-18T06:31:37.679Z",
+    "changedAt": "2026-12-18T06:31:37.679Z",
+    "fingerprint": "2f3af7af1363bd99bc9c3be7556a6d52ffb6c0920f7ed9c9284fca88de9c86ae"
   },
   {
     "title": "Building Persistent Agents",
