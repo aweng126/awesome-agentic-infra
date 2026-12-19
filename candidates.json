@@ -713,6 +713,20 @@
     "fingerprint": "e4068faf3f983a6709f4c4d3d7580dcbae009fc3199876c04a7041f3f6301c61"
   },
   {
+    "title": "Introducing GLM 5.4 on Amazon Bedrock",
+    "url": "https://aws.amazon.com/blogs/machine-learning/introducing-glm-5-4-on-amazon-bedrock/",
+    "date": "2026-12-18T19:10:24.000Z",
+    "dateKind": "published",
+    "sources": [
+      "aws-ai"
+    ],
+    "resourceHints": [],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-19T06:09:30.559Z",
+    "changedAt": "2026-12-19T06:09:30.559Z",
+    "fingerprint": "8a21eee4e3bc33c35668797fa85bd5b15867d78d17bde9faeedb922b777ef581"
+  },
+  {
     "title": "Introducing managed cluster extensions for observability and user management in Amazon SageMaker HyperPod Slurm",
     "url": "https://aws.amazon.com/blogs/machine-learning/introducing-managed-cluster-extensions-for-observability-and-user-management-in-amazon-sagemaker-hyperpod-slurm/",
     "date": "2026-11-20T23:07:03.000Z",
@@ -953,6 +967,20 @@
     "fingerprint": "1f9ba8a405f124b7f3546bd797a84adcb7c55b64a52bd6a1d797a78244571e3d"
   },
   {
+    "title": "Set numeric targets in Amazon SageMaker AI inference recommendations",
+    "url": "https://aws.amazon.com/blogs/machine-learning/set-numeric-targets-in-amazon-sagemaker-ai-inference-recommendations/",
+    "date": "2026-12-18T18:44:55.000Z",
+    "dateKind": "published",
+    "sources": [
+      "aws-ai"
+    ],
+    "resourceHints": [],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-19T06:09:30.559Z",
+    "changedAt": "2026-12-19T06:09:30.559Z",
+    "fingerprint": "e1fd5379d3d81600109827b7c9ff49e8eb11cd96678753d8794690e8b32a7c9e"
+  },
+  {
     "title": "Track agent failures with continuous insights in Amazon Bedrock AgentCore",
     "url": "https://aws.amazon.com/blogs/machine-learning/track-agent-failures-with-continuous-insights-in-amazon-bedrock-agentcore/",
     "date": "2026-12-10T19:11:01.000Z",
@@ -981,6 +1009,20 @@
     "firstSeenAt": "2026-12-17T07:13:50.733Z",
     "changedAt": "2026-12-17T07:13:50.733Z",
     "fingerprint": "2946116a705da5d1d47bea2634148bbf9cb6a90a55eb4120763a715aa22871f6"
+  },
+  {
+    "title": "Understanding AI agent costs: Agent-level cost visibility with Amazon Bedrock AgentCore",
+    "url": "https://aws.amazon.com/blogs/machine-learning/understanding-ai-agent-costs-agent-level-cost-visibility-with-amazon-bedrock-agentcore/",
+    "date": "2026-12-18T18:17:12.000Z",
+    "dateKind": "published",
+    "sources": [
+      "aws-ai"
+    ],
+    "resourceHints": [],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-19T06:09:30.559Z",
+    "changedAt": "2026-12-19T06:09:30.559Z",
+    "fingerprint": "6f6dcffc6921e4144549ffb9a63618553a05f5ed7c19a9397ac2352c2d59a66d"
   },
   {
     "title": "Unify multi-service authentication for AI agents with AgentCore Gateway",
@@ -1591,6 +1633,20 @@
     "firstSeenAt": "2026-12-18T06:31:37.679Z",
     "changedAt": "2026-12-18T06:31:37.679Z",
     "fingerprint": "ce70e7e65ade6ac97c2ae2de630211ef8081a0d644df20f9b3b90badc8ce46d9"
+  },
+  {
+    "title": "v2.1.353",
+    "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.353",
+    "date": "2026-12-18T20:34:55.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "claude-code"
+    ],
+    "resourceHints": [],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-19T06:09:30.559Z",
+    "changedAt": "2026-12-19T06:09:30.559Z",
+    "fingerprint": "89a9d90ab337b6dfbff329cef98e2780026786ab88b831a8e54c53a6b3a965b9"
   },
   {
     "title": "v1.0.13",
@@ -2651,6 +2707,22 @@
     "firstSeenAt": "2026-12-18T06:31:37.679Z",
     "changedAt": "2026-12-18T06:31:37.679Z",
     "fingerprint": "53915b334bed8a8b7cd2d6814f1e81cd0947f40fd76bb6e62c96467a28f4c953"
+  },
+  {
+    "title": "Kimi Code Desktop 1.8.0-canary.20261219032543-6d61b0f",
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.8.0-canary.20261219032543-6d61b0f",
+    "date": "2026-12-19T04:01:22.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "kimi-code"
+    ],
+    "resourceHints": [
+      "kimi-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-19T06:09:30.559Z",
+    "changedAt": "2026-12-19T06:09:30.559Z",
+    "fingerprint": "1e0362cfdac1bc9660b3fbe9c70eaef1bdf9f3b58a0c87ffe6536810a288c261"
   },
   {
     "title": "Qwen Code Desktop v0.29.10",
@@ -3843,6 +3915,22 @@
     "fingerprint": "f54f877427cfc7416e0ee94d1b6e64a5883b57c4f6ba14a2622b70149dfe7740"
   },
   {
+    "title": "Toward Zero-Mismatch RL on Any Mix of NVIDIA GPUs",
+    "url": "https://vllm.ai/blog/2026-12-18-zero-mismatch-gb200-h200-deepseek-v41",
+    "date": "2026-12-18T00:00:00.000Z",
+    "dateKind": "published",
+    "sources": [
+      "vllm-blog"
+    ],
+    "resourceHints": [
+      "vllm"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-19T06:09:30.559Z",
+    "changedAt": "2026-12-19T06:09:30.559Z",
+    "fingerprint": "cbcbb5a9b88e308d2d14372b1e8da046f1e3dab719f4874c43c4d54815f90dbc"
+  },
+  {
     "title": "Agent Evaluation Readiness Checklist",
     "url": "https://www.langchain.com/blog/agent-evaluation-readiness-checklist",
     "date": "2026-12-14T22:34:15.000Z",
@@ -3871,6 +3959,34 @@
     "fingerprint": "d44bd339ed3e7b3da8e155d3acb1f51d80f6d528759c416602948d844ac1a90b"
   },
   {
+    "title": "Agents Are Going Async",
+    "url": "https://www.langchain.com/blog/agents-are-going-async",
+    "date": "2026-12-18T16:20:23.000Z",
+    "dateKind": "published",
+    "sources": [
+      "langchain-blog"
+    ],
+    "resourceHints": [],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-19T06:09:30.559Z",
+    "changedAt": "2026-12-19T06:09:30.559Z",
+    "fingerprint": "966d25cbc6daeef55e2fad58a4fb329c5ea42777affffa9296d68365f78f144e"
+  },
+  {
+    "title": "Agents that can pay: building Restock with Stripe's Link and Managed Agents",
+    "url": "https://www.langchain.com/blog/agents-that-can-pay-with-stripe-link",
+    "date": "2026-12-18T16:02:20.000Z",
+    "dateKind": "published",
+    "sources": [
+      "langchain-blog"
+    ],
+    "resourceHints": [],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-19T06:09:30.559Z",
+    "changedAt": "2026-12-19T06:09:30.559Z",
+    "fingerprint": "f3c6e12d5663577308072cf904f7d16a41e36f68f3ca2ff85b6a9d4f7f99c957"
+  },
+  {
     "title": "How We Achieved ISO 42001 with LangSmith",
     "url": "https://www.langchain.com/blog/ai-governance-iso-iec-42001-langsmith",
     "date": "2026-11-25T10:04:11.000Z",
@@ -3883,6 +3999,20 @@
     "firstSeenAt": "2026-12-03T14:43:24.819Z",
     "changedAt": "2026-12-03T14:43:24.819Z",
     "fingerprint": "cdb5dd2b620e1b29b191a9a12f8d7ccd22e9c7d1f837b080b4da702e8327efac"
+  },
+  {
+    "title": "August 2026: LangChain Newsletter — Managed Agents, LLM Gateway, and More",
+    "url": "https://www.langchain.com/blog/august-2026-langchain-newsletter",
+    "date": "2026-12-18T16:12:33.000Z",
+    "dateKind": "published",
+    "sources": [
+      "langchain-blog"
+    ],
+    "resourceHints": [],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-19T06:09:30.559Z",
+    "changedAt": "2026-12-19T06:09:30.559Z",
+    "fingerprint": "5469cddf6eb7574fd49ab8bfef0d815f1cd7d9ff9e017923e94981acc67e252b"
   },
   {
     "title": "Building a CLI for coding agents",
@@ -3901,7 +4031,7 @@
   {
     "title": "Building Persistent Agents",
     "url": "https://www.langchain.com/blog/building-persistent-agents",
-    "date": "2026-12-09T11:33:07.000Z",
+    "date": "2026-12-18T16:19:37.000Z",
     "dateKind": "published",
     "sources": [
       "langchain-blog"
@@ -3909,8 +4039,8 @@
     "resourceHints": [],
     "referencedBy": [],
     "firstSeenAt": "2026-12-09T12:43:55.607Z",
-    "changedAt": "2026-12-10T13:02:03.971Z",
-    "fingerprint": "382be8680975011cfa7bc3c3d1188d4ebe7263a74dbc7a6d4786ba8276293b3f"
+    "changedAt": "2026-12-19T06:09:30.559Z",
+    "fingerprint": "61a08c5aae21304816c04b78d14b92403ebde671e0c8fa7efe45efbdd4364093"
   },
   {
     "title": "The Citizen Evaluator: the missing half of the Citizen Developer",
@@ -3927,6 +4057,48 @@
     "changedAt": "2026-12-10T13:02:03.971Z",
     "fingerprint": "88f7a45f0d48e5db77d17aafcff1b561380bdb7bd0b73497a0e3836215dda893",
     "publishedFingerprint": "88f7a45f0d48e5db77d17aafcff1b561380bdb7bd0b73497a0e3836215dda893"
+  },
+  {
+    "title": "The five components of building a \"company harness\"",
+    "url": "https://www.langchain.com/blog/components-building-company-harness",
+    "date": "2026-12-18T16:13:19.000Z",
+    "dateKind": "published",
+    "sources": [
+      "langchain-blog"
+    ],
+    "resourceHints": [],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-19T06:09:30.559Z",
+    "changedAt": "2026-12-19T06:09:30.559Z",
+    "fingerprint": "bf6bd9e0dab570aa1c7cc2100e406c88d764c11d009b4832b4e5a818b5c6e430"
+  },
+  {
+    "title": "Connections: managed credentials and per-caller identity for Managed Agents",
+    "url": "https://www.langchain.com/blog/connections-managed-credentials-and-per-caller-identity-for-managed-deep-agents",
+    "date": "2026-12-18T16:11:50.000Z",
+    "dateKind": "published",
+    "sources": [
+      "langchain-blog"
+    ],
+    "resourceHints": [],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-19T06:09:30.559Z",
+    "changedAt": "2026-12-19T06:09:30.559Z",
+    "fingerprint": "ce7667c43fd8af5b940e777ddab68f79d4fcb7db25498d1931fffea8692c62bd"
+  },
+  {
+    "title": "New context engineering challenges in late 2026",
+    "url": "https://www.langchain.com/blog/context-engineering-challenges-late-2026",
+    "date": "2026-12-18T16:18:54.000Z",
+    "dateKind": "published",
+    "sources": [
+      "langchain-blog"
+    ],
+    "resourceHints": [],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-19T06:09:30.559Z",
+    "changedAt": "2026-12-19T06:09:30.559Z",
+    "fingerprint": "a824df4a890b289403b1748e0814a54af0e5a4872bbc498b03a07041f35e5d64"
   },
   {
     "title": "Debugging Deep Agents with LangSmith",
@@ -3955,6 +4127,20 @@
     "firstSeenAt": "2026-12-12T15:34:41.654Z",
     "changedAt": "2026-12-15T20:18:17.430Z",
     "fingerprint": "bf6ee5ef082c6be051efdda726820f69e837def6367127ff8c44f17d8057dcca"
+  },
+  {
+    "title": "How We Built Our Design Agent",
+    "url": "https://www.langchain.com/blog/design-agent",
+    "date": "2026-12-18T16:12:27.000Z",
+    "dateKind": "published",
+    "sources": [
+      "langchain-blog"
+    ],
+    "resourceHints": [],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-19T06:09:30.559Z",
+    "changedAt": "2026-12-19T06:09:30.559Z",
+    "fingerprint": "b6f34531366535f6812d4371a0eed4b5690fc0ee101971e8b098fd5a606bee85"
   },
   {
     "title": "Evaluating OpenWiki with WikiBench",
@@ -4019,6 +4205,20 @@
     "publishedFingerprint": "fb5ddde4effd95a2afe73b26587d25fe3fbf3217ba37c00fe565cbeb1c9d984c"
   },
   {
+    "title": "How our GTM Agent builds consistent, high-quality sales artifacts",
+    "url": "https://www.langchain.com/blog/gtm-agent-high-quality-sales-artifacts",
+    "date": "2026-12-18T16:15:22.000Z",
+    "dateKind": "published",
+    "sources": [
+      "langchain-blog"
+    ],
+    "resourceHints": [],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-19T06:09:30.559Z",
+    "changedAt": "2026-12-19T06:09:30.559Z",
+    "fingerprint": "4fdfd3b44c0b809348b31ade544c09a9bf2ebf2a680d6097250dd71a4af56346"
+  },
+  {
     "title": "",
     "url": "https://www.langchain.com/blog/how-cogent-security-is-building-the-first-ai-native-cyber-defense-factory-with-langsmith",
     "date": "2026-12-09T11:33:07.000Z",
@@ -4061,6 +4261,20 @@
     "fingerprint": "8833100c07be571b437c6a1273d7414ebf082ff9332f926406a63ea88f188dd7"
   },
   {
+    "title": "How We Optimized Browser Use for Deep Agents",
+    "url": "https://www.langchain.com/blog/how-we-optimized-browser-use-for-deep-agents",
+    "date": "2026-12-18T16:17:42.000Z",
+    "dateKind": "published",
+    "sources": [
+      "langchain-blog"
+    ],
+    "resourceHints": [],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-19T06:09:30.559Z",
+    "changedAt": "2026-12-19T06:09:30.559Z",
+    "fingerprint": "afb941fda33d5004bd510e46168ec6fb81975229fa8a203fe69aeba0b8e0267b"
+  },
+  {
     "title": "How we rebuilt LangSmith Chat into a persistent agent",
     "url": "https://www.langchain.com/blog/how-we-rebuilt-langsmith-chat-into-a-persistent-agent",
     "date": "2026-12-14T18:19:22.000Z",
@@ -4073,6 +4287,20 @@
     "firstSeenAt": "2026-12-15T20:18:17.430Z",
     "changedAt": "2026-12-15T20:18:17.430Z",
     "fingerprint": "183075dd5f291ece98ff5730d4d56098727fe008f01b69d902a954fa6360cfc8"
+  },
+  {
+    "title": "Everything we shipped at Interrupt",
+    "url": "https://www.langchain.com/blog/interrupt-2026-overview",
+    "date": "2026-12-18T16:15:36.000Z",
+    "dateKind": "published",
+    "sources": [
+      "langchain-blog"
+    ],
+    "resourceHints": [],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-19T06:09:30.559Z",
+    "changedAt": "2026-12-19T06:09:30.559Z",
+    "fingerprint": "c175585353cd04c8e9ccf2085ccc867ade960ec8fdce9da3e2f304fe96edab39"
   },
   {
     "title": "Introducing Polly: Your AI Agent Engineer",
@@ -4091,7 +4319,7 @@
   {
     "title": "How to build a knowledge factory for AI agents",
     "url": "https://www.langchain.com/blog/knowledge-factory",
-    "date": "2026-11-23T11:15:09.000Z",
+    "date": "2026-12-18T16:10:16.000Z",
     "dateKind": "published",
     "sources": [
       "langchain-blog"
@@ -4100,9 +4328,37 @@
     "referencedBy": [],
     "publishedEdition": "2026-12-04",
     "firstSeenAt": "2026-12-03T14:43:24.819Z",
-    "changedAt": "2026-12-03T14:43:24.819Z",
-    "fingerprint": "385fa0a4d095ee7b7f53305cae6477c67ab8e01041c696f90a617c6f8dc58e50",
+    "changedAt": "2026-12-19T06:09:30.559Z",
+    "fingerprint": "0e47309522543899a19308f1a7b84f465e908e498ae178ceba1cc66bce1fd7df",
     "publishedFingerprint": "385fa0a4d095ee7b7f53305cae6477c67ab8e01041c696f90a617c6f8dc58e50"
+  },
+  {
+    "title": "LangSmith BYOC is now available on AWS, Azure, and Google Cloud",
+    "url": "https://www.langchain.com/blog/langsmith-byoc-aws-gc-azure",
+    "date": "2026-12-18T16:12:24.000Z",
+    "dateKind": "published",
+    "sources": [
+      "langchain-blog"
+    ],
+    "resourceHints": [],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-19T06:09:30.559Z",
+    "changedAt": "2026-12-19T06:09:30.559Z",
+    "fingerprint": "65396cfcf30970b4ba87ee835cfd1f4a7487cbd06b0491d1d566ca0989ab28a2"
+  },
+  {
+    "title": "LangSmith BYOC on AWS is generally available",
+    "url": "https://www.langchain.com/blog/langsmith-byoc-is-now-generally-available-on-aws",
+    "date": "2026-12-18T16:14:21.000Z",
+    "dateKind": "published",
+    "sources": [
+      "langchain-blog"
+    ],
+    "resourceHints": [],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-19T06:09:30.559Z",
+    "changedAt": "2026-12-19T06:09:30.559Z",
+    "fingerprint": "383c6fdca4e787f88af7ae6e5fd58bc25d901a8d2e1f79147bf0f5f4784c4744"
   },
   {
     "title": "Build persistent agents with LangSmith Managed Agents",
@@ -4121,9 +4377,23 @@
     "publishedFingerprint": "5073070acaf91978fb7ffe2eb4d109c5c7cbb6d76e6c0bbf61b1d772b44451e7"
   },
   {
+    "title": "Managed Agents delivers a better user experience for agents in production",
+    "url": "https://www.langchain.com/blog/langsmith-managed-deep-agents-whats-new",
+    "date": "2026-12-18T16:11:10.000Z",
+    "dateKind": "published",
+    "sources": [
+      "langchain-blog"
+    ],
+    "resourceHints": [],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-19T06:09:30.559Z",
+    "changedAt": "2026-12-19T06:09:30.559Z",
+    "fingerprint": "a5fe342d057073b2dae78baa837ea29fec3942ba498a6a5af4c4abecf6dbb244"
+  },
+  {
     "title": "LangSmith Tool Gateway: Secure, governed tool use for agents",
     "url": "https://www.langchain.com/blog/langsmith-tool-gateway",
-    "date": "2026-12-09T11:33:07.000Z",
+    "date": "2026-12-18T16:19:21.000Z",
     "dateKind": "published",
     "sources": [
       "langchain-blog"
@@ -4132,14 +4402,42 @@
     "referencedBy": [],
     "publishedEdition": "2026-12-07",
     "firstSeenAt": "2026-12-03T14:43:24.819Z",
-    "changedAt": "2026-12-10T13:02:03.971Z",
-    "fingerprint": "5201c99858bcf1218f8fc4c4723409c75810444f58b6dc0f2a0568063f9bf4e9",
+    "changedAt": "2026-12-19T06:09:30.559Z",
+    "fingerprint": "54651717f5187cb1ea8610aecbf8322539701a53d153b682aa955d7a6d5c4b4d",
     "publishedFingerprint": "07a0f62e76c4caa1f7633d9de9d9377a6d620471aa70e5793508854e1f070a77"
   },
   {
-    "title": "What's New in Managed Deep Agents: schedules, per-run configuration, and Slack reactions",
+    "title": "Managed Agents v0.10: Browser Use and Async Subagents",
+    "url": "https://www.langchain.com/blog/managed-deep-agents-browser-use-and-asynchronous-subagents",
+    "date": "2026-12-18T16:02:20.000Z",
+    "dateKind": "published",
+    "sources": [
+      "langchain-blog"
+    ],
+    "resourceHints": [],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-19T06:09:30.559Z",
+    "changedAt": "2026-12-19T06:09:30.559Z",
+    "fingerprint": "4dacd2e7a20782c57a9bcce38f55b395557debde192ac77d8a39ad4cb8c8fa36"
+  },
+  {
+    "title": "Managed Agents is now in public beta",
+    "url": "https://www.langchain.com/blog/managed-deep-agents-is-now-in-public-beta",
+    "date": "2026-12-18T16:13:17.000Z",
+    "dateKind": "published",
+    "sources": [
+      "langchain-blog"
+    ],
+    "resourceHints": [],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-19T06:09:30.559Z",
+    "changedAt": "2026-12-19T06:09:30.559Z",
+    "fingerprint": "0fc17b38a8a3f6d9400b48bdea0ec81604973ad4a811dc63c91c84e9b678ad61"
+  },
+  {
+    "title": "What's New in Managed Agents: schedules, per-run configuration, and Slack reactions",
     "url": "https://www.langchain.com/blog/managed-deep-agents-schedules-per-run-configuration-slack",
-    "date": "2026-12-14T18:19:22.000Z",
+    "date": "2026-12-18T16:09:14.000Z",
     "dateKind": "published",
     "sources": [
       "langchain-blog"
@@ -4147,8 +4445,8 @@
     "resourceHints": [],
     "referencedBy": [],
     "firstSeenAt": "2026-12-15T20:18:17.430Z",
-    "changedAt": "2026-12-15T20:18:17.430Z",
-    "fingerprint": "eff2ee83874fcf0f55f0517efe03c3e4626afe54fccf449949443df772ddcde2"
+    "changedAt": "2026-12-19T06:09:30.559Z",
+    "fingerprint": "509df2e25bd722a67cdd8d124a18f59815c74795aafdf80e4fd1d127ffe6c2ba"
   },
   {
     "title": "November 2026 LangChain Newsletter: Our $300M Series C and what's next for agents",
@@ -4165,6 +4463,20 @@
     "fingerprint": "d59de0143b347c9a0fe2742617c62f757f40190b29246073dd034c895700d50a"
   },
   {
+    "title": "How We Built LangChain’s Paid Media Agent",
+    "url": "https://www.langchain.com/blog/paid-media-agent",
+    "date": "2026-12-18T16:15:31.000Z",
+    "dateKind": "published",
+    "sources": [
+      "langchain-blog"
+    ],
+    "resourceHints": [],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-19T06:09:30.559Z",
+    "changedAt": "2026-12-19T06:09:30.559Z",
+    "fingerprint": "0813679b9501e02fcc43d096766475464ff7d7f025bf6b7604389d9c0c527a37"
+  },
+  {
     "title": "Polly is generally available everywhere you work in LangSmith",
     "url": "https://www.langchain.com/blog/polly-langsmith-ga",
     "date": "2026-12-15T01:56:53.000Z",
@@ -4179,9 +4491,23 @@
     "fingerprint": "b519f7a4b420f7f3750705dcefe52ea006020df5140a8f8e6101ef0be19536bc"
   },
   {
+    "title": "How to Build Proactive, Always-On Agents with the Schedules SDK in Managed Agents",
+    "url": "https://www.langchain.com/blog/proactive-agents",
+    "date": "2026-12-18T16:17:04.000Z",
+    "dateKind": "published",
+    "sources": [
+      "langchain-blog"
+    ],
+    "resourceHints": [],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-19T06:09:30.559Z",
+    "changedAt": "2026-12-19T06:09:30.559Z",
+    "fingerprint": "0c774ee47c94d02e2f6242c828abc135cf6af08da05f75e545fb3621e6046eb9"
+  },
+  {
     "title": "raven-1: a model for evaluating agent trajectories",
     "url": "https://www.langchain.com/blog/raven-1-evaluating-agent-trajectories",
-    "date": "2026-12-16T18:58:50.000Z",
+    "date": "2026-12-18T22:06:59.000Z",
     "dateKind": "published",
     "sources": [
       "langchain-blog"
@@ -4189,8 +4515,8 @@
     "resourceHints": [],
     "referencedBy": [],
     "firstSeenAt": "2026-12-17T07:13:50.733Z",
-    "changedAt": "2026-12-17T07:13:50.733Z",
-    "fingerprint": "2ce1396c8a24cd4fffa895666c835fbe3d292939cb186804144756d7ea1cd398"
+    "changedAt": "2026-12-19T06:09:30.559Z",
+    "fingerprint": "712c83f41e86673715b6e991a6f7bedaf27f21085839b82a54325eaea584e01c"
   },
   {
     "title": "The Runtime Behind Production Deep Agents",
@@ -4251,6 +4577,20 @@
     "fingerprint": "c1b186807fc7395bf82d295f38daffda185f77e900e662cf79f6b702c08dc94d"
   },
   {
+    "title": "How to build great out-of-the-box user experiences with Managed Agents",
+    "url": "https://www.langchain.com/blog/slack-sdk-managed-deep-agents",
+    "date": "2026-12-18T16:02:20.000Z",
+    "dateKind": "published",
+    "sources": [
+      "langchain-blog"
+    ],
+    "resourceHints": [],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-19T06:09:30.559Z",
+    "changedAt": "2026-12-19T06:09:30.559Z",
+    "fingerprint": "08cd828d2db5aed126ebf8dfdf8f51fed35aa59a357815e840713d2a93656bb9"
+  },
+  {
     "title": "The Agent Lake",
     "url": "https://www.langchain.com/blog/the-agent-lake",
     "date": "2026-11-26T10:21:47.000Z",
@@ -4281,5 +4621,19 @@
     "changedAt": "2026-12-08T11:51:24.658Z",
     "fingerprint": "f84d811b278192016d786c2a89cb1c2c37c9adf47eb3778dd2a33971cbb54496",
     "publishedFingerprint": "f84d811b278192016d786c2a89cb1c2c37c9adf47eb3778dd2a33971cbb54496"
+  },
+  {
+    "title": "Why managed agents are the next big thing in agent building",
+    "url": "https://www.langchain.com/blog/why-managed-agents-are-the-next-big-thing-in-agent-building",
+    "date": "2026-12-18T16:18:24.000Z",
+    "dateKind": "published",
+    "sources": [
+      "langchain-blog"
+    ],
+    "resourceHints": [],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-19T06:09:30.559Z",
+    "changedAt": "2026-12-19T06:09:30.559Z",
+    "fingerprint": "3739c7d18369ca8740213d8736fd6b5a3069a02df37211d57eb1318318603340"
   }
 ]
