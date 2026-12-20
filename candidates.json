@@ -2853,6 +2853,22 @@
     "fingerprint": "93d9e317d2c3f822b09081ac93c1d5f6444901f40503bf20be48c0bd2fdb8c18"
   },
   {
+    "title": "Qwen Code Desktop v0.30.8",
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/desktop-v0.30.8",
+    "date": "2026-12-20T00:37:24.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "qwen-code"
+    ],
+    "resourceHints": [
+      "qwen-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-20T06:14:32.206Z",
+    "changedAt": "2026-12-20T06:14:32.206Z",
+    "fingerprint": "6a36f4013a405ff26c9f1fc3cd0693ab803e9ecb0da974718f2fb45a3c2b6745"
+  },
+  {
     "title": "SDK TypeScript Release v0.1.43",
     "url": "https://github.com/QwenLM/qwen-code/releases/tag/sdk-typescript-v0.1.43",
     "date": "2026-12-02T08:13:35.000Z",
@@ -3097,6 +3113,22 @@
     "firstSeenAt": "2026-12-18T06:31:37.679Z",
     "changedAt": "2026-12-18T06:31:37.679Z",
     "fingerprint": "c2cf6288c40bf5ec0db5993df9a9577fed8f8959d46fdbec384cec68f35f5938"
+  },
+  {
+    "title": "SDK TypeScript Release v0.1.58",
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/sdk-typescript-v0.1.58",
+    "date": "2026-12-20T00:09:15.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "qwen-code"
+    ],
+    "resourceHints": [
+      "qwen-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-20T06:14:32.206Z",
+    "changedAt": "2026-12-20T06:14:32.206Z",
+    "fingerprint": "e1d6b2efd6dfb69011ac6720ea5f03d445e8611fa7dcdf3be40d26257756e0bb"
   },
   {
     "title": "Release v0.29.0-nightly.20261129.d038c00f",
@@ -3619,6 +3651,38 @@
     "firstSeenAt": "2026-12-18T06:31:37.679Z",
     "changedAt": "2026-12-18T06:31:37.679Z",
     "fingerprint": "031b5e929f28a86dd44533f2b24bcd55f8a3fdae608fd28623533695bc47a9f7"
+  },
+  {
+    "title": "Release v0.30.6-nightly.20261219.ae885622",
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.30.6-nightly.20261219.ae885622",
+    "date": "2026-12-19T23:08:10.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "qwen-code"
+    ],
+    "resourceHints": [
+      "qwen-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-20T06:14:32.206Z",
+    "changedAt": "2026-12-20T06:14:32.206Z",
+    "fingerprint": "640026f02a771acd941c3a1407f358690f450f530a1371dafac1c81b74bf7150"
+  },
+  {
+    "title": "Release v0.30.8",
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.30.8",
+    "date": "2026-12-20T02:50:41.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "qwen-code"
+    ],
+    "resourceHints": [
+      "qwen-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-20T06:14:32.206Z",
+    "changedAt": "2026-12-20T06:14:32.206Z",
+    "fingerprint": "82e04d539f705b706383337aebcfd328feefc623ae7dc47f1c3d24fce0734f1c"
   },
   {
     "title": "Day 0 support for Amazon Ergo on vLLM",
@@ -4475,6 +4539,20 @@
     "firstSeenAt": "2026-12-19T06:09:30.559Z",
     "changedAt": "2026-12-19T06:09:30.559Z",
     "fingerprint": "0813679b9501e02fcc43d096766475464ff7d7f025bf6b7604389d9c0c527a37"
+  },
+  {
+    "title": "Patterns for building persistent agents",
+    "url": "https://www.langchain.com/blog/patterns-for-building-persistent-agents",
+    "date": "2026-12-19T17:04:47.000Z",
+    "dateKind": "published",
+    "sources": [
+      "langchain-blog"
+    ],
+    "resourceHints": [],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-20T06:14:32.206Z",
+    "changedAt": "2026-12-20T06:14:32.206Z",
+    "fingerprint": "38da63b34233a0869bde0b5d5912079802d080c0928b0d1d25d66b22389f2c0e"
   },
   {
     "title": "Polly is generally available everywhere you work in LangSmith",
