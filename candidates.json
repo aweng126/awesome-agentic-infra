@@ -150,6 +150,20 @@
     "fingerprint": "4fc97ddfbe0a9023b8f0018d472aafb1c783b76d0bdfb5c53b230aaf13ca8b7f"
   },
   {
+    "title": "Author Dogwood policies in your coding agent for Amazon Bedrock AgentCore",
+    "url": "https://aws.amazon.com/blogs/machine-learning/author-dogwood-policies-in-your-coding-agent-for-amazon-bedrock-agentcore/",
+    "date": "2026-12-22T21:40:14.000Z",
+    "dateKind": "published",
+    "sources": [
+      "aws-ai"
+    ],
+    "resourceHints": [],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-23T07:12:28.203Z",
+    "changedAt": "2026-12-23T07:12:28.203Z",
+    "fingerprint": "91ef248ba164a83ad968cac2996a10a33fc13635b7e69ef458fdf1730ba7a232"
+  },
+  {
     "title": "Best practices for reducing image summarization costs with prompt engineering strategies",
     "url": "https://aws.amazon.com/blogs/machine-learning/best-practices-for-reducing-image-summarization-costs-with-prompt-engineering-strategies/",
     "date": "2026-12-07T16:20:50.000Z",
@@ -192,6 +206,20 @@
     "fingerprint": "7f1b7dbc2c38fd77b3df3b92e2c86718821891d450563a3414c7c06cb71bd396"
   },
   {
+    "title": "Build a self-correcting Text-to-SQL agent with semantic caching on Amazon Bedrock",
+    "url": "https://aws.amazon.com/blogs/machine-learning/build-a-self-correcting-text-to-sql-agent-with-semantic-caching-on-amazon-bedrock/",
+    "date": "2026-12-22T22:45:37.000Z",
+    "dateKind": "published",
+    "sources": [
+      "aws-ai"
+    ],
+    "resourceHints": [],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-23T07:12:28.203Z",
+    "changedAt": "2026-12-23T07:12:28.203Z",
+    "fingerprint": "33ce4f64718280b5b2f51903733d064128851aacfd785b46275642ff98ee7b27"
+  },
+  {
     "title": "Build agentic customer research workflows with AWS Quick and Listen Labs",
     "url": "https://aws.amazon.com/blogs/machine-learning/build-agentic-customer-research-workflows-with-aws-quick-and-listen-labs/",
     "date": "2026-12-16T20:36:31.000Z",
@@ -204,6 +232,20 @@
     "firstSeenAt": "2026-12-17T07:13:50.733Z",
     "changedAt": "2026-12-17T07:13:50.733Z",
     "fingerprint": "0693b038e49e3e67dd8e9ffb02bbce23c2ee950463c03bdf57e9e0c7ffed87fb"
+  },
+  {
+    "title": "Build agentic workflows for in-house legal teams with AWS Quick and Harvey",
+    "url": "https://aws.amazon.com/blogs/machine-learning/build-agentic-workflows-for-in-house-legal-teams-with-aws-quick-and-harvey/",
+    "date": "2026-12-22T19:38:45.000Z",
+    "dateKind": "published",
+    "sources": [
+      "aws-ai"
+    ],
+    "resourceHints": [],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-23T07:12:28.203Z",
+    "changedAt": "2026-12-23T07:12:28.203Z",
+    "fingerprint": "f3432176a29db03df775f1afd3dcae5f57cc24be1db7afcb77b2fd5c4b3d6fe9"
   },
   {
     "title": "Build and refine dashboards through conversation in AWS Quick",
@@ -426,6 +468,20 @@
     "fingerprint": "6bffa67f5c0554747a9e1501561eb8429eae6f64a750bcb66fa5058d2acd28f7"
   },
   {
+    "title": "From keywords to intent: How Nice One built AI-powered Arabic product search on Amazon Bedrock",
+    "url": "https://aws.amazon.com/blogs/machine-learning/from-keywords-to-intent-how-nice-one-built-ai-powered-arabic-product-search-on-amazon-bedrock/",
+    "date": "2026-12-22T23:03:22.000Z",
+    "dateKind": "published",
+    "sources": [
+      "aws-ai"
+    ],
+    "resourceHints": [],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-23T07:12:28.203Z",
+    "changedAt": "2026-12-23T07:12:28.203Z",
+    "fingerprint": "91cddb9cfada414586cbd2d4e3a5f9d9b18d14ca6a74eb209ffd16dc989a2aff"
+  },
+  {
     "title": "From pilot to production: What it takes to deploy AWS Quick at enterprise scale",
     "url": "https://aws.amazon.com/blogs/machine-learning/from-pilot-to-production-what-it-takes-to-deploy-aws-quick-at-enterprise-scale/",
     "date": "2026-12-14T20:02:11.000Z",
@@ -622,6 +678,20 @@
     "fingerprint": "b19a4a59c26f1fca3a41e670f4f8070deb94d31f55b363ee4b5b55d200eb5da5"
   },
   {
+    "title": "How SAP post-trained Amazon Nova for ABAP and proprietary enterprise code with Amazon Nova Forge",
+    "url": "https://aws.amazon.com/blogs/machine-learning/how-sap-post-trained-amazon-nova-for-abap-and-proprietary-enterprise-code-with-amazon-nova-forge/",
+    "date": "2026-12-22T19:42:53.000Z",
+    "dateKind": "published",
+    "sources": [
+      "aws-ai"
+    ],
+    "resourceHints": [],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-23T07:12:28.203Z",
+    "changedAt": "2026-12-23T07:12:28.203Z",
+    "fingerprint": "be89f8f4953f39e0660743ee274d1f93308476689fa2aecd09d769bf33cb075f"
+  },
+  {
     "title": "How Sevii builds autonomous cyber defense agents with Amazon Bedrock",
     "url": "https://aws.amazon.com/blogs/machine-learning/how-sevii-builds-autonomous-cyber-defense-agents-with-amazon-bedrock/",
     "date": "2026-12-16T19:53:32.000Z",
@@ -809,6 +879,20 @@
     "firstSeenAt": "2026-12-03T14:43:24.819Z",
     "changedAt": "2026-12-03T14:43:24.819Z",
     "fingerprint": "479d6a09d4a3e46f710a1eb070527abf4aa763e339682a9b79ccac19dace07e8"
+  },
+  {
+    "title": "Introducing migrating-evaluators-to-agentcore skill: Automated migration of custom evaluators to Amazon Bedrock AgentCore",
+    "url": "https://aws.amazon.com/blogs/machine-learning/introducing-migrating-evaluators-to-agentcore-skill-automated-migration-of-custom-evaluators-to-amazon-bedrock-agentcore/",
+    "date": "2026-12-22T16:48:34.000Z",
+    "dateKind": "published",
+    "sources": [
+      "aws-ai"
+    ],
+    "resourceHints": [],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-23T07:12:28.203Z",
+    "changedAt": "2026-12-23T07:12:28.203Z",
+    "fingerprint": "5af60bf0baf01dc96c6ee858f6e469c415a1730f36be41271d1b5a0227f97702"
   },
   {
     "title": "Introducing support for new effects with Amazon Bedrock Guardrails in Amazon Bedrock AgentCore Policy authoring",
@@ -1195,6 +1279,20 @@
     "fingerprint": "0d8510a70a06eac8baf44eef3d6c414bc1d1f17777efccb51059fb71b218f290"
   },
   {
+    "title": "Zuora closes the agent optimization loop: Turning production traces for agentic RL with Amazon Bedrock AgentCore and Amazon SageMaker AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/zuora-closes-the-agent-optimization-loop-turning-production-traces-for-agentic-rl-with-amazon-bedrock-agentcore-and-amazon-sagemaker-ai/",
+    "date": "2026-12-22T23:26:22.000Z",
+    "dateKind": "published",
+    "sources": [
+      "aws-ai"
+    ],
+    "resourceHints": [],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-23T07:12:28.203Z",
+    "changedAt": "2026-12-23T07:12:28.203Z",
+    "fingerprint": "fb52d01ffbe3f8f7e98113be399bce7b0eb338626b6cb20310ca06584f818131"
+  },
+  {
     "title": "Making sites using Cloudflare easier to find",
     "url": "https://blog.cloudflare.com/ai-discovery/",
     "date": "2026-12-08T19:06:08.000Z",
@@ -1209,6 +1307,20 @@
     "fingerprint": "f766f61554426b4dce5fd44df7493c5bb2e19087e295add3e9bdc7d8e824d74e"
   },
   {
+    "title": "Introducing Autonomous WAF: The attack is in the pattern",
+    "url": "https://blog.cloudflare.com/autonomous-waf/",
+    "date": "2026-12-22T20:50:57.000Z",
+    "dateKind": "published",
+    "sources": [
+      "cloudflare-ai"
+    ],
+    "resourceHints": [],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-23T07:12:28.203Z",
+    "changedAt": "2026-12-23T07:12:28.203Z",
+    "fingerprint": "019788cc9582591347da3b95dc97a150725a3150087980ffb157cbb4cf47f201"
+  },
+  {
     "title": "So much crawling goes to waste. We looked at how to make it smarter.",
     "url": "https://blog.cloudflare.com/crawler-waste-freshness/",
     "date": "2026-12-16T14:00:00.000Z",
@@ -1221,6 +1333,20 @@
     "firstSeenAt": "2026-12-17T07:13:50.733Z",
     "changedAt": "2026-12-17T07:13:50.733Z",
     "fingerprint": "99d9ddc31e1a77a4d2ea94dc6b6404631fa55e119e89043bc08f2fc59cf0609c"
+  },
+  {
+    "title": "Lessons from the front lines: Defending against AI-powered cyber attacks",
+    "url": "https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks/",
+    "date": "2026-12-22T17:10:18.000Z",
+    "dateKind": "published",
+    "sources": [
+      "cloudflare-ai"
+    ],
+    "resourceHints": [],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-23T07:12:28.203Z",
+    "changedAt": "2026-12-23T07:12:28.203Z",
+    "fingerprint": "52289841db48b4afd024a6472f3af8631baf74b4941c1eff33afd78e1303794f"
   },
   {
     "title": "Open-sourcing the new security-audit skill: Built from the bugs we found and the ones we missed",
@@ -1775,6 +1901,34 @@
     "fingerprint": "77a84964545d4f89f7fe06f7844156969ecc5c3d8f854074f38a95c8c99f8f2a"
   },
   {
+    "title": "v2.1.356",
+    "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.356",
+    "date": "2026-12-22T18:45:18.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "claude-code"
+    ],
+    "resourceHints": [],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-23T07:12:28.203Z",
+    "changedAt": "2026-12-23T07:12:28.203Z",
+    "fingerprint": "1a339770b895768d5521fe0cf929c6c10d6c972045301a94da02835fefb6b6a6"
+  },
+  {
+    "title": "v2.1.357",
+    "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.357",
+    "date": "2026-12-23T03:05:04.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "claude-code"
+    ],
+    "resourceHints": [],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-23T07:12:28.203Z",
+    "changedAt": "2026-12-23T07:12:28.203Z",
+    "fingerprint": "4b39f536f67ac98f08b6d7a989701facd018aedc26947f162c0489964efc8ff4"
+  },
+  {
     "title": "v1.0.13",
     "url": "https://github.com/kubernetes-sigs/agent-sandbox/releases/tag/v1.0.13",
     "date": "2026-12-03T22:44:32.000Z",
@@ -2103,6 +2257,22 @@
     "firstSeenAt": "2026-12-22T07:30:40.072Z",
     "changedAt": "2026-12-22T07:30:40.072Z",
     "fingerprint": "924b858842b72e9fa14be6beba4204e89ad1d35fc1a2eb9be11fb5fc10598cc9"
+  },
+  {
+    "title": "Kimi Code CLI 2.11.0-canary.20261223020331-93c9c80",
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/%40moonshot-ai%2Fkimi-code%402.11.0-canary.20261223020331-93c9c80",
+    "date": "2026-12-23T02:20:43.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "kimi-code"
+    ],
+    "resourceHints": [
+      "kimi-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-23T07:12:28.203Z",
+    "changedAt": "2026-12-23T07:12:28.203Z",
+    "fingerprint": "925c72901c4a0aa36f07a71cf9e9163a013c373558c88b632d85fd0b99ee8373"
   },
   {
     "title": "Kimi Code CLI 2.9.0",
@@ -2977,6 +3147,70 @@
     "firstSeenAt": "2026-12-22T07:30:40.072Z",
     "changedAt": "2026-12-22T07:30:40.072Z",
     "fingerprint": "cbb2cf2db9fefd9be6c5ac4a38771cd67cc3438f2be9da141cd7473094378dc2"
+  },
+  {
+    "title": "Kimi Code Desktop 1.8.0-canary.20261222081704-f36086c",
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.8.0-canary.20261222081704-f36086c",
+    "date": "2026-12-22T08:42:40.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "kimi-code"
+    ],
+    "resourceHints": [
+      "kimi-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-23T07:12:28.203Z",
+    "changedAt": "2026-12-23T07:12:28.203Z",
+    "fingerprint": "a0c31bf39700328eb858f77f7953c452dd092c8fd1808a96b1f40ba137c4b903"
+  },
+  {
+    "title": "Kimi Code Desktop 1.8.0-canary.20261223032341-80303d3",
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.8.0-canary.20261223032341-80303d3",
+    "date": "2026-12-23T03:54:43.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "kimi-code"
+    ],
+    "resourceHints": [
+      "kimi-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-23T07:12:28.203Z",
+    "changedAt": "2026-12-23T07:12:28.203Z",
+    "fingerprint": "4daff9ba1c897a00bb62e2f248c7e5baf70b304b4eda80c81ebe0fdc7543e862"
+  },
+  {
+    "title": "Kimi Code Desktop 1.8.0-canary.20261223053650-fba9543",
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.8.0-canary.20261223053650-fba9543",
+    "date": "2026-12-23T05:55:49.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "kimi-code"
+    ],
+    "resourceHints": [
+      "kimi-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-23T07:12:28.203Z",
+    "changedAt": "2026-12-23T07:12:28.203Z",
+    "fingerprint": "45470bc1d8604fb8c15f773f486366d73cbccd2423fb34edfa0f27532d66bfda"
+  },
+  {
+    "title": "Qwen Code Bun AOT Preview bun-aot-preview-v0.30.8",
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/bun-aot-preview-v0.30.8",
+    "date": "2026-12-22T07:32:24.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "qwen-code"
+    ],
+    "resourceHints": [
+      "qwen-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-23T07:12:28.203Z",
+    "changedAt": "2026-12-23T07:12:28.203Z",
+    "fingerprint": "bb43453c9e6af11b3b35882871b5a3663c4091f5ed0937cf1cd4f9e032a03f83"
   },
   {
     "title": "Qwen Code Desktop v0.29.10",
@@ -4035,6 +4269,22 @@
     "fingerprint": "075ffffe272c2f6e15975d477cd44ca15cb3245d1c75b8f4ec9703138bc24c11"
   },
   {
+    "title": "Release v0.31.0-nightly.20261222.d94cbeef",
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.31.0-nightly.20261222.d94cbeef",
+    "date": "2026-12-22T22:00:11.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "qwen-code"
+    ],
+    "resourceHints": [
+      "qwen-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-23T07:12:28.203Z",
+    "changedAt": "2026-12-23T07:12:28.203Z",
+    "fingerprint": "7ac116d4929017e50de5350d126223c9a156967b09d90afc6ccdf039640a7f98"
+  },
+  {
     "title": "Day 0 support for Amazon Ergo on vLLM",
     "url": "https://vllm.ai/blog/2026-12-01-amazon-ergo",
     "date": "2026-12-01T00:00:00.000Z",
@@ -4377,6 +4627,22 @@
     "fingerprint": "c17e7a7da3b88ddd4866b73963d2f2e5ac62660d221288bffc92ea38fcaffbe0"
   },
   {
+    "title": "Exploiting Activation Sparsity in Amazon Ergo",
+    "url": "https://vllm.ai/blog/2026-12-22-ergo-activation-sparsity",
+    "date": "2026-12-22T00:00:00.000Z",
+    "dateKind": "published",
+    "sources": [
+      "vllm-blog"
+    ],
+    "resourceHints": [
+      "vllm"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-23T07:12:28.203Z",
+    "changedAt": "2026-12-23T07:12:28.203Z",
+    "fingerprint": "223f0ce09ea29783f640ab81d219531fd4dbfda55f9051b1bdc4259e18db214a"
+  },
+  {
     "title": "Agent Evaluation Readiness Checklist",
     "url": "https://www.langchain.com/blog/agent-evaluation-readiness-checklist",
     "date": "2026-12-14T22:34:15.000Z",
@@ -4477,7 +4743,7 @@
   {
     "title": "Building Persistent Agents",
     "url": "https://www.langchain.com/blog/building-persistent-agents",
-    "date": "2026-12-20T21:47:18.000Z",
+    "date": "2026-12-23T00:58:55.000Z",
     "dateKind": "published",
     "sources": [
       "langchain-blog"
@@ -4485,8 +4751,8 @@
     "resourceHints": [],
     "referencedBy": [],
     "firstSeenAt": "2026-12-09T12:43:55.607Z",
-    "changedAt": "2026-12-22T07:30:40.072Z",
-    "fingerprint": "e48b959c1a6d96dd89c343679b82bff2ebfd5713a5e91534e01f753382dd6aa5"
+    "changedAt": "2026-12-23T07:12:28.203Z",
+    "fingerprint": "20679a02e7f642ac35950481147d8d1ec5ce1f97866c138627a9da0e5e260568"
   },
   {
     "title": "The Citizen Evaluator: the missing half of the Citizen Developer",
@@ -4677,6 +4943,20 @@
     "firstSeenAt": "2026-12-14T15:36:29.134Z",
     "changedAt": "2026-12-14T15:36:29.134Z",
     "fingerprint": "ee7afaaff52f4a202df47151f25116954d624e4a5928722154e0a717845dbd00"
+  },
+  {
+    "title": "How to Build a Company Coding Agent with LangSmith",
+    "url": "https://www.langchain.com/blog/how-to-build-a-company-coding-agent",
+    "date": "2026-12-22T22:56:20.000Z",
+    "dateKind": "published",
+    "sources": [
+      "langchain-blog"
+    ],
+    "resourceHints": [],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-23T07:12:28.203Z",
+    "changedAt": "2026-12-23T07:12:28.203Z",
+    "fingerprint": "c547770b01879067d4f8de991545ac6ae7511a82e9c43c774d3761511d0817b1"
   },
   {
     "title": "How we build evals for Deep Agents",
