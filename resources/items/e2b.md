@@ -32,7 +32,7 @@ status:
   label: E2B Cloud 与 E2B Embed 均已提供
   source: https://e2b.dev/resources/introducing-e2b-embed
   checked: '2026-12-03'
-updatedAt: '2026-12-14'
+updatedAt: '2026-12-24'
 reviewedAt: '2026-12-03'
 capabilities:
   - id: environment-lifecycle
@@ -102,6 +102,12 @@ E2B Embed 面向使用方自行运维的单节点环境，提供 Firecracker mic
 | 完整暂停后原进程仍在 | 从原进程读取内存标记，检查它是否已交付结果 | 再运行一遍启动脚本可能把已做的工作重复一次 |
 
 需要靠下一次请求唤醒服务时，再核对[按请求自动恢复的条件](https://docs.e2b.dev/sandbox/auto-resume)。显式配置的仅文件系统自动暂停与按请求自动恢复不能一起使用。
+
+### 同一份报表，聊天和 API 为什么接不上
+
+[E2B 记录的 Sakana AI 案例](https://e2b.dev/customers/sakana-ai)中，Sakana Chat 和 Namazu API 都使用预装表格、文档依赖的模板。用户先上传表格画图，再要求换颜色。聊天入口在回合结束时暂停沙箱，下次优先恢复原环境，原环境不可用时另起一个。案例中的聊天快照按 Sakana 的策略保留六个月。Namazu API 则为每次请求创建独立会话，响应结束就关闭它。
+
+把这条流程移到自己的应用时，先用合成表格写入标记 `sheet-17`。在同一对话追加指令，再让一次独立的 API 请求执行相同修改。分别记录环境标识、原表是否可读、导出图能否取回。若新环境只能导入绘图库，却没有原表，就需要由应用重新提供输入或已保存的产物。六个月是客户案例中的选择，不能据此填写自己项目的保留期限。
 
 ### 一个不需要模型的状态探针
 

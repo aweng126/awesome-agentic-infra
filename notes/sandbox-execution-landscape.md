@@ -79,6 +79,8 @@ AWS 的 [Strands Box 与 AgentCore Runtime 分层部署](https://aws.amazon.com/
 
 相关研究：[DeltaBox](../resources/items/deltabox.md) 探讨高频状态探索中的文件与进程检查点一致性。它是研究方案，不应据此推断上表中商业平台的实际性能或能力。任务编排和持久执行可另读 [LangGraph](../resources/items/langgraph.md)、[Temporal](../resources/items/temporal.md)。
 
+回到同一份周报。让用户下一轮继续改图，先查[聊天与 API 是否复用环境](../resources/items/e2b.md#同一份报表聊天和-api-为什么接不上)。让另一位同事隔天接手文件，还要查[沙箱回收后卷声明是否保留](../resources/items/agent-sandbox.md#沙箱删了报告文件还在吗)。如果需要接着昨天的第 37 行计算，再核对程序能否从文件或进程状态恢复游标。
+
 ## 按需求缩小选择范围
 
 以下是阅读与评估路径，而非对具体产品的推荐排名。

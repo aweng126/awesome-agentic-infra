@@ -22,7 +22,7 @@ links:
 maintainer: Kubernetes SIG Apps 与 Agent Sandbox 社区
 form: 开源 Kubernetes CRD、控制器与客户端 SDK
 license: Apache-2.0
-updatedAt: '2026-12-14'
+updatedAt: '2026-12-24'
 reviewedAt: '2026-12-03'
 capabilities:
   - id: declarative-workload
@@ -35,8 +35,8 @@ capabilities:
     scope: 可复用 SandboxTemplate 定义平台批准的运行环境配置，供受控的资源申请流程使用。
     source: https://agent-sandbox.sigs.k8s.io/docs/
   - id: filesystem-persistence
-    scope: 支持稳定身份和可选持久存储；持久卷不等同于进程内存或完整环境快照。
-    source: https://agent-sandbox.sigs.k8s.io/docs/
+    scope: 1.0.15 可让模板创建的持久卷声明随沙箱删除或保留，默认删除。保留声明不含进程内存，底层卷另按集群规则回收。
+    source: https://github.com/kubernetes-sigs/agent-sandbox/releases/tag/v1.0.15
   - id: execution-state-preservation
     scope: 在符合前提的 GKE gVisor 环境中，通过 PodSnapshotSandboxClient 手动保存、恢复沙箱；仅挂载持久卷无法证明内存已恢复。
     source: https://agent-sandbox.sigs.k8s.io/docs/sandbox/snapshots/
@@ -90,3 +90,18 @@ Agent Sandbox 面向需要稳定身份、持久文件和独立生命周期的单
 1. **留好基线。** 在旧环境 A 写入文件标记 A1，保留 UID、镜像版本及内存计数。在适用的测试环境用兼容客户端走通一次快照恢复。
 2. **升级并刷新。** 按发布说明切换控制器，避免新旧版本同时运行。刷新此前缓存的选择器，对照一次 API 当前值与客户端读取值。路由收敛期间的暂时断连单独计时。
 3. **分开验收。** 重连 A 查 A1，再新建 B 写入 B1。最后重复一次与基线相同的快照操作，读回文件和内存计数。若 B 能创建、快照操作却在解析选择器时报错，先核对客户端版本，暂时无法据此判断保存的数据是否完整。
+
+### 沙箱删了，报告文件还在吗
+
+周报写到第 37 行，临时环境准备回收。要把这份文件交给下一班，先确认它写到了挂载的卷上，再查沙箱与持久卷声明（PVC）的关系。保留一个目录名无法证明文件已经写入卷。
+
+[Agent Sandbox 1.0.15](https://github.com/kubernetes-sigs/agent-sandbox/releases/tag/v1.0.15) 为 `Sandbox` 和 `SandboxTemplate` 新增 `spec.persistentVolumeClaimRetentionPolicy.whenDeleted`，适用于控制器根据 `volumeClaimTemplates` 创建的 PVC。下面两组条件只改这一个字段。
+
+| 沙箱回收时 | 控制器如何处理 | 下一班要核对什么 |
+| --- | --- | --- |
+| `Delete`（默认） | PVC 随沙箱进入回收流程 | 需要交付的报告是否已有独立副本，集群中的声明是否完成回收 |
+| `Retain` | PVC 可以在沙箱删除后保留 | 用获准的读取环境挂接原卷，按文件内容和摘要确认仍是第 37 行 |
+
+预热池里未分配的成员仍按 `Delete` 处理。`SandboxClaim` 领取时再采用模板策略。若交接时读不到模板，按发布说明会保留 PVC，并在申请上产生 `PVCsRetainedWithoutTemplate` 告警。排查意外保留的卷时，记得看领取时的事件。
+
+再区分下一层。以后单独删除 PVC，底层卷和实际存储如何处置，取决于 [Kubernetes 卷回收策略](https://kubernetes.io/docs/concepts/storage/persistent-volumes/#reclaiming)。在隔离测试空间用一次性文件验证，记录原声明、卷标识与最终回收结果。生产数据另按备份与留存要求处理。以上是按[控制器变更](https://github.com/kubernetes-sigs/agent-sandbox/pull/2213)设计的检查，未运行集群。
