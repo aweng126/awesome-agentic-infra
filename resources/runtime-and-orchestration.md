@@ -76,7 +76,7 @@ flowchart TD
 - <a id="resource-gemini-cli"></a> [Gemini CLI](https://github.com/google-gemini/gemini-cli) — Google 开源的终端 Agent，组合 Gemini 模型、文件与命令工具、项目上下文和会话管理，可通过 Headless 模式接入脚本与自动化流程。 [项目介绍](items/gemini-cli.md)
 - <a id="resource-github-copilot"></a> [GitHub Copilot SDK（Copilot CLI）](https://github.com/microsoft/copilot-sdk) — 将 Copilot CLI 的 Agent 执行能力开放给应用的多语言 SDK，支持会话、流式事件、自定义工具和 MCP，复用任务规划与工具执行能力。 [项目介绍](items/github-copilot.md)
 - <a id="resource-qwen-code"></a> [Qwen Code](https://github.com/QwenLM/qwen-code) — 阿里 Qwen 团队的开源 Coding Agent，提供本地执行循环、工具与会话管理，可通过非交互 CLI、SDK 和 ACP 接入自动化流程。 [项目介绍](items/qwen-code.md)
-- <a id="resource-kimi-code"></a> [Kimi Code CLI](https://github.com/MoonshotAI/kimi-code) — 月之暗面的开源本地 Coding Agent，提供工具执行、子 Agent、非交互命令和 ACP，并通过实验性本地 API 暴露会话控制能力。 [项目介绍](items/kimi-code.md)
+- <a id="resource-kimi-code"></a> [Kimi Code CLI](https://github.com/MoonshotAI/kimi-code) — 月之暗面的开源本地 Coding Agent，支持工具执行、子 Agent 和非交互命令，可通过 ACP 接入编辑器，通过本地 KAP 服务管理会话和订阅事件。 [项目介绍](items/kimi-code.md)
 - <a id="resource-codebuddy-code"></a> [CodeBuddy Code](https://www.codebuddy.cn/docs/cli/quickstart) — 腾讯的本地 Coding Agent CLI，支持无头执行、会话恢复、MCP 与权限控制，并提供 TypeScript、Python Agent SDK 接入研发自动化。 [项目介绍](items/codebuddy-code.md)
 - <a id="resource-zcode"></a> [ZCode](https://github.com/zai-org/ZCode) — 智谱 Z.ai 的开源编程 Agent Harness，提供桌面、Web 与终端入口，公开 Agent CLI 和运行时源码，支持通过插件、MCP 与 Hooks 扩展执行能力。 [项目介绍](items/zcode.md)
 - <a id="resource-trae-code-cli"></a> [TraeCode CLI](https://docs.trae.cn/cli_about-trae-code-cli-2) — 字节跳动 TRAE 的本地编程 Agent，支持交互式终端、脚本与 CI 非交互执行，通过 ACP 接入编辑器，并提供会话管理、工具扩展和权限控制。 [项目介绍](items/trae-code-cli.md)

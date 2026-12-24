@@ -45,6 +45,8 @@ flowchart TB
 
 排查异步任务时，先用任务标识查执行结果，再看追踪是否完整。[Qwen Code 0.29.9](https://github.com/QwenLM/qwen-code/releases/tag/v0.29.9) 的 Managed Agent 在唤醒时即使查不到原追踪记录，也会继续恢复会话。比较升级前后的错误率时，还要核对哪些回合被计为错误。例如 [Claude Code 2.1.346](https://github.com/anthropics/claude-code/releases/tag/v2.1.346) 开始把失败回合的 Span 状态标为错误，按该字段统计的告警数量可能随版本变化。
 
+一个步骤可能发出几次模型请求？[Kimi Code CLI 2.10.0](https://github.com/MoonshotAI/kimi-code/releases/tag/%40moonshot-ai%2Fkimi-code%402.10.0) 的[日志回归用例](https://github.com/MoonshotAI/kimi-code/blob/1597e9c3553f7e1cebbf534717275237f39da741/packages/agent-core-v2/test/agent/loop/journal.test.ts#L182-L246)模拟第一次请求遇到 HTTP 429，重试后成功。`wire.jsonl` 只记一对 `step.begin` 和 `step.end`，旧日志里则可能多出一个[没有输出的失败步骤](https://github.com/MoonshotAI/kimi-code/blob/1597e9c3553f7e1cebbf534717275237f39da741/packages/agent-core-v2/test/agent/loop/journal.test.ts#L332-L349)。这次执行的两次模型请求中有一次被限流，唯一的逻辑步骤却成功了。升级前后要比较限流率，分母应取实际请求数。判断任务是否通过，还要[核对回合结果和测试报告](../resources/items/kimi-code.md#重连后显示空闲测试通过了吗)。
+
 可以先做 [OpenLLMetry 内存实验](../resources/items/openllmetry.md#实验在内存里查清两条-span-的关系)。它不需要后端，能先确认两个业务步骤在本地生成的 Span 是否同属一条 Trace。
 
 ## 观测与评估方案对比

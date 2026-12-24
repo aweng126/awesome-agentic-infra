@@ -108,8 +108,8 @@
 
 - [LangChain 发布 LangSmith Managed Agents](https://www.langchain.com/blog/langsmith-managed-agents) · 2026-12-09 · [部署与调度](resources/deployment-and-scheduling.md) — 将 Deep Agents Harness 与 LangSmith Agent Server 组合，内置会话持久化、定时任务、事件触发、记忆与身份管理。团队可以从 Studio 原型导出代码项目继续开发，官方提供云托管、BYOC 和自托管部署选项。选型时仍需核对运行状态、数据落点与权限边界。
 - [Kimi Code CLI 2.10.0 调整会话索引与本地搜索接口](https://github.com/MoonshotAI/kimi-code/releases/tag/%40moonshot-ai%2Fkimi-code%402.10.0) · 2026-12-10 · [运行时与编排](resources/runtime-and-orchestration.md) — 移除全局全文搜索及对应的本地 API，使用 Node.js 内置 SQLite 维护会话索引；索引不可用时可回退读取会话文件。该版还修复退出时遗留 MCP 服务和后台命令的问题。依赖原搜索入口的客户端需要核对升级影响。
-  - **影响范围** 依赖本地会话搜索的客户端维护者
-  - **复测建议** 列出原有搜索入口，分开核对历史会话列表、读取一条指定会话和全文检索。旧入口不可用时应明确提示。单独检查历史会话能否打开，避免把搜索接口变化误诊为数据丢失。
+  - **影响范围** 依赖本地会话搜索或订阅会话进度的客户端维护者
+  - **复测建议** 分开核对会话列表、按标识读取历史会话和全文检索。旧入口不可用时应明确提示，避免误报数据丢失。另做一次断线重连，在测试运行中重新订阅进度，确认助手回到空闲时，面板仍能正确显示失败的测试。
   - [Kimi Code CLI](resources/items/kimi-code.md)
 - [Qwen Code 0.29.8 增加可选的 Managed Agent 分布式追踪](https://github.com/QwenLM/qwen-code/releases/tag/v0.29.8) · 2026-12-09 · [可观测性与评估](resources/observability-and-evaluation.md) — 在 Managed Agent 执行链路引入可选的 OpenTelemetry 分布式追踪，默认关闭。同版改善 Web Shell 中 PR 状态、评审线程数的展示，以及查询异常时的退避和重复查询控制。观测方案仍需分别核对遥测配置、数据覆盖与实际任务结果。
   - [Qwen Code](resources/items/qwen-code.md)
