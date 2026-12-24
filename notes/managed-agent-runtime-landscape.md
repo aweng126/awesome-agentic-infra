@@ -80,6 +80,8 @@ LangChain 在 [Building Persistent Agents](https://www.langchain.com/blog/buildi
 
 正式可用、成为默认值、当前流量真正用到新版，可能发生在三个不同的时间。用 [AgentCore 的两份公告和端点示例](../resources/items/amazon-bedrock-agentcore-runtime.md#什么时候开始默认使用新版平台)核对这三件事，再把区域、应用版本与执行平台版本分开记录。
 
+定时运行还要确认它能读取哪一份记忆。在 [LangSmith Managed Agents 的示例](https://www.langchain.com/blog/patterns-for-building-persistent-agents)中，启用的用户记忆默认用于 Slack 一对一私信。定时任务没有当下的 Slack 事件，示例根据会话地址选择相应用户的记忆层。先用测试身份核对私信、群聊和定时运行各自能读到的笔记，再试一次[整理中途收到更正](memory-context-landscape.md#整理记忆时用户又改了地址)。
+
 ## 一次带在途任务的发布演练
 
 以下是可在团队测试环境执行的检查设计，未在各云平台做横向实测。先限定测试资源的使用时长和容量，结束后核对常驻实例与残留数据。
