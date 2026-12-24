@@ -4,7 +4,7 @@
 
 ## 2026-12-24
 
-- [Cloudflare 把分词和图片编码拆出后，首个词元有快有慢](https://blog.cloudflare.com/tepd-disaggregation/) · 2026-12-23 · [推理与模型服务](resources/inference-and-model-serving.md) — 在 Cloudflare 的多页文档问答测试中，加入独立分词和视觉编码服务后，32 并发下首个词元时间的第 90 百分位从 3.16 秒降到 0.49 秒。另一组百万词元的纯文本测试只拆分词，中位数反而从 1.01 秒升到 1.43 秒。两组负载和资源不同。
+- [Cloudflare 把分词和图片编码拆出后，首个词元有快有慢](https://blog.cloudflare.com/tepd-disaggregation/) · 2026-12-23 · [推理与模型服务](resources/inference-and-model-serving.md) — 在 Cloudflare 的多页文档问答测试中，加入独立分词和视觉编码服务、GPU 从 12 张增至 16 张后，32 并发下首个词元时间的第 90 百分位从 3.16 秒降到 0.49 秒。另一组百万词元的纯文本测试只拆分词，中位数反而从 1.01 秒升到 1.43 秒。两组负载和资源不同。
   - **影响范围** 同时服务图文问答和长文本的推理平台团队
   - **复测建议** 固定并发、输入模板和输出长度。先重放相同的扫描件，再只替换末页。记录实际编码页数、传输耗时和首个词元时间，另列新增实例数。纯文本用相同的请求速率单独复测。
   - [vLLM](resources/items/vllm.md)

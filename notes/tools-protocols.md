@@ -42,7 +42,7 @@ sequenceDiagram
 
 手边有 Node.js 和 Chrome，可以先运行[本地草稿按钮实验](../resources/items/playwright-mcp.md#实验从快照找到按钮再验证变化)。工具发现能回答“点击参数叫什么”，操作后的快照能回答“页面发生了什么”，要验证发布结果仍需查询业务记录。
 
-若订单查询还缺日期，先判断当前会话如何补充输入。用 [Swift SDK 的两版接入对照](../resources/items/mcp.md#swift-sdk-通过一致性测试还要测什么)分别检查传输、补充输入和工具端的参数校验。
+若订单查询还缺日期，先判断当前会话如何补充输入。[Swift SDK 的一致性测试](https://blog.modelcontextprotocol.io/posts/swift-sdk-tier-1/)覆盖新旧两版，但应用仍要校验参数。用[两版接入对照](../resources/items/mcp.md#swift-sdk-通过一致性测试还要测什么)分别检查传输、补充输入和工具端的参数校验。
 
 ### 读一条工具请求
 

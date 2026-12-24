@@ -83,13 +83,13 @@ flowchart TD
 
 ### 同一条失败日志，在哪一步丢了
 
-日期测试明明失败，报告却没有写出原因。沿一次执行检查三个位置，每次只改变一个条件。
+日期测试明明失败，报告却没有写出原因。假设测试脚本先生成日志，后台任务读取日志，再由程序把检查清单收进报告。下面用三种工具分别演示一个环节，排查时每次只改变一个条件。
 
 | 可观察的现象 | 先查哪份记录 | 可以怎样复核 |
 | --- | --- | --- |
-| 终端读得出，夜间作业读不到 | 工具有没有拿到日志 | 用 [Qwen Code 的内外目录对照](../resources/items/qwen-code.md#同一份日志终端能读为什么作业读不到)，保持文件内容和工具不变 |
-| 等待已结束，结果文件还在变 | 是否仍有任务在执行 | 按 [Kimi Code 的任务号](../resources/items/kimi-code.md#等待超时后需不需要重跑测试)再次取数，区分新增内容和重叠的上下文 |
-| 界面显示过清单，最后只剩一句话 | 消费端保留了哪一轮的回答 | 对照 [Claude Code 的两轮输出](../resources/items/claude-agent-sdk.md#后台任务又触发一轮第一轮的结果去哪了)，确认结构化清单能被独立读取 |
+| 终端读得出，夜间作业读不到 | [AUTO 模式](https://github.com/QwenLM/qwen-code/releases/tag/v0.31.0)是否允许读取这个路径 | 用 [Qwen Code 的内外目录对照](../resources/items/qwen-code.md#同一份日志终端能读为什么作业读不到)，保持文件内容和工具不变 |
+| 等待已结束，结果文件还在变 | [TaskOutput](https://github.com/MoonshotAI/kimi-code/releases/tag/%40moonshot-ai%2Fkimi-code%402.11.0) 返回后原任务是否仍在执行 | 按 [Kimi Code 的任务号](../resources/items/kimi-code.md#等待超时后需不需要重跑测试)再次取数，区分新增内容和重叠的上下文 |
+| 界面显示过清单，最后只剩一句话 | [主进程](https://github.com/anthropics/claude-code/releases/tag/v2.1.354)是否等到回报，程序保存了哪一轮 | 对照 [Claude Code 的两轮输出](../resources/items/claude-agent-sdk.md#后台任务又触发一轮第一轮的结果去哪了)，确认结构化清单能被独立读取 |
 
 三个问题可以各自发生。先确认哪一步有证据缺口，再决定补输入、继续等待，还是修正结果解析。直接重跑可能覆盖第一次失败留下的文件。
 
