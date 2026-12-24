@@ -24,7 +24,7 @@ links:
 maintainer: vLLM 团队与社区
 form: 开源模型推理库与在线服务引擎
 license: Apache-2.0
-updatedAt: '2026-12-17'
+updatedAt: '2026-12-24'
 reviewedAt: '2026-12-03'
 capabilities:
   - id: prefix-cache
@@ -150,3 +150,9 @@ B r2 2150 400 1600 4400
 ### 什么时候再拆 Prefill 与 Decode
 
 如果长输入到达时其他用户的生成出现明显停顿，可复核 [实验性分离部署](https://docs.vllm.ai/en/latest/features/disagg_prefill/)。分别比较首个 Token 和后续 Token 的间隔，另计 KV 传输成本。文档明确提示不能据此期待吞吐提高。若目标是理解块分配对批量的影响，可接着读 [PagedAttention 论文实验](pagedattention.md)。
+
+### 模型还没启动，谁在分词
+
+在 [Cloudflare 的多模态服务](https://blog.cloudflare.com/tepd-disaggregation/)中，独立 CPU 服务使用 vLLM 的 `launch render` 入口套用对话模板并分词。这个步骤不加载模型权重，也不启动推理引擎。它返回词元编号和图片占位位置，供后续路由使用。视觉编码和实际生成在其他实例上完成。
+
+先用相同模板与同一份图文输入，对照本地和独立服务返回的词元序列、图片占位位置及长度，再比较耗时。结果不一致时先查模板和图像处理配置，否则测到的可能是两种不同输入。[核对两组首词元时间](../../notes/inference-serving.md#拆出输入处理首个词元一定更快吗)

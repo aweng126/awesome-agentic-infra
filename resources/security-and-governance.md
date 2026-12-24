@@ -21,6 +21,8 @@ AWS 的 [AgentCore Gateway 多服务认证案例](https://aws.amazon.com/blogs/m
 
 涉及支付时，还要区分 Agent 建议的操作、买家的真实授权和实际扣款状态。AWS 的 [AgentCore payments 商务支付案例](https://aws.amazon.com/blogs/machine-learning/enable-safe-agentic-payments-through-your-agent-with-agentcore-payments/) 将支付凭据与执行 Agent 分离，使用单独的买家审批及签署的交易授权记录约束扣款。即使授权已获取，商户仍需核实订单与支付结果、处理失败和重复请求，并按实际接入的支付提供方确认支持的结算方式。
 
+把第三方检测接到网关之后，调用方看到拒绝，还需要区分“规则命中”和“检测服务不可用”。用 [AWS 的客服案例](https://aws.amazon.com/blogs/machine-learning/bring-third-party-guardrails-to-your-ai-agents-in-amazon-bedrock-agentcore/)对照[三种输入检查结果](../notes/security-governance.md#请求被拒绝是哪一层没有通过)，看后端有没有收到请求，再核算外部检查的耗时与数据范围。
+
 ### 先把一次授权说完整
 
 一个助手可以读取某个团队的报销资料，是否也可以把汇总提交给审批人？把一次请求写成“谁，代表谁，对哪份资料的哪个版本，做什么，依据什么条件”。将每个字段的权威来源写出来，再决定哪个组件负责核对。

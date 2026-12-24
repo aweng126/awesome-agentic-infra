@@ -62,6 +62,8 @@ CLI 2.10.0 移除了全局全文搜索接口 `/api/v1/search` 及相关配置项
 
 用一个只打印三行的测试任务复核。让它依次写出“启动”“检查 17”“失败”，中间留出超过等待期限的间隔。第一次到时记下任务号，按同一个号再次取数。区分新增的 `new_output` 和用于衔接的 `old_output`，避免把重复展示的一行算成两次执行。长日志首读只保留末尾最多 32 KiB，缺少开头时按 `output_path` 回查完整记录。最终用测试退出码与结果文件判定通过与否。
 
+还要分清写日志和读日志的限制。[CLI 2.10.1](https://github.com/MoonshotAI/kimi-code/releases/tag/%40moonshot-ai%2Fkimi-code%402.10.1) 和 [Desktop 1.7.1](https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.7.1) 已把 Bash 输出直接写到任务日志，取消了因输出超过 16 MiB 而终止后台任务的行为。上面的 32 KiB 只描述首次取回的片段大小。
+
 ### 技能列表里哪些项目能切换
 
 核对 [2.11.0 标签下的 KAP 服务变更记录](https://github.com/MoonshotAI/kimi-code/blob/5ee2c92e37516b7cb4dbc3315d1e6de9959caee2/packages/kap-server/CHANGELOG.md#060)和[实际路由](https://github.com/MoonshotAI/kimi-code/blob/5ee2c92e37516b7cb4dbc3315d1e6de9959caee2/packages/kap-server/src/routes/skills.ts#L175-L221)。`GET /api/v1/skills` 会列出自定义、插件和内置技能，停用的条目也会出现。`POST /api/v1/skills:set-enabled` 按 `SKILL.md` 路径切换自定义技能。插件和内置技能不接受这个操作。

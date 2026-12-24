@@ -76,6 +76,20 @@ flowchart TD
 
 把这些决定分开测，有助于发现“允许生成草稿”和“批准外发”在实现里被误合并的情况。内容或工具参数检查可以参考 [NeMo Guardrails](../resources/items/nvidia-nemo-guardrails.md)。一份格式规范、总额正确的报告，仍然需要由目标系统核对提交权限。
 
+### 请求被拒绝，是哪一层没有通过
+
+[AWS 的客服案例](https://aws.amazon.com/blogs/machine-learning/bring-third-party-guardrails-to-your-ai-agents-in-amazon-bedrock-agentcore/)把 [AgentCore Runtime](../resources/items/amazon-bedrock-agentcore-runtime.md) 放在网关后。对命中指定动作和数据路径的请求，网关关联的策略引擎把选中的内容送到第三方检测服务，用 [Cedar](../resources/items/cedar.md) 规则解释返回值。即使调用者有权使用工具，检查服务超时也会使这次请求被拒绝。
+
+设一名有权生成草稿的客服提交一份虚构的周报。固定身份、动作、正文与规则，在测试环境里模拟三种检查结果。下表只讨论转发前的输入检查，假设其他条件都已满足。
+
+| 检测服务的表现 | 预期结果 | 用什么区分 |
+| --- | --- | --- |
+| 正常返回，未触发禁止规则 | 网关转发 | 策略允许记录与后端收到的请求可以对应 |
+| 正常返回，触发禁止规则 | 网关拒绝 | 能找到成功的检测调用和命中的规则 |
+| 超时，未给出判断 | 网关也拒绝 | 有检测错误或超时记录，无法据此判定正文违规 |
+
+后两行中，后端都没有收到草稿。若把两行一并计入违规率，服务故障就会看起来像用户行为发生了变化。分别统计命中次数、检查错误和耗时。上线前还要核对哪些字段会送出，以及服务商如何处理这些数据。若另启流式输出检查，同一次回复可能触发多次检测，需按实际调用次数估算延迟和费用。[AWS 的检查与故障处理说明](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-third-party-guardrails.html)
+
 ### 运行中的版本变化
 
 [Hyland 与 AWS 的原型](https://aws.amazon.com/blogs/machine-learning/from-approval-to-enforcement-how-hyland-and-aws-built-ai-agent-governance-with-agentcore/)在 Agent 启动和调用工具两个位置核验已批准的 Agent 版本。用该案例做设计评审时，先区分三种版本。运行代码的版本、授权策略的版本、被批准的报告版本可以分别变化。
