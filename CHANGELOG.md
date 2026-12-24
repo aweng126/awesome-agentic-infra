@@ -2,6 +2,13 @@
 
 按日期记录新增资源、内容更新与站点改进，最新记录在前。点击条目链接可直接阅读相关内容。
 
+## 2026-12-24
+
+- [本期行业动态](INDUSTRY.md)收录 11 条进展，每条附适用范围与复测建议。沿[一份失败日志](notes/agent-harness.md#同一条失败日志在哪一步丢了)核对 Qwen Code 的读取范围、Kimi 的后台任务和 Claude Code 的多轮结果。
+- [技术演进图](notes/agentic-infra-evolution.md#加了图片预填充还没开始就慢了)补充图文输入带来的排队问题。对照[两组方向相反的首词元测试](notes/inference-serving.md#拆出输入处理首个词元一定更快吗)，再手算[为什么 78 层权重要执行 106 层](resources/items/vllm.md#存了-78-层权重为什么要执行-106-层)。
+- 沙箱回收后如何交接文件？对比[存储声明保留](resources/items/agent-sandbox.md#沙箱删了报告文件还在吗)与[聊天回合恢复](resources/items/e2b.md#同一份报表聊天和-api-为什么接不上)。另用[两段交错的对话](notes/memory-context-landscape.md#整理记忆时用户又改了地址)检查后台整理会不会丢掉新更正。
+- 用[十份周报](notes/observability-evaluation-landscape.md#没有答案为什么简洁性更高)找出空回答造成的评分偏差，用[三次网关调用](notes/security-governance.md#请求被拒绝是哪一层没有通过)区分检测故障和规则命中。接入旧客户端时可查 [MCP Swift SDK 的兼容范围](resources/items/mcp.md#swift-sdk-通过一致性测试还要测什么)。
+
 ## 2026-12-17
 
 - 从[架构演进图](notes/agentic-infra-evolution.md#架构演进图)接手模拟工单 R42。沿六个阶段看条款、余额、等待时间和写权限怎样改变系统分工，在[同一个检查点](notes/agentic-infra-evolution.md#核账再恢复)对照两种账本结果。

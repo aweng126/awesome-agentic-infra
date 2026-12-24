@@ -2,6 +2,52 @@
 
 追踪 Agent 基础设施的官方发布与工程实践。展开复测建议，查看受影响的团队和验证方法。
 
+## 2026-12-24
+
+- [Cloudflare 把分词和图片编码拆出后，首个词元有快有慢](https://blog.cloudflare.com/tepd-disaggregation/) · 2026-12-23 · [推理与模型服务](resources/inference-and-model-serving.md) — 在 Cloudflare 的多页文档问答测试中，加入独立分词和视觉编码服务后，32 并发下首个词元时间的第 90 百分位从 3.16 秒降到 0.49 秒。另一组百万词元的纯文本测试只拆分词，中位数反而从 1.01 秒升到 1.43 秒。两组负载和资源不同。
+  - **影响范围** 同时服务图文问答和长文本的推理平台团队
+  - **复测建议** 固定并发、输入模板和输出长度。先重放相同的扫描件，再只替换末页。记录实际编码页数、传输耗时和首个词元时间，另列新增实例数。纯文本用相同的请求速率单独复测。
+  - [vLLM](resources/items/vllm.md)
+- [Kimi Code CLI 2.11.0 合并后台任务的等待与输出读取](https://github.com/MoonshotAI/kimi-code/releases/tag/%40moonshot-ai%2Fkimi-code%402.11.0) · 2026-12-23 · [运行时与编排](resources/runtime-and-orchestration.md) — 新会话用 TaskOutput 等待和读取。按任务编号查询时默认立即返回，指定正数最多等 1,500 秒。到时或收到用户追加指示可以结束这次等待，任务本身仍可能运行。恢复旧会话时要核对原有工具集。
+  - **影响范围** 把后台测试接入编辑器、命令行或任务面板的团队
+  - **复测建议** 让同一任务分三次打印进度。第一次等待到时后，按原任务号再读，区分新增输出和重复展示的上下文。核对最终退出码和文件，确认面板没有重复发起测试。
+  - [Kimi Code CLI](resources/items/kimi-code.md)
+- [AWS 演示 AgentCore 网关怎样处理第三方内容检查失败](https://aws.amazon.com/blogs/machine-learning/bring-third-party-guardrails-to-your-ai-agents-in-amazon-bedrock-agentcore/) · 2026-12-23 · [安全与治理](resources/security-and-governance.md) — 命中策略指定的动作和数据路径时，选中的内容会同步发送给第三方检测服务。AgentCore Policy 根据返回结果执行 Cedar 规则。检查超时也会导致请求被拒绝，单看拒绝次数分不清内容违规与服务故障。
+  - **影响范围** 在网关后部署客服助手、接入外部检测服务的团队
+  - **复测建议** 固定有权限的测试身份，用合成输入分别模拟正常放行、命中规则和检测超时。对照检测耗时、策略决定与后端接收记录，核对送往外部的字段是否符合预期。
+  - [Amazon Bedrock AgentCore Runtime](resources/items/amazon-bedrock-agentcore-runtime.md)
+  - [Cedar](resources/items/cedar.md)
+- [Sakana AI 在聊天和独立 API 请求之间采用两种沙箱生命周期](https://e2b.dev/customers/sakana-ai) · 2026-12-23 · [沙箱与执行环境](resources/sandbox-and-execution.md) — 据 E2B 客户案例，Sakana Chat 在回合之间暂停沙箱，下轮优先恢复，原环境不可用时另建。Namazu API 为每次请求单独创建沙箱，响应结束就关闭。模板里预装了相同依赖，下一次请求能读到的文件却可能不同。
+  - **影响范围** 让用户多轮修改图表，或把交互功能迁移到批处理接口的团队
+  - **复测建议** 用一张带标记的表生成图，再要求只换颜色。分别从原对话和独立请求发起第二步，核对环境编号、原表标记和新图中的数据。
+  - [E2B](resources/items/e2b.md)
+- [vLLM 为 GLM-5.4 把 78 层权重映射到 106 次解码层计算](https://vllm.ai/blog/2026-12-23-glm54-day0) · 2026-12-23 · [推理与模型服务](resources/inference-and-model-serving.md) — 解码器中间的 28 层要算两遍。第二轮复用权重和第一轮选中的历史位置，同时保留自己最近 128 个词元的缓存。第二轮的窗口大小只描述其中一部分状态。
+  - **影响范围** 按权重规模估算推理显存、并发和生成延迟的团队
+  - **复测建议** 固定模型、设备与精度，先看加载权重后的占用，再改变输入长度和并发。记录剩余缓存块、等待时间与逐词元生成间隔，检查实际瓶颈。
+  - [vLLM](resources/items/vllm.md)
+- [Qwen Code 0.31.0 调整 AUTO 模式下的工作区外读取](https://github.com/QwenLM/qwen-code/releases/tag/v0.31.0) · 2026-12-22 · [运行时与编排](resources/runtime-and-orchestration.md) — 当读取目标在活动工作区之外，又不属于内置允许目录，也没有显式放行规则时，交互模式需要当次确认，非交互作业会拒绝。接入 TypeScript SDK 时还要核对它实际携带的 CLI 版本。
+  - **影响范围** 本地调试与持续集成共用一套测试日志的团队
+  - **复测建议** 用两份无敏感内容的模拟日志，一份放在工作区内，另一份放在不属于默认允许范围的演示目录。保持规则一致，对照两种运行方式下的提示与实际读取结果。
+  - [Qwen Code](resources/items/qwen-code.md)
+- [Claude Code 2.1.354 修复后台子任务回报前命令行提前退出的问题](https://github.com/anthropics/claude-code/releases/tag/v2.1.354) · 2026-12-21 · [运行时与编排](resources/runtime-and-orchestration.md) — 在非交互运行中，后台命令结束等事件可能让主进程在子任务回报前退出。本版修复了其中几种时序问题。排查结果丢失时，先查回报有没有到达，再核对程序保存了哪一轮的回答。
+  - **影响范围** 从 claude -p 读取检查清单、汇总多个后台任务结果的团队
+  - **复测建议** 让一个后台命令先结束，另一个子任务稍后交付带编号的结果。分开记录命令结束、结果到达和进程退出时间，再检查 JSON 中的早期回答与最终输出。
+  - [Claude Agent SDK（Claude Code）](resources/items/claude-agent-sdk.md)
+- [LangChain 反查评估分数，发现空回答也通过了简洁性检查](https://www.langchain.com/blog/machine-learning-eval-scores) · 2026-12-21 · [可观测性与评估](resources/observability-and-evaluation.md) — 团队用已有执行记录预测评分器的判断，再回看影响分数的特征。在文档助手样本里，因错误而没有答案的记录几乎全通过了简洁性检查。这个结果揭示了评分规则的盲点。
+  - **影响范围** 用自动评分器做版本比较或上线验收的团队
+  - **复测建议** 在固定样本里加入无正文、只有错误提示和简短但漏页的输出。分别统计按时交付率、已交付结果的简洁度，以及全部请求中拿到合格答案的比例。
+- [LangChain 演示如何在整理长期记忆时保留新更正](https://www.langchain.com/blog/patterns-for-building-persistent-agents) · 2026-12-19 · [记忆与上下文](resources/memory-and-context.md) — 在 LangSmith Managed Agents 示例中，助手先记下带日期和来源的简短笔记，后台再把稳定内容写入主题文件。每条笔记确认保存后才移除。尚未解决的矛盾与处理期间新写入的内容留待核对。
+  - **影响范围** 跨会话保存用户偏好、定期合并摘要的团队
+  - **复测建议** 后台读完旧地址后，换个会话追加下周生效的新地址。在保存后、清理前打断任务再重跑，检查旧笔记是否重复、新记录是否还在，以及两个日期的查询各自返回什么。
+- [Agent Sandbox 1.0.15 可在回收沙箱时保留持久卷声明](https://github.com/kubernetes-sigs/agent-sandbox/releases/tag/v1.0.15) · 2026-12-17 · [部署与调度](resources/deployment-and-scheduling.md) — Sandbox 和 SandboxTemplate 可为按卷模板创建的持久卷声明指定删除策略。默认随沙箱删除，选用 Retain 可保留声明。底层卷的回收、文件能否重新挂载和进程能否继续，仍需分别核对。
+  - **影响范围** 使用 Kubernetes 模板创建执行环境、希望回收计算资源后继续使用文件的团队
+  - **复测建议** 在测试集群用两种策略创建临时沙箱，分别在挂载目录写入标记。回收后先查声明与卷的状态，再挂载保留的卷读回标记。单独记录进程状态与任务进度的来源。
+  - [Agent Sandbox](resources/items/agent-sandbox.md)
+- [MCP 官方 Swift SDK 1.0 达到 Tier 1，接入仍要核对传输方式](https://blog.modelcontextprotocol.io/posts/swift-sdk-tier-1/) · 2026-12-17 · [工具与协议](resources/tools-and-protocols.md) — 官方说明覆盖 2026-07-28 版非实验性规范，旧版客户端可使用标准输入输出或 Streamable HTTP。更早的 HTTP+SSE 传输不在支持范围，工具参数仍需由处理函数校验。
+  - **影响范围** 同时维护新旧协议客户端、用 Swift 接入现有工具服务的团队
+  - **复测建议** 拿同一个只读查询让两版客户端各跑一次，再加入需要追问日期和缺少必填字段的情况。按版本核对首条消息、补充输入的方式与工具实际收到的参数。
+  - [Model Context Protocol (MCP)](resources/items/mcp.md)
+
 ## 2026-12-14
 
 - [Qwen Code 0.30.0 支持为本地子会话单独检出工作树](https://github.com/QwenLM/qwen-code/releases/tag/v0.30.0) · 2026-12-13 · [运行时与编排](resources/runtime-and-orchestration.md) — 启用这一选项时，新工作树从父会话已提交的 HEAD 开始，尚未提交的补丁需要另行交接。同一版的 qwen serve 还把活跃会话分配到多个 ACP 子进程，默认每个子进程容纳 8 个会话。

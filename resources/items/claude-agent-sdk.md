@@ -87,6 +87,8 @@ Python SDK 仓库源码采用 MIT；TypeScript SDK 仓库注明使用受 Anthrop
 
 [Claude Code 2.1.353](https://github.com/anthropics/claude-code/releases/tag/v2.1.353) 在 `claude -p --output-format json` 的输出中加入 `earlier_results`，保留这种情况下较早回合的回答。该版也修复了使用 `--json-schema` 时，后续回合可能导致 `structured_output` 缺失的问题。分别用单轮和两轮样本复测，检查原清单能否解析、最新回答是否对应实际文件。这里说的是命令行 JSON 输出，使用 SDK 时仍按对应语言的消息类型读取。
 
+若运行记录中连子任务的回报都没有，先查进程何时退出。[2.1.354](https://github.com/anthropics/claude-code/releases/tag/v2.1.354) 修复了 `claude -p` 在后台命令结束等情况下偶尔早于子任务回报退出的问题。把命令结束、子任务回报和主进程退出分别记时。确认回报到达后，再核对上面的 JSON 字段。
+
 ### 等待用户时的三个检查点
 
 [用户输入文档](https://code.claude.com/docs/en/agent-sdk/user-input)说明，前面的权限判断可能已决定某次工具调用。需要用户输入的请求才会进入相应回调。验证时准备一项可直接读取的材料、一项需要确认的修改和一个信息不足的问题，分别观察工具事件、确认回调与用户答复。
