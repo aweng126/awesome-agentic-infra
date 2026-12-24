@@ -22,7 +22,7 @@ links:
 maintainer: Anthropic
 form: 运行 Claude Code 执行组件的 Python / TypeScript SDK
 license: Python SDK 源码为 MIT；Agent SDK 使用受 Anthropic 商业条款约束，各组件许可分别适用
-updatedAt: '2026-12-14'
+updatedAt: '2026-12-24'
 reviewedAt: '2026-09-28'
 capabilities:
   - id: session-state
@@ -80,6 +80,12 @@ Python SDK 仓库源码采用 MIT；TypeScript SDK 仓库注明使用受 Anthrop
 工具结果到达 → 关联原调用，更新该操作状态
 本轮结束 → 记录终态，另行核验产物
 ```
+
+### 后台任务又触发一轮，第一轮的结果去哪了
+
+把两轮输出区分开。第一轮按约定返回结构化的测试清单，后台工作结束后又触发一轮，最后一句只说“报告已保存”。如果作业只保存最后一段文字，就会丢掉先前用来验收的清单。
+
+[Claude Code 2.1.353](https://github.com/anthropics/claude-code/releases/tag/v2.1.353) 在 `claude -p --output-format json` 的输出中加入 `earlier_results`，保留这种情况下较早回合的回答。该版也修复了使用 `--json-schema` 时，后续回合可能导致 `structured_output` 缺失的问题。分别用单轮和两轮样本复测，检查原清单能否解析、最新回答是否对应实际文件。这里说的是命令行 JSON 输出，使用 SDK 时仍按对应语言的消息类型读取。
 
 ### 等待用户时的三个检查点
 

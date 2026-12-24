@@ -22,7 +22,7 @@ links:
 maintainer: 阿里 Qwen 团队与社区
 form: 开源本地 Coding Agent，附程序化 SDK
 license: Apache-2.0（CLI 与 TypeScript SDK）；模型与外部服务分别适用其条款
-updatedAt: '2026-12-14'
+updatedAt: '2026-12-24'
 reviewedAt: '2026-09-28'
 capabilities:
   - id: session-state
@@ -81,6 +81,14 @@ TypeScript SDK 的 `canUseTool` 可以处理需要确认的工具操作。已自
 
 如果使用下方的版本对照表，先确认应用加载的是内置 CLI，还是自行指定的执行文件。记录一次实际执行用到的版本，比只保存依赖声明更适合复现解析问题。
 
+### 同一份日志，终端能读，为什么作业读不到
+
+假设测试日志写在工作区旁边的另一个目录。开发者在终端确认后能读，夜间作业却没给出任何失败原因。先查工具的授权记录。日志可能根本没有进入模型的输入。
+
+[0.31.0 的 AUTO 模式](https://github.com/QwenLM/qwen-code/releases/tag/v0.31.0)会检查读取工具的目标路径。路径在活动工作区之外，也不属于内置允许目录，且没有显式放行规则时，交互运行要求当次确认，不提供“始终允许”。非交互运行会拒绝。文件读取、列目录和内容搜索都要考虑这层检查。[适用范围与例外](https://github.com/QwenLM/qwen-code/pull/21673)
+
+用合成日志做对照。把同样的一行 `case-17 failed` 分别放在工作区内和上述需要确认的目录中，固定版本与工具，记录两种运行方式下的读取结果。缺少日志的作业应报告“未能读取”，不要计为零失败。若任务只需要这一行，可由作业先把脱敏片段交到工作区。临时目录可能属于内置允许范围，拿它做反例前先检查配置。
+
 ## 子会话读到的是哪一版代码
 
 假设主会话刚修好日期计算，另开一个会话独立跑测试。两个会话都说自己在同一个仓库里，测试却仍然失败。可以先看子会话拿到的提交和文件内容，再排查测试环境。
@@ -138,7 +146,7 @@ git -c user.name=Demo -c user.email=demo@example.invalid -c commit.gpgSign=false
 
 ## TypeScript SDK 与内置 CLI 对照
 
-部分 SDK 发布说明保留了多个历史版本段落。下表保留本站此前核对的对应关系，0.1.45 至 0.1.52 的版本号取自发布包中的 `dist/BUNDLED_CLI_VERSION`。
+部分 SDK 发布说明保留了多个历史版本段落。下表保留本站此前核对的对应关系，0.1.45 至 0.1.60 的内置版本取自相应发布包的 `dist/BUNDLED_CLI_VERSION`。最近八个版本另用 npm 元数据中的完整性摘要核对了下载文件，未安装或运行 SDK。
 
 | SDK | 内置 CLI | 核对依据 |
 | --- | --- | --- |
@@ -151,8 +159,18 @@ git -c user.name=Demo -c user.email=demo@example.invalid -c commit.gpgSign=false
 | 0.1.50 | 0.29.9 | [npm 发布包](https://registry.npmjs.org/@qwen-code/sdk/-/sdk-0.1.50.tgz) |
 | 0.1.51 | 0.29.10 | [npm 发布包](https://registry.npmjs.org/@qwen-code/sdk/-/sdk-0.1.51.tgz) |
 | 0.1.52 | 0.30.0 | [发布说明](https://github.com/QwenLM/qwen-code/releases/tag/sdk-typescript-v0.1.52) · [npm 发布包](https://registry.npmjs.org/@qwen-code/sdk/-/sdk-0.1.52.tgz) |
+| 0.1.53 | 0.30.1 | [发布说明](https://github.com/QwenLM/qwen-code/releases/tag/sdk-typescript-v0.1.53) · [npm 发布包](https://registry.npmjs.org/@qwen-code/sdk/-/sdk-0.1.53.tgz) |
+| 0.1.54 | 0.30.2 | [发布说明](https://github.com/QwenLM/qwen-code/releases/tag/sdk-typescript-v0.1.54) · [npm 发布包](https://registry.npmjs.org/@qwen-code/sdk/-/sdk-0.1.54.tgz) |
+| 0.1.55 | 0.30.3 | [发布说明](https://github.com/QwenLM/qwen-code/releases/tag/sdk-typescript-v0.1.55) · [npm 发布包](https://registry.npmjs.org/@qwen-code/sdk/-/sdk-0.1.55.tgz) |
+| 0.1.56 | 0.30.5 | [发布说明](https://github.com/QwenLM/qwen-code/releases/tag/sdk-typescript-v0.1.56) · [npm 发布包](https://registry.npmjs.org/@qwen-code/sdk/-/sdk-0.1.56.tgz) |
+| 0.1.57 | 0.30.6 | [发布说明](https://github.com/QwenLM/qwen-code/releases/tag/sdk-typescript-v0.1.57) · [npm 发布包](https://registry.npmjs.org/@qwen-code/sdk/-/sdk-0.1.57.tgz) |
+| 0.1.58 | 0.30.8 | [发布说明](https://github.com/QwenLM/qwen-code/releases/tag/sdk-typescript-v0.1.58) · [npm 发布包](https://registry.npmjs.org/@qwen-code/sdk/-/sdk-0.1.58.tgz) |
+| 0.1.59 | 0.30.9 | [发布说明](https://github.com/QwenLM/qwen-code/releases/tag/sdk-typescript-v0.1.59) · [npm 发布包](https://registry.npmjs.org/@qwen-code/sdk/-/sdk-0.1.59.tgz) |
+| 0.1.60 | 0.31.0 | [发布说明](https://github.com/QwenLM/qwen-code/releases/tag/sdk-typescript-v0.1.60) · [npm 发布包](https://registry.npmjs.org/@qwen-code/sdk/-/sdk-0.1.60.tgz) |
 
 ## Managed Agent 兼容性记录
+
+[0.31.0](https://github.com/QwenLM/qwen-code/releases/tag/v0.31.0) 的 `qwen serve --managed` 默认沿用内嵌 H2，可通过 `--managed-db-url` 等配置改用 MySQL 8 及以上版本。切换前用一份测试会话分别检查列表、历史内容与恢复入口。能连上新库只验证了连接，旧会话是否可读还要单独核对。
 
 ### 会话唤醒与遥测
 

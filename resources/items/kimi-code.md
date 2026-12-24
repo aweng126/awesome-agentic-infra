@@ -24,7 +24,7 @@ links:
 maintainer: Moonshot AI（月之暗面）与社区
 form: 开源本地 Coding Agent 与 ACP 服务端
 license: MIT（CLI 源码）；模型与云端服务分别适用其条款
-updatedAt: '2026-12-14'
+updatedAt: '2026-12-24'
 reviewedAt: '2026-09-28'
 capabilities:
   - id: session-state
@@ -53,6 +53,20 @@ CLI 2.10.0 移除了全局全文搜索接口 `/api/v1/search` 及相关配置项
 ## 使用场景与接入方式
 
 适合本地研发、脚本中的代码分析，以及通过 ACP 将同一执行引擎接入不同编辑器。安装后配置模型凭证，再选择交互、非交互或本地服务入口。旧用户可用 `kimi migrate` 迁移配置、MCP 设置和会话历史，但登录授权需重新完成；模型订阅与 CLI 项目分别管理。[迁移指南](https://moonshotai.github.io/kimi-code/en/guides/migration.html)
+
+### 等待超时后，需不需要重跑测试
+
+一个后台任务要跑一分钟。十秒后，面板结束等待，末尾只显示“开始测试”。此时重新提交同一条命令，有可能让两份测试同时写入一个结果文件。
+
+[CLI 2.11.0](https://github.com/MoonshotAI/kimi-code/releases/tag/%40moonshot-ai%2Fkimi-code%402.11.0) 的新会话改由 `TaskOutput` 读取输出并等待。指定 `task_id` 时，省略 `timeout` 或传 `0` 会立即返回当前记录。传入正数最多等待 1,500 秒。任务完成、到时或用户在回合中追加指示都能结束等待。等待超时或被打断时，任务本身可以继续。恢复旧会话时，初始工具集里已有的 `WaitFor` 在策略允许时仍可用。
+
+用一个只打印三行的测试任务复核。让它依次写出“启动”“检查 17”“失败”，中间留出超过等待期限的间隔。第一次到时记下任务号，按同一个号再次取数。区分新增的 `new_output` 和用于衔接的 `old_output`，避免把重复展示的一行算成两次执行。长日志首读只保留末尾最多 32 KiB，缺少开头时按 `output_path` 回查完整记录。最终用测试退出码与结果文件判定通过与否。
+
+### 技能列表里哪些项目能切换
+
+核对 [2.11.0 标签下的 KAP 服务变更记录](https://github.com/MoonshotAI/kimi-code/blob/5ee2c92e37516b7cb4dbc3315d1e6de9959caee2/packages/kap-server/CHANGELOG.md#060)和[实际路由](https://github.com/MoonshotAI/kimi-code/blob/5ee2c92e37516b7cb4dbc3315d1e6de9959caee2/packages/kap-server/src/routes/skills.ts#L175-L221)。`GET /api/v1/skills` 会列出自定义、插件和内置技能，停用的条目也会出现。`POST /api/v1/skills:set-enabled` 按 `SKILL.md` 路径切换自定义技能。插件和内置技能不接受这个操作。
+
+例如两个项目各有一个名为 `report` 的技能，按名称合并会丢掉其中一个。管理面板应显示来源、作用范围、文件路径与启用状态。只传 `project_id` 仍会看到全局条目，若只看项目技能，再限定 `scope=project`。这组接口适用于本地 KAP 服务，编辑器通过 ACP 接入时要另查它支持的操作。
 
 ## 工作树与会话生命周期
 
