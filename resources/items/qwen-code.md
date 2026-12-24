@@ -170,7 +170,13 @@ git -c user.name=Demo -c user.email=demo@example.invalid -c commit.gpgSign=false
 
 ## Managed Agent 兼容性记录
 
-[0.31.0](https://github.com/QwenLM/qwen-code/releases/tag/v0.31.0) 的 `qwen serve --managed` 默认沿用内嵌 H2，可通过 `--managed-db-url` 等配置改用 MySQL 8 及以上版本。切换前用一份测试会话分别检查列表、历史内容与恢复入口。能连上新库只验证了连接，旧会话是否可读还要单独核对。
+### 内置 CLI 对得上，为什么本地服务仍然起不来
+
+[0.30.8 的已知问题](https://github.com/QwenLM/qwen-code/releases/tag/v0.30.8)记录了两处独立的启动故障。该版发布时缺少 Managed 服务端运行包。即使能提供运行包，从 0.30.6 或更早版本沿用的本地 H2 数据库也可能因初始脚本变化而无法通过 Flyway 校验。SDK 携带的 CLI 版本只回答了启动哪个客户端。
+
+在隔离的测试目录先核对对应版本的服务端文件，再用旧数据副本验证启动、会话列表与工作区关联。官方给 0.30.8 的重置指引要求一起归档数据库与工作区，再初始化空库。能打开空库不能证明旧会话已经迁移。保留原始数据，按目标版本核对升级路径。
+
+[0.31.0](https://github.com/QwenLM/qwen-code/releases/tag/v0.31.0) 的发布附件中可以核对服务端 JAR 和校验文件。这一版的 `qwen serve --managed` 默认沿用内嵌 H2，可通过 `--managed-db-url` 等配置改用 MySQL 8 及以上版本。切换前用一份测试会话分别检查列表、历史内容与恢复入口。能连上新库只验证了连接，旧会话是否可读还要单独核对。
 
 ### 会话唤醒与遥测
 
