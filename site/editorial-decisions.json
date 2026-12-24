@@ -289,9 +289,9 @@
   },
   {
     "url": "https://www.langchain.com/blog/building-persistent-agents",
-    "fingerprint": "382be8680975011cfa7bc3c3d1188d4ebe7263a74dbc7a6d4786ba8276293b3f",
+    "fingerprint": "20679a02e7f642ac35950481147d8d1ec5ce1f97866c138627a9da0e5e260568",
     "status": "skip",
-    "reason": "原文提出的持续型 Agent 特征与验收维度已合并进托管运行时导览，与 12 月 9 日 Managed Agents 发布互相补充。"
+    "reason": "12 月 8 日的持续型 Agent 文章已经用于托管运行时导览。新补充的记忆整理流程取自另发的 12 月 19 日实现示例。"
   },
   {
     "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.7.0",
@@ -325,9 +325,9 @@
   },
   {
     "url": "https://www.langchain.com/blog/langsmith-tool-gateway",
-    "fingerprint": "5201c99858bcf1218f8fc4c4723409c75810444f58b6dc0f2a0568063f9bf4e9",
+    "fingerprint": "d0f95967d678888163564724e85a33573e6ec51d49994d1096d99c90e8d2638e",
     "status": "skip",
-    "reason": "原文仍发布于 2026-11-19，复核仍为 Public Beta，工具身份、调用策略和 Trace 记录与既有动态及主题说明一致，不重复收录。"
+    "reason": "11 月 19 日的文章仍以 Public Beta 发布 Tool Gateway。工具发现、身份和调用授权已由既有动态、工具专题与演进案例覆盖。"
   },
   {
     "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.29.6-nightly.20261208.833e2a4b",
@@ -560,8 +560,8 @@
   {
     "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.7.1-canary.20261213032516-2c23a7c",
     "fingerprint": "b99910d0595dba9fce2441a1250d9e68ac1110e1184c4fc89e2c12706302a3d3",
-    "status": "follow",
-    "reason": "Desktop 1.7.1 的 12 月 13 日 canary 仅注明来源提交 2c23a7c，待正式版说明确认是否涉及会话或工具行为变化。"
+    "status": "skip",
+    "reason": "已查 12 月 15 日的 Desktop 1.7.1 正式版。#6178 调整 Bash 日志写入与 16 MiB 终止条件，和 CLI 2.10.1 一起补入资源介绍。"
   },
   {
     "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.7.1-canary.20261212062741-2c23a7c",
@@ -583,15 +583,15 @@
   },
   {
     "url": "https://www.langchain.com/blog/december-2026-langchain-newsletter",
-    "fingerprint": "528428d42e52545330356dc47948c511b57f0561ca2ccc2896eed3498a3cd8fe",
+    "fingerprint": "bf6ee5ef082c6be051efdda726820f69e837def6367127ff8c44f17d8057dcca",
     "status": "skip",
-    "reason": "12 月 10 日月报汇总调查、课程和产品消息，Managed Agents 已按 12 月 9 日的独立发布文章收录。"
+    "reason": "原文为 12 月 10 日的课程、调查与产品月报，Managed Agents 已使用 12 月 9 日的独立发布说明。"
   },
   {
     "url": "https://www.langchain.com/blog/november-2026-langchain-newsletter",
-    "fingerprint": "b93a17ec82ab9c8fc6d6552db3d4a7a8d56a23bf5055343073b03c647ca0a961",
+    "fingerprint": "d59de0143b347c9a0fe2742617c62f757f40190b29246073dd034c895700d50a",
     "status": "skip",
-    "reason": "原文为 11 月 13 日融资与课程月报，12 月订阅时间并非新发布日。"
+    "reason": "确认是 11 月 13 日的月报，融资和课程等消息没有改变现有接入说明。"
   },
   {
     "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.7.1-canary.20261211032504-482a458",
@@ -602,8 +602,8 @@
   {
     "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/%40moonshot-ai%2Fkimi-code%402.11.0-canary.20261211020145-b2bed32",
     "fingerprint": "b4ec9f45f415fba30deef5804800899e4c1a5f64e91002873ab2353ffae6ecff",
-    "status": "follow",
-    "reason": "CLI 2.11.0 canary 的 #6236 增加 kap-server 技能列表和开关路由。待正式发布说明确认公开接口、适用客户端及兼容范围。"
+    "status": "skip",
+    "reason": "CLI 2.11.0 正式标签内的 KAP 变更记录和路由已确认 #6236。列表包含自定义、插件和内置技能，按路径切换仅限自定义技能。适用范围已写入资源介绍。"
   },
   {
     "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.345",
@@ -904,5 +904,503 @@
     "fingerprint": "ee7afaaff52f4a202df47151f25116954d624e4a5928722154e0a717845dbd00",
     "status": "skip",
     "reason": "已从空标题订阅回查原文，正文日期为 12 月 8 日。将线上失败样本加入回归集的做法已由现有评估专题覆盖，未重复收录行业个案。"
+  },
+  {
+    "url": "https://www.langchain.com/blog/evaluation-of-agentic-products-powered-by-langsmith-at-expedia-group",
+    "fingerprint": "4364243f393b3ae08f4f78d9b4a11e2fd6f0c076e7168a8b2456107396737c6c",
+    "status": "skip",
+    "reason": "订阅标题为空，按原文地址核对仍是 12 月 11 日的 Expedia 评估实践。跨环境复用评估器和计数分工已在 12 月 14 日收录。"
+  },
+  {
+    "url": "https://www.langchain.com/blog/knowledge-factory",
+    "fingerprint": "8dbcd4415173097f535656d42fc21a366fa1f58cb5e726a7c939a44b24b4f7e5",
+    "status": "skip",
+    "reason": "原文日期仍为 11 月 21 日。操作步骤、业务知识和实时查询的分工已在技术演进的时序记忆章节说明。"
+  },
+  {
+    "url": "https://www.langchain.com/blog/langsmith-managed-agents",
+    "fingerprint": "d0bcbc02efa76690816c3359ba3caa1ed9708206556378d05d6c38c5d213bbee",
+    "status": "skip",
+    "reason": "正文标注 12 月 9 日，仍是 LangSmith Managed Agents 的发布文章。托管运行时与追踪、记忆的组合已收录，未另记为新版本。"
+  },
+  {
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.8.0",
+    "fingerprint": "c97881915e376096d42ae3b760255f3966b0076c9b5718fb447022bde7b6a15d",
+    "status": "skip",
+    "reason": "Desktop 1.8.0 与 CLI 2.11.0 共有 #6644、#6645。等待工具与实验开关的变化已按正式版补入 Kimi 介绍，动态以 CLI 为主。"
+  },
+  {
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.7.1",
+    "fingerprint": "9dc6a2b4045feb05edb742095b222fcbb4e399505e947a76fb45b0ab4368fe64",
+    "status": "skip",
+    "reason": "Desktop 1.7.1 的 #6178 和同日 CLI 2.10.1 处理相同的 Bash 日志写入问题，已在 Kimi 介绍区分写入限制与首次读取大小。"
+  },
+  {
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/%40moonshot-ai%2Fkimi-code%402.10.1",
+    "fingerprint": "818e663ef3d9e30e9fd2e4f425fa4a572db2c7cb3e68bbefc39baaf3bdb8dbee",
+    "status": "skip",
+    "reason": "已用 CLI 2.10.1 的 #6178 核对后台命令输出写入日志的行为，与桌面端合并介绍。"
+  },
+  {
+    "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.353",
+    "fingerprint": "89a9d90ab337b6dfbff329cef98e2780026786ab88b831a8e54c53a6b3a965b9",
+    "status": "skip",
+    "reason": "2.1.353 的 earlier_results 和结构化输出修复已用于 Claude Code 的多轮结果示例。行业动态以 2.1.354 的主进程退出时序为入口。"
+  },
+  {
+    "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.358",
+    "fingerprint": "8d48cdb82dd36f60bd30f9839142d081489b852476d3491a46d4fdc5c89ef27e",
+    "status": "skip",
+    "reason": "本次 2.1.358 仅列出 Windows Git Bash 下特定命令的自动模式判断修复，未改变本期讨论的后台任务与 JSON 输出约定。"
+  },
+  {
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.30.8",
+    "fingerprint": "82e04d539f705b706383337aebcfd328feefc623ae7dc47f1c3d24fce0734f1c",
+    "status": "skip",
+    "reason": "0.30.8 的 Managed 运行包缺失和从 0.30.6 及更早版本升级的 H2 校验问题已补入兼容性记录，明确限定为该版本的已知问题。"
+  },
+  {
+    "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.357",
+    "fingerprint": "4b39f536f67ac98f08b6d7a989701facd018aedc26947f162c0489964efc8ff4",
+    "status": "skip",
+    "reason": "v2.1.357 仅概述错误修复和可靠性改进，未给出可以复测的行为或接口变化。"
+  },
+  {
+    "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.356",
+    "fingerprint": "1a339770b895768d5521fe0cf929c6c10d6c972045301a94da02835fefb6b6a6",
+    "status": "skip",
+    "reason": "v2.1.356 仅概述错误修复和可靠性改进，未给出可以复测的行为或接口变化。"
+  },
+  {
+    "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.355",
+    "fingerprint": "77a84964545d4f89f7fe06f7844156969ecc5c3d8f854074f38a95c8c99f8f2a",
+    "status": "skip",
+    "reason": "v2.1.355 仅概述错误修复和可靠性改进，未给出可以复测的行为或接口变化。"
+  },
+  {
+    "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.351",
+    "fingerprint": "3a8d4e73a5c77ac1198e0ef9dec39416d975d03612a6a139015fd0998037a4cb",
+    "status": "skip",
+    "reason": "v2.1.351 仅概述错误修复和可靠性改进，未给出可以复测的行为或接口变化。"
+  },
+  {
+    "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.350",
+    "fingerprint": "dbf90671e75b6457774a40a3ba643b38e77a632f1b3d1c6d5e08786c87a58c5b",
+    "status": "skip",
+    "reason": "v2.1.350 仅概述错误修复和可靠性改进，未给出可以复测的行为或接口变化。"
+  },
+  {
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/sdk-typescript-v0.1.60",
+    "fingerprint": "b7438a207902744d81dcde94edb0922083ac3b13033d22f7304e746f1a4ac86f",
+    "status": "skip",
+    "reason": "已校验 npm 发布包，读取 BUNDLED_CLI_VERSION 确认 TypeScript SDK 0.1.60 内置 CLI 0.31.0，并入 Qwen Code 版本表。"
+  },
+  {
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/sdk-typescript-v0.1.59",
+    "fingerprint": "b0328f1e5f489211c5bb432442829bf7ae701f24c8966cf41e248c5577831fee",
+    "status": "skip",
+    "reason": "已校验 npm 发布包，读取 BUNDLED_CLI_VERSION 确认 TypeScript SDK 0.1.59 内置 CLI 0.30.9，并入 Qwen Code 版本表。"
+  },
+  {
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/sdk-typescript-v0.1.58",
+    "fingerprint": "e1d6b2efd6dfb69011ac6720ea5f03d445e8611fa7dcdf3be40d26257756e0bb",
+    "status": "skip",
+    "reason": "已校验 npm 发布包，读取 BUNDLED_CLI_VERSION 确认 TypeScript SDK 0.1.58 内置 CLI 0.30.8，并入 Qwen Code 版本表。"
+  },
+  {
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/sdk-typescript-v0.1.57",
+    "fingerprint": "c2cf6288c40bf5ec0db5993df9a9577fed8f8959d46fdbec384cec68f35f5938",
+    "status": "skip",
+    "reason": "已校验 npm 发布包，读取 BUNDLED_CLI_VERSION 确认 TypeScript SDK 0.1.57 内置 CLI 0.30.6，并入 Qwen Code 版本表。"
+  },
+  {
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/sdk-typescript-v0.1.56",
+    "fingerprint": "757999460fb9c98b5b29230a217872c4d275e81ff34a600f1a0d993f6f058d91",
+    "status": "skip",
+    "reason": "已校验 npm 发布包，读取 BUNDLED_CLI_VERSION 确认 TypeScript SDK 0.1.56 内置 CLI 0.30.5，并入 Qwen Code 版本表。"
+  },
+  {
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/sdk-typescript-v0.1.55",
+    "fingerprint": "02ab687bc47dccdd151feb1ffd344426a7d17ba0bb40f99d8f6cb1a005cfed73",
+    "status": "skip",
+    "reason": "已校验 npm 发布包，读取 BUNDLED_CLI_VERSION 确认 TypeScript SDK 0.1.55 内置 CLI 0.30.3，并入 Qwen Code 版本表。"
+  },
+  {
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/sdk-typescript-v0.1.54",
+    "fingerprint": "a2d0be9df7ea495bae50f248eb4a5bfe69790d2dc97c250f77491af64a4e90c0",
+    "status": "skip",
+    "reason": "已校验 npm 发布包，读取 BUNDLED_CLI_VERSION 确认 TypeScript SDK 0.1.54 内置 CLI 0.30.2，并入 Qwen Code 版本表。"
+  },
+  {
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/sdk-typescript-v0.1.53",
+    "fingerprint": "0fbbe3b6101859ce5235ec8133da3e237ae1578b401a5b98d23c3a568e751b84",
+    "status": "skip",
+    "reason": "已校验 npm 发布包，读取 BUNDLED_CLI_VERSION 确认 TypeScript SDK 0.1.53 内置 CLI 0.30.1，并入 Qwen Code 版本表。"
+  },
+  {
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.8.0-canary.20261223053650-fba9543",
+    "fingerprint": "45470bc1d8604fb8c15f773f486366d73cbccd2423fb34edfa0f27532d66bfda",
+    "status": "skip",
+    "reason": "Desktop 1.8.0 预发布仅提供构建来源等信息。等待与输出读取已按正式版合并说明。"
+  },
+  {
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.8.0-canary.20261223032341-80303d3",
+    "fingerprint": "4daff9ba1c897a00bb62e2f248c7e5baf70b304b4eda80c81ebe0fdc7543e862",
+    "status": "skip",
+    "reason": "Desktop 1.8.0 预发布仅提供构建来源等信息。等待与输出读取已按正式版合并说明。"
+  },
+  {
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.8.0-canary.20261222081704-f36086c",
+    "fingerprint": "a0c31bf39700328eb858f77f7953c452dd092c8fd1808a96b1f40ba137c4b903",
+    "status": "skip",
+    "reason": "Desktop 1.8.0 预发布仅提供构建来源等信息。等待与输出读取已按正式版合并说明。"
+  },
+  {
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.8.0-canary.20261222032348-8306c65",
+    "fingerprint": "cbb2cf2db9fefd9be6c5ac4a38771cd67cc3438f2be9da141cd7473094378dc2",
+    "status": "skip",
+    "reason": "Desktop 1.8.0 预发布仅提供构建来源等信息。等待与输出读取已按正式版合并说明。"
+  },
+  {
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.8.0-canary.20261221144139-41deae3",
+    "fingerprint": "cb72d91c57d756fdab378eab27432f6a852b3d1cde13323478109bdfb409c801",
+    "status": "skip",
+    "reason": "Desktop 1.8.0 预发布仅提供构建来源等信息。等待与输出读取已按正式版合并说明。"
+  },
+  {
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.8.0-canary.20261221034113-9d2c7ea",
+    "fingerprint": "2ce1e3d3166a8cc717dc1fe7ba27e84ff96b2501b5b5559234ed2f89af628da2",
+    "status": "skip",
+    "reason": "Desktop 1.8.0 预发布仅提供构建来源等信息。等待与输出读取已按正式版合并说明。"
+  },
+  {
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.8.0-canary.20261219032543-6d61b0f",
+    "fingerprint": "1e0362cfdac1bc9660b3fbe9c70eaef1bdf9f3b58a0c87ffe6536810a288c261",
+    "status": "skip",
+    "reason": "Desktop 1.8.0 预发布仅提供构建来源等信息。等待与输出读取已按正式版合并说明。"
+  },
+  {
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.8.0-canary.20261218032515-de6c33a",
+    "fingerprint": "53915b334bed8a8b7cd2d6814f1e81cd0947f40fd76bb6e62c96467a28f4c953",
+    "status": "skip",
+    "reason": "Desktop 1.8.0 预发布仅提供构建来源等信息。等待与输出读取已按正式版合并说明。"
+  },
+  {
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.8.0-canary.20261217103422-942eaa9",
+    "fingerprint": "94fff33760c813a0d30e99fdf61b478e7b6aa380e5a2fc339abad94ff597aed0",
+    "status": "skip",
+    "reason": "Desktop 1.8.0 预发布仅提供构建来源等信息。等待与输出读取已按正式版合并说明。"
+  },
+  {
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.8.0-canary.20261217071702-a21ce63",
+    "fingerprint": "2c8f17f70e578e41368df56deaea5e941fe3e17c4e8243bd352b8b8178807104",
+    "status": "skip",
+    "reason": "Desktop 1.8.0 预发布仅提供构建来源等信息。等待与输出读取已按正式版合并说明。"
+  },
+  {
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.8.0-canary.20261217052426-a772738",
+    "fingerprint": "27d7b2205d256baaef26cbec4a698fcc413090c22b0cc987419ba8b9ab1fcdec",
+    "status": "skip",
+    "reason": "Desktop 1.8.0 预发布仅提供构建来源等信息。等待与输出读取已按正式版合并说明。"
+  },
+  {
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.8.0-canary.20261217032503-2210c09",
+    "fingerprint": "6b0439b9c4d1f729d974bce1bbb5bba22a81ac61e22a1341d4c93449f942939c",
+    "status": "skip",
+    "reason": "Desktop 1.8.0 预发布仅提供构建来源等信息。等待与输出读取已按正式版合并说明。"
+  },
+  {
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.8.0-canary.20261216032428-15a2e05",
+    "fingerprint": "193a8c78f2f836a6c5674ba6bf9a17a905c11ebb65b8146ba006db293b3df9b8",
+    "status": "skip",
+    "reason": "Desktop 1.8.0 预发布仅提供构建来源等信息。等待与输出读取已按正式版合并说明。"
+  },
+  {
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.7.1-canary.20261215142108-a0315bc",
+    "fingerprint": "270782246693b587690f271622312438b77a1baaf2b06b57944a7b587f3f4e4f",
+    "status": "skip",
+    "reason": "Desktop 1.7.1 预发布仅提供构建来源等信息。后台命令的日志写入已按正式版记录。"
+  },
+  {
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.7.1-canary.20261215135145-b8303b0",
+    "fingerprint": "6b91bff18caac78925aad9587b1e5d841716bce45d463503d255871bb4ce4ac2",
+    "status": "skip",
+    "reason": "Desktop 1.7.1 预发布仅提供构建来源等信息。后台命令的日志写入已按正式版记录。"
+  },
+  {
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.7.1-canary.20261215134749-32390c2",
+    "fingerprint": "5bf6671e065ef9fcb223f4fdb236c46a0bd22e4dd1ad6775fa95725b3223dcd7",
+    "status": "skip",
+    "reason": "Desktop 1.7.1 预发布仅提供构建来源等信息。后台命令的日志写入已按正式版记录。"
+  },
+  {
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.8.0-canary.20261215134607-8480a91",
+    "fingerprint": "325dee08265fcf467173ed0a3643ffb1e6b4fe8dfc0405e9de72b55adaa468d3",
+    "status": "skip",
+    "reason": "Desktop 1.8.0 预发布仅提供构建来源等信息。等待与输出读取已按正式版合并说明。"
+  },
+  {
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.8.0-canary.20261215134214-3518469",
+    "fingerprint": "1d68a2e08c970ee0d3624a067f6452bb87315a31508290ae66c77f5cae7ba047",
+    "status": "skip",
+    "reason": "Desktop 1.8.0 预发布仅提供构建来源等信息。等待与输出读取已按正式版合并说明。"
+  },
+  {
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.8.0-canary.20261215131845-ad556ae",
+    "fingerprint": "46463d6377a6fc47fe3cbbbb7cd99bae8185a89d3fdf682f089d733bfc205f09",
+    "status": "skip",
+    "reason": "Desktop 1.8.0 预发布仅提供构建来源等信息。等待与输出读取已按正式版合并说明。"
+  },
+  {
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.8.0-canary.20261215120929-7746f84",
+    "fingerprint": "3529a0b6b3a5a5865e79b64dc8b9640c5edb1539206f671e60a7b14db5e3e3ce",
+    "status": "skip",
+    "reason": "Desktop 1.8.0 预发布仅提供构建来源等信息。等待与输出读取已按正式版合并说明。"
+  },
+  {
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/%40moonshot-ai%2Fkimi-code%402.11.0-canary.20261223020331-93c9c80",
+    "fingerprint": "925c72901c4a0aa36f07a71cf9e9163a013c373558c88b632d85fd0b99ee8373",
+    "status": "skip",
+    "reason": "CLI 2.11.0 已有 12 月 23 日正式发布。等待和增量输出以正式变更记录为准，构建分支上的其他提交不据此推断已发布。"
+  },
+  {
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/%40moonshot-ai%2Fkimi-code%402.11.0-canary.20261222020259-000d295",
+    "fingerprint": "924b858842b72e9fa14be6beba4204e89ad1d35fc1a2eb9be11fb5fc10598cc9",
+    "status": "skip",
+    "reason": "该预发布仅记录 2.10.2 等修复同步回主干，未提供独立的新行为说明。"
+  },
+  {
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/%40moonshot-ai%2Fkimi-code%402.11.0-canary.20261221143935-41deae3",
+    "fingerprint": "6cf58d0916d2784d3efc5ecf3fd4f6eb0f820c7924980eb962c5cce8b5d49734",
+    "status": "skip",
+    "reason": "CLI 2.11.0 已有 12 月 23 日正式发布。等待和增量输出以正式变更记录为准，构建分支上的其他提交不据此推断已发布。"
+  },
+  {
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/%40moonshot-ai%2Fkimi-code%402.11.0-canary.20261221020352-9d2c7ea",
+    "fingerprint": "341d2661327c791117c884c45a234093d3649aaf1914367662a381d2d3be7220",
+    "status": "skip",
+    "reason": "CLI 2.11.0 已有 12 月 23 日正式发布。等待和增量输出以正式变更记录为准，构建分支上的其他提交不据此推断已发布。"
+  },
+  {
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/%40moonshot-ai%2Fkimi-code%402.11.0-canary.20261218020324-de6c33a",
+    "fingerprint": "f12a3ef5cba56bf30b26f5163482e5e6ce2cce97c72ba46a497465adcf3889e3",
+    "status": "skip",
+    "reason": "CLI 2.11.0 已有 12 月 23 日正式发布。等待和增量输出以正式变更记录为准，构建分支上的其他提交不据此推断已发布。"
+  },
+  {
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/%40moonshot-ai%2Fkimi-code%402.11.0-canary.20261217124309-de52104",
+    "fingerprint": "b83da5484e8101130b1707b781e304c0acc23cec4cfe85f764818cb5a2417fa6",
+    "status": "skip",
+    "reason": "CLI 2.11.0 已有 12 月 23 日正式发布。等待和增量输出以正式变更记录为准，构建分支上的其他提交不据此推断已发布。"
+  },
+  {
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.31.0-nightly.20261222.d94cbeef",
+    "fingerprint": "7ac116d4929017e50de5350d126223c9a156967b09d90afc6ccdf039640a7f98",
+    "status": "skip",
+    "reason": "Qwen Code v0.31.0 的预发布构建。对应版本已有正式发布记录，升级说明按正式版核对，不从预发布提交列表推断默认行为。"
+  },
+  {
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.30.9-nightly.20261220.15911151",
+    "fingerprint": "13c44844b60ac9ce8e1a05e6216b2fb85d5737ddc3b597f0e12317d4bd1cd268",
+    "status": "skip",
+    "reason": "Qwen Code v0.30.9 的预发布构建。对应版本已有正式发布记录，升级说明按正式版核对，不从预发布提交列表推断默认行为。"
+  },
+  {
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.30.6-nightly.20261219.ae885622",
+    "fingerprint": "640026f02a771acd941c3a1407f358690f450f530a1371dafac1c81b74bf7150",
+    "status": "skip",
+    "reason": "Qwen Code v0.30.6 的预发布构建。对应版本已有正式发布记录，升级说明按正式版核对，不从预发布提交列表推断默认行为。"
+  },
+  {
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.30.2-nightly.20261215.5091f3fd",
+    "fingerprint": "b65486519a2eb5024d82548854304c11ec85d350d203ef5ebb687dd914dc0204",
+    "status": "skip",
+    "reason": "Qwen Code v0.30.2 的预发布构建。对应版本已有正式发布记录，升级说明按正式版核对，不从预发布提交列表推断默认行为。"
+  },
+  {
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.30.2-preview.0",
+    "fingerprint": "c8788ec11e16725edadcd94ecc632fe8c3275bead66f5ca8b496bc5e0fe502f3",
+    "status": "skip",
+    "reason": "Qwen Code v0.30.2 的预发布构建。对应版本已有正式发布记录，升级说明按正式版核对，不从预发布提交列表推断默认行为。"
+  },
+  {
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.29.10-nightly.20261215.96f6b408",
+    "fingerprint": "15d0273435c4382d104a8e7ad12107584a7d6a22a22af882faf4e5a0d3498f06",
+    "status": "skip",
+    "reason": "Qwen Code v0.29.10 的预发布构建。对应版本已有正式发布记录，升级说明按正式版核对，不从预发布提交列表推断默认行为。"
+  },
+  {
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/bun-aot-preview-v0.30.8",
+    "fingerprint": "bb43453c9e6af11b3b35882871b5a3663c4091f5ed0937cf1cd4f9e032a03f83",
+    "status": "skip",
+    "reason": "该归档是单独的 Linux x64 glibc Bun AOT 预览，不替代 npm 与 Node.js 发行包，未据此变更 CLI 对照表。"
+  },
+  {
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/%40moonshot-ai%2Fkimi-code%402.12.0-canary.20261224025742-024c2ec",
+    "fingerprint": "a6432f842ffd50fb04deb7e43553f162be0ad710a5a1243baa7946ee7aab2d4b",
+    "status": "follow",
+    "reason": "12 月 24 日 CLI 2.12.0 canary 列出 #6908 协商接管和只读会话。待正式版核对接管失败时的返回字段、后台任务处理和旧客户端兼容性。"
+  },
+  {
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.9.0-canary.20261224032335-024c2ec",
+    "fingerprint": "d36b3cfd862799001abf129156f091c206ede1315d8dbba6bc64253d9c363205",
+    "status": "skip",
+    "reason": "Desktop 1.9.0 的构建说明只列来源提交，与同日 CLI canary 同源。会话接管的正式行为统一跟进 #6908。"
+  },
+  {
+    "url": "https://www.langchain.com/blog/agents-are-going-async",
+    "fingerprint": "6a2337da383f3547600309c8c938237eb2fb934833b96230a25be83330efa22d",
+    "status": "skip",
+    "reason": "从 LangChain 正文核对原始发布日期为 2026-11-05。本次订阅推送晚于文章发表，未按近期新发布收录。"
+  },
+  {
+    "url": "https://www.langchain.com/blog/agents-that-can-pay-with-stripe-link",
+    "fingerprint": "fe240fb7a754c372a5daab75cd3a770f343d56309da6b1a09aec3ec13ddd19ff",
+    "status": "skip",
+    "reason": "从 LangChain 正文核对原始发布日期为 2026-10-08。本次订阅推送晚于文章发表，未按近期新发布收录。"
+  },
+  {
+    "url": "https://www.langchain.com/blog/august-2026-langchain-newsletter",
+    "fingerprint": "ef675571c2f004d77ec6dede8ebf474cf614fdac64ba0d1f6ac37e0e54a4fb7f",
+    "status": "skip",
+    "reason": "从 LangChain 正文核对原始发布日期为 2026-08-26。本次订阅推送晚于文章发表，未按近期新发布收录。"
+  },
+  {
+    "url": "https://www.langchain.com/blog/components-building-company-harness",
+    "fingerprint": "20714820e529a0d1926f1026afeae1ad0ec740e8097e688687f1d6670c1f9972",
+    "status": "skip",
+    "reason": "从 LangChain 正文核对原始发布日期为 2026-10-24。本次订阅推送晚于文章发表，未按近期新发布收录。"
+  },
+  {
+    "url": "https://www.langchain.com/blog/connections-managed-credentials-and-per-caller-identity-for-managed-deep-agents",
+    "fingerprint": "691b9f933dc9a0f14b82d0333897b0ad6471450bf12698e6d951bdb0cc11f6c9",
+    "status": "skip",
+    "reason": "从 LangChain 正文核对原始发布日期为 2026-09-09。本次订阅推送晚于文章发表，未按近期新发布收录。"
+  },
+  {
+    "url": "https://www.langchain.com/blog/context-engineering-challenges-late-2026",
+    "fingerprint": "d947e39e5a7ad9e66568edaab147d6985b5d80aa02dd8bac82bb448df3a8157e",
+    "status": "skip",
+    "reason": "从 LangChain 正文核对原始发布日期为 2026-11-02。本次订阅推送晚于文章发表，未按近期新发布收录。"
+  },
+  {
+    "url": "https://www.langchain.com/blog/design-agent",
+    "fingerprint": "0e23f47912855efcd9ca7ec7350c17c91f54e649db75dc18f569d97704146de2",
+    "status": "skip",
+    "reason": "从 LangChain 正文核对原始发布日期为 2026-10-27。本次订阅推送晚于文章发表，未按近期新发布收录。"
+  },
+  {
+    "url": "https://www.langchain.com/blog/gtm-agent-high-quality-sales-artifacts",
+    "fingerprint": "35ebdbcc63a03b62633ddbf6dff502b31c047d338512ef12cbe796c497540b16",
+    "status": "skip",
+    "reason": "从 LangChain 正文核对原始发布日期为 2026-11-10。本次订阅推送晚于文章发表，未按近期新发布收录。"
+  },
+  {
+    "url": "https://www.langchain.com/blog/how-we-optimized-browser-use-for-deep-agents",
+    "fingerprint": "1b943b0db2b9c98b22f9781ea635385419045d6d70754f2be655e1a31b15c9e1",
+    "status": "skip",
+    "reason": "从 LangChain 正文核对原始发布日期为 2026-11-03。本次订阅推送晚于文章发表，未按近期新发布收录。"
+  },
+  {
+    "url": "https://www.langchain.com/blog/interrupt-2026-overview",
+    "fingerprint": "54ccf8f268a2dcdc30ec41ce3ee8994bf28e83406ef3a7cc229e69cae14dadaf",
+    "status": "skip",
+    "reason": "从 LangChain 正文核对原始发布日期为 2026-05-14。本次订阅推送晚于文章发表，未按近期新发布收录。"
+  },
+  {
+    "url": "https://www.langchain.com/blog/langsmith-byoc-aws-gc-azure",
+    "fingerprint": "8cc11843dad0fb27afa919df9e264e3cd9b4f9cb862c02d52d708f1cf3969b94",
+    "status": "skip",
+    "reason": "从 LangChain 正文核对原始发布日期为 2026-11-03。本次订阅推送晚于文章发表，未按近期新发布收录。"
+  },
+  {
+    "url": "https://www.langchain.com/blog/langsmith-byoc-is-now-generally-available-on-aws",
+    "fingerprint": "0dd9e41248cd44ecde232b3db96fabc7cc6b3c082b3f383510b159d53f0ea179",
+    "status": "skip",
+    "reason": "从 LangChain 正文核对原始发布日期为 2026-08-12。本次订阅推送晚于文章发表，未按近期新发布收录。"
+  },
+  {
+    "url": "https://www.langchain.com/blog/langsmith-managed-deep-agents-whats-new",
+    "fingerprint": "5e9778d931a75f241ae3efdaf3e6b198944044e8259fa8e33cecdfb815a20801",
+    "status": "skip",
+    "reason": "从 LangChain 正文核对原始发布日期为 2026-09-24。本次订阅推送晚于文章发表，未按近期新发布收录。"
+  },
+  {
+    "url": "https://www.langchain.com/blog/managed-deep-agents-browser-use-and-asynchronous-subagents",
+    "fingerprint": "e59a83d9b8cce2e59396acd8a87b9c44ba5ce835ffb467f8a0e1dd428ad6ffbd",
+    "status": "skip",
+    "reason": "从 LangChain 正文核对原始发布日期为 2026-10-29。本次订阅推送晚于文章发表，未按近期新发布收录。"
+  },
+  {
+    "url": "https://www.langchain.com/blog/managed-deep-agents-is-now-in-public-beta",
+    "fingerprint": "ee1805c77386db5fb4e6af127a07e6f2d894280065c20837313f95b7816ec093",
+    "status": "skip",
+    "reason": "从 LangChain 正文核对原始发布日期为 2026-08-07。本次订阅推送晚于文章发表，未按近期新发布收录。"
+  },
+  {
+    "url": "https://www.langchain.com/blog/managed-deep-agents-schedules-per-run-configuration-slack",
+    "fingerprint": "1e046002d54df2e0b416fb23d4c4ecfe3b54da4ec531820fedf4bb6990354ca0",
+    "status": "skip",
+    "reason": "从 LangChain 正文核对原始发布日期为 2026-10-07。本次订阅推送晚于文章发表，未按近期新发布收录。"
+  },
+  {
+    "url": "https://www.langchain.com/blog/paid-media-agent",
+    "fingerprint": "9acc05455ba6447cc7d97f242aa3b728b4e38ea0a55410e99486700105ad0022",
+    "status": "skip",
+    "reason": "从 LangChain 正文核对原始发布日期为 2026-09-13。本次订阅推送晚于文章发表，未按近期新发布收录。"
+  },
+  {
+    "url": "https://www.langchain.com/blog/proactive-agents",
+    "fingerprint": "4cff4e2affe953f3738741cee1f8f7f1d2e6765e643f3c19fd7896af89c93abb",
+    "status": "skip",
+    "reason": "从 LangChain 正文核对原始发布日期为 2026-10-28。本次订阅推送晚于文章发表，未按近期新发布收录。"
+  },
+  {
+    "url": "https://www.langchain.com/blog/slack-sdk-managed-deep-agents",
+    "fingerprint": "836cc3a533ad2a1273e1b7f7237a43c60fc956d94311785457229a7fea2795c4",
+    "status": "skip",
+    "reason": "从 LangChain 正文核对原始发布日期为 2026-10-09。本次订阅推送晚于文章发表，未按近期新发布收录。"
+  },
+  {
+    "url": "https://www.langchain.com/blog/why-managed-agents-are-the-next-big-thing-in-agent-building",
+    "fingerprint": "edfc8b687081fcc85c8e4bfd95b88be9b8821a31d968fe2b071cceb6e721d1e3",
+    "status": "skip",
+    "reason": "从 LangChain 正文核对原始发布日期为 2026-08-12。本次订阅推送晚于文章发表，未按近期新发布收录。"
+  },
+  {
+    "url": "https://www.langchain.com/blog/introducing-polly-your-ai-agent-engineer",
+    "fingerprint": "795f0b86723cf58b8f74090b99297a56be54fa201cd019e76bf3aa6985e44135",
+    "status": "skip",
+    "reason": "从 LangChain 正文核对原始发布日期为 2025-12-10。本次订阅推送晚于文章发表，未按近期新发布收录。"
+  },
+  {
+    "url": "https://www.langchain.com/blog/polly-langsmith-ga",
+    "fingerprint": "b519f7a4b420f7f3750705dcefe52ea006020df5140a8f8e6101ef0be19536bc",
+    "status": "skip",
+    "reason": "从 LangChain 正文核对原始发布日期为 2026-03-18。本次订阅推送晚于文章发表，未按近期新发布收录。"
+  },
+  {
+    "url": "https://www.langchain.com/blog/agent-evaluation-readiness-checklist",
+    "fingerprint": "85a15479de46707464fd49b4de773fb637e00b5c2b4639bbc97bbccf963b89c5",
+    "status": "skip",
+    "reason": "从 LangChain 正文核对原始发布日期为 2026-03-27。本次订阅推送晚于文章发表，未按近期新发布收录。"
+  },
+  {
+    "url": "https://www.langchain.com/blog/how-we-build-evals-for-deep-agents",
+    "fingerprint": "93ac755bbc77541ee94be8f1396f32f0fe1b54aeaeaabbcd52afe80683245a72",
+    "status": "skip",
+    "reason": "从 LangChain 正文核对原始发布日期为 2026-03-26。本次订阅推送晚于文章发表，未按近期新发布收录。"
+  },
+  {
+    "url": "https://www.langchain.com/blog/runtime-behind-production-deep-agents",
+    "fingerprint": "9b684c7ede4a792d1d253abad88aeeca7263c9d4991b0e751a8a59eb8fb70fa2",
+    "status": "skip",
+    "reason": "从 LangChain 正文核对原始发布日期为 2026-04-20。本次订阅推送晚于文章发表，未按近期新发布收录。"
+  },
+  {
+    "url": "https://www.langchain.com/blog/debugging-deep-agents-with-langsmith",
+    "fingerprint": "685ec13d4cd97b07c71030756d4814fad503ad15447502237316e2801ce658b2",
+    "status": "skip",
+    "reason": "从 LangChain 正文核对原始发布日期为 2025-12-10。本次订阅推送晚于文章发表，未按近期新发布收录。"
   }
 ]

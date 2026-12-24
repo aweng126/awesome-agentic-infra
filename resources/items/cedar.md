@@ -22,7 +22,7 @@ links:
 maintainer: Cedar 项目维护者与社区
 form: 开源授权策略语言与评估库
 license: Apache-2.0
-updatedAt: '2026-12-14'
+updatedAt: '2026-12-24'
 reviewedAt: '2026-12-03'
 capabilities:
   - id: policy-decision
@@ -103,3 +103,9 @@ node decision.cjs
 这里把版本与关闭状态直接放入测试上下文。真实应用应从可信业务记录取得这些值，写入时再次确认版本没有变化，并由实际执行操作的服务落实决定。还要为策略提供实体模型与 [Schema 验证](https://docs.cedarpolicy.com/policies/validation.html)。本例没有连接审批服务，也不覆盖运行时的并发更新。
 
 实验结束可以移除练习目录。若想把同样三组输入写成自动回归测试，再看 [OPA 的 Rego 示例](open-policy-agent-opa.md)如何增加“缺少字段”这一项。
+
+### 策略用到外部检测结果时
+
+在 [AWS 的第三方内容检查示例](https://aws.amazon.com/blogs/machine-learning/bring-third-party-guardrails-to-your-ai-agents-in-amazon-bedrock-agentcore/)中，AgentCore Policy 为注册的检测服务提供了专用函数。策略可以引用团队在服务商处保存的检查配置，也可以明确指定检测项与阈值。这些函数由 AgentCore 提供，本页的本地 Cedar 示例不会自行调用外部服务。
+
+复查一次拒绝时，保留策略版本、所用检查配置的引用以及服务是否成功返回。规则没变，服务商侧的检查配置仍可能变化。若服务超时，[AgentCore 的处理约定](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-third-party-guardrails.html)也可能让调用方看到拒绝。排查时先区分检测结果与服务错误。

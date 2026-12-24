@@ -50,6 +50,8 @@ flowchart TD
 
 升级控制器时，把“能新建”和“能接续”放进两条验收路径。例如 [Agent Sandbox 1.0.14](https://github.com/kubernetes-sigs/agent-sandbox/releases/tag/v1.0.14) 更改了选择器，使用 GKE 快照的旧版 Python 客户端需要先升级。按[三步兼容检查](items/agent-sandbox.md#控制器升级后原来的快照客户端还能用吗)核对版本、环境标识和旧配置缓存。
 
+回收也要做一次验收。用 [Agent Sandbox 的两种卷声明策略](items/agent-sandbox.md#沙箱删了报告文件还在吗)，分别确认未被领取的预热实例、已经交付的工作目录和底层存储由谁清理。
+
 从[腾讯云的两组并发请求](items/tencent-cloud-agent-runtime.md#一组并发请求究竟要占多少实例)观察会话路由，再用 [AgentRun 的进程标记](items/alibaba-cloud-agentrun.md#会话命中旧实例时怎样发现漏存的状态)检验实例更换。自建控制面可以先检查 [Google AX 的两项就绪条件](items/google-ax.md#别把工作目录准备好当成任务已经运行)。
 
 业务问题集中在任务等待和状态保存时，先读[托管运行平台](../notes/managed-agent-runtime-landscape.md)。要比较容量控制，可对照 [KEDA 的事件来源](https://keda.sh/docs/latest/concepts/scaling-deployments/)和 [Ray Serve 的副本伸缩](https://docs.ray.io/en/latest/serve/autoscaling-guide.html)。需要隔离每次执行的文件和进程时，转到[沙箱主题](sandbox-and-execution.md)。

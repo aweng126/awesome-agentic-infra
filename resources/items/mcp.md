@@ -8,7 +8,7 @@ keywords: ["工具协议", "上下文协议", "工具发现", "JSON-RPC", "resou
 url: https://modelcontextprotocol.io/specification/latest
 anchor: resource-mcp
 order: 3
-updatedAt: '2026-12-14'
+updatedAt: '2026-12-24'
 reviewedAt: '2026-12-14'
 links:
   - label: 协议规范
@@ -48,6 +48,12 @@ MCP 为 AI 应用连接工具、数据和上下文服务提供统一接口。应
 | 对方不支持所用版本 | 核对初始化结果，决定能否继续 | 核对版本错误和可用版本，选择双方支持的版本或明确报错 |
 
 早期流程见[旧版生命周期](https://modelcontextprotocol.io/specification/2025-11-25/basic/lifecycle)。新版服务端要实现 `server/discover`，客户端可按需使用。服务的发现结果不能替代某个具体用户有权访问的工具清单。
+
+### Swift SDK 通过一致性测试，还要测什么
+
+[MCP 官方对 Swift SDK 1.0 的说明](https://blog.modelcontextprotocol.io/posts/swift-sdk-tier-1/)将其列为 Tier 1，覆盖 2026-07-28 版非实验性规范。接入旧客户端仍要识别协议和传输方式。例如它支持旧版客户端走 stdio 或 Streamable HTTP，未实现更早的 HTTP+SSE 传输。还要在工具处理函数里校验输入，SDK 不会自动按输入模式验证工具参数。
+
+拿一个只读订单统计工具复测。先让两版客户端分别发起查询，把需要补充日期的情况留到第二次。新版服务端可以用 `input_required` 请求补充输入，旧版可由服务端向客户端发出询问。核对最终收到的日期范围和调用次数。再传一份缺少必填字段的测试参数，检查处理函数能否拒绝它。一致性测试覆盖协议行为，订单统计规则由工具实现负责。
 
 ### 同一笔订单查询，新版怎样发送
 

@@ -46,6 +46,8 @@ flowchart TD
 
 两次评估都是满分时，试着[让新旧规则给同一份输出打分](../notes/observability-evaluation-landscape.md#两次都是满分究竟改对了什么)。如果得分跟着规则变，先核对哪一条规则符合业务要求，再评价应用是否改进。
 
+当格式分数上升而用户投诉增加，单列报错和空结果。用[十份周报的简洁性对照](../notes/observability-evaluation-landscape.md#没有答案为什么简洁性更高)检查同一项指标在全部请求与已交付结果中的分母。
+
 试着只记录任务号、模型与工具版本、输入批次、每步耗时、结果摘要及失败类型。若仍无法解释关键错误，再在授权范围内增加必要字段。把敏感正文换成可控的测试样本，用相同评分规则比较两版实现。详细对照见[观测与评估全景](../notes/observability-evaluation-landscape.md)，针对生成延迟可继续读[推理专题](../notes/inference-serving.md)。
 
 延伸阅读 · [技术演进：从核对引用到检查交易记录与重复执行](../notes/agentic-infra-evolution.md#可观测性与评估)
