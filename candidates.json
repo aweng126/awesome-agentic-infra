@@ -200,10 +200,15 @@
       "aws-ai"
     ],
     "resourceHints": [],
-    "referencedBy": [],
+    "referencedBy": [
+      "amazon-bedrock-agentcore-runtime",
+      "cedar"
+    ],
+    "publishedEdition": "2026-12-24",
     "firstSeenAt": "2026-12-24T07:23:27.289Z",
     "changedAt": "2026-12-24T07:23:27.289Z",
-    "fingerprint": "26864956e10b22753a39be7df69f62935a83a76188d84b0e6991ec59d6d452e1"
+    "fingerprint": "26864956e10b22753a39be7df69f62935a83a76188d84b0e6991ec59d6d452e1",
+    "publishedFingerprint": "26864956e10b22753a39be7df69f62935a83a76188d84b0e6991ec59d6d452e1"
   },
   {
     "title": "Build a governed generative AI inference solution on Amazon Bedrock",
@@ -1487,10 +1492,14 @@
       "cloudflare-ai"
     ],
     "resourceHints": [],
-    "referencedBy": [],
+    "referencedBy": [
+      "vllm"
+    ],
+    "publishedEdition": "2026-12-24",
     "firstSeenAt": "2026-12-24T07:23:27.289Z",
     "changedAt": "2026-12-24T07:23:27.289Z",
-    "fingerprint": "96ba9c12ff82450a26d27d75147ec7f9282b25678b0389021b1ce870ea8d013b"
+    "fingerprint": "96ba9c12ff82450a26d27d75147ec7f9282b25678b0389021b1ce870ea8d013b",
+    "publishedFingerprint": "96ba9c12ff82450a26d27d75147ec7f9282b25678b0389021b1ce870ea8d013b"
   },
   {
     "title": "Building for the next era: Updates to Cloudflare’s Privacy Policy and Subscription Agreements",
@@ -1535,10 +1544,14 @@
     "resourceHints": [
       "mcp"
     ],
-    "referencedBy": [],
+    "referencedBy": [
+      "mcp"
+    ],
+    "publishedEdition": "2026-12-24",
     "firstSeenAt": "2026-12-18T06:31:37.679Z",
     "changedAt": "2026-12-18T06:31:37.679Z",
-    "fingerprint": "779cc4f7e98c8e463a494e24f327735168f4de1a4b0b2dffb7a080e43d45a5e3"
+    "fingerprint": "779cc4f7e98c8e463a494e24f327735168f4de1a4b0b2dffb7a080e43d45a5e3",
+    "publishedFingerprint": "779cc4f7e98c8e463a494e24f327735168f4de1a4b0b2dffb7a080e43d45a5e3"
   },
   {
     "title": "How 21st Starts Build Sandboxes in as Little as 0.2 Seconds with E2B",
@@ -1585,10 +1598,14 @@
     "resourceHints": [
       "e2b"
     ],
-    "referencedBy": [],
+    "referencedBy": [
+      "e2b"
+    ],
+    "publishedEdition": "2026-12-24",
     "firstSeenAt": "2026-12-24T07:23:27.289Z",
     "changedAt": "2026-12-24T07:23:27.289Z",
-    "fingerprint": "b4916884251e9376d6cfb0184d1808597ca2e58c4c00edfa10a888f1972a9402"
+    "fingerprint": "b4916884251e9376d6cfb0184d1808597ca2e58c4c00edfa10a888f1972a9402",
+    "publishedFingerprint": "b4916884251e9376d6cfb0184d1808597ca2e58c4c00edfa10a888f1972a9402"
   },
   {
     "title": "Firecracker vs. gVisor for AI Agent Sandboxes",
@@ -1953,7 +1970,9 @@
       "claude-code"
     ],
     "resourceHints": [],
-    "referencedBy": [],
+    "referencedBy": [
+      "claude-agent-sdk"
+    ],
     "firstSeenAt": "2026-12-19T06:09:30.559Z",
     "changedAt": "2026-12-19T06:09:30.559Z",
     "fingerprint": "89a9d90ab337b6dfbff329cef98e2780026786ab88b831a8e54c53a6b3a965b9"
@@ -1967,10 +1986,14 @@
       "claude-code"
     ],
     "resourceHints": [],
-    "referencedBy": [],
+    "referencedBy": [
+      "claude-agent-sdk"
+    ],
+    "publishedEdition": "2026-12-24",
     "firstSeenAt": "2026-12-22T07:30:40.072Z",
     "changedAt": "2026-12-22T07:30:40.072Z",
-    "fingerprint": "6aa5fc3f3fc782ea55ebe80e924802bbcffdafaf7ff104c36a7e58ed5fa1a192"
+    "fingerprint": "6aa5fc3f3fc782ea55ebe80e924802bbcffdafaf7ff104c36a7e58ed5fa1a192",
+    "publishedFingerprint": "6aa5fc3f3fc782ea55ebe80e924802bbcffdafaf7ff104c36a7e58ed5fa1a192"
   },
   {
     "title": "v2.1.355",
@@ -2077,10 +2100,14 @@
     "resourceHints": [
       "agent-sandbox"
     ],
-    "referencedBy": [],
+    "referencedBy": [
+      "agent-sandbox"
+    ],
+    "publishedEdition": "2026-12-24",
     "firstSeenAt": "2026-12-18T06:31:37.679Z",
     "changedAt": "2026-12-18T06:31:37.679Z",
-    "fingerprint": "aa0356a3e2cff1c43774596c99db23dd40a1cd25e2f094e7df8a69c8c9c241e4"
+    "fingerprint": "aa0356a3e2cff1c43774596c99db23dd40a1cd25e2f094e7df8a69c8c9c241e4",
+    "publishedFingerprint": "aa0356a3e2cff1c43774596c99db23dd40a1cd25e2f094e7df8a69c8c9c241e4"
   },
   {
     "title": "Kimi Code CLI 2.10.0",
@@ -2209,10 +2236,14 @@
     "resourceHints": [
       "kimi-code"
     ],
-    "referencedBy": [],
+    "referencedBy": [
+      "kimi-code"
+    ],
+    "publishedEdition": "2026-12-24",
     "firstSeenAt": "2026-12-24T07:23:27.289Z",
     "changedAt": "2026-12-24T07:23:27.289Z",
-    "fingerprint": "2bbaca357985c515635c7e6988306f32e69073f4ba9a03c94869f3d55eb87677"
+    "fingerprint": "2bbaca357985c515635c7e6988306f32e69073f4ba9a03c94869f3d55eb87677",
+    "publishedFingerprint": "2bbaca357985c515635c7e6988306f32e69073f4ba9a03c94869f3d55eb87677"
   },
   {
     "title": "Kimi Code CLI 2.11.0-canary.20261211020145-b2bed32",
@@ -3067,7 +3098,9 @@
     "resourceHints": [
       "kimi-code"
     ],
-    "referencedBy": [],
+    "referencedBy": [
+      "kimi-code"
+    ],
     "firstSeenAt": "2026-12-24T07:23:27.289Z",
     "changedAt": "2026-12-24T07:23:27.289Z",
     "fingerprint": "c97881915e376096d42ae3b760255f3966b0076c9b5718fb447022bde7b6a15d"
@@ -3361,6 +3394,38 @@
     "fingerprint": "d36b3cfd862799001abf129156f091c206ede1315d8dbba6bc64253d9c363205"
   },
   {
+    "title": "Kimi Code Desktop 1.9.0-canary.20261224082645-23f733c",
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.9.0-canary.20261224082645-23f733c",
+    "date": "2026-12-24T08:55:18.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "kimi-code"
+    ],
+    "resourceHints": [
+      "kimi-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-25T07:39:23.542Z",
+    "changedAt": "2026-12-25T07:39:23.542Z",
+    "fingerprint": "b60f599023494b3127c8722940f1ca84ae40c639c2935969597ff5207771e0c8"
+  },
+  {
+    "title": "Kimi Code Desktop 1.9.0-canary.20261224185049-1b73a93",
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.9.0-canary.20261224185049-1b73a93",
+    "date": "2026-12-24T19:09:55.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "kimi-code"
+    ],
+    "resourceHints": [
+      "kimi-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-25T07:39:23.542Z",
+    "changedAt": "2026-12-25T07:39:23.542Z",
+    "fingerprint": "d490b0046d743d448428619c09df660afc434639c575bbadb94a64ee3c174405"
+  },
+  {
     "title": "Qwen Code Bun AOT Preview bun-aot-preview-v0.30.8",
     "url": "https://github.com/QwenLM/qwen-code/releases/tag/bun-aot-preview-v0.30.8",
     "date": "2026-12-22T07:32:24.000Z",
@@ -3535,6 +3600,22 @@
     "firstSeenAt": "2026-12-21T07:14:20.138Z",
     "changedAt": "2026-12-21T07:14:20.138Z",
     "fingerprint": "4a707f44e6940f6e803405e1ef3667d8c0f35e481a80faff835c50c820035532"
+  },
+  {
+    "title": "Qwen Code Desktop v0.31.1",
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/desktop-v0.31.1",
+    "date": "2026-12-24T12:50:08.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "qwen-code"
+    ],
+    "resourceHints": [
+      "qwen-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-25T07:39:23.542Z",
+    "changedAt": "2026-12-25T07:39:23.542Z",
+    "fingerprint": "e9de76598f24656f6111508aaf82625f88ba124d066127d8a4fc36a92b2d5b9b"
   },
   {
     "title": "SDK TypeScript Release v0.1.43",
@@ -3825,10 +3906,28 @@
     "resourceHints": [
       "qwen-code"
     ],
-    "referencedBy": [],
+    "referencedBy": [
+      "qwen-code"
+    ],
     "firstSeenAt": "2026-12-22T07:30:40.072Z",
     "changedAt": "2026-12-22T07:30:40.072Z",
     "fingerprint": "b7438a207902744d81dcde94edb0922083ac3b13033d22f7304e746f1a4ac86f"
+  },
+  {
+    "title": "SDK TypeScript Release v0.1.61",
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/sdk-typescript-v0.1.61",
+    "date": "2026-12-24T12:50:27.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "qwen-code"
+    ],
+    "resourceHints": [
+      "qwen-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-25T07:39:23.542Z",
+    "changedAt": "2026-12-25T07:39:23.542Z",
+    "fingerprint": "e4d85f7cffb67fbf9b7cecef02c93fdbb18ad77ed732425e96480837d3d1b956"
   },
   {
     "title": "Release v0.29.0-nightly.20261129.d038c00f",
@@ -4427,10 +4526,14 @@
     "resourceHints": [
       "qwen-code"
     ],
-    "referencedBy": [],
+    "referencedBy": [
+      "qwen-code"
+    ],
+    "publishedEdition": "2026-12-24",
     "firstSeenAt": "2026-12-22T07:30:40.072Z",
     "changedAt": "2026-12-22T07:30:40.072Z",
-    "fingerprint": "075ffffe272c2f6e15975d477cd44ca15cb3245d1c75b8f4ec9703138bc24c11"
+    "fingerprint": "075ffffe272c2f6e15975d477cd44ca15cb3245d1c75b8f4ec9703138bc24c11",
+    "publishedFingerprint": "075ffffe272c2f6e15975d477cd44ca15cb3245d1c75b8f4ec9703138bc24c11"
   },
   {
     "title": "Release v0.31.0-nightly.20261222.d94cbeef",
@@ -4463,6 +4566,38 @@
     "firstSeenAt": "2026-12-24T07:23:27.289Z",
     "changedAt": "2026-12-24T07:23:27.289Z",
     "fingerprint": "eb17e1ccb626b79c2d0af39e18d92c21314afba00aa6d646a57ca0ddf277eeb2"
+  },
+  {
+    "title": "Release v0.31.1",
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.31.1",
+    "date": "2026-12-24T08:32:39.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "qwen-code"
+    ],
+    "resourceHints": [
+      "qwen-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-25T07:39:23.542Z",
+    "changedAt": "2026-12-25T07:39:23.542Z",
+    "fingerprint": "31d6003947443a07484f64847931d0f495f21032e1036eb67f8cea0eda7bd14f"
+  },
+  {
+    "title": "Release v0.31.1-nightly.20261224.45019275",
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.31.1-nightly.20261224.45019275",
+    "date": "2026-12-24T22:02:06.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "qwen-code"
+    ],
+    "resourceHints": [
+      "qwen-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-25T07:39:23.542Z",
+    "changedAt": "2026-12-25T07:39:23.542Z",
+    "fingerprint": "a1cdfd22cca0a5bec2f23879376b226a4e81debd0dd4854b4f97397bb05b134c"
   },
   {
     "title": "Day 0 support for Amazon Ergo on vLLM",
@@ -4833,10 +4968,14 @@
     "resourceHints": [
       "vllm"
     ],
-    "referencedBy": [],
+    "referencedBy": [
+      "vllm"
+    ],
+    "publishedEdition": "2026-12-24",
     "firstSeenAt": "2026-12-24T07:23:27.289Z",
     "changedAt": "2026-12-24T07:23:27.289Z",
-    "fingerprint": "c5de899dc2a562feab8011f4bc3c4303d0284cfe7261a3c1a78689bf8f3f2072"
+    "fingerprint": "c5de899dc2a562feab8011f4bc3c4303d0284cfe7261a3c1a78689bf8f3f2072",
+    "publishedFingerprint": "c5de899dc2a562feab8011f4bc3c4303d0284cfe7261a3c1a78689bf8f3f2072"
   },
   {
     "title": "Agent Evaluation Readiness Checklist",
@@ -5366,9 +5505,11 @@
     ],
     "resourceHints": [],
     "referencedBy": [],
+    "publishedEdition": "2026-12-24",
     "firstSeenAt": "2026-12-24T07:23:27.289Z",
     "changedAt": "2026-12-24T07:23:27.289Z",
-    "fingerprint": "372aef76016d8e5f5d995a2191f56482ea7d4a43fe7bcf8b57e87252d608156a"
+    "fingerprint": "372aef76016d8e5f5d995a2191f56482ea7d4a43fe7bcf8b57e87252d608156a",
+    "publishedFingerprint": "372aef76016d8e5f5d995a2191f56482ea7d4a43fe7bcf8b57e87252d608156a"
   },
   {
     "title": "Managed Agents v0.10: Browser Use and Async Subagents",
@@ -5450,9 +5591,11 @@
     ],
     "resourceHints": [],
     "referencedBy": [],
+    "publishedEdition": "2026-12-24",
     "firstSeenAt": "2026-12-20T06:14:32.206Z",
     "changedAt": "2026-12-22T07:30:40.072Z",
-    "fingerprint": "f954cc7e3641e0b92603780d2bd3ffbc8943d8cc1ed77b3a5669dddd049b858b"
+    "fingerprint": "f954cc7e3641e0b92603780d2bd3ffbc8943d8cc1ed77b3a5669dddd049b858b",
+    "publishedFingerprint": "f954cc7e3641e0b92603780d2bd3ffbc8943d8cc1ed77b3a5669dddd049b858b"
   },
   {
     "title": "Polly is generally available everywhere you work in LangSmith",
