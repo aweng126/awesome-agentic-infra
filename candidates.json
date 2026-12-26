@@ -1588,7 +1588,7 @@
     "fingerprint": "71f260696d405c574c1567f81c78264f814b421bfba87519e127bf494bb08b25"
   },
   {
-    "title": "How Japan's Most Valuable AI Lab Runs Model-Generated Code at Scale on E2B",
+    "title": "How Japan's Frontier AI Lab Runs Model-Generated Code at Scale on E2B",
     "url": "https://e2b.dev/customers/sakana-ai",
     "date": "2026-12-23T00:00:00.000Z",
     "dateKind": "published",
@@ -1603,8 +1603,8 @@
     ],
     "publishedEdition": "2026-12-24",
     "firstSeenAt": "2026-12-24T07:23:27.289Z",
-    "changedAt": "2026-12-24T07:23:27.289Z",
-    "fingerprint": "b4916884251e9376d6cfb0184d1808597ca2e58c4c00edfa10a888f1972a9402",
+    "changedAt": "2026-12-26T07:13:55.760Z",
+    "fingerprint": "01f427d6837b4a0b5e25aa204be8c7e160fcacb434801c2071f7a80e1c16e8c6",
     "publishedFingerprint": "b4916884251e9376d6cfb0184d1808597ca2e58c4c00edfa10a888f1972a9402"
   },
   {
@@ -3426,6 +3426,22 @@
     "fingerprint": "d490b0046d743d448428619c09df660afc434639c575bbadb94a64ee3c174405"
   },
   {
+    "title": "Kimi Code Desktop 1.9.0-canary.20261225211823-be117e0",
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.9.0-canary.20261225211823-be117e0",
+    "date": "2026-12-25T21:49:26.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "kimi-code"
+    ],
+    "resourceHints": [
+      "kimi-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-26T07:13:55.760Z",
+    "changedAt": "2026-12-26T07:13:55.760Z",
+    "fingerprint": "a987de7560302e7fbf2c6caee623a000422dc6ea62cbef8219a1e6b312af6d23"
+  },
+  {
     "title": "Qwen Code Bun AOT Preview bun-aot-preview-v0.30.8",
     "url": "https://github.com/QwenLM/qwen-code/releases/tag/bun-aot-preview-v0.30.8",
     "date": "2026-12-22T07:32:24.000Z",
@@ -3440,6 +3456,22 @@
     "firstSeenAt": "2026-12-23T07:12:28.203Z",
     "changedAt": "2026-12-23T07:12:28.203Z",
     "fingerprint": "bb43453c9e6af11b3b35882871b5a3663c4091f5ed0937cf1cd4f9e032a03f83"
+  },
+  {
+    "title": "Qwen Code Bun AOT Preview bun-aot-preview-v0.31.1",
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/bun-aot-preview-v0.31.1",
+    "date": "2026-12-25T16:06:42.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "qwen-code"
+    ],
+    "resourceHints": [
+      "qwen-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-26T07:13:55.760Z",
+    "changedAt": "2026-12-26T07:13:55.760Z",
+    "fingerprint": "145c71f78a3fa3a66292ba385a57632ef43f2e9ee9ebfa7587a7ee109be7b43a"
   },
   {
     "title": "Qwen Code Desktop v0.29.10",
@@ -4600,6 +4632,22 @@
     "fingerprint": "a1cdfd22cca0a5bec2f23879376b226a4e81debd0dd4854b4f97397bb05b134c"
   },
   {
+    "title": "Release v0.32.0",
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.32.0",
+    "date": "2026-12-26T07:10:05.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "qwen-code"
+    ],
+    "resourceHints": [
+      "qwen-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-26T07:13:55.760Z",
+    "changedAt": "2026-12-26T07:13:55.760Z",
+    "fingerprint": "f56d2b4ebd88e396d7468d97e5e7a7657e5ef7e004427c1870cffb7fa7077de0"
+  },
+  {
     "title": "Day 0 support for Amazon Ergo on vLLM",
     "url": "https://vllm.ai/blog/2026-12-01-amazon-ergo",
     "date": "2026-12-01T00:00:00.000Z",
@@ -5078,7 +5126,7 @@
   {
     "title": "Building Persistent Agents",
     "url": "https://www.langchain.com/blog/building-persistent-agents",
-    "date": "2026-12-23T00:58:55.000Z",
+    "date": "2026-12-23T02:13:07.000Z",
     "dateKind": "published",
     "sources": [
       "langchain-blog"
@@ -5086,8 +5134,8 @@
     "resourceHints": [],
     "referencedBy": [],
     "firstSeenAt": "2026-12-09T12:43:55.607Z",
-    "changedAt": "2026-12-23T07:12:28.203Z",
-    "fingerprint": "20679a02e7f642ac35950481147d8d1ec5ce1f97866c138627a9da0e5e260568"
+    "changedAt": "2026-12-26T07:13:55.760Z",
+    "fingerprint": "adf11ff42a9ba936593020f7061aca73e68d5be6f74ceec80f7dfb3b182e696a"
   },
   {
     "title": "The Citizen Evaluator: the missing half of the Citizen Developer",
@@ -5222,7 +5270,7 @@
   {
     "title": "Everything You Need to Take an Agent to Production",
     "url": "https://www.langchain.com/blog/everything-you-need-to-take-an-agent-to-production",
-    "date": "2026-12-23T18:32:38.000Z",
+    "date": "2026-12-26T00:14:05.000Z",
     "dateKind": "published",
     "sources": [
       "langchain-blog"
@@ -5230,8 +5278,8 @@
     "resourceHints": [],
     "referencedBy": [],
     "firstSeenAt": "2026-12-24T07:23:27.289Z",
-    "changedAt": "2026-12-24T07:23:27.289Z",
-    "fingerprint": "d7e2381c857318496dcffc286ad526d5a3a84e3a7d5af97352997f078443110b"
+    "changedAt": "2026-12-26T07:13:55.760Z",
+    "fingerprint": "3cc164901046052390ba024603ed88bbf9c251f5aa38ea03442106cf6dd2bcfb"
   },
   {
     "title": "Fine-tuning an open model on our docs agent's traces",
@@ -5296,7 +5344,7 @@
   {
     "title": "How current models misbehave",
     "url": "https://www.langchain.com/blog/how-current-models-misbehave",
-    "date": "2026-12-23T18:07:52.000Z",
+    "date": "2026-12-26T00:14:05.000Z",
     "dateKind": "published",
     "sources": [
       "langchain-blog"
@@ -5304,13 +5352,13 @@
     "resourceHints": [],
     "referencedBy": [],
     "firstSeenAt": "2026-12-24T07:23:27.289Z",
-    "changedAt": "2026-12-24T07:23:27.289Z",
-    "fingerprint": "bc7d1c5de55d60283311755504e97e82fe16d9d790b1bccb17a1af9cf1472f85"
+    "changedAt": "2026-12-26T07:13:55.760Z",
+    "fingerprint": "150161cb734cb5ad46f566d8f02b582e340af99c772ce6161c0b449b7fe22ee6"
   },
   {
     "title": "How to Build a Company Coding Agent with LangSmith",
     "url": "https://www.langchain.com/blog/how-to-build-a-company-coding-agent",
-    "date": "2026-12-22T22:56:20.000Z",
+    "date": "2026-12-23T02:13:07.000Z",
     "dateKind": "published",
     "sources": [
       "langchain-blog"
@@ -5318,8 +5366,8 @@
     "resourceHints": [],
     "referencedBy": [],
     "firstSeenAt": "2026-12-23T07:12:28.203Z",
-    "changedAt": "2026-12-23T07:12:28.203Z",
-    "fingerprint": "c547770b01879067d4f8de991545ac6ae7511a82e9c43c774d3761511d0817b1"
+    "changedAt": "2026-12-26T07:13:55.760Z",
+    "fingerprint": "7cd1951ba0a7d4174340ec9ba5b223489b702e57341ef9e258ed0673725abd95"
   },
   {
     "title": "How we build evals for Deep Agents",
@@ -5498,7 +5546,7 @@
   {
     "title": "What classic machine learning finds in your eval scores",
     "url": "https://www.langchain.com/blog/machine-learning-eval-scores",
-    "date": "2026-12-23T18:18:54.000Z",
+    "date": "2026-12-26T00:14:05.000Z",
     "dateKind": "published",
     "sources": [
       "langchain-blog"
@@ -5507,8 +5555,8 @@
     "referencedBy": [],
     "publishedEdition": "2026-12-24",
     "firstSeenAt": "2026-12-24T07:23:27.289Z",
-    "changedAt": "2026-12-24T07:23:27.289Z",
-    "fingerprint": "372aef76016d8e5f5d995a2191f56482ea7d4a43fe7bcf8b57e87252d608156a",
+    "changedAt": "2026-12-26T07:13:55.760Z",
+    "fingerprint": "76b8ca31cdb0f35513d7ba28c0d2b36ee5fb31c3b33844305e96bf6edda0cb5e",
     "publishedFingerprint": "372aef76016d8e5f5d995a2191f56482ea7d4a43fe7bcf8b57e87252d608156a"
   },
   {
@@ -5584,7 +5632,7 @@
   {
     "title": "Patterns for building persistent agents",
     "url": "https://www.langchain.com/blog/patterns-for-building-persistent-agents",
-    "date": "2026-12-21T17:50:40.000Z",
+    "date": "2026-12-22T21:56:16.000Z",
     "dateKind": "published",
     "sources": [
       "langchain-blog"
@@ -5593,8 +5641,8 @@
     "referencedBy": [],
     "publishedEdition": "2026-12-24",
     "firstSeenAt": "2026-12-20T06:14:32.206Z",
-    "changedAt": "2026-12-22T07:30:40.072Z",
-    "fingerprint": "f954cc7e3641e0b92603780d2bd3ffbc8943d8cc1ed77b3a5669dddd049b858b",
+    "changedAt": "2026-12-26T07:13:55.760Z",
+    "fingerprint": "eca2c17a328a809f42c186ab596db429f5e166106c3b1272ad2c0c2e0a693d2d",
     "publishedFingerprint": "f954cc7e3641e0b92603780d2bd3ffbc8943d8cc1ed77b3a5669dddd049b858b"
   },
   {
