@@ -3442,6 +3442,22 @@
     "fingerprint": "a987de7560302e7fbf2c6caee623a000422dc6ea62cbef8219a1e6b312af6d23"
   },
   {
+    "title": "Kimi Code Desktop 1.9.0-canary.20261227022320-5196b4b",
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.9.0-canary.20261227022320-5196b4b",
+    "date": "2026-12-27T02:43:20.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "kimi-code"
+    ],
+    "resourceHints": [
+      "kimi-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-27T07:08:08.251Z",
+    "changedAt": "2026-12-27T07:08:08.251Z",
+    "fingerprint": "5a0c762d0d492f1b591a54cabed9e2980a1646423cea2509c443247e9f615d83"
+  },
+  {
     "title": "Qwen Code Bun AOT Preview bun-aot-preview-v0.30.8",
     "url": "https://github.com/QwenLM/qwen-code/releases/tag/bun-aot-preview-v0.30.8",
     "date": "2026-12-22T07:32:24.000Z",
@@ -3648,6 +3664,22 @@
     "firstSeenAt": "2026-12-25T07:39:23.542Z",
     "changedAt": "2026-12-25T07:39:23.542Z",
     "fingerprint": "e9de76598f24656f6111508aaf82625f88ba124d066127d8a4fc36a92b2d5b9b"
+  },
+  {
+    "title": "Qwen Code Desktop v0.32.0",
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/desktop-v0.32.0",
+    "date": "2026-12-26T07:48:04.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "qwen-code"
+    ],
+    "resourceHints": [
+      "qwen-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-27T07:08:08.251Z",
+    "changedAt": "2026-12-27T07:08:08.251Z",
+    "fingerprint": "9bb746d8136f998eaef262c7d89714681b2b33132165b70f1f0b8b9de8b803c2"
   },
   {
     "title": "SDK TypeScript Release v0.1.43",
@@ -3960,6 +3992,22 @@
     "firstSeenAt": "2026-12-25T07:39:23.542Z",
     "changedAt": "2026-12-25T07:39:23.542Z",
     "fingerprint": "e4d85f7cffb67fbf9b7cecef02c93fdbb18ad77ed732425e96480837d3d1b956"
+  },
+  {
+    "title": "SDK TypeScript Release v0.1.62",
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/sdk-typescript-v0.1.62",
+    "date": "2026-12-26T07:46:39.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "qwen-code"
+    ],
+    "resourceHints": [
+      "qwen-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-27T07:08:08.251Z",
+    "changedAt": "2026-12-27T07:08:08.251Z",
+    "fingerprint": "8441417dcbbf9a44caa657ee8db1757914a8c5dd2d9147f47cf4ce6fec565e09"
   },
   {
     "title": "Release v0.29.0-nightly.20261129.d038c00f",
@@ -4634,7 +4682,7 @@
   {
     "title": "Release v0.32.0",
     "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.32.0",
-    "date": "2026-12-26T07:10:05.000Z",
+    "date": "2026-12-26T07:14:03.000Z",
     "dateKind": "updated",
     "sources": [
       "qwen-code"
@@ -4644,8 +4692,24 @@
     ],
     "referencedBy": [],
     "firstSeenAt": "2026-12-26T07:13:55.760Z",
-    "changedAt": "2026-12-26T07:13:55.760Z",
-    "fingerprint": "f56d2b4ebd88e396d7468d97e5e7a7657e5ef7e004427c1870cffb7fa7077de0"
+    "changedAt": "2026-12-27T07:08:08.251Z",
+    "fingerprint": "bd865772ac2011856fbb7fe667c89af660420751f279db566ac5ebf88eb32c94"
+  },
+  {
+    "title": "Release v0.32.0-nightly.20261226.5f94f7f4",
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.32.0-nightly.20261226.5f94f7f4",
+    "date": "2026-12-26T22:01:31.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "qwen-code"
+    ],
+    "resourceHints": [
+      "qwen-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-27T07:08:08.251Z",
+    "changedAt": "2026-12-27T07:08:08.251Z",
+    "fingerprint": "9a34827a6dc1cff1703bed9aedaa7649fafeb3157ac749f12ffc1d44e9128ea9"
   },
   {
     "title": "Day 0 support for Amazon Ergo on vLLM",
