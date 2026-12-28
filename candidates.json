@@ -2422,6 +2422,22 @@
     "fingerprint": "925c72901c4a0aa36f07a71cf9e9163a013c373558c88b632d85fd0b99ee8373"
   },
   {
+    "title": "Kimi Code CLI 2.11.1",
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/%40moonshot-ai%2Fkimi-code%402.11.1",
+    "date": "2026-12-27T08:00:05.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "kimi-code"
+    ],
+    "resourceHints": [
+      "kimi-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-28T08:02:15.144Z",
+    "changedAt": "2026-12-28T08:02:15.144Z",
+    "fingerprint": "863f2a94bbbcd0feb2684a7a02534a59f2b03dc5cbcfc233eb47a26a31d51bc6"
+  },
+  {
     "title": "Kimi Code CLI 2.12.0-canary.20261224025742-024c2ec",
     "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/%40moonshot-ai%2Fkimi-code%402.12.0-canary.20261224025742-024c2ec",
     "date": "2026-12-24T03:23:16.000Z",
@@ -2436,6 +2452,22 @@
     "firstSeenAt": "2026-12-24T07:23:27.289Z",
     "changedAt": "2026-12-24T07:23:27.289Z",
     "fingerprint": "a6432f842ffd50fb04deb7e43553f162be0ad710a5a1243baa7946ee7aab2d4b"
+  },
+  {
+    "title": "Kimi Code CLI 2.12.0-canary.20261228020153-fb475a2",
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/%40moonshot-ai%2Fkimi-code%402.12.0-canary.20261228020153-fb475a2",
+    "date": "2026-12-28T02:20:04.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "kimi-code"
+    ],
+    "resourceHints": [
+      "kimi-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-28T08:02:15.144Z",
+    "changedAt": "2026-12-28T08:02:15.144Z",
+    "fingerprint": "a63512b29348c012ceec933469a407dbee05427fae75b018e7089a5d07e69f40"
   },
   {
     "title": "Kimi Code CLI 2.9.0",
@@ -3378,6 +3410,22 @@
     "fingerprint": "45470bc1d8604fb8c15f773f486366d73cbccd2423fb34edfa0f27532d66bfda"
   },
   {
+    "title": "Kimi Code Desktop 1.8.1",
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.8.1",
+    "date": "2026-12-27T08:06:04.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "kimi-code"
+    ],
+    "resourceHints": [
+      "kimi-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-28T08:02:15.144Z",
+    "changedAt": "2026-12-28T08:02:15.144Z",
+    "fingerprint": "1839c930353952140de0b14c6c254746b25e29fbf49fb1e83ba7f1181329540c"
+  },
+  {
     "title": "Kimi Code Desktop 1.9.0-canary.20261224032335-024c2ec",
     "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.9.0-canary.20261224032335-024c2ec",
     "date": "2026-12-24T04:03:34.000Z",
@@ -3456,6 +3504,22 @@
     "firstSeenAt": "2026-12-27T07:08:08.251Z",
     "changedAt": "2026-12-27T07:08:08.251Z",
     "fingerprint": "5a0c762d0d492f1b591a54cabed9e2980a1646423cea2509c443247e9f615d83"
+  },
+  {
+    "title": "Kimi Code Desktop 1.9.0-canary.20261228022356-fb475a2",
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.9.0-canary.20261228022356-fb475a2",
+    "date": "2026-12-28T02:42:07.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "kimi-code"
+    ],
+    "resourceHints": [
+      "kimi-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-28T08:02:15.144Z",
+    "changedAt": "2026-12-28T08:02:15.144Z",
+    "fingerprint": "4d16ca231fc9a7cdef409584fdd806a5685b58b2dc48006c7181e1f82ab32b1d"
   },
   {
     "title": "Qwen Code Bun AOT Preview bun-aot-preview-v0.30.8",
@@ -3680,6 +3744,22 @@
     "firstSeenAt": "2026-12-27T07:08:08.251Z",
     "changedAt": "2026-12-27T07:08:08.251Z",
     "fingerprint": "9bb746d8136f998eaef262c7d89714681b2b33132165b70f1f0b8b9de8b803c2"
+  },
+  {
+    "title": "Qwen Code Desktop v0.33.1",
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/desktop-v0.33.1",
+    "date": "2026-12-28T04:07:45.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "qwen-code"
+    ],
+    "resourceHints": [
+      "qwen-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-28T08:02:15.144Z",
+    "changedAt": "2026-12-28T08:02:15.144Z",
+    "fingerprint": "07de8a0b0fdb4e2389f07aade45eb5199c8a4197cdcd7e29b3c2f0d7bdde2979"
   },
   {
     "title": "SDK TypeScript Release v0.1.43",
@@ -4008,6 +4088,22 @@
     "firstSeenAt": "2026-12-27T07:08:08.251Z",
     "changedAt": "2026-12-27T07:08:08.251Z",
     "fingerprint": "8441417dcbbf9a44caa657ee8db1757914a8c5dd2d9147f47cf4ce6fec565e09"
+  },
+  {
+    "title": "SDK TypeScript Release v0.1.63",
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/sdk-typescript-v0.1.63",
+    "date": "2026-12-28T04:10:08.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "qwen-code"
+    ],
+    "resourceHints": [
+      "qwen-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-28T08:02:15.144Z",
+    "changedAt": "2026-12-28T08:02:15.144Z",
+    "fingerprint": "181b6afc564629ba7077980cf6a8ff1f6a18e0c5bca8a553d4715e86538d3992"
   },
   {
     "title": "Release v0.29.0-nightly.20261129.d038c00f",
@@ -4710,6 +4806,38 @@
     "firstSeenAt": "2026-12-27T07:08:08.251Z",
     "changedAt": "2026-12-27T07:08:08.251Z",
     "fingerprint": "9a34827a6dc1cff1703bed9aedaa7649fafeb3157ac749f12ffc1d44e9128ea9"
+  },
+  {
+    "title": "Release v0.32.0-nightly.20261227.86ebe1c4",
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.32.0-nightly.20261227.86ebe1c4",
+    "date": "2026-12-27T22:03:57.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "qwen-code"
+    ],
+    "resourceHints": [
+      "qwen-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-28T08:02:15.144Z",
+    "changedAt": "2026-12-28T08:02:15.144Z",
+    "fingerprint": "a52c52630bcdc150c9a6dc6d89b88cda7046cea0a826185fd62ea0856dc4b92a"
+  },
+  {
+    "title": "Release v0.33.1",
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.33.1",
+    "date": "2026-12-28T03:33:30.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "qwen-code"
+    ],
+    "resourceHints": [
+      "qwen-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-28T08:02:15.144Z",
+    "changedAt": "2026-12-28T08:02:15.144Z",
+    "fingerprint": "42b2db4f174a389b3ccda1034893abdf9bb8b1974ffdbb503e266f0ec6f96ea9"
   },
   {
     "title": "Day 0 support for Amazon Ergo on vLLM",
