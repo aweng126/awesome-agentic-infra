@@ -401,6 +401,20 @@
     "publishedFingerprint": "56ab0ba058c69aba089081246aea79cdea43daadc015c3ecf7067f9587978853"
   },
   {
+    "title": "Design for fast-changing models: Managing foundation model end-of-life on Amazon Bedrock",
+    "url": "https://aws.amazon.com/blogs/machine-learning/design-for-fast-changing-models-managing-foundation-model-end-of-life-on-amazon-bedrock/",
+    "date": "2026-12-28T16:30:45.000Z",
+    "dateKind": "published",
+    "sources": [
+      "aws-ai"
+    ],
+    "resourceHints": [],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-29T08:17:59.171Z",
+    "changedAt": "2026-12-29T08:17:59.171Z",
+    "fingerprint": "dcd5cc5da5c928607acf094ff46cf336c68bb6d4155016b80980e8602ee75b3e"
+  },
+  {
     "title": "Enable AI agents to pay for AWS Marketplace x402 products with Amazon Bedrock AgentCore payments",
     "url": "https://aws.amazon.com/blogs/machine-learning/enable-ai-agents-to-pay-for-aws-marketplace-x402-products-with-amazon-bedrock-agentcore-payments/",
     "date": "2026-11-19T23:02:16.000Z",
@@ -809,6 +823,20 @@
     "fingerprint": "030b973ed32fc5375d90658d76b2f424f46dbd3594eeb294850d5aedc167382a"
   },
   {
+    "title": "How WEX built a shared, identity-aware MCP Gateway for people and agents with Amazon Bedrock AgentCore",
+    "url": "https://aws.amazon.com/blogs/machine-learning/how-wex-built-a-shared-identity-aware-mcp-gateway-for-people-and-agents-with-amazon-bedrock-agentcore/",
+    "date": "2026-12-28T18:05:17.000Z",
+    "dateKind": "published",
+    "sources": [
+      "aws-ai"
+    ],
+    "resourceHints": [],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-29T08:17:59.171Z",
+    "changedAt": "2026-12-29T08:17:59.171Z",
+    "fingerprint": "2a745dcdc42b93eea3410ce4a0675f8f40a279be8cca605ffc4bf84d5842a783"
+  },
+  {
     "title": "Inside Amazon Connect Talent: The science of structured AI interviews",
     "url": "https://aws.amazon.com/blogs/machine-learning/inside-amazon-connect-talent-the-science-of-structured-ai-interviews/",
     "date": "2026-11-19T21:23:20.000Z",
@@ -821,6 +849,20 @@
     "firstSeenAt": "2026-12-03T14:43:24.819Z",
     "changedAt": "2026-12-03T14:43:24.819Z",
     "fingerprint": "d2592790ca2030ae81131c8c26f1e21668a15ecf9ffbfed9d40f60710492590b"
+  },
+  {
+    "title": "Introducing Amazon Bedrock Managed Agents for OpenAI (preview)",
+    "url": "https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/",
+    "date": "2026-12-28T17:08:11.000Z",
+    "dateKind": "published",
+    "sources": [
+      "aws-ai"
+    ],
+    "resourceHints": [],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-29T08:17:59.171Z",
+    "changedAt": "2026-12-29T08:17:59.171Z",
+    "fingerprint": "a6ed13db5c24c3265fa2ad0c08f669788985a6ea171aaed7bdad745307cb1279"
   },
   {
     "title": "Introducing Amazon SageMaker HyperPod Global Inference Gateway: One endpoint across Regions and clusters",
@@ -2470,6 +2512,38 @@
     "fingerprint": "a63512b29348c012ceec933469a407dbee05427fae75b018e7089a5d07e69f40"
   },
   {
+    "title": "Kimi Code CLI 2.12.0-canary.20261228085056-2019fa3",
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/%40moonshot-ai%2Fkimi-code%402.12.0-canary.20261228085056-2019fa3",
+    "date": "2026-12-28T10:00:11.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "kimi-code"
+    ],
+    "resourceHints": [
+      "kimi-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-29T08:17:59.171Z",
+    "changedAt": "2026-12-29T08:17:59.171Z",
+    "fingerprint": "0aa04c9cbf3295cca11b668c29338e97ed8c80dcfed2924a85bd3a890d90a820"
+  },
+  {
+    "title": "Kimi Code CLI 2.12.0-canary.20261229020126-ad911e3",
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/%40moonshot-ai%2Fkimi-code%402.12.0-canary.20261229020126-ad911e3",
+    "date": "2026-12-29T02:18:45.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "kimi-code"
+    ],
+    "resourceHints": [
+      "kimi-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-29T08:17:59.171Z",
+    "changedAt": "2026-12-29T08:17:59.171Z",
+    "fingerprint": "ce2f8d63a5e25f412f379ce6a0721ba4bf62d26fb73106da907e06d69a022682"
+  },
+  {
     "title": "Kimi Code CLI 2.9.0",
     "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/%40moonshot-ai%2Fkimi-code%402.9.0",
     "date": "2026-12-03T12:21:53.000Z",
@@ -3522,6 +3596,38 @@
     "fingerprint": "4d16ca231fc9a7cdef409584fdd806a5685b58b2dc48006c7181e1f82ab32b1d"
   },
   {
+    "title": "Kimi Code Desktop 1.9.0-canary.20261228085019-2019fa3",
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.9.0-canary.20261228085019-2019fa3",
+    "date": "2026-12-28T10:03:30.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "kimi-code"
+    ],
+    "resourceHints": [
+      "kimi-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-29T08:17:59.171Z",
+    "changedAt": "2026-12-29T08:17:59.171Z",
+    "fingerprint": "d4652e0f4f6307bd8a80733b408327ebb567d6fcecff699d04fb44e246ba494c"
+  },
+  {
+    "title": "Kimi Code Desktop 1.9.0-canary.20261229022333-ad911e3",
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.9.0-canary.20261229022333-ad911e3",
+    "date": "2026-12-29T02:41:39.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "kimi-code"
+    ],
+    "resourceHints": [
+      "kimi-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-29T08:17:59.171Z",
+    "changedAt": "2026-12-29T08:17:59.171Z",
+    "fingerprint": "07037caa45eb3f67aa941774950b28b05feb545f1e61a1a10822a6423c0e5585"
+  },
+  {
     "title": "Qwen Code Bun AOT Preview bun-aot-preview-v0.30.8",
     "url": "https://github.com/QwenLM/qwen-code/releases/tag/bun-aot-preview-v0.30.8",
     "date": "2026-12-22T07:32:24.000Z",
@@ -3552,6 +3658,22 @@
     "firstSeenAt": "2026-12-26T07:13:55.760Z",
     "changedAt": "2026-12-26T07:13:55.760Z",
     "fingerprint": "145c71f78a3fa3a66292ba385a57632ef43f2e9ee9ebfa7587a7ee109be7b43a"
+  },
+  {
+    "title": "Qwen Code Bun AOT Preview bun-aot-preview-v0.32.0",
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/bun-aot-preview-v0.32.0",
+    "date": "2026-12-28T08:51:32.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "qwen-code"
+    ],
+    "resourceHints": [
+      "qwen-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-29T08:17:59.171Z",
+    "changedAt": "2026-12-29T08:17:59.171Z",
+    "fingerprint": "33b78d7be76e0b31e8c8d1d3513384b38b5e83febfadc66184b9fc4cca2becd2"
   },
   {
     "title": "Qwen Code Desktop v0.29.10",
@@ -4104,6 +4226,22 @@
     "firstSeenAt": "2026-12-28T08:02:15.144Z",
     "changedAt": "2026-12-28T08:02:15.144Z",
     "fingerprint": "181b6afc564629ba7077980cf6a8ff1f6a18e0c5bca8a553d4715e86538d3992"
+  },
+  {
+    "title": "SDK TypeScript Release v0.1.64",
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/sdk-typescript-v0.1.64",
+    "date": "2026-12-29T01:35:33.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "qwen-code"
+    ],
+    "resourceHints": [
+      "qwen-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-29T08:17:59.171Z",
+    "changedAt": "2026-12-29T08:17:59.171Z",
+    "fingerprint": "3e2fdf50bea5d028521a8fa87c7991986063e7e0bc815f04187e0300b3fe47bd"
   },
   {
     "title": "Release v0.29.0-nightly.20261129.d038c00f",
@@ -4824,6 +4962,22 @@
     "fingerprint": "a52c52630bcdc150c9a6dc6d89b88cda7046cea0a826185fd62ea0856dc4b92a"
   },
   {
+    "title": "Release v0.32.0-nightly.20261228.ee82e1d0",
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.32.0-nightly.20261228.ee82e1d0",
+    "date": "2026-12-28T22:07:27.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "qwen-code"
+    ],
+    "resourceHints": [
+      "qwen-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-29T08:17:59.171Z",
+    "changedAt": "2026-12-29T08:17:59.171Z",
+    "fingerprint": "f1f4c73dbbfab4c182e9e35723b720feb3669cd0fbc105061b7b862f6bf874d5"
+  },
+  {
     "title": "Release v0.33.1",
     "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.33.1",
     "date": "2026-12-28T03:33:30.000Z",
@@ -4838,6 +4992,38 @@
     "firstSeenAt": "2026-12-28T08:02:15.144Z",
     "changedAt": "2026-12-28T08:02:15.144Z",
     "fingerprint": "42b2db4f174a389b3ccda1034893abdf9bb8b1974ffdbb503e266f0ec6f96ea9"
+  },
+  {
+    "title": "Release v0.34.0",
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.34.0",
+    "date": "2026-12-29T01:03:59.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "qwen-code"
+    ],
+    "resourceHints": [
+      "qwen-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-29T08:17:59.171Z",
+    "changedAt": "2026-12-29T08:17:59.171Z",
+    "fingerprint": "878f29b2be5677b292777b3325d89bf36d23504b45638e5b690aee9ec3183bb5"
+  },
+  {
+    "title": "Release v0.34.1-preview.0",
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.34.1-preview.0",
+    "date": "2026-12-29T07:47:43.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "qwen-code"
+    ],
+    "resourceHints": [
+      "qwen-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-29T08:17:59.171Z",
+    "changedAt": "2026-12-29T08:17:59.171Z",
+    "fingerprint": "f1284ed3bff349751e0c6642f2d4e108d7cb1cc2daac5a7c7e92c3bc2b983564"
   },
   {
     "title": "Day 0 support for Amazon Ergo on vLLM",
@@ -5218,6 +5404,70 @@
     "publishedFingerprint": "c5de899dc2a562feab8011f4bc3c4303d0284cfe7261a3c1a78689bf8f3f2072"
   },
   {
+    "title": "From Vendor Forks to Native Plugins: Inside vLLM Ascend's Plugin Architecture and Evolution",
+    "url": "https://vllm.ai/blog/2026-12-28-vllm-ascend-hardware-plugin",
+    "date": "2026-12-28T00:00:00.000Z",
+    "dateKind": "published",
+    "sources": [
+      "vllm-blog"
+    ],
+    "resourceHints": [
+      "vllm"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-29T08:17:59.171Z",
+    "changedAt": "2026-12-29T08:17:59.171Z",
+    "fingerprint": "da6cae506406392c3e23068f2c457cdad59fc237a0985416117b86b667e2c1c0"
+  },
+  {
+    "title": "From Requests to Programs: Agent-Aware Scheduling in vLLM-Router",
+    "url": "https://vllm.ai/blog/2026-12-28-vllm-router-agent-aware-scheduling",
+    "date": "2026-12-28T00:00:00.000Z",
+    "dateKind": "published",
+    "sources": [
+      "vllm-blog"
+    ],
+    "resourceHints": [
+      "vllm"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-29T08:17:59.171Z",
+    "changedAt": "2026-12-29T08:17:59.171Z",
+    "fingerprint": "0082ad452bbdaa8ab1bc7823010920aa84297f8b7630f6d10be068739dd35303"
+  },
+  {
+    "title": "MAGI-2 on vLLM-Omni: Day-0 Support for OpenSource Largest MoE Diffusion Model",
+    "url": "https://vllm.ai/blog/2026-12-29-magi2-day0",
+    "date": "2026-12-29T00:00:00.000Z",
+    "dateKind": "published",
+    "sources": [
+      "vllm-blog"
+    ],
+    "resourceHints": [
+      "vllm"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-29T08:17:59.171Z",
+    "changedAt": "2026-12-29T08:17:59.171Z",
+    "fingerprint": "5a8e09adf493143490ea32442bf7304819211185244e8e8116bedf1c0056267d"
+  },
+  {
+    "title": "vime v0.4.0 — High-Performance, Reliable RL Training Across Hardware Platforms",
+    "url": "https://vllm.ai/blog/2026-12-29-vime-v0-4-0",
+    "date": "2026-12-29T00:00:00.000Z",
+    "dateKind": "published",
+    "sources": [
+      "vllm-blog"
+    ],
+    "resourceHints": [
+      "vllm"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-29T08:17:59.171Z",
+    "changedAt": "2026-12-29T08:17:59.171Z",
+    "fingerprint": "0d084ad38b9414fb1c5cbe5dda3cf9f7e0eef44dcd192911f07f68defc41b285"
+  },
+  {
     "title": "Agent Evaluation Readiness Checklist",
     "url": "https://www.langchain.com/blog/agent-evaluation-readiness-checklist",
     "date": "2026-12-14T22:34:15.000Z",
@@ -5386,6 +5636,20 @@
     "firstSeenAt": "2026-12-19T06:09:30.559Z",
     "changedAt": "2026-12-22T07:30:40.072Z",
     "fingerprint": "d947e39e5a7ad9e66568edaab147d6985b5d80aa02dd8bac82bb448df3a8157e"
+  },
+  {
+    "title": "Customer Experience (CX) Agents in Production: Lessons from Lyft, Vodafone, and LATAM Airlines",
+    "url": "https://www.langchain.com/blog/customer-experience-cx-agents-in-production-lessons-from-lyft-vodafone-and-latam-airlines",
+    "date": "2026-12-29T03:13:37.000Z",
+    "dateKind": "published",
+    "sources": [
+      "langchain-blog"
+    ],
+    "resourceHints": [],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-29T08:17:59.171Z",
+    "changedAt": "2026-12-29T08:17:59.171Z",
+    "fingerprint": "957bdb831845a51910cdd16dac2708e5f42eeb3c5d2770a9c351e167354be395"
   },
   {
     "title": "Debugging Deep Agents with LangSmith",
@@ -5966,6 +6230,20 @@
     "changedAt": "2026-12-03T14:43:24.819Z",
     "fingerprint": "e8cc1e49ddf38de72f059155583e7058871816ed7a34157ffd3806d7b4241b1a",
     "publishedFingerprint": "e8cc1e49ddf38de72f059155583e7058871816ed7a34157ffd3806d7b4241b1a"
+  },
+  {
+    "title": "Eval Engineering Skill: Build Evals From Repo Context and Traces",
+    "url": "https://www.langchain.com/blog/towards-automating-eval-engineering",
+    "date": "2026-12-29T03:12:48.000Z",
+    "dateKind": "published",
+    "sources": [
+      "langchain-blog"
+    ],
+    "resourceHints": [],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-29T08:17:59.171Z",
+    "changedAt": "2026-12-29T08:17:59.171Z",
+    "fingerprint": "013919b55fcd589698000909af8e0703a92a8a49e4cd57cd6e0a27d5c9df54c3"
   },
   {
     "title": "The unreasonable effectiveness of ticketing systems for agents",
