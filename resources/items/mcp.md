@@ -8,7 +8,7 @@ keywords: ["工具协议", "上下文协议", "工具发现", "JSON-RPC", "resou
 url: https://modelcontextprotocol.io/specification/latest
 anchor: resource-mcp
 order: 3
-updatedAt: '2026-12-24'
+updatedAt: '2026-12-30'
 reviewedAt: '2026-12-14'
 links:
   - label: 协议规范
@@ -123,6 +123,12 @@ MCP 为 AI 应用连接工具、数据和上下文服务提供统一接口。应
 - 收到成功结果时，若声明了 `outputSchema`，按它校验结构。把 8,000 分显示成 80.00 元，再用一笔零净额的测试订单确认“零”没有被展示成失败。
 
 两类错误与结构化结果的定义见[工具规范](https://modelcontextprotocol.io/specification/2026-07-28/server/tools)。金额字段和测试数据是本站示例，实际接入需取得目标工具的定义。
+
+### 工具已经列出，为什么还要用户同意
+
+[WEX 的 MCP 网关案例](https://aws.amazon.com/blogs/machine-learning/how-wex-built-a-shared-identity-aware-mcp-gateway-for-people-and-agents-with-amazon-bedrock-agentcore/)里，客户端用 Okta 证明调用者身份。要代用户读取 Jira，网关还得为该用户取得下游凭据。首次访问可能返回同意链接，客户端若只会显示普通工具结果，用户就可能看不到下一步。
+
+验收时用两个测试账户读取各自有权查看的工单。检查授权提示对应哪个账户，并在 Jira 核对操作人。换账户后仍能看到工具名称，只能说明它还在目录中。具体凭据管理和提示方式属于这个网关的实现。
 
 ## 阅读与接入
 

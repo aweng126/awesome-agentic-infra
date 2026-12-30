@@ -22,7 +22,7 @@ links:
 maintainer: Cedar 项目维护者与社区
 form: 开源授权策略语言与评估库
 license: Apache-2.0
-updatedAt: '2026-12-24'
+updatedAt: '2026-12-30'
 reviewedAt: '2026-12-03'
 capabilities:
   - id: policy-decision
@@ -109,3 +109,7 @@ node decision.cjs
 在 [AWS 的第三方内容检查示例](https://aws.amazon.com/blogs/machine-learning/bring-third-party-guardrails-to-your-ai-agents-in-amazon-bedrock-agentcore/)中，AgentCore Policy 为注册的检测服务提供了专用函数。策略可以引用团队在服务商处保存的检查配置，也可以明确指定检测项与阈值。这些函数由 AgentCore 提供，本页的本地 Cedar 示例不会自行调用外部服务。
 
 复查一次拒绝时，保留策略版本、所用检查配置的引用以及服务是否成功返回。规则没变，服务商侧的检查配置仍可能变化。若服务超时，[AgentCore 的处理约定](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-third-party-guardrails.html)也可能让调用方看到拒绝。排查时先区分检测结果与服务错误。
+
+### 策略说拒绝，工单为什么还是创建了
+
+[WEX 的网关实践](https://aws.amazon.com/blogs/machine-learning/how-wex-built-a-shared-identity-aware-mcp-gateway-for-people-and-agents-with-amazon-bedrock-agentcore/)先让 Cedar 策略只记录判断结果，再分服务启用拦截。策略判断和网关如何执行判断是两个环节。在隔离的测试项目里，用同一条无权创建工单的请求对照两种模式，分别记录策略结果、网关是否转发、下游是否收到请求和最终有无工单。只查工单列表会漏掉一种情况，网关已经放行，下游又拒绝了写入。

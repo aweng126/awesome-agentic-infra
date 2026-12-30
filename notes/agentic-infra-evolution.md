@@ -482,6 +482,15 @@ flowchart TD
 - **2025-06-16** 发布 · [Cedar Analysis](https://aws.amazon.com/blogs/opensource/introducing-cedar-analysis-open-source-tools-for-verifying-authorization-policies/)　提供验证策略性质的工具，能在上线前检查一次规则变更是否扩大了允许范围。验证的前提是把主体、操作与资源建模清楚。
 - **2026-12-23** 案例 · [AgentCore 网关接入第三方检查](https://aws.amazon.com/blogs/machine-learning/bring-third-party-guardrails-to-your-ai-agents-in-amazon-bedrock-agentcore/)　指定动作和数据路径命中时，外部服务同步检测选中的内容，再由策略决定是否转发。检查超时也可能阻断请求。
 
+### 任务离开了登录窗口
+
+白天客服点开 R42，工单系统认识这位客服。改成夜间批量复核后，机器没有人来完成登录。若所有读写只留一个共享账号，早晨很难分辨哪次由人委派、哪次由定时任务自行触发。
+
+把**工作负载身份**和用户委派分开。查个人工单时保留授权给谁、代表谁、目标系统认可哪份凭据。夜间任务可以用自己的身份申请模型调用。复核时对照[两条路径的下游记录](security-governance.md#同一份报告夜间任务能代我提交吗)，确认生成建议的权限没有连带开放退款。
+
+- **2026-12-28** 案例 · [WEX 的共享 MCP 网关](https://aws.amazon.com/blogs/machine-learning/how-wex-built-a-shared-identity-aware-mcp-gateway-for-people-and-agents-with-amazon-bedrock-agentcore/)　入口统一核验身份，访问工单等系统另取凭据。策略先记录判断，团队按服务逐步启用强制执行。
+- **2026-12-29** 案例 · [无人值守的模型访问](https://aws.amazon.com/blogs/machine-learning/no-human-no-browser-no-problem-governed-model-access-with-amazon-bedrock-agentcore/)　机器客户端通过短期令牌向网关证明身份，网关再以自己的角色调用模型。
+
 ### 批准的内容在执行前改变
 
 运行版本获准上线，工具调用通过策略检查，仍不能推出客户同意了新金额。Hyland 与 AWS 的原型核对 Agent 版本的审批凭证。把这一思路放回 R42，业务层还要把**审批范围**限定到具体工单、版本、金额与对象，执行前重查适用范围。

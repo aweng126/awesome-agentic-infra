@@ -81,6 +81,12 @@ AWS 于 2026 年 12 月介绍了 AgentCore CLI 对 Strands Box 的部署支持�
 
 沿同一次测试请求，分别查网关的策略决定、检测耗时和 Runtime 的接收记录。先确认这条调用确实经过受管网关，再判断检查是否生效。只知道应用部署在 Runtime 上，还无法确定哪些输入经过了检查。[对照三种请求结果](../../notes/security-governance.md#请求被拒绝是哪一层没有通过)
 
+### 程序启动后，谁有权调用模型
+
+[AWS 的无人值守 Claude Code 示例](https://aws.amazon.com/blogs/machine-learning/no-human-no-browser-no-problem-governed-model-access-with-amazon-bedrock-agentcore/)让运行在 Runtime 中的程序向 AgentCore Identity 申请短期令牌，再将请求交给 [Gateway 推理目标](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-targets-inference.html)。在这套配置里，Runtime 的执行角色能申请令牌，访问 Bedrock 的权限则授予网关角色。
+
+把一次“任务已启动，但模型没有回答”拆成三次核对。程序拿到预期客户端的令牌了吗？网关是否认可其权限范围？网关角色能否发现并调用目标模型？另一个业务工具是否允许写入，需要[独立核对委派范围](../../notes/security-governance.md#同一份报告夜间任务能代我提交吗)。
+
 ### 什么时候开始默认使用新版平台
 
 拿东京区域的两个 microVM Runtime 做一次纸面推演。假设旧环境一直显式使用 V1，新环境创建时未指定 `platformVersion`。
