@@ -3960,6 +3960,22 @@
     "fingerprint": "07de8a0b0fdb4e2389f07aade45eb5199c8a4197cdcd7e29b3c2f0d7bdde2979"
   },
   {
+    "title": "Qwen Code Desktop v0.35.0",
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/desktop-v0.35.0",
+    "date": "2026-12-30T05:43:32.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "qwen-code"
+    ],
+    "resourceHints": [
+      "qwen-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-30T06:00:39.413Z",
+    "changedAt": "2026-12-30T06:00:39.413Z",
+    "fingerprint": "a7893107dde8fb71ecc8829cb3878d341583f73bbf88d576dde59236bfc18f3f"
+  },
+  {
     "title": "SDK TypeScript Release v0.1.43",
     "url": "https://github.com/QwenLM/qwen-code/releases/tag/sdk-typescript-v0.1.43",
     "date": "2026-12-02T08:13:35.000Z",
@@ -4318,6 +4334,22 @@
     "firstSeenAt": "2026-12-29T08:17:59.171Z",
     "changedAt": "2026-12-29T08:17:59.171Z",
     "fingerprint": "3e2fdf50bea5d028521a8fa87c7991986063e7e0bc815f04187e0300b3fe47bd"
+  },
+  {
+    "title": "SDK TypeScript Release v0.1.65",
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/sdk-typescript-v0.1.65",
+    "date": "2026-12-30T05:43:12.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "qwen-code"
+    ],
+    "resourceHints": [
+      "qwen-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-30T06:00:39.413Z",
+    "changedAt": "2026-12-30T06:00:39.413Z",
+    "fingerprint": "966f5b66e7a02222531e70ab8c9ea9314703ece1cee2a9704f61676371bf106d"
   },
   {
     "title": "Release v0.29.0-nightly.20261129.d038c00f",
