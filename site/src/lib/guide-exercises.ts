@@ -45,6 +45,11 @@ export const localExercises = [
     result: '在四条记录中找出首个词元早到 400 毫秒、最终交付时间却没变的原因。',
   },
   {
+    slug: 'vllm-omni', section: '实验第二笔订单先返回', name: 'vLLM-Omni 导读',
+    tool: 'Python 标准库', title: '第二笔订单先返回，答案给谁？',
+    result: '让两笔订单反序完成，检查已取消的旧查询和重复回报是否被忽略。',
+  },
+  {
     slug: 'keda', section: '实验队列空了还有几份报告', name: 'KEDA 导读',
     tool: 'Python 标准库', title: '队列空了，还有几份报告？',
     result: '复用首个词元实验的记录，分别统计等待、执行中、已完成和已通过验收的任务。',

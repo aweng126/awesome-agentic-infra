@@ -114,6 +114,17 @@ flowchart TD
 
 [vLLM 前缀缓存文档](https://docs.vllm.ai/en/latest/features/automatic_prefix_caching/)适合核对具体配置。进一步阅读 [PagedAttention](../resources/items/pagedattention.md) 时关注缓存块的组织，阅读 [SGLang 论文](../resources/items/sglang-paper.md) 时关注多个生成分支的复用。
 
+## 换了设备，哪条处理路径测过
+
+[Cloud TPU 后端 0.34.0 的验证表](https://vllm.ai/blog/2026-12-30-vllm-omni-torchtpu)把每次合并请求运行的检查和夜间测试分开列出。以 [vLLM-Omni](../resources/items/vllm-omni.md) 在 TPU v7x 上的扩散模型为例，同一家族换一个权重版本，验证频率就可能变化。
+
+| 要部署的路径 | 每次合并请求和夜间都测 | 仅列入夜间测试的例子 |
+| --- | --- | --- |
+| 文生图 | FLUX.1 schnell | FLUX.1 dev、Qwen-Image |
+| 文生视频 | Wan 2.1 T2V 1.3B | Wan 2.1 T2V 14B、LTX-2 |
+
+选好具体权重后，固定设备数、分辨率、帧数和步数。第一次请求的准备时间单列，预热后再比较同一组输入。改了分辨率就重新预热。该版本把 LTX-2 的 `torch.compile` 优化和语音支持列为后续工作。跑通一段视频，还不能回答[实时对话能否边听边查订单](tools-protocols.md#还没听见回答工具已经在查了)。
+
 ## 做一次能复现的对照实验
 
 固定模型、硬件、请求并发和输入输出长度分布。准备三组请求，分别使用完全不同的报告、相同报告加不同问题、相同报告但在最前面加入变化的任务字段。将冷启动和预热后的请求分开记录，比较首个 Token 延迟、端到端耗时的中位数和高分位数，同时抽检引用与答案准确性。
