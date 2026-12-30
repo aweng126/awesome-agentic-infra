@@ -101,7 +101,7 @@ const cases: Partial<Record<ResourceRole, ComparisonCase>> = {
     question: '一份长报告要回答十个问题，怎样减少等待又保证字段准确？',
     guide: ['notes/inference-serving/', '拆解一次请求的耗时'],
     checks: [
-      ['prefix-cache', '固定模型和硬件，让报告分别出现在问题前后。比较冷、热请求的首个 Token 时间。'],
+      ['prefix-cache', '固定模型和硬件，让报告分别出现在问题前后。比较冷、热请求的首个词元时间。多阶段生成还要记录主机内存和首段可用输出。'],
       ['structured-output', '用日期明确、缺失、模糊三份材料，分别统计结构通过率和字段正确率。'],
       ['prefill-decode-separation', '在短回复中插入长输入。固定资源总量，观察后续生成间隔和 KV 传输开销。'],
     ],

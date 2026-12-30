@@ -114,6 +114,8 @@ flowchart TD
 
 [vLLM 前缀缓存文档](https://docs.vllm.ai/en/latest/features/automatic_prefix_caching/)适合核对具体配置。进一步阅读 [PagedAttention](../resources/items/pagedattention.md) 时关注缓存块的组织，阅读 [SGLang 论文](../resources/items/sglang-paper.md) 时关注多个生成分支的复用。
 
+多阶段服务还要检查前一阶段交给后一阶段的中间数据。用 [vLLM-Omni 的 128 MiB 算例](../resources/items/vllm-omni.md#命中前缀为什么主机内存也会增加)核对缓存会占用哪台机器的内存。若交付的是语音，把第一段能播放的音频与首个文本词元分别计时。
+
 ## 换了设备，哪条处理路径测过
 
 [Cloud TPU 后端 0.34.0 的验证表](https://vllm.ai/blog/2026-12-30-vllm-omni-torchtpu)把每次合并请求运行的检查和夜间测试分开列出。以 [vLLM-Omni](../resources/items/vllm-omni.md) 在 TPU v7x 上的扩散模型为例，同一家族换一个权重版本，验证频率就可能变化。
