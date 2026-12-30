@@ -125,6 +125,20 @@ AWS 的 [AgentCore Memory 跨 Agent 示例](https://aws.amazon.com/blogs/machine
 
 用 [MemGPT 的四天时间线](../resources/items/memgpt-towards-llms-as-operating-systems.md#用时间线检验一次更正)比较最近几轮、历史摘要和按需查阅三种策略。遇到外部知识的版本冲突时，换用[文档问答的四道题](retrieval-evaluation.md#用四道题分别验收)，分别核对按日期生效的规则和原文落点。
 
+## 同事总把任务转给我，能写成团队规则吗
+
+假设一周内有三次文档改动被转给同一位开发者。第四次也来了。系统可以建议沿用上次的处理会话，却还不知道前三次是不是因为其他人碰巧在休假。
+
+[Qwen Code 0.33.1](https://github.com/QwenLM/qwen-code/releases/tag/v0.33.1)用 Inbox 中反复出现的会话改派来生成可预览、下载的技能草稿。[0.35.0](https://github.com/QwenLM/qwen-code/releases/tag/v0.35.0)又提供了受控的安装和回滚路径。用[同一份工作区副本](../resources/items/qwen-code.md#工作区技能从哪里来)区分三种记录。
+
+| 留下的记录 | 它能说明什么 | 拿什么检验 |
+| --- | --- | --- |
+| 过去三次改派 | 这些任务当时交给了谁 | 再给一条临时代班的记录，检查建议是否过度概括 |
+| 可审阅的技能草稿 | 下一次可以参照的操作步骤 | 给出另一仓库的同名目录，确认草稿写清适用范围 |
+| 已安装的文件与版本 | 当前工作区能读到哪套步骤 | 改动测试副本再尝试回滚，确认保留了人的改动 |
+
+若团队维护共享目录，可借鉴 [AWS 的工程资产复用案例](https://aws.amazon.com/blogs/machine-learning/reuse-layer-what-compounds-when-ai-engineers-leave-the-room/)，在每份材料旁标明评审状态、测试覆盖和实际使用结果。把近期仍然有人使用、但只适用于旧仓库布局的样例也放进验证集，检查检索结果能否解释它为什么排在前面。使用次数只能说明它常被选中。
+
 ## 如何构建上下文评估清单
 
 两种容易被忽略的错误值得专门留样。用 [Letta Code 的测试命令迁移](../resources/items/letta-letta-code.md#让助手记住变更又能解释旧决定)区分当前规则和历史决定，再用 [Cloudflare Agents 的两个窗口](../resources/items/cloudflare-agents.md#两个浏览器窗口应当看见同一份进度吗)检查同步数据的可见范围。前者检验时间，后者检验共享边界。

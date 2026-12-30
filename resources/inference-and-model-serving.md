@@ -5,10 +5,14 @@
 ### 方案定位
 
 - **模型访问层**：[LiteLLM](items/litellm.md) 负责接口适配、模型端点路由和调用用量记录；模型计算仍在上游。
-- **模型执行层**：[SGLang](items/sglang.md) 与 [vLLM](items/vllm.md) 负责模型推理、缓存与输出约束。
-- **服务编排层**：[Dynamo](items/dynamo.md) 协调已接入的推理引擎、工作进程、请求与缓存，不是独立的模型执行引擎。
+- **模型执行层**　[SGLang](items/sglang.md) 与 [vLLM](items/vllm.md) 负责模型推理、缓存与输出约束。需要一边接收语音一边调用工具时，按模型核对 [vLLM-Omni](items/vllm-omni.md) 的实时接口。
+- **服务编排层**　[Dynamo](items/dynamo.md) 协调推理引擎、工作进程与缓存。[vLLM-Router](items/vllm-router.md) 在多个模型副本之间分配请求，可以按同一任务的多轮调用安排容量。实际计算交给后端引擎。
 
 选型时应区分端点选择、推理实例选择与模型内部计算，并结合模型、版本和已授权的数据范围验证功能。推理缓存不是跨会话长期记忆；结构化输出也不能代替业务合法性检查。
+
+### 升级前先查哪一张表
+
+更换设备，查[具体权重的测试范围](../notes/inference-serving.md#换了设备哪条处理路径测过)和[加载的设备插件](items/vllm.md#引擎升级后设备插件要重新测什么)。更换托管模型，按应用和区域列出[退役后的备选路径](../notes/inference-serving.md#旧模型退役后回退到哪里)。两种情况都要用相同的输入复查工具参数和最终结果。
 
 ### 缓存与分布式服务案例
 
@@ -17,6 +21,8 @@
 多实例模型服务还可以评估共享 KV 缓存层。AWS 的 [ElastiCache 与 LMCache 集成案例](https://aws.amazon.com/blogs/machine-learning/cut-self-hosted-llm-cost-and-latency-with-the-distributed-kv-caching-agent-skill/) 以 vLLM 或 SGLang 为执行引擎，讨论如何用代表性流量比较缓存读取与重复计算的开销。除了首 Token 延迟、缓存命中与容量费用，还需验证模型输出和租户数据隔离。实际支持的硬件、组件版本和配置以对应文档为准。
 
 Cloudflare 将 Infire 定位为研究用参考实现，可用于阅读多 GPU 上的批处理、KV 缓存组织以及独立 Prefill 和 Decode 工作进程的设计。评估这些设计对多轮 Agent 的价值时，除了测量模型吞吐，还应使用合适的请求分布和并发规模验证首 Token 延迟及端到端任务耗时。[Infire 开源说明](https://blog.cloudflare.com/open-sourcing-infire/)
+
+多轮工具任务还要看空档。一批助手同时去跑测试，推理队列暂时变短。等它们陆续返回，原来的模型副本还有多少容量？对照[命中率相近的两次回放](../notes/inference-serving.md#命中率相同为什么排队时间不同)，分别看网关等待、引擎等待与整条请求的耗时。
 
 ### 先选一个用户能感知的目标
 
@@ -66,6 +72,8 @@ flowchart TD
 - <a id="resource-litellm"></a> [LiteLLM](https://github.com/BerriAI/litellm) — 多模型服务接入 SDK 与网关，为 Agent 提供统一的模型访问层，支持路由、重试、回退和用量跟踪。 [项目介绍](items/litellm.md)
 - <a id="resource-sglang"></a> [SGLang](https://github.com/sgl-project/sglang) — 大语言模型与多模态模型服务框架，支持结构化输出与工具调用，可为 Agent 提供推理服务。配置方式见 [官方文档](https://docs.sglang.io/)。 [项目介绍](items/sglang.md)
 - <a id="resource-vllm"></a> [vLLM](https://github.com/vllm-project/vllm) — 大语言模型推理与服务引擎，提供连续批处理、前缀缓存和工具调用解析等能力，可承载 Agent 的多轮模型请求。 [项目介绍](items/vllm.md)
+- <a id="resource-vllm-router"></a> [vLLM-Router](https://github.com/vllm-project/router) — 为多个 vLLM 工作进程分配推理请求。可结合前缀缓存与负载选副本，在多轮工具调用之间跟踪同一项任务，并分别调度预填充和解码。 [项目介绍](items/vllm-router.md)
+- <a id="resource-vllm-omni"></a> [vLLM-Omni](https://github.com/vllm-project/vllm-omni) — 基于 vLLM 扩展的多模态推理框架，支持语音、图像、视频等输入输出。配合兼容模型，可在持续接收语音的同时向应用发出工具调用。 [项目介绍](items/vllm-omni.md)
 
 ## Papers
 

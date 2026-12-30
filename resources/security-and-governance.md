@@ -23,6 +23,10 @@ AWS 的 [AgentCore Gateway 多服务认证案例](https://aws.amazon.com/blogs/m
 
 把第三方检测接到网关之后，调用方看到拒绝，还需要区分“规则命中”和“检测服务不可用”。用 [AWS 的客服案例](https://aws.amazon.com/blogs/machine-learning/bring-third-party-guardrails-to-your-ai-agents-in-amazon-bedrock-agentcore/)对照[三种输入检查结果](../notes/security-governance.md#请求被拒绝是哪一层没有通过)，看后端有没有收到请求，再核算外部检查的耗时与数据范围。
 
+### 有人委派和夜间自运行
+
+[WEX 的工具网关](https://aws.amazon.com/blogs/machine-learning/how-wex-built-a-shared-identity-aware-mcp-gateway-for-people-and-agents-with-amazon-bedrock-agentcore/)区分员工、代员工操作的应用和以自身身份运行的应用。[无人值守的模型访问案例](https://aws.amazon.com/blogs/machine-learning/no-human-no-browser-no-problem-governed-model-access-with-amazon-bedrock-agentcore/)则让网关代表机器任务访问模型。把两条路径放在[同一份报告](../notes/security-governance.md#同一份报告夜间任务能代我提交吗)上验证，分别确认谁能读原始单据、谁支付模型调用费用、谁可以提交。
+
 ### 先把一次授权说完整
 
 一个助手可以读取某个团队的报销资料，是否也可以把汇总提交给审批人？把一次请求写成“谁，代表谁，对哪份资料的哪个版本，做什么，依据什么条件”。将每个字段的权威来源写出来，再决定哪个组件负责核对。

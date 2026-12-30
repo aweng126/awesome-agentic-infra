@@ -22,7 +22,7 @@ links:
 maintainer: 阿里 Qwen 团队与社区
 form: 开源本地 Coding Agent，附程序化 SDK
 license: Apache-2.0（CLI 与 TypeScript SDK）；模型与外部服务分别适用其条款
-updatedAt: '2026-12-24'
+updatedAt: '2026-12-30'
 reviewedAt: '2026-09-28'
 capabilities:
   - id: session-state
@@ -144,9 +144,25 @@ git -c user.name=Demo -c user.email=demo@example.invalid -c commit.gpgSign=false
 
 两个数字回答不同的问题。要验证第九个会话如何分配，先在同一工作区保持前八个会话活跃，记录实际配置、进程标识与会话归属。要估算能同时完成多少任务，还需测工具耗时和模型端点的可用容量。工作区上限无法给出吞吐量。
 
+### 多个会话能否共享进度
+
+[0.35.0 的 Swarm](https://github.com/QwenLM/qwen-code/pull/22615) 由守护进程组织协调者和子会话，`experimental.swarm` 默认关闭。启用后仍需在会话中主动启动。共享消息板和计划可以告诉同伴“补丁已准备好”，同伴实际拿到哪个工作树、哪个提交，要用上面的文件对照再查一次。
+
+## 工作区技能从哪里来
+
+用同一个测试仓库做三次检查。先看调用从哪里加载文件，再看同事的改派习惯会生成什么，最后检查工作区真正写入了什么。
+
+| 变化 | 可以观察到的结果 | 升级时检查 |
+| --- | --- | --- |
+| [0.32.0](https://github.com/QwenLM/qwen-code/releases/tag/v0.32.0) 调整 Serve 的技能加载 | 直接使用安装路径，取消逐轮复制。技能能按原目录结构引用共享文件 | 让技能读取一个相对路径下的测试文件。记录实际读取的版本，查找还有没有依赖旧副本路径的脚本 |
+| [0.33.1](https://github.com/QwenLM/qwen-code/releases/tag/v0.33.1) 提供 Inbox 技能草稿 | 多个 PR 被反复转交给已有开发会话后，工作区经验可以预览、下载 | 只下载草稿，确认项目未多出已安装的技能，权限也没有随偏好改变 |
+| [0.35.0](https://github.com/QwenLM/qwen-code/releases/tag/v0.35.0) 支持受控安装与回滚 | 在受信任且获准的本地工作区，由守护进程根据有效经验生成内容，经确认后写入 | 用副本试验正常回滚，再手工改动已安装的文件。默认回滚应停下来，保留外部修改 |
+
+技能用来复用操作步骤。谁能改代码、哪次调用可以提交，仍由工作区和工具的权限决定。核对[安装路径变化](https://github.com/QwenLM/qwen-code/pull/22323)、[学习与预览](https://github.com/QwenLM/qwen-code/pull/22554)和[受控安装条件](https://github.com/QwenLM/qwen-code/pull/23102)。
+
 ## TypeScript SDK 与内置 CLI 对照
 
-部分 SDK 发布说明保留了多个历史版本段落。下表保留本站此前核对的对应关系，0.1.45 至 0.1.60 的内置版本取自相应发布包的 `dist/BUNDLED_CLI_VERSION`。最近八个版本另用 npm 元数据中的完整性摘要核对了下载文件，未安装或运行 SDK。
+部分 SDK 发布说明保留了多个历史版本段落。下表保留本站此前核对的对应关系，0.1.45 至 0.1.65 的内置版本取自相应发布包的 `dist/BUNDLED_CLI_VERSION`。其中 0.1.53 至 0.1.65 另用 npm 元数据中的完整性摘要核对了下载文件，未安装或运行 SDK。
 
 | SDK | 内置 CLI | 核对依据 |
 | --- | --- | --- |
@@ -167,8 +183,28 @@ git -c user.name=Demo -c user.email=demo@example.invalid -c commit.gpgSign=false
 | 0.1.58 | 0.30.8 | [发布说明](https://github.com/QwenLM/qwen-code/releases/tag/sdk-typescript-v0.1.58) · [npm 发布包](https://registry.npmjs.org/@qwen-code/sdk/-/sdk-0.1.58.tgz) |
 | 0.1.59 | 0.30.9 | [发布说明](https://github.com/QwenLM/qwen-code/releases/tag/sdk-typescript-v0.1.59) · [npm 发布包](https://registry.npmjs.org/@qwen-code/sdk/-/sdk-0.1.59.tgz) |
 | 0.1.60 | 0.31.0 | [发布说明](https://github.com/QwenLM/qwen-code/releases/tag/sdk-typescript-v0.1.60) · [npm 发布包](https://registry.npmjs.org/@qwen-code/sdk/-/sdk-0.1.60.tgz) |
+| 0.1.61 | 0.31.1 | [发布说明](https://github.com/QwenLM/qwen-code/releases/tag/sdk-typescript-v0.1.61) · [npm 发布包](https://registry.npmjs.org/@qwen-code/sdk/-/sdk-0.1.61.tgz) |
+| 0.1.62 | 0.32.0 | [发布说明](https://github.com/QwenLM/qwen-code/releases/tag/sdk-typescript-v0.1.62) · [npm 发布包](https://registry.npmjs.org/@qwen-code/sdk/-/sdk-0.1.62.tgz) |
+| 0.1.63 | 0.33.1 | [发布说明](https://github.com/QwenLM/qwen-code/releases/tag/sdk-typescript-v0.1.63) · [npm 发布包](https://registry.npmjs.org/@qwen-code/sdk/-/sdk-0.1.63.tgz) |
+| 0.1.64 | 0.34.0 | [发布说明](https://github.com/QwenLM/qwen-code/releases/tag/sdk-typescript-v0.1.64) · [npm 发布包](https://registry.npmjs.org/@qwen-code/sdk/-/sdk-0.1.64.tgz) |
+| 0.1.65 | 0.35.0 | [发布说明](https://github.com/QwenLM/qwen-code/releases/tag/sdk-typescript-v0.1.65) · [npm 发布包](https://registry.npmjs.org/@qwen-code/sdk/-/sdk-0.1.65.tgz) |
 
 ## Managed Agent 兼容性记录
+
+### 点了立即发送，还来得及改吗
+
+[0.35.0](https://github.com/QwenLM/qwen-code/releases/tag/v0.35.0) 的 Managed Web Shell 可以对正在运行的回合使用 `Send now`。队列里有多条消息时还能一起发送。保持队列可用，准备同一条更正“只读第 3 版”，让它在两个时刻到达。
+
+- **模型正在回复，尚未发出工具调用。** 若还可以继续下一轮推理，且确实取得了排队消息，执行器会中断当前模型流，保留已展示的文字，按队列顺序送入更正。
+- **工具调用已经发出。** 让这批工具正常结束，等下一个可处理消息的时点再读更正。检查工具实际读取的版本，必要时重新生成草稿。
+
+[上游实现与测试](https://github.com/QwenLM/qwen-code/pull/22951)限定了这个时机。对外写入还要查目标系统的回执。界面接受了更正，不能证明旧操作已撤回。 [桌面版 0.35.0](https://github.com/QwenLM/qwen-code/releases/tag/desktop-v0.35.0)也列出了同一项改动。排查时先记录前端与实际运行的服务端版本，不能只看本机的 SDK 版本。
+
+### 同一条 PR 上的决定依据哪次提交
+
+[0.34.0 的事件追踪](https://github.com/QwenLM/qwen-code/releases/tag/v0.34.0)支持从 Event Inbox 的事件编号回看决定、执行结果和关联会话。让助手根据提交 A 的事件 E1 给出判断，再推入提交 B 产生 E2。重启后分别查看两条记录，A 的决定应归在 E1。只有 E2 的结果才能回答 B 是否通过。
+
+工作区能看到某个事件，并不意味着当前身份还能查看相关 Agent 的执行轨迹。遇到缺失记录先核对事件编号和访问范围。[上游核验场景](https://github.com/QwenLM/qwen-code/pull/22892)
 
 ### 内置 CLI 对得上，为什么本地服务仍然起不来
 

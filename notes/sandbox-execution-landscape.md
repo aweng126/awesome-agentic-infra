@@ -81,6 +81,18 @@ AWS 的 [Strands Box 与 AgentCore Runtime 分层部署](https://aws.amazon.com/
 
 回到同一份周报。在 [Sakana AI 的案例](https://e2b.dev/customers/sakana-ai)中，用户下一轮想继续改图，先要看[聊天与 API 是否复用环境](../resources/items/e2b.md#同一份报表聊天和-api-为什么接不上)。若用 [Agent Sandbox 1.0.15](https://github.com/kubernetes-sigs/agent-sandbox/releases/tag/v1.0.15) 让另一位同事隔天接手文件，还要查[沙箱回收后卷声明是否保留](../resources/items/agent-sandbox.md#沙箱删了报告文件还在吗)。如果需要接着昨天的第 37 行计算，再核对程序能否从文件或进程状态恢复游标。
 
+### 两个任务共用仓库，哪些东西仍会碰到一起
+
+[单独的工作树](../resources/items/qwen-code.md#子会话读到的是哪一版代码)能让两个助手分别修改文件。若两边的测试还要启动相同端口的本地服务，就要继续检查它们是否共用进程和网络环境。给任务分配独立执行环境后，还要把成果带出来。
+
+| 可以复现的现象 | 检查位置 |
+| --- | --- |
+| 甲改了文件，乙还读到旧内容 | 两份工作目录的起始提交和未提交改动 |
+| 两边测试各自通过，补丁却无法一起应用 | 在第三份干净副本里做[两份补丁的合并检查](../resources/items/e2b.md#两个沙箱都通过了为什么补丁合不起来) |
+| 断线后能看到执行记录，却找不到补丁 | 先确认命令实际在哪里运行，再查补丁是否已复制到可交接的位置 |
+
+在 [Bedrock Managed Agents for OpenAI 的预览示例](https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/)中，循环由平台运行，命令可以放到自己的环境。读回会话后仍需到[实际交付位置](../resources/items/amazon-bedrock-managed-agents-openai.md#断线后能找回哪一份附件)核对文件。
+
 ## 按需求缩小选择范围
 
 以下是阅读与评估路径，而非对具体产品的推荐排名。

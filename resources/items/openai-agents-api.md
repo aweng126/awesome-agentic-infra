@@ -25,7 +25,7 @@ status:
   label: 公开 Beta
   source: https://help.openai.com/en/articles/20001551-agents-api-beta-faq
   checked: '2026-12-03'
-updatedAt: '2026-12-14'
+updatedAt: '2026-12-30'
 reviewedAt: '2026-12-03'
 capabilities:
   - id: managed-harness
@@ -84,5 +84,9 @@ Agent 保存模型、指令和可用工具等定义；Environment 描述可选�
 | 终态与接收方确认 | 生成、保存和用户收到分别发生在什么时候 |
 
 先用不含客户数据的模拟工具做一轮测试。在应用已取得结果、用户界面尚未显示时刷新页面。恢复后按原任务展示已生成的报告，并验证工具没有再次提交。若接入自有环境，再检查断开后由谁负责释放资源。
+
+### 切换到 Bedrock 时哪些设置要重查
+
+[AWS 的 BMA 预览](amazon-bedrock-managed-agents-openai.md)也使用 Codex Harness。对照 [AWS 的接口差异表](https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-managed-agents-openai-differences.html)，保留原测试中的会话消息和预期结果，逐项核对身份签名、模型标识、环境配置和远程工具。原来通过 HTTP 地址连接的远程 MCP 服务，在 BMA 中要经过 AgentCore Gateway。能读回一段对话后，还要检查工具确实在预期身份下读取了正确的文件。
 
 [托管运行时专题](../../notes/managed-agent-runtime-landscape.md)列出了执行循环、会话、工具与计算环境的责任。若要在自己启动的进程中直接控制执行流程，可对照 [Codex](codex.md)。本页没有发起付费 API 调用。

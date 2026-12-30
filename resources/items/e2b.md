@@ -32,7 +32,7 @@ status:
   label: E2B Cloud 与 E2B Embed 均已提供
   source: https://e2b.dev/resources/introducing-e2b-embed
   checked: '2026-12-03'
-updatedAt: '2026-12-24'
+updatedAt: '2026-12-30'
 reviewedAt: '2026-12-03'
 capabilities:
   - id: environment-lifecycle
@@ -77,6 +77,23 @@ E2B 的常见用途包括代码执行助手、数据分析 Agent，以及需要�
 使用托管服务时，先取得 API Key，在应用中安装 SDK，再创建沙箱并执行命令或代码。需要专用环境时可以补充自定义模板；需要跨请求继续工作时，可以结合沙箱标识和暂停、恢复接口管理执行环境。[接入示例](https://docs.e2b.dev/)
 
 E2B Embed 面向使用方自行运维的单节点环境，提供 Firecracker microVM、模板及管理界面；其功能范围与托管服务不同，不包含官方发布说明列出的部分密钥、卷和身份管理功能。另有由 E2B 运维、部署在客户云账户内的 BYOC 方式。具体功能与部署责任应分别核对。[Embed 官方说明](https://e2b.dev/resources/introducing-e2b-embed) · [部署方式](https://e2b.dev/)
+
+### 两个沙箱都通过了，为什么补丁合不起来
+
+[E2B 的并行编码示例](https://e2b.dev/resources/how-to-run-many-coding-agents-in-parallel-with-e2b)在每个任务自己的沙箱中检出仓库，记录起始提交，收集差异后再暂停或释放环境。沿用这个分工，做一个只需要本地 Git 的检查。
+
+假设两个临时副本从同一提交出发。甲和乙分别把 `report.txt` 的同一行标题改成不同的文字，各自新增一个测试文件。只看普通的 `git diff` 会漏掉未跟踪的测试。在甲的干净测试副本里，先记下起点，改完后只收集这次要交付的文件。
+
+```sh
+base=$(git rev-parse HEAD)
+# 修改 report.txt，新增 test-A.txt 后执行下面两行
+git add -- report.txt test-A.txt
+git diff --cached "$base" > ../A.patch
+```
+
+乙将文件名中的 A 换为 B。另备一份同起点的干净副本，分别用 `git apply --check` 核对两份补丁。应用甲以后再检查乙，同一行的上下文已改变，乙无法直接套用。先把两个测试都带到集成版本中，商定标题后再运行。沙箱隔开了工作过程，合并仍要验证共同结果。
+
+本站用三个临时 Git 副本核对了上述差异和冲突，没有启动云端沙箱。真实任务还需把起始提交、补丁和测试结果移到环境之外，确认能读回再回收。
 
 ## 先决定保留文件还是保留进程
 

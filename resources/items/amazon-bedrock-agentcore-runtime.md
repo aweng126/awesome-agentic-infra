@@ -25,7 +25,7 @@ status:
   label: Runtime 正式可用（GA）
   source: https://aws.amazon.com/about-aws/whats-new/2025/10/amazon-bedrock-agentcore-available/
   checked: 2026-12-03
-updatedAt: '2026-12-24'
+updatedAt: '2026-12-30'
 reviewedAt: '2026-12-03'
 capabilities:
   - id: managed-app-deployment
@@ -71,11 +71,21 @@ AgentCore CLI 可以辅助创建项目、准备部署资源并发布应用。完
 
 AWS 于 2026 年 12 月介绍了 AgentCore CLI 对 Strands Box 的部署支持。该方案在会话 microVM 内增加采用 Dogwood 策略的进程与工具访问限制，由 microVM 外的 AgentCore Gateway 持有工具凭据，也可选用私有 VPC 限制网络路径。它是需要选择和配置的组合部署方式，不代表所有 Runtime 应用默认具备这些策略。[分层隔离部署说明](https://aws.amazon.com/blogs/machine-learning/deploy-ai-agents-with-layered-policy-governed-isolation-using-strands-box-on-amazon-bedrock-agentcore-runtime/)
 
+### 同一个 Runtime，谁在运行 Agent 循环
+
+部署自己的 Agent 时，团队把执行逻辑放进 Runtime。接入 [BMA 预览](amazon-bedrock-managed-agents-openai.md)的方式不同。AWS 在 Bedrock 托管 Codex 循环和会话，Runtime 内的 `codex exec-server` 负责命令、文件与本地工具。会话角色调用远端网关，执行角色决定本地工具能读什么。故障时按调用所在的位置查身份。[官方接入步骤](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-get-started-bma.html) · [权限说明](https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-managed-agents-openai-security.html)
+
 ### 请求在到达 Runtime 之前被拒绝
 
 [AWS 的客服示例](https://aws.amazon.com/blogs/machine-learning/bring-third-party-guardrails-to-your-ai-agents-in-amazon-bedrock-agentcore/)把 Runtime 设为 AgentCore Gateway 的目标。网关关联的策略只对指定动作和数据路径执行检查，选中的内容会发给已注册的第三方服务。检查在转发前同步完成。因此，即使 Runtime 的处理时间没变，用户也可能等得更久，甚至根本没有对应的运行记录。
 
 沿同一次测试请求，分别查网关的策略决定、检测耗时和 Runtime 的接收记录。先确认这条调用确实经过受管网关，再判断检查是否生效。只知道应用部署在 Runtime 上，还无法确定哪些输入经过了检查。[对照三种请求结果](../../notes/security-governance.md#请求被拒绝是哪一层没有通过)
+
+### 程序启动后，谁有权调用模型
+
+[AWS 的无人值守 Claude Code 示例](https://aws.amazon.com/blogs/machine-learning/no-human-no-browser-no-problem-governed-model-access-with-amazon-bedrock-agentcore/)让运行在 Runtime 中的程序向 AgentCore Identity 申请短期令牌，再将请求交给 [Gateway 推理目标](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-targets-inference.html)。在这套配置里，Runtime 的执行角色能申请令牌，访问 Bedrock 的权限则授予网关角色。
+
+把一次“任务已启动，但模型没有回答”拆成三次核对。程序拿到预期客户端的令牌了吗？网关是否认可其权限范围？网关角色能否发现并调用目标模型？另一个业务工具是否允许写入，需要[独立核对委派范围](../../notes/security-governance.md#同一份报告夜间任务能代我提交吗)。
 
 ### 什么时候开始默认使用新版平台
 

@@ -98,6 +98,15 @@ ReAct 让工具返回的观察参与下一次决策，Reflexion 研究怎样把�
 - **2023-03-20** 论文 · [Reflexion](https://arxiv.org/abs/2303.11366)　把试错后的反思写进记忆，供下一次尝试参考。“上次应先查账”能改善下一步决策，却不能用来证明上次有没有入账。
 - **2024-12-19** 观点 · [Anthropic 谈工作流与 Agent 的选择](https://www.anthropic.com/research/building-effective-agents)　团队对比预设的执行路径和模型动态选择动作的方式，说明何时试一轮调用就够用，何时增加循环值得额外的延迟与成本。
 
+### 用户在执行中途改了主意
+
+顾客说“查一下 R42 的退款”，紧接着补了一句“刚才说错了，查 R43”。分轮对话可以等上一轮结束再收消息。换成持续收音或允许中途输入的界面，模型可能还在组织回答，也可能已经把 R42 发给查询工具。把两种情形都当成“撤销上一轮”，容易把旧结果写进新答复。
+
+引入**回合中途干预**后，运行时要记录指令到达时已经发出了什么。试着在发出查询前后各更正一次，检查能否及时改变计划、R42 的结果是否仍归到原请求。若发出的是退款指令，还要先去支付系统查回执。屏幕上的文字停住了，也不能据此判定钱没退。
+
+- **2026-12-29** 案例 · [MiniCPM-o 5.5 双工会话中的工具调用](https://vllm.ai/blog/2026-12-29-minicpm-o-5-5)　模型在继续听的同时就能发出查询。客户端按调用编号交回结果，单独记录设备的播放进度。
+- **2026-12-30** 发布 · [Qwen Code 0.35.0 的立即发送](https://github.com/QwenLM/qwen-code/releases/tag/v0.35.0)　托管网页终端允许在没有发出工具请求等条件下中断当前模型输出。已发出工具请求时，等这批工具结束再接收更正。
+
 ### 等待超过请求时限
 
 一次短查询失败，从头再做通常代价很小。若十分钟的任务在第九分钟中断，重做前面的检索、试算和审批就很昂贵。更早的工作流已经能保存等待点，让函数在等待审批时退出。引入模型循环后，还要决定每次中断能保住哪些中间状态。
@@ -294,6 +303,16 @@ LangGraph 团队在 2025 年的设计复盘中分开处理两个问题。队列�
 - **2023-12-12** 论文 · [SGLang 与 RadixAttention](https://arxiv.org/abs/2312.07104)　用树组织可复用的前缀。多次调用共享一段开头时，调度顺序和缓存保留方式会影响重算量。
 - **2026-11-20** 案例 · [AWS 的分布式缓存实践](https://aws.amazon.com/blogs/machine-learning/cut-self-hosted-llm-cost-and-latency-with-the-distributed-kv-caching-agent-skill/)　把共享 KV 缓存接入自托管推理服务。短前缀可能读缓存比重算更慢，值得先看真实请求中的重复长度。
 
+### 工具一齐返回，命中缓存仍要排队
+
+十张工单都要先查物流，之后再生成答复。第一次调度把它们送去同一台已有条款缓存的机器。查询期间，这台机器看似空闲，又接了一批新请求。物流结果集中返回时，缓存还在，处理下一轮的容量却可能已经用完。
+
+**跨轮调度**把一项任务中被工具调用隔开的模型请求关联起来。路由器可以在短暂等待期间保留逻辑名额，过期后让给其他任务。保留太久会让新任务白等，释放名额也不代表引擎已清掉缓存。[手算两个名额怎么分](../resources/items/vllm-router.md#等两秒还是立即让出位置)
+
+保持请求和工具耗时的总量相同，一次把返回时刻错开，一次让它们集中。分别检查新任务和返回任务在网关、引擎各等多久。若工作几乎都只有一轮，先看按请求分配是否就够了。
+
+- **2026-12-28** 案例 · [vLLM-Router 的多轮任务调度](https://vllm.ai/blog/2026-12-28-vllm-router-agent-aware-scheduling)　前缀命中率相近的两组实验，首个词元和整次调用节省的时间差了数倍。把工具间隔、排队和后续生成放在同一条时间线上，才知道哪部分发生了变化。
+
 ### 长输入让输出停顿
 
 短请求已经在逐个输出词元，新来的长条款又要先处理整段输入。两种计算争用同一批设备时，短请求可能突然停顿。改变**计算调度**有两条路。Sarathi-Serve 把长输入分块，与既有请求一起调度。DistServe 把预填充和解码放到不同设备，分别安排资源。前者需要权衡分块大小，后者要计算传输状态的成本。
@@ -320,6 +339,17 @@ Cloudflare 在原有的预填充和解码之前，把分词与视觉编码也拆
 
 - **2022-11-30** 论文 · [推测解码](https://arxiv.org/abs/2211.17192)　让较小的模型先给出候选词元，再由目标模型并行验证。候选很少被接受时，起草本身也有开销。它针对逐个生成的等待，和复用输入前缀可以分开测。
 - **2026-12-10** 案例 · [vLLM 上的单次前向自推测解码](https://vllm.ai/blog/2026-12-10-zaya1.5-8b-diffusion)　ZAYA1.5-8B-Diffusion 让同一套权重在一轮计算中验证已有草稿并起草下一组。与早期双模型方案相比，省去了单独的起草模型，仍要核对每轮耗时和实际写入数。
+
+### 换一种芯片，要维护多少份模型代码
+
+一份模型在两种设备上提供相同的接口，底层计算却可能不同。厂商单独维护一份引擎，能很快改好第一个模型。等上游修正调度逻辑、增加模型或改变缓存布局，每一份分支都要重新跟进。于是平台把设备探测、执行和通信等差异移到可单独安装的**硬件插件**里。
+
+能加载插件仍不够。以 Qwen2.5-VL 为例，原先的图像位置编码写在普通函数里。为了换掉其中一步，Ascend 后端要替换整段视觉注意力计算。上游把这几步开放成可以替换的算子后，同一实现能由多个模型复用，原先那段补丁才得以移除。
+
+试着换一次引擎版本，保留相同的文字和图片。先核对插件是否加载，再看视觉算子选了哪个实现，最后比较输出和耗时。只有文字测试通过时，容易漏掉图像路径上的变化。[按处理阶段检查支持范围](inference-serving.md#换了设备哪条处理路径测过)
+
+- **2025-05-12** 案例 · [vLLM 以 Ascend 为例介绍硬件插件](https://vllm.ai/blog/2025-05-12-hardware-plugin)　把设备相关的执行与通信实现移到独立软件包，模型和算子的细粒度替换仍有改进空间。
+- **2026-12-28** 案例 · [vLLM Ascend 回顾插件与算子接口的演进](https://vllm.ai/blog/2026-12-28-vllm-ascend-hardware-plugin)　视觉注意力和位置编码有了可复用的接口。遇到还没有扩展接口的新模型，团队仍需管理临时补丁及其移除条件。
 
 > **估算一次收益**　四轮串行调用，第一轮填充缓存，后三轮各少等 0.5 秒，全程从这里最多省出 1.5 秒。把审批和文件交付放回[任务时间线](inference-serving.md#从一条任务时间线开始)，再试着[把总耗时缩短到 5 秒](https://blog.kingwen.cn/awesome-agentic-infra/notes/inference-serving/#exercise)。
 
@@ -367,9 +397,12 @@ flowchart TD
   end
 ```
 
+拆分之后，还可能少维护一个部件。若核对工单只需要远端查询，就不必为它准备本地命令环境。增加读取附件的需求后，再确定是由远端工具取文件，还是在[自己控制的环境](../resources/items/amazon-bedrock-managed-agents-openai.md#断线后能找回哪一份附件)里运行程序。两条路径都要核对实际使用的身份。
+
 - **2025-07-16** 预览 · [Amazon Bedrock AgentCore](https://aws.amazon.com/about-aws/whats-new/2025/07/amazon-bedrock-agentcore-preview/)　应用团队有了将 Agent 运行环境交给平台的选择。上线前仍要列明哪些业务状态独立于运行实例。
 - **2026-04-08** 案例 · [Anthropic 拆分会话、执行循环与沙箱](https://www.anthropic.com/research/managed-agents)　从同一容器里的原型出发，说明故障定位与外部网络接入如何推动服务边界变化。会话日志独立后，执行循环可以更换，文件能否接续还要查工具环境。
 - **2026-12-09** 发布 · [LangSmith Managed Agents](https://www.langchain.com/blog/langsmith-managed-agents)　将执行循环和 Agent Server 组合交付，提供持久会话、事件触发与定时任务。选型时可进一步核对由谁维护运行逻辑。
+- **2026-12-28** 预览 · [Amazon Bedrock Managed Agents for OpenAI](https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/)　AWS 运行 Codex 执行循环，命令可以交给用户控制的执行环境。省去命令环境时，仍可通过 AgentCore Gateway 使用远程工具。
 
 ### 新建环境换了默认值
 
@@ -392,9 +425,12 @@ flowchart TD
 
 在有权限的范围内，通过同一个业务标识关联记录，做**跨请求追踪**，分别记录事件发生时间与收到反馈的时间。用工单号查到两次尝试，再回到操作号看是否同一意图。保留越多，访问范围、脱敏与清理成本也越高。下列材料中，Agent Lake 描述一种数据组织设想，Engine Goals 则有具体的反馈回填案例。
 
+还有一种错配发生在同一条工单里。复核开始后客户补了新凭证，旧复核却更晚结束。保留触发事件与输入版本，才能把两次结论放回各自的材料上。试着让[旧测试最后完成](observability-evaluation-landscape.md#同一个-pr-为什么会有两份结论)，检查哪个版本被标成通过。
+
 - **2020-02-06** 规范 · [W3C Trace Context](https://www.w3.org/TR/2020/REC-trace-context-1-20200206/)　用 traceparent 在 HTTP 服务间传递请求在追踪中的位置。一个编号可以串起调用路径，业务上的同一笔退款也可能跨越多条追踪。
 - **2026-11-24** 观点 · [LangChain 的 Agent Lake 设想](https://www.langchain.com/blog/the-agent-lake)　提出把追踪数据与用户反馈、人工标注一起分析。结果信号可能晚到，采集时需要留出关联同一业务的办法。
 - **2026-12-03** 发布 · [LangSmith Engine Goals](https://www.langchain.com/blog/goal-oriented-agent-improvement-langsmith-engine)　团队在视频编辑案例里回填成品是否发布，再追查哪些局部修改意外改掉了其他片段。业务指标在这里提供调查线索。
+- **2026-12-29** 发布 · [Qwen Code 按事件追查处理决定](https://github.com/QwenLM/qwen-code/releases/tag/v0.34.0)　保留作出决定时引用的具体事件。同一个 PR 更新后，仍能追查先前的决定对应哪一版，避免误把旧结果当作新提交的证据。
 
 ### 产物能被独立检查
 
@@ -456,6 +492,15 @@ flowchart TD
 - **2023-05-10** 发布 · [Cedar 开源](https://aws.amazon.com/about-aws/whats-new/2023/05/cedar-open-source-language-access-control/)　用独立策略表达主体可以对哪些资源做哪些事。维护授权规则时可以脱离各个业务分支逐条审阅。
 - **2025-06-16** 发布 · [Cedar Analysis](https://aws.amazon.com/blogs/opensource/introducing-cedar-analysis-open-source-tools-for-verifying-authorization-policies/)　提供验证策略性质的工具，能在上线前检查一次规则变更是否扩大了允许范围。验证的前提是把主体、操作与资源建模清楚。
 - **2026-12-23** 案例 · [AgentCore 网关接入第三方检查](https://aws.amazon.com/blogs/machine-learning/bring-third-party-guardrails-to-your-ai-agents-in-amazon-bedrock-agentcore/)　指定动作和数据路径命中时，外部服务同步检测选中的内容，再由策略决定是否转发。检查超时也可能阻断请求。
+
+### 任务离开了登录窗口
+
+白天客服点开 R42，工单系统认识这位客服。改成夜间批量复核后，机器没有人来完成登录。若所有读写只留一个共享账号，早晨很难分辨哪次由人委派、哪次由定时任务自行触发。
+
+把**工作负载身份**和用户委派分开。查个人工单时保留授权给谁、代表谁、目标系统认可哪份凭据。夜间任务可以用自己的身份申请模型调用。复核时对照[两条路径的下游记录](security-governance.md#同一份报告夜间任务能代我提交吗)，确认生成建议的权限没有连带开放退款。
+
+- **2026-12-28** 案例 · [WEX 的共享 MCP 网关](https://aws.amazon.com/blogs/machine-learning/how-wex-built-a-shared-identity-aware-mcp-gateway-for-people-and-agents-with-amazon-bedrock-agentcore/)　入口统一核验身份，访问工单等系统另取凭据。策略先记录判断，团队按服务逐步启用强制执行。
+- **2026-12-29** 案例 · [无人值守的模型访问](https://aws.amazon.com/blogs/machine-learning/no-human-no-browser-no-problem-governed-model-access-with-amazon-bedrock-agentcore/)　机器客户端通过短期令牌向网关证明身份，网关再以自己的角色调用模型。
 
 ### 批准的内容在执行前改变
 

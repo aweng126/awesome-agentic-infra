@@ -289,9 +289,9 @@
   },
   {
     "url": "https://www.langchain.com/blog/building-persistent-agents",
-    "fingerprint": "20679a02e7f642ac35950481147d8d1ec5ce1f97866c138627a9da0e5e260568",
+    "fingerprint": "adf11ff42a9ba936593020f7061aca73e68d5be6f74ceec80f7dfb3b182e696a",
     "status": "skip",
-    "reason": "12 月 8 日的持续型 Agent 文章已经用于托管运行时导览。新补充的记忆整理流程取自另发的 12 月 19 日实现示例。"
+    "reason": "复核仍为 12 月 8 日的长期运行 Agent 文章，已用于托管运行时导览。12 月 19 日的后台整理案例已另行收录。"
   },
   {
     "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.7.0",
@@ -1402,5 +1402,293 @@
     "fingerprint": "685ec13d4cd97b07c71030756d4814fad503ad15447502237316e2801ce658b2",
     "status": "skip",
     "reason": "从 LangChain 正文核对原始发布日期为 2025-12-10。本次订阅推送晚于文章发表，未按近期新发布收录。"
+  },
+  {
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.34.0-nightly.20261230.e1193db4",
+    "fingerprint": "d0c9de7a96ec72cb9de97f542fedb9acc81d01f147a5253a1d3165504cf52b4c",
+    "status": "skip",
+    "reason": "Qwen Code v0.34.0 的 nightly 构建，按正式版本核对并避免重复收录。"
+  },
+  {
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.9.0-canary.20261230022318-cae91a2",
+    "fingerprint": "efbd8c34f67082a945a37222a7cb33fa38cef6dbf6c3b294af0edb642d632cfb",
+    "status": "skip",
+    "reason": "Kimi Code Desktop 1.9.0 的 canary 构建，未按正式版收录。"
+  },
+  {
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/%40moonshot-ai%2Fkimi-code%402.12.0-canary.20261230020442-cae91a2",
+    "fingerprint": "a846b57a026d4d71dcca0d5d4842559f9b2107053cfe944763eb4a2238c0e9e3",
+    "status": "skip",
+    "reason": "Kimi Code CLI 2.12.0 仍为 canary，沿用 12 月 24 日的 #6908 正式版跟进项。"
+  },
+  {
+    "url": "https://www.langchain.com/blog/machine-learning-eval-scores",
+    "fingerprint": "58a1ba8e1988e3e2f044a02e833cb43d3b7c77c11f4636fc1debaf22291270a4",
+    "status": "skip",
+    "reason": "原文仍为 12 月 21 日的代理评分分析。已收录空回答与格式信号影响评分的例子，本轮订阅日期变化无需重发。"
+  },
+  {
+    "url": "https://www.langchain.com/blog/how-we-built-raven-1-million-token-trajectories",
+    "fingerprint": "5a2edd43cc346e0af865d8ca6814091934a7685a5988d7de4ffd05b7e3f90fee",
+    "status": "skip",
+    "reason": "raven-1 的长轨迹评估方法原文为 12 月 16 日。29 日再次出现在订阅中，未将旧测量当作本周新版本。"
+  },
+  {
+    "url": "https://aws.amazon.com/blogs/machine-learning/reuse-layer-what-compounds-when-ai-engineers-leave-the-room/",
+    "fingerprint": "4a6d89accffae8bc07ae90dcd3f2a317e686cbe376bbd6377d24b0dadad23a73",
+    "status": "skip",
+    "reason": "12 月 29 日的工程资产目录案例已用于记忆专题的技能适用范围和复用评估。属于架构经验，未作为独立产品发布再列。"
+  },
+  {
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.9.0-canary.20261229114131-0f78be8",
+    "fingerprint": "dd61c9d9cf396b5c51363ad5701c68dba9390eed079f17ea2e3888250564617b",
+    "status": "skip",
+    "reason": "Kimi Code Desktop 1.9.0 的 canary 构建，未按正式版收录。"
+  },
+  {
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.34.1-preview.0",
+    "fingerprint": "f1284ed3bff349751e0c6642f2d4e108d7cb1cc2daac5a7c7e92c3bc2b983564",
+    "status": "skip",
+    "reason": "Qwen Code 0.34.1 预览构建。已单独核对后续 0.35.0 正式发布，不重复计入同一更新周期。"
+  },
+  {
+    "url": "https://www.langchain.com/blog/customer-experience-cx-agents-in-production-lessons-from-lyft-vodafone-and-latam-airlines",
+    "fingerprint": "957bdb831845a51910cdd16dac2708e5f42eeb3c5d2770a9c351e167354be395",
+    "status": "skip",
+    "reason": "核对正文日期为 2026-08-04。客服落地经验由订阅重推，没有新的版本变化。"
+  },
+  {
+    "url": "https://www.langchain.com/blog/towards-automating-eval-engineering",
+    "fingerprint": "013919b55fcd589698000909af8e0703a92a8a49e4cd57cd6e0a27d5c9df54c3",
+    "status": "skip",
+    "reason": "核对正文日期为 2026-07-22。评估技能的使用示例是旧文重推，不按本周发布收录。"
+  },
+  {
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.9.0-canary.20261229022333-ad911e3",
+    "fingerprint": "07037caa45eb3f67aa941774950b28b05feb545f1e61a1a10822a6423c0e5585",
+    "status": "skip",
+    "reason": "Kimi Code Desktop 1.9.0 的 canary 构建，未按正式版收录。"
+  },
+  {
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/%40moonshot-ai%2Fkimi-code%402.12.0-canary.20261229020126-ad911e3",
+    "fingerprint": "ce2f8d63a5e25f412f379ce6a0721ba4bf62d26fb73106da907e06d69a022682",
+    "status": "skip",
+    "reason": "Kimi Code CLI 2.12.0 仍为 canary，沿用 12 月 24 日的 #6908 正式版跟进项。"
+  },
+  {
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/sdk-typescript-v0.1.64",
+    "fingerprint": "3e2fdf50bea5d028521a8fa87c7991986063e7e0bc815f04187e0300b3fe47bd",
+    "status": "skip",
+    "reason": "已校验 npm 包完整性并读取 BUNDLED_CLI_VERSION，TypeScript SDK 0.1.64 对应 CLI 0.34.0。写入 Qwen Code 版本表。"
+  },
+  {
+    "url": "https://vllm.ai/blog/2026-12-29-vime-v0-4-0",
+    "fingerprint": "0d084ad38b9414fb1c5cbe5dda3cf9f7e0eef44dcd192911f07f68defc41b285",
+    "status": "skip",
+    "reason": "vime 0.4.0 主要改进强化学习训练中的采样调度与权重同步，运行中任务访问模型的条件不同，未把训练吞吐写成服务端指标。"
+  },
+  {
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.32.0-nightly.20261228.ee82e1d0",
+    "fingerprint": "f1f4c73dbbfab4c182e9e35723b720feb3669cd0fbc105061b7b862f6bf874d5",
+    "status": "skip",
+    "reason": "Qwen Code v0.32.0 的 nightly 构建，按正式版本核对并避免重复收录。"
+  },
+  {
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.9.0-canary.20261228085019-2019fa3",
+    "fingerprint": "d4652e0f4f6307bd8a80733b408327ebb567d6fcecff699d04fb44e246ba494c",
+    "status": "skip",
+    "reason": "Kimi Code Desktop 1.9.0 的 canary 构建，未按正式版收录。"
+  },
+  {
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/%40moonshot-ai%2Fkimi-code%402.12.0-canary.20261228085056-2019fa3",
+    "fingerprint": "0aa04c9cbf3295cca11b668c29338e97ed8c80dcfed2924a85bd3a890d90a820",
+    "status": "skip",
+    "reason": "Kimi Code CLI 2.12.0 仍为 canary，沿用 12 月 24 日的 #6908 正式版跟进项。"
+  },
+  {
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/bun-aot-preview-v0.32.0",
+    "fingerprint": "33b78d7be76e0b31e8c8d1d3513384b38b5e83febfadc66184b9fc4cca2becd2",
+    "status": "skip",
+    "reason": "Qwen Code 的 Bun AOT 独立预览包，未将实验性安装方式写成正式 CLI 默认行为。"
+  },
+  {
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/sdk-typescript-v0.1.63",
+    "fingerprint": "181b6afc564629ba7077980cf6a8ff1f6a18e0c5bca8a553d4715e86538d3992",
+    "status": "skip",
+    "reason": "已校验 npm 包完整性并读取 BUNDLED_CLI_VERSION，TypeScript SDK 0.1.63 对应 CLI 0.33.1。写入 Qwen Code 版本表。"
+  },
+  {
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/desktop-v0.33.1",
+    "fingerprint": "07de8a0b0fdb4e2389f07aade45eb5199c8a4197cdcd7e29b3c2f0d7bdde2979",
+    "status": "skip",
+    "reason": "桌面端 0.33.1 中的 #22554 与同版本主发布的 Inbox 技能草稿相同，按主发布收录。"
+  },
+  {
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.9.0-canary.20261228022356-fb475a2",
+    "fingerprint": "4d16ca231fc9a7cdef409584fdd806a5685b58b2dc48006c7181e1f82ab32b1d",
+    "status": "skip",
+    "reason": "Kimi Code Desktop 1.9.0 的 canary 构建，未按正式版收录。"
+  },
+  {
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/%40moonshot-ai%2Fkimi-code%402.12.0-canary.20261228020153-fb475a2",
+    "fingerprint": "a63512b29348c012ceec933469a407dbee05427fae75b018e7089a5d07e69f40",
+    "status": "skip",
+    "reason": "Kimi Code CLI 2.12.0 仍为 canary，沿用 12 月 24 日的 #6908 正式版跟进项。"
+  },
+  {
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.32.0-nightly.20261227.86ebe1c4",
+    "fingerprint": "a52c52630bcdc150c9a6dc6d89b88cda7046cea0a826185fd62ea0856dc4b92a",
+    "status": "skip",
+    "reason": "Qwen Code v0.32.0 的 nightly 构建，按正式版本核对并避免重复收录。"
+  },
+  {
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.8.1",
+    "fingerprint": "1839c930353952140de0b14c6c254746b25e29fbf49fb1e83ba7f1181329540c",
+    "status": "skip",
+    "reason": "Kimi Code Desktop 1.8.1 的变更 #7334 仅说明提示词优化，没有可单独验证的运行环境或工具接口变动。"
+  },
+  {
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/%40moonshot-ai%2Fkimi-code%402.11.1",
+    "fingerprint": "863f2a94bbbcd0feb2684a7a02534a59f2b03dc5cbcfc233eb47a26a31d51bc6",
+    "status": "skip",
+    "reason": "Kimi Code CLI 2.11.1 的补丁说明仅列 #7334 提示词优化，未证实下一预览版的会话接管行为。"
+  },
+  {
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.9.0-canary.20261227022320-5196b4b",
+    "fingerprint": "5a0c762d0d492f1b591a54cabed9e2980a1646423cea2509c443247e9f615d83",
+    "status": "skip",
+    "reason": "Kimi Code Desktop 1.9.0 的 canary 构建，未按正式版收录。"
+  },
+  {
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.32.0-nightly.20261226.5f94f7f4",
+    "fingerprint": "9a34827a6dc1cff1703bed9aedaa7649fafeb3157ac749f12ffc1d44e9128ea9",
+    "status": "skip",
+    "reason": "Qwen Code v0.32.0 的 nightly 构建，按正式版本核对并避免重复收录。"
+  },
+  {
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/desktop-v0.32.0",
+    "fingerprint": "9bb746d8136f998eaef262c7d89714681b2b33132165b70f1f0b8b9de8b803c2",
+    "status": "skip",
+    "reason": "桌面端 0.32.0 的 #22323 与主版本同一项安装路径变化，已按 Serve 的适用范围写入 Qwen Code 详情。"
+  },
+  {
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/sdk-typescript-v0.1.62",
+    "fingerprint": "8441417dcbbf9a44caa657ee8db1757914a8c5dd2d9147f47cf4ce6fec565e09",
+    "status": "skip",
+    "reason": "已校验 npm 包完整性并读取 BUNDLED_CLI_VERSION，TypeScript SDK 0.1.62 对应 CLI 0.32.0。写入 Qwen Code 版本表。"
+  },
+  {
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.32.0",
+    "fingerprint": "bd865772ac2011856fbb7fe667c89af660420751f279db566ac5ebf88eb32c94",
+    "status": "skip",
+    "reason": "0.32.0 删除逐轮技能副本并从安装路径运行，已在 Qwen Code 详情与后续草稿、安装版本一并说明。"
+  },
+  {
+    "url": "https://www.langchain.com/blog/everything-you-need-to-take-an-agent-to-production",
+    "fingerprint": "3cc164901046052390ba024603ed88bbf9c251f5aa38ea03442106cf6dd2bcfb",
+    "status": "skip",
+    "reason": "12 月 23 日的生产部署综述以重启、排队与长任务为例。本期按有具体执行条件的托管运行时和消息中断案例更新，未重复列通用综述。"
+  },
+  {
+    "url": "https://www.langchain.com/blog/how-current-models-misbehave",
+    "fingerprint": "150161cb734cb5ad46f566d8f02b582e340af99c772ce6161c0b449b7fe22ee6",
+    "status": "skip",
+    "reason": "正文发表于 12 月 23 日，讨论模型在特定测试任务中的行为偏差。本批不将这些结果外推到生产授权效果，保留独立业务回执检查。"
+  },
+  {
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.9.0-canary.20261225211823-be117e0",
+    "fingerprint": "a987de7560302e7fbf2c6caee623a000422dc6ea62cbef8219a1e6b312af6d23",
+    "status": "skip",
+    "reason": "Kimi Code Desktop 1.9.0 的 canary 构建，未按正式版收录。"
+  },
+  {
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/bun-aot-preview-v0.31.1",
+    "fingerprint": "145c71f78a3fa3a66292ba385a57632ef43f2e9ee9ebfa7587a7ee109be7b43a",
+    "status": "skip",
+    "reason": "Qwen Code 的 Bun AOT 独立预览包，未将实验性安装方式写成正式 CLI 默认行为。"
+  },
+  {
+    "url": "https://www.langchain.com/blog/how-to-build-a-company-coding-agent",
+    "fingerprint": "7cd1951ba0a7d4174340ec9ba5b223489b702e57341ef9e258ed0673725abd95",
+    "status": "skip",
+    "reason": "12 月 22 日的团队编码助手教程覆盖由聊天或计划任务触发并留存追踪。本期通过网关与工作负载身份的具体案例解释两种授权范围。"
+  },
+  {
+    "url": "https://e2b.dev/customers/sakana-ai",
+    "fingerprint": "01f427d6837b4a0b5e25aa204be8c7e160fcacb434801c2071f7a80e1c16e8c6",
+    "status": "skip",
+    "reason": "原文日期仍是 12 月 23 日。新标题没有改变聊天优先恢复、独立 API 每请求新建以及聊天快照保留期限的客户案例结论。"
+  },
+  {
+    "url": "https://www.langchain.com/blog/patterns-for-building-persistent-agents",
+    "fingerprint": "eca2c17a328a809f42c186ab596db429f5e166106c3b1272ad2c0c2e0a693d2d",
+    "status": "skip",
+    "reason": "复核 12 月 19 日的后台整理示例，暂存、归纳和回写的分工未改变。动态和记忆专题已有收录。"
+  },
+  {
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.31.1-nightly.20261224.45019275",
+    "fingerprint": "a1cdfd22cca0a5bec2f23879376b226a4e81debd0dd4854b4f97397bb05b134c",
+    "status": "skip",
+    "reason": "Qwen Code v0.31.1 的 nightly 构建，按正式版本核对并避免重复收录。"
+  },
+  {
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.9.0-canary.20261224185049-1b73a93",
+    "fingerprint": "d490b0046d743d448428619c09df660afc434639c575bbadb94a64ee3c174405",
+    "status": "skip",
+    "reason": "Kimi Code Desktop 1.9.0 的 canary 构建，未按正式版收录。"
+  },
+  {
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/sdk-typescript-v0.1.61",
+    "fingerprint": "e4d85f7cffb67fbf9b7cecef02c93fdbb18ad77ed732425e96480837d3d1b956",
+    "status": "skip",
+    "reason": "已校验 npm 包完整性并读取 BUNDLED_CLI_VERSION，TypeScript SDK 0.1.61 对应 CLI 0.31.1。写入 Qwen Code 版本表。"
+  },
+  {
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/desktop-v0.31.1",
+    "fingerprint": "e9de76598f24656f6111508aaf82625f88ba124d066127d8a4fc36a92b2d5b9b",
+    "status": "skip",
+    "reason": "桌面端 0.31.1 汇总了此前的本地 MySQL 选项等变更。主版本的数据库与内置 CLI 对照表已覆盖相关核验项。"
+  },
+  {
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.9.0-canary.20261224082645-23f733c",
+    "fingerprint": "b60f599023494b3127c8722940f1ca84ae40c639c2935969597ff5207771e0c8",
+    "status": "skip",
+    "reason": "Kimi Code Desktop 1.9.0 的 canary 构建，未按正式版收录。"
+  },
+  {
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.31.1",
+    "fingerprint": "31d6003947443a07484f64847931d0f495f21032e1036eb67f8cea0eda7bd14f",
+    "status": "skip",
+    "reason": "0.31.1 对应 SDK 0.1.61，已校验安装包。此次只将其作为版本对照，未把本地托管频道等接入选项单列为新闻。"
+  },
+  {
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.31.0-nightly.20261224.20d1005c",
+    "fingerprint": "eb17e1ccb626b79c2d0af39e18d92c21314afba00aa6d646a57ca0ddf277eeb2",
+    "status": "skip",
+    "reason": "Qwen Code v0.31.0 的 nightly 构建，按正式版本核对并避免重复收录。"
+  },
+  {
+    "url": "https://aws.amazon.com/blogs/machine-learning/author-dogwood-policies-in-your-coding-agent-for-amazon-bedrock-agentcore/",
+    "fingerprint": "91ef248ba164a83ad968cac2996a10a33fc13635b7e69ef458fdf1730ba7a232",
+    "status": "skip",
+    "reason": "12 月 22 日的 Dogwood 策略起草示例已用于安全专题补充金额单位与边界值检查。不将规则草拟当作已经启用拦截。"
+  },
+  {
+    "url": "https://e2b.dev/resources/how-to-run-many-coding-agents-in-parallel-with-e2b",
+    "fingerprint": "7bb3105d9b214dde175de916d72927e8af6341a11049e4292377c1cacece159f",
+    "status": "skip",
+    "reason": "12 月 15 日的 E2B 并行开发方法已用于沙箱专题与详情的补丁交接练习，未当作当周新发布。"
+  },
+  {
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/desktop-v0.35.0",
+    "fingerprint": "a7893107dde8fb71ecc8829cb3878d341583f73bbf88d576dde59236bfc18f3f",
+    "status": "skip",
+    "reason": "桌面版 0.35.0 的 Web Shell 变更 #22951 与主版本是同一实现，详情已注明并链接桌面版说明，动态只列一次。"
+  },
+  {
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/sdk-typescript-v0.1.65",
+    "fingerprint": "966f5b66e7a02222531e70ab8c9ea9314703ece1cee2a9704f61676371bf106d",
+    "status": "skip",
+    "reason": "已校验 npm 包完整性并读取 BUNDLED_CLI_VERSION，TypeScript SDK 0.1.65 对应 CLI 0.35.0。写入 Qwen Code 版本表。"
   }
 ]
