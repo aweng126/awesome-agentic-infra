@@ -10,6 +10,10 @@
 
 选型时应区分端点选择、推理实例选择与模型内部计算，并结合模型、版本和已授权的数据范围验证功能。推理缓存不是跨会话长期记忆；结构化输出也不能代替业务合法性检查。
 
+### 升级前先查哪一张表
+
+更换设备，查[具体权重的测试范围](../notes/inference-serving.md#换了设备哪条处理路径测过)和[加载的设备插件](items/vllm.md#引擎升级后设备插件要重新测什么)。更换托管模型，按应用和区域列出[退役后的备选路径](../notes/inference-serving.md#旧模型退役后回退到哪里)。两种情况都要用相同的输入复查工具参数和最终结果。
+
 ### 缓存与分布式服务案例
 
 连续追问同一份文档时，有两种开销可以分别测量。[AWS 的文档检索示例](https://aws.amazon.com/blogs/machine-learning/high-performance-document-and-image-search-using-a-multi-tiered-cache-with-amazon-bedrock-agentcore-and-amazon-elasticache/)按文档内容哈希缓存提取结果，减少重复解析。[SageMaker 上的 SGLang 实验](https://aws.amazon.com/blogs/machine-learning/how-to-use-prompt-caching-for-llms-on-amazon-sagemaker-ai/)则固定系统指令和工具定义，改变用户问题，比较开启和关闭前缀缓存时的延迟。命中 KV 缓存可以省去共享前缀的预填充计算，模型仍需生成输出 Token。多副本部署还要检查请求是否到达持有相应缓存的副本。
