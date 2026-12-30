@@ -410,9 +410,11 @@
     ],
     "resourceHints": [],
     "referencedBy": [],
+    "publishedEdition": "2026-12-30",
     "firstSeenAt": "2026-12-29T08:17:59.171Z",
     "changedAt": "2026-12-29T08:17:59.171Z",
-    "fingerprint": "dcd5cc5da5c928607acf094ff46cf336c68bb6d4155016b80980e8602ee75b3e"
+    "fingerprint": "dcd5cc5da5c928607acf094ff46cf336c68bb6d4155016b80980e8602ee75b3e",
+    "publishedFingerprint": "dcd5cc5da5c928607acf094ff46cf336c68bb6d4155016b80980e8602ee75b3e"
   },
   {
     "title": "Enable AI agents to pay for AWS Marketplace x402 products with Amazon Bedrock AgentCore payments",
@@ -831,10 +833,15 @@
       "aws-ai"
     ],
     "resourceHints": [],
-    "referencedBy": [],
+    "referencedBy": [
+      "cedar",
+      "mcp"
+    ],
+    "publishedEdition": "2026-12-30",
     "firstSeenAt": "2026-12-29T08:17:59.171Z",
     "changedAt": "2026-12-29T08:17:59.171Z",
-    "fingerprint": "2a745dcdc42b93eea3410ce4a0675f8f40a279be8cca605ffc4bf84d5842a783"
+    "fingerprint": "2a745dcdc42b93eea3410ce4a0675f8f40a279be8cca605ffc4bf84d5842a783",
+    "publishedFingerprint": "2a745dcdc42b93eea3410ce4a0675f8f40a279be8cca605ffc4bf84d5842a783"
   },
   {
     "title": "Inside Amazon Connect Talent: The science of structured AI interviews",
@@ -859,10 +866,15 @@
       "aws-ai"
     ],
     "resourceHints": [],
-    "referencedBy": [],
+    "referencedBy": [
+      "amazon-bedrock-managed-agents-openai",
+      "codex"
+    ],
+    "publishedEdition": "2026-12-30",
     "firstSeenAt": "2026-12-29T08:17:59.171Z",
     "changedAt": "2026-12-29T08:17:59.171Z",
-    "fingerprint": "a6ed13db5c24c3265fa2ad0c08f669788985a6ea171aaed7bdad745307cb1279"
+    "fingerprint": "a6ed13db5c24c3265fa2ad0c08f669788985a6ea171aaed7bdad745307cb1279",
+    "publishedFingerprint": "a6ed13db5c24c3265fa2ad0c08f669788985a6ea171aaed7bdad745307cb1279"
   },
   {
     "title": "Introducing Amazon SageMaker HyperPod Global Inference Gateway: One endpoint across Regions and clusters",
@@ -1134,10 +1146,14 @@
       "aws-ai"
     ],
     "resourceHints": [],
-    "referencedBy": [],
+    "referencedBy": [
+      "amazon-bedrock-agentcore-runtime"
+    ],
+    "publishedEdition": "2026-12-30",
     "firstSeenAt": "2026-12-30T05:24:48.637Z",
     "changedAt": "2026-12-30T05:24:48.637Z",
-    "fingerprint": "a02536b7f78b81611c32d3879d90b56611d3d0bbfb6eedc33b22fe7ed43a184e"
+    "fingerprint": "a02536b7f78b81611c32d3879d90b56611d3d0bbfb6eedc33b22fe7ed43a184e",
+    "publishedFingerprint": "a02536b7f78b81611c32d3879d90b56611d3d0bbfb6eedc33b22fe7ed43a184e"
   },
   {
     "title": "Odyssey’s path to real-time world model inference on Amazon EC2 P6-B200",
@@ -3970,7 +3986,9 @@
     "resourceHints": [
       "qwen-code"
     ],
-    "referencedBy": [],
+    "referencedBy": [
+      "qwen-code"
+    ],
     "firstSeenAt": "2026-12-30T06:00:39.413Z",
     "changedAt": "2026-12-30T06:00:39.413Z",
     "fingerprint": "a7893107dde8fb71ecc8829cb3878d341583f73bbf88d576dde59236bfc18f3f"
@@ -4314,7 +4332,9 @@
     "resourceHints": [
       "qwen-code"
     ],
-    "referencedBy": [],
+    "referencedBy": [
+      "qwen-code"
+    ],
     "firstSeenAt": "2026-12-28T08:02:15.144Z",
     "changedAt": "2026-12-28T08:02:15.144Z",
     "fingerprint": "181b6afc564629ba7077980cf6a8ff1f6a18e0c5bca8a553d4715e86538d3992"
@@ -4330,7 +4350,9 @@
     "resourceHints": [
       "qwen-code"
     ],
-    "referencedBy": [],
+    "referencedBy": [
+      "qwen-code"
+    ],
     "firstSeenAt": "2026-12-29T08:17:59.171Z",
     "changedAt": "2026-12-29T08:17:59.171Z",
     "fingerprint": "3e2fdf50bea5d028521a8fa87c7991986063e7e0bc815f04187e0300b3fe47bd"
@@ -4346,7 +4368,9 @@
     "resourceHints": [
       "qwen-code"
     ],
-    "referencedBy": [],
+    "referencedBy": [
+      "qwen-code"
+    ],
     "firstSeenAt": "2026-12-30T06:00:39.413Z",
     "changedAt": "2026-12-30T06:00:39.413Z",
     "fingerprint": "966f5b66e7a02222531e70ab8c9ea9314703ece1cee2a9704f61676371bf106d"
@@ -5096,10 +5120,14 @@
     "resourceHints": [
       "qwen-code"
     ],
-    "referencedBy": [],
+    "referencedBy": [
+      "qwen-code"
+    ],
+    "publishedEdition": "2026-12-30",
     "firstSeenAt": "2026-12-28T08:02:15.144Z",
     "changedAt": "2026-12-28T08:02:15.144Z",
-    "fingerprint": "42b2db4f174a389b3ccda1034893abdf9bb8b1974ffdbb503e266f0ec6f96ea9"
+    "fingerprint": "42b2db4f174a389b3ccda1034893abdf9bb8b1974ffdbb503e266f0ec6f96ea9",
+    "publishedFingerprint": "42b2db4f174a389b3ccda1034893abdf9bb8b1974ffdbb503e266f0ec6f96ea9"
   },
   {
     "title": "Release v0.34.0",
@@ -5112,10 +5140,14 @@
     "resourceHints": [
       "qwen-code"
     ],
-    "referencedBy": [],
+    "referencedBy": [
+      "qwen-code"
+    ],
+    "publishedEdition": "2026-12-30",
     "firstSeenAt": "2026-12-29T08:17:59.171Z",
     "changedAt": "2026-12-29T08:17:59.171Z",
-    "fingerprint": "878f29b2be5677b292777b3325d89bf36d23504b45638e5b690aee9ec3183bb5"
+    "fingerprint": "878f29b2be5677b292777b3325d89bf36d23504b45638e5b690aee9ec3183bb5",
+    "publishedFingerprint": "878f29b2be5677b292777b3325d89bf36d23504b45638e5b690aee9ec3183bb5"
   },
   {
     "title": "Release v0.34.0-nightly.20261230.e1193db4",
@@ -5160,10 +5192,14 @@
     "resourceHints": [
       "qwen-code"
     ],
-    "referencedBy": [],
+    "referencedBy": [
+      "qwen-code"
+    ],
+    "publishedEdition": "2026-12-30",
     "firstSeenAt": "2026-12-30T05:24:48.637Z",
     "changedAt": "2026-12-30T05:24:48.637Z",
-    "fingerprint": "b8815c15c6cce580ceec48d624e4375758c6d3a1ac3f17157ae2934fe7d51a63"
+    "fingerprint": "b8815c15c6cce580ceec48d624e4375758c6d3a1ac3f17157ae2934fe7d51a63",
+    "publishedFingerprint": "b8815c15c6cce580ceec48d624e4375758c6d3a1ac3f17157ae2934fe7d51a63"
   },
   {
     "title": "Day 0 support for Amazon Ergo on vLLM",
@@ -5554,10 +5590,14 @@
     "resourceHints": [
       "vllm"
     ],
-    "referencedBy": [],
+    "referencedBy": [
+      "vllm"
+    ],
+    "publishedEdition": "2026-12-30",
     "firstSeenAt": "2026-12-29T08:17:59.171Z",
     "changedAt": "2026-12-29T08:17:59.171Z",
-    "fingerprint": "da6cae506406392c3e23068f2c457cdad59fc237a0985416117b86b667e2c1c0"
+    "fingerprint": "da6cae506406392c3e23068f2c457cdad59fc237a0985416117b86b667e2c1c0",
+    "publishedFingerprint": "da6cae506406392c3e23068f2c457cdad59fc237a0985416117b86b667e2c1c0"
   },
   {
     "title": "From Requests to Programs: Agent-Aware Scheduling in vLLM-Router",
@@ -5570,10 +5610,14 @@
     "resourceHints": [
       "vllm"
     ],
-    "referencedBy": [],
+    "referencedBy": [
+      "vllm-router"
+    ],
+    "publishedEdition": "2026-12-30",
     "firstSeenAt": "2026-12-29T08:17:59.171Z",
     "changedAt": "2026-12-29T08:17:59.171Z",
-    "fingerprint": "0082ad452bbdaa8ab1bc7823010920aa84297f8b7630f6d10be068739dd35303"
+    "fingerprint": "0082ad452bbdaa8ab1bc7823010920aa84297f8b7630f6d10be068739dd35303",
+    "publishedFingerprint": "0082ad452bbdaa8ab1bc7823010920aa84297f8b7630f6d10be068739dd35303"
   },
   {
     "title": "MAGI-2 on vLLM-Omni: Day-0 Support for OpenSource Largest MoE Diffusion Model",
@@ -5586,10 +5630,14 @@
     "resourceHints": [
       "vllm"
     ],
-    "referencedBy": [],
+    "referencedBy": [
+      "vllm-omni"
+    ],
+    "publishedEdition": "2026-12-30",
     "firstSeenAt": "2026-12-29T08:17:59.171Z",
     "changedAt": "2026-12-29T08:17:59.171Z",
-    "fingerprint": "5a8e09adf493143490ea32442bf7304819211185244e8e8116bedf1c0056267d"
+    "fingerprint": "5a8e09adf493143490ea32442bf7304819211185244e8e8116bedf1c0056267d",
+    "publishedFingerprint": "5a8e09adf493143490ea32442bf7304819211185244e8e8116bedf1c0056267d"
   },
   {
     "title": "Full-Duplex Tool Calling with MiniCPM-o 5.5 on vLLM-Omni",
@@ -5602,10 +5650,14 @@
     "resourceHints": [
       "vllm"
     ],
-    "referencedBy": [],
+    "referencedBy": [
+      "vllm-omni"
+    ],
+    "publishedEdition": "2026-12-30",
     "firstSeenAt": "2026-12-30T05:24:48.637Z",
     "changedAt": "2026-12-30T05:24:48.637Z",
-    "fingerprint": "f78c4ca3630389498fd768a0a9ba38a51ecee67cb1f505339d3a65dd2111b2c8"
+    "fingerprint": "f78c4ca3630389498fd768a0a9ba38a51ecee67cb1f505339d3a65dd2111b2c8",
+    "publishedFingerprint": "f78c4ca3630389498fd768a0a9ba38a51ecee67cb1f505339d3a65dd2111b2c8"
   },
   {
     "title": "vime v0.4.0 — High-Performance, Reliable RL Training Across Hardware Platforms",
@@ -5634,10 +5686,14 @@
     "resourceHints": [
       "vllm"
     ],
-    "referencedBy": [],
+    "referencedBy": [
+      "vllm-omni"
+    ],
+    "publishedEdition": "2026-12-30",
     "firstSeenAt": "2026-12-30T05:24:48.637Z",
     "changedAt": "2026-12-30T05:24:48.637Z",
-    "fingerprint": "564612e63ed9fdd08d84f8f651022dde650fd1b77ccdcf3ec5f077791c01f886"
+    "fingerprint": "564612e63ed9fdd08d84f8f651022dde650fd1b77ccdcf3ec5f077791c01f886",
+    "publishedFingerprint": "564612e63ed9fdd08d84f8f651022dde650fd1b77ccdcf3ec5f077791c01f886"
   },
   {
     "title": "Agent Evaluation Readiness Checklist",
@@ -5875,9 +5931,11 @@
     ],
     "resourceHints": [],
     "referencedBy": [],
+    "publishedEdition": "2026-12-30",
     "firstSeenAt": "2026-12-30T05:24:48.637Z",
     "changedAt": "2026-12-30T05:24:48.637Z",
-    "fingerprint": "f1fdc5f17ff9c91430e0333aa8eecb034dfe02994ece3f6d8ea88a408bd8998a"
+    "fingerprint": "f1fdc5f17ff9c91430e0333aa8eecb034dfe02994ece3f6d8ea88a408bd8998a",
+    "publishedFingerprint": "f1fdc5f17ff9c91430e0333aa8eecb034dfe02994ece3f6d8ea88a408bd8998a"
   },
   {
     "title": "Evaluating OpenWiki with WikiBench",
