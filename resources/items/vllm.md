@@ -24,7 +24,7 @@ links:
 maintainer: vLLM 团队与社区
 form: 开源模型推理库与在线服务引擎
 license: Apache-2.0
-updatedAt: '2026-12-24'
+updatedAt: '2026-12-30'
 reviewedAt: '2026-12-03'
 capabilities:
   - id: prefix-cache
@@ -59,6 +59,8 @@ vLLM 起源于 UC Berkeley 的 Sky Computing Lab，面向大语言模型推理�
 vLLM 可用于自建模型 API、Agent 多轮交互和离线批量生成。启用工具调用时，需要匹配模型、聊天模板与解析器；模型返回函数名称和参数后，由调用方执行实际工具，并将结果加入后续消息。当前工具调用文档区分调用义务、输出结构约束及参数 Schema 约束；能解析不等于业务参数正确，应用仍需校验参数和权限。[调用方职责](https://docs.vllm.ai/en/latest/features/tool_calling/)
 
 入门可以安装对应运行环境的软件包，使用 `vllm serve` 指定模型启动服务，随后调用聊天或文本生成 API。模型文件的许可与 vLLM 引擎的 Apache-2.0 许可分别适用，部署时需选择兼容的模型、计算资源和运行配置。[快速开始](https://docs.vllm.ai/en/latest/getting_started/quickstart/)
+
+如果每次工具返回后都要重新排队，先查模型请求是否总落在同一个副本。引擎记录本地缓存与推理耗时，上游 [vLLM-Router](vllm-router.md) 还可能在转发前排队。把[同一批任务的两段等待](../../notes/inference-serving.md#命中率相同为什么排队时间不同)按请求编号接起来再比较。
 
 ### 存了 78 层权重，为什么要执行 106 层
 
