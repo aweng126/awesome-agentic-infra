@@ -477,6 +477,7 @@ try {
   await waitFor(() => evaluate("document.querySelector('[data-lab-filter=node]').disabled"), 'irrelevant tool disabled');
   assert.ok((await visibleLabs()).every(group => group === 'python'));
   assert.ok(await evaluate(`!!document.querySelector('[data-lab-group]:not([hidden]) a[href*="/vllm/"]')`));
+  assert.ok(await evaluate(`document.querySelector('[data-lab-group]:not([hidden]) a[href*="/vllm-omni/"]')?.clientHeight > 0`));
   await enter('#lab-topic','deployment-and-scheduling','change');
   assert.ok(await evaluate(`!!document.querySelector('[data-lab-group]:not([hidden]) a[href*="/keda/"]')`));
   assert.equal(await evaluate('location.search'), '?topic=deployment-and-scheduling');
@@ -768,6 +769,17 @@ try {
     await command('Emulation.setScriptExecutionDisabled', {value: false});
   }
   report.push('evolution map, route index, ledger, news and script-free evidence links');
+  await navigate('resources/vllm-router/');
+  await click('.profile-capabilities [data-capability="kv-aware-routing"] .capability-compare');
+  await waitFor(() => evaluate("document.querySelector('#role-inference-orchestration [data-dimension]')?.value==='kv-aware-routing'"), 'compare routing across inference replicas');
+  const routingGroup = '#role-inference-orchestration';
+  await click(routingGroup + ' .comparison-case summary');
+  await click(routingGroup + ' [data-check="prefill-decode-separation"]');
+  await waitFor(() => evaluate("location.search.includes('dimension=prefill-decode-separation')"), 'compare separated prefill and decode');
+  assert.ok(await evaluate("document.querySelectorAll('#role-inference-orchestration li:not([hidden]) .scope:not([hidden])').length >= 2"));
+  await noOverflow('compare inference routing');
+  await click(routingGroup + ' .case-conclusion a');
+  await waitFor(() => evaluate("document.querySelector('.prose h3:target')?.id==='命中率相同为什么排队时间不同'"), 'open the routing replay in the serving guide');
   await navigate('resources/vllm/');
   const splitLink = '.profile-capabilities [data-capability="prefill-decode-separation"] .capability-compare';
   await click(splitLink);
