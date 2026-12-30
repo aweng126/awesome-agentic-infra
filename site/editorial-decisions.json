@@ -176,8 +176,8 @@
   {
     "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/%40moonshot-ai%2Fkimi-code%402.10.0-canary.20261207020301-c2dcfe7",
     "fingerprint": "c5e04b6a872b98c9fd4bd8361514ba327f5570b195ce97958c4999a95c0a9dfe",
-    "status": "follow",
-    "reason": "CLI 2.10.0 正式版确认发送后立即停止可取消尚未启动的回合，已补入详情；canary 的 #5825–#5830 事件翻译和子 Agent 生命周期内部重构未见正式接口变更说明，仍待确认对 Server API 或 ACP 客户端的实际兼容影响。"
+    "status": "skip",
+    "reason": "CLI 2.10.0 正式标签对应提交 1597e9c。kap-server 0.5.1、agent-core-v2 0.8.0 变更记录与测试已确认中途订阅的状态更新、重试步骤计数与子 Agent 超时取消行为。#5826 说明事件转换调整保持 ACP 协议不变。已补入原动态的复测建议、详情和观测导览，不另收 canary。"
   },
   {
     "url": "https://github.com/QwenLM/qwen-code/releases/tag/desktop-v0.29.5",
@@ -555,7 +555,7 @@
     "url": "https://blog.cloudflare.com/ai-discovery/",
     "fingerprint": "f766f61554426b4dce5fd44df7493c5bb2e19087e295add3e9bdc7d8e824d74e",
     "status": "follow",
-    "reason": "官方原文 12 月 8 日确认新站点开始加入网页发现信号共享，但既有站点计划 2027-01-15 扩展，验证器尚为未来功能。届时核实实际默认设置及与 Search for Agents 的独立边界，再决定是否补充。"
+    "reason": "12 月 8 日公告列出新站点和既有站点的不同起始日。12 月 10 日官方文档已说明域名默认开启共享，验证器与共享共用开关。共享发现信号不代表已启用 Search for Agents 的站内索引。待 2027-01-15 起核实既有站点实际开始共享的范围与验证器运行情况。"
   },
   {
     "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.7.1-canary.20261213032516-2c23a7c",
