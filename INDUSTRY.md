@@ -2,6 +2,65 @@
 
 追踪 Agent 基础设施的官方发布与工程实践。展开复测建议，查看受影响的团队和验证方法。
 
+## 2026-12-30
+
+- [Qwen Code 0.35.0 支持在回复中途立即发送更正](https://github.com/QwenLM/qwen-code/releases/tag/v0.35.0) · 2026-12-30 · [运行时与编排](resources/runtime-and-orchestration.md) — 托管网页终端的 Send now 可以提前送入排队消息。模型仍在输出、尚未发出工具请求且还有推理轮次时，执行器可以中断当前输出。一旦工具请求已发出，就让这批工具先执行完。
+  - **影响范围** 在网页终端追加参数、调整代码任务范围的开发者
+  - **复测建议** 在“只读第 3 版”这条更正到达前后分别触发一次只读查询。记录模型流何时结束、实际读取的版本，以及下一轮收到的消息顺序。
+  - [Qwen Code](resources/items/qwen-code.md)
+- [vLLM-Omni 首批 Cloud TPU 后端覆盖哪些图像和视频模型](https://vllm.ai/blog/2026-12-30-vllm-omni-torchtpu) · 2026-12-30 · [推理与模型服务](resources/inference-and-model-serving.md) — vllm-omni-torchtpu 0.34.0 在 TPU v7x 验证了 FLUX、Qwen-Image、Wan 和 LTX-2 的扩散阶段。Wan 2.1 文生视频 1.3B 版在每次合并请求和夜间都测，14B 版只列在夜间测试中。语音支持仍在计划里。
+  - **影响范围** 为多模态服务选择设备、模型权重和回归样本的团队
+  - **复测建议** 按权重版本、分辨率、帧数和步数分组，分开记录首次请求与预热后的生成耗时。换分辨率后重新预热，核对输出质量。
+  - [vLLM-Omni](resources/items/vllm-omni.md)
+- [MiniCPM-o 5.5 在继续听用户说话时就能发起工具调用](https://vllm.ai/blog/2026-12-29-minicpm-o-5-5) · 2026-12-29 · [工具与协议](resources/tools-and-protocols.md) — 在 vLLM-Omni 的双工示例中，模型可以不先出声就请求工具。客户端独立接收函数调用，按调用编号交回结果，另行报告音频播放进度。
+  - **影响范围** 开发语音客服、实时助手和异步工具客户端的团队
+  - **复测建议** 连续查询两笔测试订单，让第二笔先返回。取消一次旧查询再送回迟到结果，最后在播放中途断线。分别核对订单归属、失效结果和实际播放位置。
+  - [vLLM-Omni](resources/items/vllm-omni.md)
+- [Qwen Code 0.34.0 可按事件回看 Inbox 的处理决定](https://github.com/QwenLM/qwen-code/releases/tag/v0.34.0) · 2026-12-29 · [可观测性与评估](resources/observability-and-evaluation.md) — 同一个拉取请求会陆续产生多次事件。现在可以从一次事件追到当时的决定、执行结果和相关会话，复盘时能分清旧提交的结论与新提交的状态。
+  - **影响范围** 用 Event Inbox 跟进代码评审和持续集成的团队
+  - **复测建议** 让第一版测试晚于第二版结束，第二版故意保留一处失败。重启后按事件编号分别找回两条记录，检查第一版通过有没有掩盖第二版失败。
+  - [Qwen Code](resources/items/qwen-code.md)
+- [无人值守的编码任务如何通过网关调用 Bedrock](https://aws.amazon.com/blogs/machine-learning/no-human-no-browser-no-problem-governed-model-access-with-amazon-bedrock-agentcore/) · 2026-12-29 · [安全与治理](resources/security-and-governance.md) — AWS 的 Claude Code 示例让 AgentCore Identity 代机器客户端获取短期令牌。网关校验客户端与权限范围，再用自己的角色调用模型。运行程序无需等待人工登录，执行角色也不必直接具备模型调用权限。
+  - **影响范围** 在持续集成或定时作业中运行编码助手的平台团队
+  - **复测建议** 用只获准访问模型的测试任务生成草稿。逐段核对令牌签发、网关判定与模型调用记录，再检查业务系统是否仍要求独立的提交授权。
+  - [Amazon Bedrock AgentCore Runtime](resources/items/amazon-bedrock-agentcore-runtime.md)
+- [LangChain 按任务交付和代码合并分别核算编码成本](https://www.langchain.com/blog/engineering-leaders-roi) · 2026-12-29 · [可观测性与评估](resources/observability-and-evaluation.md) — 一次排查可能留下可复现的故障记录，最终无需改代码。LangChain 团队将使用费用关联到工作类型和合并结果，用不同的验收口径解释哪些支出产生了成果。
+  - **影响范围** 评估编码助手效果和预算的工程负责人
+  - **复测建议** 抽取同一周已结束的修复与调查任务，先按任务编号合并重试费用，再按合并记录或复现材料独立验收。将待评审任务单列，比较两组单位成本。
+- [MAGI-2 的一次视频生成对照中，显存降幅大于耗时降幅](https://vllm.ai/blog/2026-12-29-magi2-day0) · 2026-12-29 · [推理与模型服务](resources/inference-and-model-serving.md) — vLLM-Omni 团队在 8 张 B300 上生成同一段 10 秒视频。FlashInfer 路由专家由 BF16 换成 NVFP4，峰值显存分配从 173.42 降至 89.41 GiB，耗时从 113.36 降至 111.58 秒。各配置只计时一次。
+  - **影响范围** 在固定显存预算下部署视频生成模型的团队
+  - **复测建议** 保持权重、提示、随机种子和帧数一致，交替重复两种配置。若希望利用空余显存提高并发，加入第二个请求，另测等待时间、峰值和成片质量。
+  - [vLLM-Omni](resources/items/vllm-omni.md)
+- [Amazon Bedrock 推出托管 OpenAI Codex 执行循环的预览服务](https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/) · 2026-12-28 · [部署与调度](resources/deployment-and-scheduling.md) — Bedrock Managed Agents for OpenAI 负责运行 Codex 循环并保存会话。命令和文件操作可交给 AgentCore Runtime 或自管环境。即便不配置命令环境，仍可通过 Gateway 调用远端 MCP 工具。
+  - **影响范围** 在 AWS 内接入托管 Agent、需要交接文件与工具权限的团队
+  - **复测建议** 在测试会话生成两版报表，中途断线再接手。检查会话记录能否读回、工具取得哪版数据、约定交付位置能否读到新文件。
+  - [Amazon Bedrock Managed Agents for OpenAI](resources/items/amazon-bedrock-managed-agents-openai.md)
+  - [Amazon Bedrock AgentCore Runtime](resources/items/amazon-bedrock-agentcore-runtime.md)
+  - [Codex（Agent Harness）](resources/items/codex.md)
+  - [OpenAI Agents API](resources/items/openai-agents-api.md)
+- [vLLM-Router 为工具返回后的下一轮推理预留名额](https://vllm.ai/blog/2026-12-28-vllm-router-agent-aware-scheduling) · 2026-12-28 · [推理与模型服务](resources/inference-and-model-serving.md) — 在 16 张 H20-3e、128 个并发会话且预填充与解码部署在一起的回放中，实验构建和 0.1.15 的前缀命中率都约为 95%。实验构建按任务跨轮调度，首个词元平均早到 5.58 秒，整条模型请求平均只缩短 1.21 秒。
+  - **影响范围** 多个模型副本同时服务新任务和多轮工具调用的推理团队
+  - **复测建议** 保持请求到达顺序和工具耗时一致，分别统计新任务、返回任务的排队时间。再看首个词元之后的等待和整批任务的完成时间。
+  - [vLLM-Router](resources/items/vllm-router.md)
+  - [vLLM](resources/items/vllm.md)
+  - [Dynamo](resources/items/dynamo.md)
+- [WEX 用共享 MCP 网关区分本人、受托应用和机器身份](https://aws.amazon.com/blogs/machine-learning/how-wex-built-a-shared-identity-aware-mcp-gateway-for-people-and-agents-with-amazon-bedrock-agentcore/) · 2026-12-28 · [安全与治理](resources/security-and-governance.md) — 入口用 Okta 核验调用者，访问 Jira 等下游服务时另取适用的凭据。团队先用 Cedar 记录策略会怎样判断，再逐个服务启用强制执行。
+  - **影响范围** 让多支团队共用企业工具、需要复核操作归属的平台维护者
+  - **复测建议** 在测试项目用两个权限不同的账户查单。把入口身份、下游操作人和策略模式对起来，核对预期拒绝的请求是否实际转发。
+  - [Model Context Protocol (MCP)](resources/items/mcp.md)
+  - [Cedar](resources/items/cedar.md)
+- [Qwen Code 0.33.1 把反复改派的经验整理为技能草稿](https://github.com/QwenLM/qwen-code/releases/tag/v0.33.1) · 2026-12-28 · [记忆与上下文](resources/memory-and-context.md) — 多个代码评审任务被转到已有会话后，Inbox 可据此生成工作区技能草稿，供预览和下载。后续 0.35.0 提供了有条件的本地安装和回滚，安装前仍需确认。
+  - **影响范围** 在项目内复用任务分派经验和维护工作区技能的团队
+  - **复测建议** 在测试副本中只下载草稿，先确认工作区没有自动安装。再用支持受控安装的版本写入，手工修改文件后检查默认回滚是否保留人的改动。
+  - [Qwen Code](resources/items/qwen-code.md)
+- [AWS 建议把模型退役演练细化到每个区域](https://aws.amazon.com/blogs/machine-learning/design-for-fast-changing-models-managing-foundation-model-end-of-life-on-amazon-bedrock/) · 2026-12-28 · [部署与调度](resources/deployment-and-scheduling.md) — Bedrock 迁移案例按应用、模型版本和区域盘点依赖。旧模型进入 Legacy 后仍有可能接受调用，替代模型在各个区域的可用性和工具调用结果则需要提前验证。
+  - **影响范围** 在多个区域部署服务、受数据驻留要求约束的团队
+  - **复测建议** 分别在各地回放同一组脱敏样例，比较币种、工具参数、耗时和重试费用。禁用测试环境中的旧路径，确认回退方案不会再请求已退役版本。
+- [vLLM Ascend 复盘如何移除一处视觉模型补丁](https://vllm.ai/blog/2026-12-28-vllm-ascend-hardware-plugin) · 2026-12-28 · [推理与模型服务](resources/inference-and-model-serving.md) — 早期为适配图像位置编码，Ascend 后端需要替换整段视觉注意力计算。上游开放更细的算子接口后，多个模型得以复用同一个设备实现，团队也移除了这处临时补丁。
+  - **影响范围** 维护设备插件、升级多模态推理服务的开发者
+  - **复测建议** 锁定引擎、插件与硬件软件栈的配套版本。分别用纯文本和图文样本检查实际加载的算子、输出与预热耗时，确认测试覆盖发生变化的图像路径。
+  - [vLLM](resources/items/vllm.md)
+
 ## 2026-12-24
 
 - [Cloudflare 把分词和图片编码拆出后，首个词元有快有慢](https://blog.cloudflare.com/tepd-disaggregation/) · 2026-12-23 · [推理与模型服务](resources/inference-and-model-serving.md) — 在 Cloudflare 的多页文档问答测试中，加入独立分词和视觉编码服务、GPU 从 12 张增至 16 张后，32 并发下首个词元时间的第 90 百分位从 3.16 秒降到 0.49 秒。另一组百万词元的纯文本测试只拆分词，中位数反而从 1.01 秒升到 1.43 秒。两组负载和资源不同。

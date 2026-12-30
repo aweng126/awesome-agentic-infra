@@ -2,6 +2,14 @@
 
 按日期记录新增资源、内容更新与站点改进，最新记录在前。点击条目链接可直接阅读相关内容。
 
+## 2026-12-30
+
+- [本期行业动态](INDUSTRY.md)收录 13 条进展。用同一句更正对照 [Qwen Code 发出工具请求前后](notes/agent-harness.md#指令改了哪一步还来得及停)的处理，再追踪[旧提交的测试晚到](notes/observability-evaluation-landscape.md#同一个-pr-为什么会有两份结论)会影响哪一版结论。
+- 新增 [vLLM-Omni 的本地实验](resources/items/vllm-omni.md#实验第二笔订单先返回)。让两笔订单反序完成，再插入取消与重复通知。换设备部署前，可从[一处视觉模型补丁](notes/agentic-infra-evolution.md#换一种芯片要维护多少份模型代码)看硬件插件如何演进。
+- 新增 [vLLM-Router](resources/items/vllm-router.md)，手算为返回任务保留两秒的代价。对照[两组缓存命中率接近的请求](notes/inference-serving.md#命中率相同为什么排队时间不同)，看看首个词元省下的时间去了哪里。
+- 新增 [Bedrock Managed Agents for OpenAI 预览](resources/items/amazon-bedrock-managed-agents-openai.md)，用两版报表检查[谁在保管文件](notes/managed-agent-runtime-landscape.md#同样使用-codex谁负责保管文件)。再沿着[夜间任务的授权路径](notes/security-governance.md#同一份报告夜间任务能代我提交吗)核对能否代人提交。
+- 用[连续三次改派](notes/memory-context-landscape.md#同事总把任务转给我能写成团队规则吗)验证技能草稿能否复用。用[六次告警调查](notes/observability-evaluation-landscape.md#没有合并代码的排查成本算给谁)核算没有合并代码时的交付成本。
+
 ## 2026-12-24
 
 - [本期行业动态](INDUSTRY.md)收录 11 条进展，每条附适用范围与复测建议。沿[一份失败日志](notes/agent-harness.md#同一条失败日志在哪一步丢了)核对 Qwen Code 的读取范围、Kimi 的后台任务和 Claude Code 的多轮结果。升级本地服务还要分开验证[运行包和旧数据库](resources/items/qwen-code.md#内置-cli-对得上为什么本地服务仍然起不来)。

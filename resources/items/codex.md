@@ -21,7 +21,7 @@ links:
     url: https://learn.chatgpt.com/docs/open-source
 maintainer: OpenAI
 form: 开源 Agent Harness、CLI、SDK 与 App Server
-updatedAt: '2026-12-14'
+updatedAt: '2026-12-30'
 reviewedAt: '2026-09-28'
 capabilities:
   - id: session-state
@@ -54,6 +54,8 @@ App Server 用 `Thread` 表示会话，`Turn` 表示一次输入及后续执行�
 ## 使用场景与接入方式
 
 可用于 CI 任务、代码维护、内部工具和嵌入式 Agent 产品。一次性自动化可使用 `codex exec`；应用代码可使用 SDK；需要自定义会话界面、流式展示和审批交互时可接入 App Server。[集成入口](https://developers.openai.com/blog/codex-as-a-platform)
+
+如果模型与工具之间的循环交给 [Bedrock Managed Agents for OpenAI](amazon-bedrock-managed-agents-openai.md) 预览服务，团队还可以在自己的环境中运行 `codex exec-server` 来处理命令和文件。对照 [AWS 的接入说明](https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/)，先画出客户端、会话和工作目录分别在哪里，再决定重连后去哪里取结果。
 
 ## 把一次执行接到产品界面
 
