@@ -4,13 +4,15 @@
 
 ### 方案定位
 
-- **托管运行平台**：部署 Agent 代码或使用平台提供的 Harness，服务商承担执行环境和实例生命周期等基础设施；不同平台对会话、文件和应用状态的保存范围有所区别。
+- **托管运行平台**　可以部署自带代码，也可以把执行循环交给服务商。先查会话由谁保存，再看工具用哪台机器、文件写到哪里。例如 [BMA 预览](items/amazon-bedrock-managed-agents-openai.md)运行 Codex 时，命令环境可以由接入方提供。
 - **工作负载编排**：[Agent Sandbox](items/agent-sandbox.md) 管理 Kubernetes 有状态沙箱，[Google AX](items/google-ax.md) 声明并协调 Agent 任务与环境。两者均需理解底层隔离运行时的职责。
 - **服务部署与弹性容量**：[Ray Serve](items/ray-serve.md) 可独立部署和伸缩模型、Agent 及工具服务；[KEDA](items/keda.md) 根据事件源调节 Kubernetes 工作负载容量。它们不替代 Agent 的业务流程或持久执行机制。
 
 选型时先确认是否需要自带代码、独立执行环境、跨会话状态、异步任务恢复及按事件伸缩，再结合自托管运维成本、功能状态、地域和数据治理要求比较。
 
 对能独立完成的批量任务，可按输入项调度已有 CLI。[AWS Batch 示例](https://aws.amazon.com/blogs/machine-learning/scale-your-existing-agent-cli-with-aws-batch-and-amazon-bedrock/)为每项输入启动一个 Fargate 容器。工作进程先查 DynamoDB，跳过已进入终态的任务，执行后把结果写入 S3，再登记状态和费用。评估重试行为时，应测试结果已写入、状态尚未登记时发生中断的情况，并核对重试是否重复触发外部操作。
+
+两条接入路径都提到 Codex 时，可以从[谁保管文件](../notes/managed-agent-runtime-landscape.md#同样使用-codex谁负责保管文件)入手。先让工具读取指定版本的附件，再从会话之外的交付位置取回结果。
 
 ### 拆开请求、任务和执行实例
 
@@ -77,6 +79,7 @@ flowchart TD
 - <a id="resource-volcengine-agentkit-runtime"></a> [火山引擎 AgentKit Runtime](https://docs.volcengine.com/docs/agentkit/agent-runtime-overview?lang=zh) — 托管 Agent 代码或镜像的 Serverless 运行环境，与 VeADK 集成并支持其他主流 Python Agent 框架，提供版本发布、实例伸缩、访问控制及会话与观测组件接入。 [项目介绍](items/volcengine-agentkit-runtime.md)
 - <a id="resource-openai-agents-api"></a> [OpenAI Agents API](https://developers.openai.com/api/docs/guides/agents-api/overview) — 基于 Codex Harness 的托管 Agent 执行服务，统一管理会话、编排、上下文压缩和恢复，应用可选择托管或自有执行环境，并通过事件接收任务进展。 [项目介绍](items/openai-agents-api.md)
 - <a id="resource-claude-managed-agents"></a> [Claude Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview) — Anthropic 提供的预装配 Agent Harness 与运行服务，支持有状态会话、可配置工具及云端或自有沙箱；也提供需单独申请的完整服务自托管方式。 [项目介绍](items/claude-managed-agents.md)
+- <a id="resource-amazon-bedrock-managed-agents-openai"></a> [Amazon Bedrock Managed Agents for OpenAI](https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-managed-agents-openai.html) — AWS 在 Bedrock 上托管 Codex 执行循环与会话。命令可在客户账户内的 AgentCore Runtime 或自有机器上运行，只用远端工具时也能省去命令环境。 [项目介绍](items/amazon-bedrock-managed-agents-openai.md)
 
 ## Articles & Documentation
 

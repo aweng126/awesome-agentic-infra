@@ -54,6 +54,7 @@ flowchart TB
 | 方案 | Agent loop 由谁提供 | 执行环境与服务边界 |
 | --- | --- | --- |
 | [OpenAI Agents API](../resources/items/openai-agents-api.md) | OpenAI 托管 Codex Harness；应用提供工具和任务定义 | 可选择托管、自有或无沙箱模式；自有沙箱并不意味着 Harness 服务自托管；[架构说明](https://developers.openai.com/api/docs/guides/agents-api/architecture) |
+| [Amazon Bedrock Managed Agents for OpenAI](../resources/items/amazon-bedrock-managed-agents-openai.md)（预览） | AWS 在 Bedrock 上托管 Codex Harness 与会话 | 命令运行在客户账户中的 AgentCore Runtime 或自有机器上。只使用网关工具时可省去命令环境。[服务边界](https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-managed-agents-openai.html) |
 | [Claude Managed Agents](../resources/items/claude-managed-agents.md) | Anthropic 提供 Agent 执行系统 | 托管或自有沙箱；另有需要申请的完整服务自托管模式，包含 API、循环和状态；[部署边界](https://platform.claude.com/docs/en/managed-agents/self-hosted) |
 | [阿里云 AgentCore](../resources/items/alibaba-cloud-agentcore.md) | 可配置托管 Harness，也支持高代码与已有 Agent 纳管 | Workspace 管理资源、模型、技能、工具、团队与身份；不同接入方式的职责需分别确认 |
 | [LangSmith Managed Agents](https://www.langchain.com/blog/langsmith-managed-agents) | 组合 Deep Agents Harness 与 LangSmith Agent Server | 官方提供 LangSmith Cloud、BYOC 与自托管方案，内置持久线程、触发器及记忆；需按部署方式核对职责与数据位置 |
@@ -63,6 +64,15 @@ Claude Managed Agents 的 Bedrock 预览进一步提供 AWS 托管循环与客�
 **自有执行环境不等于自托管 Agent 服务。** 例如，模型与工具循环和会话存储可以仍在托管服务端，只有文件处理或命令执行发生在使用方控制的沙箱。要确认实际数据边界，需要分别审查 Agent loop、模型请求、工具调用、记忆存储、事件与日志、文件产物的处理位置。
 
 若希望自己控制执行系统，可阅读 [Claude Agent SDK](../resources/items/claude-agent-sdk.md)、[Codex](../resources/items/codex.md)、[LangGraph](../resources/items/langgraph.md) 等；若要自建工作负载控制面，可阅读 [Google AX](../resources/items/google-ax.md)、[Agent Sandbox](../resources/items/agent-sandbox.md) 和 [Ray Serve](../resources/items/ray-serve.md)。这些是不同层次的组件，不应当作与托管 Harness 一一对应的整套服务。
+
+### 同样使用 Codex，谁负责保管文件
+
+准备一份修订过的发票。昨天的助手能解释旧金额，今天的助手能否拿到新附件？这取决于文件交给了谁。
+
+- 走 [OpenAI Agents API](../resources/items/openai-agents-api.md) 时，执行循环由 OpenAI 托管。若接入自有环境，检查应用重连时把会话接到了哪个工作区。[接口架构](https://developers.openai.com/api/docs/guides/agents-api/architecture)
+- 走 [AWS 的 BMA 预览](https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/) 时，Bedrock 保存会话。选了 [AgentCore Runtime](../resources/items/amazon-bedrock-agentcore-runtime.md) 后，再查运行镜像、挂载位置和产物存储。只通过网关查采购单时，可以完全省掉本地命令。
+
+先中断事件流，确认能读到上一轮调用记录，再让工具读回修订后的文件并核对摘要。即便两套服务都能接收相似的消息，部署身份、模型标识和远端工具接法仍有[具体差异](https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-managed-agents-openai-differences.html)。按[两份同名样表](../resources/items/amazon-bedrock-managed-agents-openai.md#断线后能找回哪一份附件)分别验收。
 
 ## 会话、恢复与发布需要分开评估
 

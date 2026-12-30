@@ -367,9 +367,12 @@ flowchart TD
   end
 ```
 
+拆分之后，还可能少维护一个部件。若核对工单只需要远端查询，就不必为它准备本地命令环境。增加读取附件的需求后，再确定是由远端工具取文件，还是在[自己控制的环境](../resources/items/amazon-bedrock-managed-agents-openai.md#断线后能找回哪一份附件)里运行程序。两条路径都要核对实际使用的身份。
+
 - **2025-07-16** 预览 · [Amazon Bedrock AgentCore](https://aws.amazon.com/about-aws/whats-new/2025/07/amazon-bedrock-agentcore-preview/)　应用团队有了将 Agent 运行环境交给平台的选择。上线前仍要列明哪些业务状态独立于运行实例。
 - **2026-04-08** 案例 · [Anthropic 拆分会话、执行循环与沙箱](https://www.anthropic.com/research/managed-agents)　从同一容器里的原型出发，说明故障定位与外部网络接入如何推动服务边界变化。会话日志独立后，执行循环可以更换，文件能否接续还要查工具环境。
 - **2026-12-09** 发布 · [LangSmith Managed Agents](https://www.langchain.com/blog/langsmith-managed-agents)　将执行循环和 Agent Server 组合交付，提供持久会话、事件触发与定时任务。选型时可进一步核对由谁维护运行逻辑。
+- **2026-12-28** 预览 · [Amazon Bedrock Managed Agents for OpenAI](https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/)　AWS 运行 Codex 执行循环，命令可以交给用户控制的执行环境。省去命令环境时，仍可通过 AgentCore Gateway 使用远程工具。
 
 ### 新建环境换了默认值
 

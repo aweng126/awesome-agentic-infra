@@ -25,7 +25,7 @@ status:
   label: Runtime 正式可用（GA）
   source: https://aws.amazon.com/about-aws/whats-new/2025/10/amazon-bedrock-agentcore-available/
   checked: 2026-12-03
-updatedAt: '2026-12-24'
+updatedAt: '2026-12-30'
 reviewedAt: '2026-12-03'
 capabilities:
   - id: managed-app-deployment
@@ -70,6 +70,10 @@ Runtime 可承载交互式助手、长任务 Agent，以及需要通过 MCP 或 
 AgentCore CLI 可以辅助创建项目、准备部署资源并发布应用。完成部署后，通过 Runtime 的调用接口访问 Agent，再按业务需要配置身份、网络和观测能力。[CLI 快速开始](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-get-started-cli.html)
 
 AWS 于 2026 年 12 月介绍了 AgentCore CLI 对 Strands Box 的部署支持。该方案在会话 microVM 内增加采用 Dogwood 策略的进程与工具访问限制，由 microVM 外的 AgentCore Gateway 持有工具凭据，也可选用私有 VPC 限制网络路径。它是需要选择和配置的组合部署方式，不代表所有 Runtime 应用默认具备这些策略。[分层隔离部署说明](https://aws.amazon.com/blogs/machine-learning/deploy-ai-agents-with-layered-policy-governed-isolation-using-strands-box-on-amazon-bedrock-agentcore-runtime/)
+
+### 同一个 Runtime，谁在运行 Agent 循环
+
+部署自己的 Agent 时，团队把执行逻辑放进 Runtime。接入 [BMA 预览](amazon-bedrock-managed-agents-openai.md)的方式不同。AWS 在 Bedrock 托管 Codex 循环和会话，Runtime 内的 `codex exec-server` 负责命令、文件与本地工具。会话角色调用远端网关，执行角色决定本地工具能读什么。故障时按调用所在的位置查身份。[官方接入步骤](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-get-started-bma.html) · [权限说明](https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-managed-agents-openai-security.html)
 
 ### 请求在到达 Runtime 之前被拒绝
 
