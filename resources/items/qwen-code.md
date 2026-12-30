@@ -162,7 +162,7 @@ git -c user.name=Demo -c user.email=demo@example.invalid -c commit.gpgSign=false
 
 ## TypeScript SDK 与内置 CLI 对照
 
-部分 SDK 发布说明保留了多个历史版本段落。下表保留本站此前核对的对应关系，0.1.45 至 0.1.64 的内置版本取自相应发布包的 `dist/BUNDLED_CLI_VERSION`。其中 0.1.53 至 0.1.64 另用 npm 元数据中的完整性摘要核对了下载文件，未安装或运行 SDK。
+部分 SDK 发布说明保留了多个历史版本段落。下表保留本站此前核对的对应关系，0.1.45 至 0.1.65 的内置版本取自相应发布包的 `dist/BUNDLED_CLI_VERSION`。其中 0.1.53 至 0.1.65 另用 npm 元数据中的完整性摘要核对了下载文件，未安装或运行 SDK。
 
 | SDK | 内置 CLI | 核对依据 |
 | --- | --- | --- |
@@ -187,6 +187,7 @@ git -c user.name=Demo -c user.email=demo@example.invalid -c commit.gpgSign=false
 | 0.1.62 | 0.32.0 | [发布说明](https://github.com/QwenLM/qwen-code/releases/tag/sdk-typescript-v0.1.62) · [npm 发布包](https://registry.npmjs.org/@qwen-code/sdk/-/sdk-0.1.62.tgz) |
 | 0.1.63 | 0.33.1 | [发布说明](https://github.com/QwenLM/qwen-code/releases/tag/sdk-typescript-v0.1.63) · [npm 发布包](https://registry.npmjs.org/@qwen-code/sdk/-/sdk-0.1.63.tgz) |
 | 0.1.64 | 0.34.0 | [发布说明](https://github.com/QwenLM/qwen-code/releases/tag/sdk-typescript-v0.1.64) · [npm 发布包](https://registry.npmjs.org/@qwen-code/sdk/-/sdk-0.1.64.tgz) |
+| 0.1.65 | 0.35.0 | [发布说明](https://github.com/QwenLM/qwen-code/releases/tag/sdk-typescript-v0.1.65) · [npm 发布包](https://registry.npmjs.org/@qwen-code/sdk/-/sdk-0.1.65.tgz) |
 
 ## Managed Agent 兼容性记录
 
@@ -197,7 +198,7 @@ git -c user.name=Demo -c user.email=demo@example.invalid -c commit.gpgSign=false
 - **模型正在回复，尚未发出工具调用。** 若还可以继续下一轮推理，且确实取得了排队消息，执行器会中断当前模型流，保留已展示的文字，按队列顺序送入更正。
 - **工具调用已经发出。** 让这批工具正常结束，等下一个可处理消息的时点再读更正。检查工具实际读取的版本，必要时重新生成草稿。
 
-[上游实现与测试](https://github.com/QwenLM/qwen-code/pull/22951)限定了这个时机。对外写入还要查目标系统的回执。界面接受了更正，不能证明旧操作已撤回。
+[上游实现与测试](https://github.com/QwenLM/qwen-code/pull/22951)限定了这个时机。对外写入还要查目标系统的回执。界面接受了更正，不能证明旧操作已撤回。 [桌面版 0.35.0](https://github.com/QwenLM/qwen-code/releases/tag/desktop-v0.35.0)也列出了同一项改动。排查时先记录前端与实际运行的服务端版本，不能只看本机的 SDK 版本。
 
 ### 同一条 PR 上的决定依据哪次提交
 

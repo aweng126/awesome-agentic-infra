@@ -1678,5 +1678,17 @@
     "fingerprint": "7bb3105d9b214dde175de916d72927e8af6341a11049e4292377c1cacece159f",
     "status": "skip",
     "reason": "12 月 15 日的 E2B 并行开发方法已用于沙箱专题与详情的补丁交接练习，未当作当周新发布。"
+  },
+  {
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/desktop-v0.35.0",
+    "fingerprint": "a7893107dde8fb71ecc8829cb3878d341583f73bbf88d576dde59236bfc18f3f",
+    "status": "skip",
+    "reason": "桌面版 0.35.0 的 Web Shell 变更 #22951 与主版本是同一实现，详情已注明并链接桌面版说明，动态只列一次。"
+  },
+  {
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/sdk-typescript-v0.1.65",
+    "fingerprint": "966f5b66e7a02222531e70ab8c9ea9314703ece1cee2a9704f61676371bf106d",
+    "status": "skip",
+    "reason": "已校验 npm 包完整性并读取 BUNDLED_CLI_VERSION，TypeScript SDK 0.1.65 对应 CLI 0.35.0。写入 Qwen Code 版本表。"
   }
 ]
