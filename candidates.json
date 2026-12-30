@@ -1126,6 +1126,20 @@
     "fingerprint": "fc49cb1028f0cec159c92f97c6979dc005dcd4ac6de42cb1e748b9f4768cc821"
   },
   {
+    "title": "No human, no browser, no problem: governed model access with Amazon Bedrock AgentCore",
+    "url": "https://aws.amazon.com/blogs/machine-learning/no-human-no-browser-no-problem-governed-model-access-with-amazon-bedrock-agentcore/",
+    "date": "2026-12-29T16:50:05.000Z",
+    "dateKind": "published",
+    "sources": [
+      "aws-ai"
+    ],
+    "resourceHints": [],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-30T05:24:48.637Z",
+    "changedAt": "2026-12-30T05:24:48.637Z",
+    "fingerprint": "a02536b7f78b81611c32d3879d90b56611d3d0bbfb6eedc33b22fe7ed43a184e"
+  },
+  {
     "title": "Odyssey’s path to real-time world model inference on Amazon EC2 P6-B200",
     "url": "https://aws.amazon.com/blogs/machine-learning/odysseys-path-to-real-time-world-model-inference-on-amazon-ec2-p6-b200/",
     "date": "2026-12-08T21:36:23.000Z",
@@ -1208,6 +1222,20 @@
     "firstSeenAt": "2026-12-15T20:18:17.430Z",
     "changedAt": "2026-12-15T20:18:17.430Z",
     "fingerprint": "4e637393bfe88ca7e160616d8456066892feff8989f846a7a1f2a560d7f778bf"
+  },
+  {
+    "title": "Reuse Layer: What compounds when AI engineers leave the room",
+    "url": "https://aws.amazon.com/blogs/machine-learning/reuse-layer-what-compounds-when-ai-engineers-leave-the-room/",
+    "date": "2026-12-29T16:52:04.000Z",
+    "dateKind": "published",
+    "sources": [
+      "aws-ai"
+    ],
+    "resourceHints": [],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-30T05:24:48.637Z",
+    "changedAt": "2026-12-30T05:24:48.637Z",
+    "fingerprint": "4a6d89accffae8bc07ae90dcd3f2a317e686cbe376bbd6377d24b0dadad23a73"
   },
   {
     "title": "Run your whole selling business in AWS Quick",
@@ -2544,6 +2572,22 @@
     "fingerprint": "ce2f8d63a5e25f412f379ce6a0721ba4bf62d26fb73106da907e06d69a022682"
   },
   {
+    "title": "Kimi Code CLI 2.12.0-canary.20261230020442-cae91a2",
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/%40moonshot-ai%2Fkimi-code%402.12.0-canary.20261230020442-cae91a2",
+    "date": "2026-12-30T02:21:32.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "kimi-code"
+    ],
+    "resourceHints": [
+      "kimi-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-30T05:24:48.637Z",
+    "changedAt": "2026-12-30T05:24:48.637Z",
+    "fingerprint": "a846b57a026d4d71dcca0d5d4842559f9b2107053cfe944763eb4a2238c0e9e3"
+  },
+  {
     "title": "Kimi Code CLI 2.9.0",
     "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/%40moonshot-ai%2Fkimi-code%402.9.0",
     "date": "2026-12-03T12:21:53.000Z",
@@ -3626,6 +3670,38 @@
     "firstSeenAt": "2026-12-29T08:17:59.171Z",
     "changedAt": "2026-12-29T08:17:59.171Z",
     "fingerprint": "07037caa45eb3f67aa941774950b28b05feb545f1e61a1a10822a6423c0e5585"
+  },
+  {
+    "title": "Kimi Code Desktop 1.9.0-canary.20261229114131-0f78be8",
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.9.0-canary.20261229114131-0f78be8",
+    "date": "2026-12-29T12:00:52.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "kimi-code"
+    ],
+    "resourceHints": [
+      "kimi-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-30T05:24:48.637Z",
+    "changedAt": "2026-12-30T05:24:48.637Z",
+    "fingerprint": "dd61c9d9cf396b5c51363ad5701c68dba9390eed079f17ea2e3888250564617b"
+  },
+  {
+    "title": "Kimi Code Desktop 1.9.0-canary.20261230022318-cae91a2",
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.9.0-canary.20261230022318-cae91a2",
+    "date": "2026-12-30T02:45:37.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "kimi-code"
+    ],
+    "resourceHints": [
+      "kimi-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-30T05:24:48.637Z",
+    "changedAt": "2026-12-30T05:24:48.637Z",
+    "fingerprint": "efbd8c34f67082a945a37222a7cb33fa38cef6dbf6c3b294af0edb642d632cfb"
   },
   {
     "title": "Qwen Code Bun AOT Preview bun-aot-preview-v0.30.8",
@@ -5010,6 +5086,22 @@
     "fingerprint": "878f29b2be5677b292777b3325d89bf36d23504b45638e5b690aee9ec3183bb5"
   },
   {
+    "title": "Release v0.34.0-nightly.20261230.e1193db4",
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.34.0-nightly.20261230.e1193db4",
+    "date": "2026-12-30T03:16:16.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "qwen-code"
+    ],
+    "resourceHints": [
+      "qwen-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-30T05:24:48.637Z",
+    "changedAt": "2026-12-30T05:24:48.637Z",
+    "fingerprint": "d0c9de7a96ec72cb9de97f542fedb9acc81d01f147a5253a1d3165504cf52b4c"
+  },
+  {
     "title": "Release v0.34.1-preview.0",
     "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.34.1-preview.0",
     "date": "2026-12-29T07:47:43.000Z",
@@ -5024,6 +5116,22 @@
     "firstSeenAt": "2026-12-29T08:17:59.171Z",
     "changedAt": "2026-12-29T08:17:59.171Z",
     "fingerprint": "f1284ed3bff349751e0c6642f2d4e108d7cb1cc2daac5a7c7e92c3bc2b983564"
+  },
+  {
+    "title": "Release v0.35.0",
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.35.0",
+    "date": "2026-12-30T05:06:08.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "qwen-code"
+    ],
+    "resourceHints": [
+      "qwen-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-30T05:24:48.637Z",
+    "changedAt": "2026-12-30T05:24:48.637Z",
+    "fingerprint": "b8815c15c6cce580ceec48d624e4375758c6d3a1ac3f17157ae2934fe7d51a63"
   },
   {
     "title": "Day 0 support for Amazon Ergo on vLLM",
@@ -5452,6 +5560,22 @@
     "fingerprint": "5a8e09adf493143490ea32442bf7304819211185244e8e8116bedf1c0056267d"
   },
   {
+    "title": "Full-Duplex Tool Calling with MiniCPM-o 5.5 on vLLM-Omni",
+    "url": "https://vllm.ai/blog/2026-12-29-minicpm-o-5-5",
+    "date": "2026-12-29T00:00:00.000Z",
+    "dateKind": "published",
+    "sources": [
+      "vllm-blog"
+    ],
+    "resourceHints": [
+      "vllm"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-30T05:24:48.637Z",
+    "changedAt": "2026-12-30T05:24:48.637Z",
+    "fingerprint": "f78c4ca3630389498fd768a0a9ba38a51ecee67cb1f505339d3a65dd2111b2c8"
+  },
+  {
     "title": "vime v0.4.0 — High-Performance, Reliable RL Training Across Hardware Platforms",
     "url": "https://vllm.ai/blog/2026-12-29-vime-v0-4-0",
     "date": "2026-12-29T00:00:00.000Z",
@@ -5466,6 +5590,22 @@
     "firstSeenAt": "2026-12-29T08:17:59.171Z",
     "changedAt": "2026-12-29T08:17:59.171Z",
     "fingerprint": "0d084ad38b9414fb1c5cbe5dda3cf9f7e0eef44dcd192911f07f68defc41b285"
+  },
+  {
+    "title": "Introducing the Cloud TPU Backend for vLLM-Omni: Image and Video Generation",
+    "url": "https://vllm.ai/blog/2026-12-30-vllm-omni-torchtpu",
+    "date": "2026-12-30T00:00:00.000Z",
+    "dateKind": "published",
+    "sources": [
+      "vllm-blog"
+    ],
+    "resourceHints": [
+      "vllm"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-30T05:24:48.637Z",
+    "changedAt": "2026-12-30T05:24:48.637Z",
+    "fingerprint": "564612e63ed9fdd08d84f8f651022dde650fd1b77ccdcf3ec5f077791c01f886"
   },
   {
     "title": "Agent Evaluation Readiness Checklist",
@@ -5694,6 +5834,20 @@
     "fingerprint": "0e23f47912855efcd9ca7ec7350c17c91f54e649db75dc18f569d97704146de2"
   },
   {
+    "title": "5 Questions Engineering Leaders Should Ask to Drive ROI",
+    "url": "https://www.langchain.com/blog/engineering-leaders-roi",
+    "date": "2026-12-29T20:05:45.000Z",
+    "dateKind": "published",
+    "sources": [
+      "langchain-blog"
+    ],
+    "resourceHints": [],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-30T05:24:48.637Z",
+    "changedAt": "2026-12-30T05:24:48.637Z",
+    "fingerprint": "f1fdc5f17ff9c91430e0333aa8eecb034dfe02994ece3f6d8ea88a408bd8998a"
+  },
+  {
     "title": "Evaluating OpenWiki with WikiBench",
     "url": "https://www.langchain.com/blog/evaluating-openwiki-with-wikibench",
     "date": "2026-12-03T16:34:26.000Z",
@@ -5842,7 +5996,7 @@
   {
     "title": "How we built raven-1 to evaluate million-token agent trajectories",
     "url": "https://www.langchain.com/blog/how-we-built-raven-1-million-token-trajectories",
-    "date": "2026-12-20T21:47:18.000Z",
+    "date": "2026-12-29T17:40:51.000Z",
     "dateKind": "published",
     "sources": [
       "langchain-blog"
@@ -5850,8 +6004,8 @@
     "resourceHints": [],
     "referencedBy": [],
     "firstSeenAt": "2026-12-17T07:13:50.733Z",
-    "changedAt": "2026-12-22T07:30:40.072Z",
-    "fingerprint": "bc00ede2902f222512f7acee1b98f9b8475cd67661c74b10d3c1ecb0c366a1f3"
+    "changedAt": "2026-12-30T05:24:48.637Z",
+    "fingerprint": "5a2edd43cc346e0af865d8ca6814091934a7685a5988d7de4ffd05b7e3f90fee"
   },
   {
     "title": "How We Optimized Browser Use for Deep Agents",
@@ -6002,7 +6156,7 @@
   {
     "title": "What classic machine learning finds in your eval scores",
     "url": "https://www.langchain.com/blog/machine-learning-eval-scores",
-    "date": "2026-12-26T00:14:05.000Z",
+    "date": "2026-12-29T17:45:37.000Z",
     "dateKind": "published",
     "sources": [
       "langchain-blog"
@@ -6011,8 +6165,8 @@
     "referencedBy": [],
     "publishedEdition": "2026-12-24",
     "firstSeenAt": "2026-12-24T07:23:27.289Z",
-    "changedAt": "2026-12-26T07:13:55.760Z",
-    "fingerprint": "76b8ca31cdb0f35513d7ba28c0d2b36ee5fb31c3b33844305e96bf6edda0cb5e",
+    "changedAt": "2026-12-30T05:24:48.637Z",
+    "fingerprint": "58a1ba8e1988e3e2f044a02e833cb43d3b7c77c11f4636fc1debaf22291270a4",
     "publishedFingerprint": "372aef76016d8e5f5d995a2191f56482ea7d4a43fe7bcf8b57e87252d608156a"
   },
   {
