@@ -104,6 +104,18 @@ flowchart TD
 
 后两行中，后端都没有收到草稿。若把两行一并计入违规率，服务故障就会看起来像用户行为发生了变化。分别统计命中次数、检查错误和耗时。上线前还要核对哪些字段会送出，以及服务商如何处理这些数据。若另启流式输出检查，同一次回复可能触发多次检测，需按实际调用次数估算延迟和费用。[AWS 的检查与故障处理说明](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-third-party-guardrails.html)
 
+### 退款正好五百美元，规则该不该拦
+
+[AWS 用编码助手起草 Dogwood 策略的例子](https://aws.amazon.com/blogs/machine-learning/author-dogwood-policies-in-your-coding-agent-for-amazon-bedrock-agentcore/)要求阻止超过 500 美元的退款，工具金额字段的单位是美分。先在测试数据上写下期望，再读生成的条件。
+
+| 测试输入（美分） | 只看这条规则 | 如果需求改成“达到 500 美元” |
+| ---: | --- | --- |
+| 49,999 | 不触发 | 不触发 |
+| 50,000 | 不触发 | 触发 |
+| 50,001 | 触发 | 触发 |
+
+恰好在 50,000 的样本能区分 `>` 和 `>=`。该条规则没有触发时，还要看其他规则与授权。原文中的工具若缺少指定字段，相应要求会留在报告中等待处理。评审时把未生成的条目、金额单位和边界值一起检查，单看语法校验会漏掉这些问题。
+
 ### 运行中的版本变化
 
 [Hyland 与 AWS 的原型](https://aws.amazon.com/blogs/machine-learning/from-approval-to-enforcement-how-hyland-and-aws-built-ai-agent-governance-with-agentcore/)在 Agent 启动和调用工具两个位置核验已批准的 Agent 版本。用该案例做设计评审时，先区分三种版本。运行代码的版本、授权策略的版本、被批准的报告版本可以分别变化。
