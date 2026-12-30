@@ -50,6 +50,8 @@ flowchart TD
 
 当格式分数上升而用户投诉增加，单列报错和空结果。用[十份周报的简洁性对照](../notes/observability-evaluation-landscape.md#没有答案为什么简洁性更高)检查同一项指标在全部请求与已交付结果中的分母。
 
+费用也要选对分母。给[四次缺陷修复和六次告警调查](../notes/observability-evaluation-landscape.md#没有合并代码的排查成本算给谁)分别定验收条件，看看有复现记录且无需修改代码的任务该怎样计入。
+
 试着只记录任务号、模型与工具版本、输入批次、每步耗时、结果摘要及失败类型。若仍无法解释关键错误，再在授权范围内增加必要字段。把敏感正文换成可控的测试样本，用相同评分规则比较两版实现。详细对照见[观测与评估全景](../notes/observability-evaluation-landscape.md)，针对生成延迟可继续读[推理专题](../notes/inference-serving.md)。
 
 延伸阅读 · [技术演进：从核对引用到检查交易记录与重复执行](../notes/agentic-infra-evolution.md#可观测性与评估)
