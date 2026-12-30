@@ -405,9 +405,12 @@ flowchart TD
 
 在有权限的范围内，通过同一个业务标识关联记录，做**跨请求追踪**，分别记录事件发生时间与收到反馈的时间。用工单号查到两次尝试，再回到操作号看是否同一意图。保留越多，访问范围、脱敏与清理成本也越高。下列材料中，Agent Lake 描述一种数据组织设想，Engine Goals 则有具体的反馈回填案例。
 
+还有一种错配发生在同一条工单里。复核开始后客户补了新凭证，旧复核却更晚结束。保留触发事件与输入版本，才能把两次结论放回各自的材料上。试着让[旧测试最后完成](observability-evaluation-landscape.md#同一个-pr-为什么会有两份结论)，检查哪个版本被标成通过。
+
 - **2020-02-06** 规范 · [W3C Trace Context](https://www.w3.org/TR/2020/REC-trace-context-1-20200206/)　用 traceparent 在 HTTP 服务间传递请求在追踪中的位置。一个编号可以串起调用路径，业务上的同一笔退款也可能跨越多条追踪。
 - **2026-11-24** 观点 · [LangChain 的 Agent Lake 设想](https://www.langchain.com/blog/the-agent-lake)　提出把追踪数据与用户反馈、人工标注一起分析。结果信号可能晚到，采集时需要留出关联同一业务的办法。
 - **2026-12-03** 发布 · [LangSmith Engine Goals](https://www.langchain.com/blog/goal-oriented-agent-improvement-langsmith-engine)　团队在视频编辑案例里回填成品是否发布，再追查哪些局部修改意外改掉了其他片段。业务指标在这里提供调查线索。
+- **2026-12-29** 发布 · [Qwen Code 按事件追查处理决定](https://github.com/QwenLM/qwen-code/releases/tag/v0.34.0)　保留作出决定时引用的具体事件。同一个 PR 更新后，仍能追查先前的决定对应哪一版，避免误把旧结果当作新提交的证据。
 
 ### 产物能被独立检查
 
