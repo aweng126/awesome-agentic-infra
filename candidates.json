@@ -136,6 +136,20 @@
     "fingerprint": "4aa22ff02b4946a7e20a942cab26638ea5eea6c600b59ba6df8c3d5eddaf9b96"
   },
   {
+    "title": "Amazon SageMaker Optimized Generative AI inference recommendations are now available on your Amazon SageMaker HyperPod clusters",
+    "url": "https://aws.amazon.com/blogs/machine-learning/amazon-sagemaker-optimized-generative-ai-inference-recommendations-are-now-available-on-your-amazon-sagemaker-hyperpod-clusters/",
+    "date": "2026-12-30T23:30:18.000Z",
+    "dateKind": "published",
+    "sources": [
+      "aws-ai"
+    ],
+    "resourceHints": [],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-31T07:55:47.971Z",
+    "changedAt": "2026-12-31T07:55:47.971Z",
+    "fingerprint": "6c7fe3935571836691ec7a5d713122a812690c26b579e14d73006b2058711312"
+  },
+  {
     "title": "Announcing Amazon Textract Insights: Verifiable generative AI for documents",
     "url": "https://aws.amazon.com/blogs/machine-learning/announcing-amazon-textract-insights-verifiable-generative-ai-for-documents/",
     "date": "2026-11-20T20:22:00.000Z",
@@ -417,6 +431,20 @@
     "publishedFingerprint": "dcd5cc5da5c928607acf094ff46cf336c68bb6d4155016b80980e8602ee75b3e"
   },
   {
+    "title": "Dropbox transforms product launch process with AWS Quick",
+    "url": "https://aws.amazon.com/blogs/machine-learning/dropbox-transforms-product-launch-process-with-aws-quick/",
+    "date": "2026-12-30T16:32:47.000Z",
+    "dateKind": "published",
+    "sources": [
+      "aws-ai"
+    ],
+    "resourceHints": [],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-31T07:55:47.971Z",
+    "changedAt": "2026-12-31T07:55:47.971Z",
+    "fingerprint": "9add32df9b3aed90a37df85f68961571a98ee564755a00b1367c08c0bfc42b7c"
+  },
+  {
     "title": "Enable AI agents to pay for AWS Marketplace x402 products with Amazon Bedrock AgentCore payments",
     "url": "https://aws.amazon.com/blogs/machine-learning/enable-ai-agents-to-pay-for-aws-marketplace-x402-products-with-amazon-bedrock-agentcore-payments/",
     "date": "2026-11-19T23:02:16.000Z",
@@ -515,6 +543,20 @@
     "firstSeenAt": "2026-12-18T06:31:37.679Z",
     "changedAt": "2026-12-18T06:31:37.679Z",
     "fingerprint": "6bffa67f5c0554747a9e1501561eb8429eae6f64a750bcb66fa5058d2acd28f7"
+  },
+  {
+    "title": "From first sign-in to working app: AWS Quick User Group – Bengaluru",
+    "url": "https://aws.amazon.com/blogs/machine-learning/from-first-sign-in-to-working-app-aws-quick-user-group-bengaluru/",
+    "date": "2026-12-30T16:30:52.000Z",
+    "dateKind": "published",
+    "sources": [
+      "aws-ai"
+    ],
+    "resourceHints": [],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-31T07:55:47.971Z",
+    "changedAt": "2026-12-31T07:55:47.971Z",
+    "fingerprint": "eaf660c0c8e3692eaaaadadea2692cdabbb49920b898d22e4ba07ab92dea3377"
   },
   {
     "title": "From keywords to intent: How Nice One built AI-powered Arabic product search on Amazon Bedrock",
@@ -753,6 +795,20 @@
     "firstSeenAt": "2026-12-23T07:12:28.203Z",
     "changedAt": "2026-12-23T07:12:28.203Z",
     "fingerprint": "be89f8f4953f39e0660743ee274d1f93308476689fa2aecd09d769bf33cb075f"
+  },
+  {
+    "title": "How Senpex built a logistics MCP server on Amazon Bedrock AgentCore",
+    "url": "https://aws.amazon.com/blogs/machine-learning/how-senpex-built-a-logistics-mcp-server-on-amazon-bedrock-agentcore/",
+    "date": "2026-12-30T19:26:23.000Z",
+    "dateKind": "published",
+    "sources": [
+      "aws-ai"
+    ],
+    "resourceHints": [],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-31T07:55:47.971Z",
+    "changedAt": "2026-12-31T07:55:47.971Z",
+    "fingerprint": "b81decaa68b472ce2485e34071ea810bc2e3aaa6b039689af5206e7cb883cc58"
   },
   {
     "title": "How Sevii builds autonomous cyber defense agents with Amazon Bedrock",
@@ -2524,6 +2580,22 @@
     "fingerprint": "863f2a94bbbcd0feb2684a7a02534a59f2b03dc5cbcfc233eb47a26a31d51bc6"
   },
   {
+    "title": "Kimi Code CLI 2.12.0",
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/%40moonshot-ai%2Fkimi-code%402.12.0",
+    "date": "2026-12-30T11:00:18.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "kimi-code"
+    ],
+    "resourceHints": [
+      "kimi-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-31T07:55:47.971Z",
+    "changedAt": "2026-12-31T07:55:47.971Z",
+    "fingerprint": "66281db7a75a84fe6a396a3ad5b35f818005c1a0feed1e5ba8bfca88935e59cd"
+  },
+  {
     "title": "Kimi Code CLI 2.12.0-canary.20261224025742-024c2ec",
     "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/%40moonshot-ai%2Fkimi-code%402.12.0-canary.20261224025742-024c2ec",
     "date": "2026-12-24T03:23:16.000Z",
@@ -3560,6 +3632,22 @@
     "fingerprint": "1839c930353952140de0b14c6c254746b25e29fbf49fb1e83ba7f1181329540c"
   },
   {
+    "title": "Kimi Code Desktop 1.9.0",
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.9.0",
+    "date": "2026-12-30T11:07:23.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "kimi-code"
+    ],
+    "resourceHints": [
+      "kimi-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-31T07:55:47.971Z",
+    "changedAt": "2026-12-31T07:55:47.971Z",
+    "fingerprint": "b25da0d103a6ce8417d6552c547bbdc34949b42d830ef4fdf3f0773b79318543"
+  },
+  {
     "title": "Kimi Code Desktop 1.9.0-canary.20261224032335-024c2ec",
     "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.9.0-canary.20261224032335-024c2ec",
     "date": "2026-12-24T04:03:34.000Z",
@@ -3766,6 +3854,22 @@
     "firstSeenAt": "2026-12-29T08:17:59.171Z",
     "changedAt": "2026-12-29T08:17:59.171Z",
     "fingerprint": "33b78d7be76e0b31e8c8d1d3513384b38b5e83febfadc66184b9fc4cca2becd2"
+  },
+  {
+    "title": "Qwen Code Bun AOT Preview bun-aot-preview-v0.35.0",
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/bun-aot-preview-v0.35.0",
+    "date": "2026-12-30T12:42:27.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "qwen-code"
+    ],
+    "resourceHints": [
+      "qwen-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-31T07:55:47.971Z",
+    "changedAt": "2026-12-31T07:55:47.971Z",
+    "fingerprint": "62aaffb696b3a945575520f7963219e38e9387343986e0a911dd4785349580a4"
   },
   {
     "title": "Qwen Code Desktop v0.29.10",
@@ -4374,6 +4478,22 @@
     "firstSeenAt": "2026-12-30T06:00:39.413Z",
     "changedAt": "2026-12-30T06:00:39.413Z",
     "fingerprint": "966f5b66e7a02222531e70ab8c9ea9314703ece1cee2a9704f61676371bf106d"
+  },
+  {
+    "title": "SDK TypeScript Release v0.1.66",
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/sdk-typescript-v0.1.66",
+    "date": "2026-12-31T02:12:05.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "qwen-code"
+    ],
+    "resourceHints": [
+      "qwen-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-31T07:55:47.971Z",
+    "changedAt": "2026-12-31T07:55:47.971Z",
+    "fingerprint": "15806483c443c39876111fca61bc552501833301532685bf14e7dd6d0797c90f"
   },
   {
     "title": "Release v0.29.0-nightly.20261129.d038c00f",
@@ -5202,6 +5322,38 @@
     "publishedFingerprint": "b8815c15c6cce580ceec48d624e4375758c6d3a1ac3f17157ae2934fe7d51a63"
   },
   {
+    "title": "Release v0.35.0-nightly.20261230.f36ce0fa",
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.35.0-nightly.20261230.f36ce0fa",
+    "date": "2026-12-30T22:04:49.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "qwen-code"
+    ],
+    "resourceHints": [
+      "qwen-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-31T07:55:47.971Z",
+    "changedAt": "2026-12-31T07:55:47.971Z",
+    "fingerprint": "7f87110b904ee259479a161f503e436bb68d6e347e1009047795a99b621e2971"
+  },
+  {
+    "title": "Release v0.35.1",
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.35.1",
+    "date": "2026-12-31T01:42:21.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "qwen-code"
+    ],
+    "resourceHints": [
+      "qwen-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2026-12-31T07:55:47.971Z",
+    "changedAt": "2026-12-31T07:55:47.971Z",
+    "fingerprint": "7ad6d717ad8f6625c1fbe21c19d3f7b02647e20e01372b48a6558fcafe928fe5"
+  },
+  {
     "title": "Day 0 support for Amazon Ergo on vLLM",
     "url": "https://vllm.ai/blog/2026-12-01-amazon-ergo",
     "date": "2026-12-01T00:00:00.000Z",
@@ -5924,7 +6076,7 @@
   {
     "title": "5 Questions Engineering Leaders Should Ask to Drive ROI",
     "url": "https://www.langchain.com/blog/engineering-leaders-roi",
-    "date": "2026-12-29T20:05:45.000Z",
+    "date": "2026-12-30T18:09:04.000Z",
     "dateKind": "published",
     "sources": [
       "langchain-blog"
@@ -5933,8 +6085,8 @@
     "referencedBy": [],
     "publishedEdition": "2026-12-30",
     "firstSeenAt": "2026-12-30T05:24:48.637Z",
-    "changedAt": "2026-12-30T05:24:48.637Z",
-    "fingerprint": "f1fdc5f17ff9c91430e0333aa8eecb034dfe02994ece3f6d8ea88a408bd8998a",
+    "changedAt": "2026-12-31T07:55:47.971Z",
+    "fingerprint": "5444aeb02559d86ec6189719a82aa8a4d93aa022c5feb605ccbbbf11302650a6",
     "publishedFingerprint": "f1fdc5f17ff9c91430e0333aa8eecb034dfe02994ece3f6d8ea88a408bd8998a"
   },
   {
