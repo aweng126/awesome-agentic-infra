@@ -1282,6 +1282,20 @@
     "fingerprint": "9a64dbe45f64e6f33959f3ad173cd8a44acc5fe21116c2c646f9a0ac63399800"
   },
   {
+    "title": "Reduce block storage costs with Amazon EBS Adaptive Volumes and AWS Transform",
+    "url": "https://aws.amazon.com/blogs/machine-learning/reduce-block-storage-costs-with-amazon-ebs-adaptive-volumes-and-aws-transform/",
+    "date": "2026-12-31T17:56:15.000Z",
+    "dateKind": "published",
+    "sources": [
+      "aws-ai"
+    ],
+    "resourceHints": [],
+    "referencedBy": [],
+    "firstSeenAt": "2027-01-01T08:10:56.323Z",
+    "changedAt": "2027-01-01T08:10:56.323Z",
+    "fingerprint": "06e0638baecdbb2094e581bea0690fa463c0cfed254b53e6371822fc2427f2fc"
+  },
+  {
     "title": "re:Invent 2026 recap: control AI costs and govern agent fleets with Amazon Bedrock, AgentCore and Strands",
     "url": "https://aws.amazon.com/blogs/machine-learning/reinvent-2026-recap-control-ai-costs-and-govern-agent-fleets-with-amazon-bedrock-agentcore-and-strands/",
     "date": "2026-12-14T18:44:07.000Z",
@@ -1748,6 +1762,22 @@
     "changedAt": "2026-12-26T07:13:55.760Z",
     "fingerprint": "01f427d6837b4a0b5e25aa204be8c7e160fcacb434801c2071f7a80e1c16e8c6",
     "publishedFingerprint": "b4916884251e9376d6cfb0184d1808597ca2e58c4c00edfa10a888f1972a9402"
+  },
+  {
+    "title": "E2B vs. Modal for AI Agents",
+    "url": "https://e2b.dev/resources/e2b-vs-modal-for-ai-agents",
+    "date": "2026-12-31T00:00:00.000Z",
+    "dateKind": "published",
+    "sources": [
+      "e2b-resources"
+    ],
+    "resourceHints": [
+      "e2b"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2027-01-01T08:10:56.323Z",
+    "changedAt": "2027-01-01T08:10:56.323Z",
+    "fingerprint": "cb4313f2def7ba049e79dc875c476fed18dc6a7e22ae675916dff7e52f5cd949"
   },
   {
     "title": "Firecracker vs. gVisor for AI Agent Sandboxes",
@@ -2676,6 +2706,38 @@
     "fingerprint": "a846b57a026d4d71dcca0d5d4842559f9b2107053cfe944763eb4a2238c0e9e3"
   },
   {
+    "title": "Kimi Code CLI 2.13.0-canary.20261231082046-fc88f7d",
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/%40moonshot-ai%2Fkimi-code%402.13.0-canary.20261231082046-fc88f7d",
+    "date": "2026-12-31T08:39:55.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "kimi-code"
+    ],
+    "resourceHints": [
+      "kimi-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2027-01-01T08:10:56.323Z",
+    "changedAt": "2027-01-01T08:10:56.323Z",
+    "fingerprint": "7395f157e3a23e67cd1a2090aef0040e276c1df468f4cd6e2e2e8c042202abf6"
+  },
+  {
+    "title": "Kimi Code CLI 2.13.0-canary.20270101020716-cfff8cf",
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/%40moonshot-ai%2Fkimi-code%402.13.0-canary.20270101020716-cfff8cf",
+    "date": "2027-01-01T02:26:36.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "kimi-code"
+    ],
+    "resourceHints": [
+      "kimi-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2027-01-01T08:10:56.323Z",
+    "changedAt": "2027-01-01T08:10:56.323Z",
+    "fingerprint": "8b4f35f794bff1ff1c4f03b87683961ab4457bad9a0f05879341aee0440de9d5"
+  },
+  {
     "title": "Kimi Code CLI 2.9.0",
     "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/%40moonshot-ai%2Fkimi-code%402.9.0",
     "date": "2026-12-03T12:21:53.000Z",
@@ -2728,6 +2790,38 @@
     "firstSeenAt": "2026-12-04T13:32:46.261Z",
     "changedAt": "2026-12-04T13:32:46.261Z",
     "fingerprint": "3583f3593f2eaf61858f83d30d7ab1ddd109dae9c0e286dd6da311ff8a412513"
+  },
+  {
+    "title": "Kimi Code Desktop 1.10.0-canary.20261231080215-ff24440",
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.10.0-canary.20261231080215-ff24440",
+    "date": "2026-12-31T08:22:43.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "kimi-code"
+    ],
+    "resourceHints": [
+      "kimi-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2027-01-01T08:10:56.323Z",
+    "changedAt": "2027-01-01T08:10:56.323Z",
+    "fingerprint": "fa323eec7a4efe28dbde722c87ef34537025ad59ccf5cceaf7ac4344f2d199fc"
+  },
+  {
+    "title": "Kimi Code Desktop 1.10.0-canary.20270101022417-cfff8cf",
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.10.0-canary.20270101022417-cfff8cf",
+    "date": "2027-01-01T02:43:28.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "kimi-code"
+    ],
+    "resourceHints": [
+      "kimi-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2027-01-01T08:10:56.323Z",
+    "changedAt": "2027-01-01T08:10:56.323Z",
+    "fingerprint": "d508a5658571adb37072ee170d1de52e53a6d04a34718f7c61e25f22637e83bc"
   },
   {
     "title": "Kimi Code Desktop 1.6.0",
@@ -4496,6 +4590,22 @@
     "fingerprint": "15806483c443c39876111fca61bc552501833301532685bf14e7dd6d0797c90f"
   },
   {
+    "title": "SDK TypeScript Release v0.1.67",
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/sdk-typescript-v0.1.67",
+    "date": "2027-01-01T07:37:22.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "qwen-code"
+    ],
+    "resourceHints": [
+      "qwen-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2027-01-01T08:10:56.323Z",
+    "changedAt": "2027-01-01T08:10:56.323Z",
+    "fingerprint": "9fe4bacca94f6677546e5cc8ab78de4c8a007d01f60160f03c947813156863fe"
+  },
+  {
     "title": "Release v0.29.0-nightly.20261129.d038c00f",
     "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.29.0-nightly.20261129.d038c00f",
     "date": "2026-11-29T22:46:19.000Z",
@@ -5354,6 +5464,38 @@
     "fingerprint": "7ad6d717ad8f6625c1fbe21c19d3f7b02647e20e01372b48a6558fcafe928fe5"
   },
   {
+    "title": "Release v0.35.1-nightly.20270101.c0e750e1",
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.35.1-nightly.20270101.c0e750e1",
+    "date": "2027-01-01T04:17:23.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "qwen-code"
+    ],
+    "resourceHints": [
+      "qwen-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2027-01-01T08:10:56.323Z",
+    "changedAt": "2027-01-01T08:10:56.323Z",
+    "fingerprint": "b91131bb32759906997dc70eff157f0297bd6e6b92587b8b4c3ddc4b98945391"
+  },
+  {
+    "title": "Release v0.36.0",
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.36.0",
+    "date": "2027-01-01T07:07:07.000Z",
+    "dateKind": "updated",
+    "sources": [
+      "qwen-code"
+    ],
+    "resourceHints": [
+      "qwen-code"
+    ],
+    "referencedBy": [],
+    "firstSeenAt": "2027-01-01T08:10:56.323Z",
+    "changedAt": "2027-01-01T08:10:56.323Z",
+    "fingerprint": "1da30a04f8b3a44ff2afbc318dad38c259d91948f481cb0503420d502240eff6"
+  },
+  {
     "title": "Day 0 support for Amazon Ergo on vLLM",
     "url": "https://vllm.ai/blog/2026-12-01-amazon-ergo",
     "date": "2026-12-01T00:00:00.000Z",
@@ -6020,7 +6162,7 @@
   {
     "title": "Customer Experience (CX) Agents in Production: Lessons from Lyft, Vodafone, and LATAM Airlines",
     "url": "https://www.langchain.com/blog/customer-experience-cx-agents-in-production-lessons-from-lyft-vodafone-and-latam-airlines",
-    "date": "2026-12-29T03:13:37.000Z",
+    "date": "2026-12-29T15:15:21.000Z",
     "dateKind": "published",
     "sources": [
       "langchain-blog"
@@ -6028,8 +6170,8 @@
     "resourceHints": [],
     "referencedBy": [],
     "firstSeenAt": "2026-12-29T08:17:59.171Z",
-    "changedAt": "2026-12-29T08:17:59.171Z",
-    "fingerprint": "957bdb831845a51910cdd16dac2708e5f42eeb3c5d2770a9c351e167354be395"
+    "changedAt": "2027-01-01T08:10:56.323Z",
+    "fingerprint": "32d2ef3f46afa85f29e92fe8d452308b37235c924de7d022ce02281f73846673"
   },
   {
     "title": "Debugging Deep Agents with LangSmith",
@@ -6076,7 +6218,7 @@
   {
     "title": "5 Questions Engineering Leaders Should Ask to Drive ROI",
     "url": "https://www.langchain.com/blog/engineering-leaders-roi",
-    "date": "2026-12-30T18:09:04.000Z",
+    "date": "2026-12-31T00:55:54.000Z",
     "dateKind": "published",
     "sources": [
       "langchain-blog"
@@ -6085,8 +6227,8 @@
     "referencedBy": [],
     "publishedEdition": "2026-12-30",
     "firstSeenAt": "2026-12-30T05:24:48.637Z",
-    "changedAt": "2026-12-31T07:55:47.971Z",
-    "fingerprint": "5444aeb02559d86ec6189719a82aa8a4d93aa022c5feb605ccbbbf11302650a6",
+    "changedAt": "2027-01-01T08:10:56.323Z",
+    "fingerprint": "685e1bb9c45c1d379a0c78232a47e10610cd5f1a4d8f57e3840d4b9ce086e5ee",
     "publishedFingerprint": "f1fdc5f17ff9c91430e0333aa8eecb034dfe02994ece3f6d8ea88a408bd8998a"
   },
   {
@@ -6238,7 +6380,7 @@
   {
     "title": "How we built raven-1 to evaluate million-token agent trajectories",
     "url": "https://www.langchain.com/blog/how-we-built-raven-1-million-token-trajectories",
-    "date": "2026-12-29T17:40:51.000Z",
+    "date": "2026-12-30T12:42:16.000Z",
     "dateKind": "published",
     "sources": [
       "langchain-blog"
@@ -6246,8 +6388,8 @@
     "resourceHints": [],
     "referencedBy": [],
     "firstSeenAt": "2026-12-17T07:13:50.733Z",
-    "changedAt": "2026-12-30T05:24:48.637Z",
-    "fingerprint": "5a2edd43cc346e0af865d8ca6814091934a7685a5988d7de4ffd05b7e3f90fee"
+    "changedAt": "2027-01-01T08:10:56.323Z",
+    "fingerprint": "e3f05b24557c6802d4cb0d4d1b3abf5d687944f4ec76464ca5662a724b904439"
   },
   {
     "title": "How We Optimized Browser Use for Deep Agents",
@@ -6398,7 +6540,7 @@
   {
     "title": "What classic machine learning finds in your eval scores",
     "url": "https://www.langchain.com/blog/machine-learning-eval-scores",
-    "date": "2026-12-29T17:45:37.000Z",
+    "date": "2026-12-30T12:42:16.000Z",
     "dateKind": "published",
     "sources": [
       "langchain-blog"
@@ -6407,8 +6549,8 @@
     "referencedBy": [],
     "publishedEdition": "2026-12-24",
     "firstSeenAt": "2026-12-24T07:23:27.289Z",
-    "changedAt": "2026-12-30T05:24:48.637Z",
-    "fingerprint": "58a1ba8e1988e3e2f044a02e833cb43d3b7c77c11f4636fc1debaf22291270a4",
+    "changedAt": "2027-01-01T08:10:56.323Z",
+    "fingerprint": "4da8079cf5c757a5deeaae2bf72d1f19c7d117b4c5bc2add8746972487a8db27",
     "publishedFingerprint": "372aef76016d8e5f5d995a2191f56482ea7d4a43fe7bcf8b57e87252d608156a"
   },
   {
@@ -6630,7 +6772,7 @@
   {
     "title": "Eval Engineering Skill: Build Evals From Repo Context and Traces",
     "url": "https://www.langchain.com/blog/towards-automating-eval-engineering",
-    "date": "2026-12-29T03:12:48.000Z",
+    "date": "2026-12-29T15:15:21.000Z",
     "dateKind": "published",
     "sources": [
       "langchain-blog"
@@ -6638,8 +6780,8 @@
     "resourceHints": [],
     "referencedBy": [],
     "firstSeenAt": "2026-12-29T08:17:59.171Z",
-    "changedAt": "2026-12-29T08:17:59.171Z",
-    "fingerprint": "013919b55fcd589698000909af8e0703a92a8a49e4cd57cd6e0a27d5c9df54c3"
+    "changedAt": "2027-01-01T08:10:56.323Z",
+    "fingerprint": "c8a884ae104a1bc5d67439684fd4b2e6ffb63b92049df9f491decbea32c10047"
   },
   {
     "title": "The unreasonable effectiveness of ticketing systems for agents",
